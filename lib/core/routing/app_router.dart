@@ -5,14 +5,22 @@ import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart
 
 part 'app_router.g.dart';
 
+class AppRoutes {
+  static const String home = '/';
+  static const String profile = '/profile';
+}
+
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: AppRoutes.home,
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
       GoRoute(
-        path: '/profile',
+        path: AppRoutes.home,
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
         builder: (context, state) => const ProfileScreen(),
       ),
     ],
