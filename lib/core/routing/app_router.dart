@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/authentication/login_screen.dart';
-import 'package:upxgen/features/authentication/Registration_screen.dart';
-import 'package:upxgen/features/home/home_screen.dart';
+import 'package:upxgen/features/authentication/otp_screen.dart';
+import 'package:upxgen/features/authentication/registration_screen.dart';
+import 'package:upxgen/features/intern/home/home_screen.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
 
 part 'app_router.g.dart';
@@ -12,6 +13,7 @@ class AppRoutes {
   static const home = '/';
   static const login = '/login';
   static const register = '/register';
+  static const otp = '/otp';
   static const profile = '/profile';
 }
 
@@ -31,6 +33,13 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.register,
         builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.otp,
+        builder: (context, state) {
+          final mobileNumber = state.uri.queryParameters['mobileNumber'] ?? '';
+          return OtpVerificationScreen(mobileNumber: mobileNumber);
+        },
       ),
       GoRoute(
         path: AppRoutes.profile,
