@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/authentication/login_screen.dart';
 import 'package:upxgen/features/authentication/otp_screen.dart';
 import 'package:upxgen/features/authentication/registration_screen.dart';
-import 'package:upxgen/features/intern/home/home_screen.dart';
+import 'package:upxgen/features/intern/home/intern_screen.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
 
 part 'app_router.g.dart';
@@ -15,15 +15,16 @@ class AppRoutes {
   static const register = '/register';
   static const otp = '/otp';
   static const profile = '/profile';
+  static const intern = '/intern';
 }
 
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.login,
+    initialLocation: AppRoutes.intern,
     routes: [
       GoRoute(
-        path: AppRoutes.home,
+        path: AppRoutes.intern,
         builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(

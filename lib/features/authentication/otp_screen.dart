@@ -109,206 +109,215 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
+
+      /// ⭐ FIX → Scrollable + full height
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-
-              /// Title
-              const Text(
-                'OTP Verification',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-
-              const SizedBox(height: 16),
-
-              /// Description
-              RichText(
-                text: TextSpan(
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
-                    height: 1.5,
-                  ),
-                  children: [
-                    const TextSpan(
-                      text:
-                          'Enter 4-digit verification code we just sent to your ',
-                    ),
-                    TextSpan(
-                      text: widget.mobileNumber,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                    const TextSpan(text: ' mobile number.'),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 40),
-
-              /// OTP Input Fields
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: List.generate(_otpLength, (index) {
-                  return SizedBox(
-                    width: 70,
-                    height: 70,
-                    child: TextField(
-                      controller: _otpControllers[index],
-                      focusNode: _focusNodes[index],
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                      decoration: InputDecoration(
-                        counterText: '',
-                        filled: true,
-                        fillColor: Colors.white,
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: Color(0xFF2193B0),
-                            width: 2,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: Color(0xFF2193B0),
-                            width: 2.5,
-                          ),
-                        ),
-                      ),
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      onChanged: (value) {
-                        if (value.isNotEmpty && index < _otpLength - 1) {
-                          _focusNodes[index + 1].requestFocus();
-                        } else if (value.isEmpty && index > 0) {
-                          _focusNodes[index - 1].requestFocus();
-                        }
-
-                        if (index == _otpLength - 1 && value.isNotEmpty) {
-                          String otp = _otpControllers
-                              .map((c) => c.text)
-                              .join();
-                          if (otp.length == _otpLength) {
-                            _verifyOTP();
-                          }
-                        }
-                      },
-                    ),
-                  );
-                }),
-              ),
-
-              const SizedBox(height: 30),
-
-              /// Timer
-              Center(
-                child: RichText(
-                  text: TextSpan(
-                    style: const TextStyle(fontSize: 16, color: Colors.black54),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const TextSpan(text: 'The OTP will expire in '),
-                      TextSpan(
-                        text: _formatTime(_remainingSeconds),
-                        style: const TextStyle(
-                          color: Color(0xFF2193B0),
+                      const SizedBox(height: 20),
+
+                      /// Title
+                      const Text(
+                        'OTP Verification',
+                        style: TextStyle(
+                          fontSize: 28,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+
+                      const SizedBox(height: 16),
+
+                      /// Description
+                      RichText(
+                        text: TextSpan(
+                          style: const TextStyle(
+                            fontSize: 16,
+                            color: Colors.black54,
+                            height: 1.5,
+                          ),
+                          children: [
+                            const TextSpan(
+                              text:
+                                  'Enter 4-digit verification code we just sent to your ',
+                            ),
+                            TextSpan(
+                              text: widget.mobileNumber,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const TextSpan(text: ' mobile number.'),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 40),
+
+                      /// OTP BOXES
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: List.generate(_otpLength, (index) {
+                          return SizedBox(
+                            width: 70,
+                            height: 70,
+                            child: TextField(
+                              controller: _otpControllers[index],
+                              focusNode: _focusNodes[index],
+                              textAlign: TextAlign.center,
+                              keyboardType: TextInputType.number,
+                              maxLength: 1,
+                              style: const TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              decoration: InputDecoration(
+                                counterText: '',
+                                filled: true,
+                                fillColor: Colors.white,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFF2193B0),
+                                    width: 2,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFF2193B0),
+                                    width: 2.5,
+                                  ),
+                                ),
+                              ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                              ],
+                              onChanged: (value) {
+                                if (value.isNotEmpty &&
+                                    index < _otpLength - 1) {
+                                  _focusNodes[index + 1].requestFocus();
+                                } else if (value.isEmpty && index > 0) {
+                                  _focusNodes[index - 1].requestFocus();
+                                }
+
+                                if (index == _otpLength - 1 &&
+                                    value.isNotEmpty) {
+                                  String otp = _otpControllers
+                                      .map((c) => c.text)
+                                      .join();
+                                  if (otp.length == _otpLength) {
+                                    _verifyOTP();
+                                  }
+                                }
+                              },
+                            ),
+                          );
+                        }),
+                      ),
+
+                      const SizedBox(height: 30),
+
+                      /// Timer
+                      Center(
+                        child: RichText(
+                          text: TextSpan(
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.black54,
+                            ),
+                            children: [
+                              const TextSpan(text: 'The OTP will expire in '),
+                              TextSpan(
+                                text: _formatTime(_remainingSeconds),
+                                style: const TextStyle(
+                                  color: Color(0xFF2193B0),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      /// Resend
+                      Center(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text("Don't receive OTP?"),
+                            TextButton(
+                              onPressed: _remainingSeconds == 0
+                                  ? _resendOTP
+                                  : null,
+                              child: Text(
+                                'Resend again',
+                                style: TextStyle(
+                                  color: _remainingSeconds == 0
+                                      ? const Color(0xFF2193B0)
+                                      : Colors.grey,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const Spacer(),
+
+                      /// VERIFY BUTTON
+                      SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: ElevatedButton(
+                          onPressed: _isLoading ? null : _verifyOTP,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF1976D2),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            disabledBackgroundColor: const Color(
+                              0xFF1976D2,
+                            ).withOpacity(0.6),
+                          ),
+                          child: _isLoading
+                              ? const SizedBox(
+                                  width: 24,
+                                  height: 24,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                              : const Text(
+                                  'VERIFY',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 30),
                     ],
                   ),
                 ),
               ),
-
-              const SizedBox(height: 16),
-
-              /// Resend OTP
-              Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text(
-                      "Don't receive OTP?",
-                      style: TextStyle(fontSize: 16, color: Colors.black),
-                    ),
-                    TextButton(
-                      onPressed: _remainingSeconds == 0 ? _resendOTP : null,
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                      ),
-                      child: Text(
-                        'Resend again',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: _remainingSeconds == 0
-                              ? const Color(0xFF2193B0)
-                              : Colors.grey,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const Spacer(),
-
-              /// Verify Button
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: _isLoading ? null : _verifyOTP,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1976D2),
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    elevation: 0,
-                    disabledBackgroundColor: const Color(
-                      0xFF1976D2,
-                    ).withOpacity(0.6),
-                  ),
-                  child: _isLoading
-                      ? const SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2.5,
-                          ),
-                        )
-                      : const Text(
-                          'VERIFY',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 1.2,
-                          ),
-                        ),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
