@@ -5,6 +5,8 @@ import 'package:upxgen/features/authentication/login_screen.dart';
 import 'package:upxgen/features/authentication/otp_screen.dart';
 import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/intern/home/intern_screen.dart';
+import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart'
+    as employer;
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
 
 part 'app_router.g.dart';
@@ -16,6 +18,7 @@ class AppRoutes {
   static const otp = '/otp';
   static const profile = '/profile';
   static const intern = '/intern';
+  static const employer = '/employer';
 }
 
 @riverpod
@@ -45,6 +48,10 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.profile,
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.employer,
+        builder: (context, state) => const employer.HomeScreen(),
       ),
     ],
     errorBuilder: (context, state) =>

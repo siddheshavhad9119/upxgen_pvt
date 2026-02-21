@@ -163,7 +163,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               const SizedBox(width: 12),
               IconButton(
                 onPressed: () {},
-                icon: const Icon(Icons.notifications_outlined, color: Colors.white, size: 28),
+                icon: const Icon(
+                  Icons.notifications_outlined,
+                  color: Colors.white,
+                  size: 28,
+                ),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
               ),
@@ -190,10 +194,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           decoration: InputDecoration(
             hintText: 'Search',
             hintStyle: const TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
-            prefixIcon: const Icon(Icons.search, color: Color(0xFF1565C0), size: 24),
-            suffixIcon: const Icon(Icons.mic, color: Color(0xFF666666), size: 24),
+            prefixIcon: const Icon(
+              Icons.search,
+              color: Color(0xFF1565C0),
+              size: 24,
+            ),
+            suffixIcon: const Icon(
+              Icons.mic,
+              color: Color(0xFF666666),
+              size: 24,
+            ),
             border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 14,
+            ),
           ),
         ),
       ),
@@ -214,12 +229,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               SizedBox(
                 width: 4,
                 height: 24,
-                child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFF1565C0))),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
+                ),
               ),
               SizedBox(width: 12),
               Text(
                 'Choose Your Field',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.black),
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black,
+                ),
               ),
             ],
           ),
@@ -252,7 +273,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         color: bgColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Column(
@@ -262,7 +287,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           const SizedBox(height: 12),
           Text(
             title,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.black87),
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: Colors.black87,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -283,7 +312,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               const SizedBox(
                 width: 4,
                 height: 24,
-                child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFF1565C0))),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
+                ),
               ),
               const SizedBox(width: 12),
               const Text(
@@ -293,7 +324,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               const Spacer(),
               TextButton(
                 onPressed: () {},
-                child: const Text('View All', style: TextStyle(color: Color(0xFF1565C0), fontSize: 16)),
+                child: const Text(
+                  'View All',
+                  style: TextStyle(color: Color(0xFF1565C0), fontSize: 16),
+                ),
               ),
             ],
           ),
@@ -305,7 +339,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
-              _buildCandidateCard('MBA in Marketing', 'Ganesh Jadhav', 'Marketing'),
+              _buildCandidateCard(
+                'MBA in Marketing',
+                'Ganesh Jadhav',
+                'Marketing',
+              ),
               _buildCandidateCard('MBA in Finance', 'Priya Sharma', 'Finance'),
             ],
           ),
@@ -323,7 +361,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Row(
@@ -343,15 +385,34 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(degree, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                Text(
+                  degree,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(name, style: const TextStyle(fontSize: 14, color: Colors.grey)),
+                Text(
+                  name,
+                  style: const TextStyle(fontSize: 14, color: Colors.grey),
+                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(Icons.lightbulb_outline, size: 18, color: Colors.grey),
+                    const Icon(
+                      Icons.lightbulb_outline,
+                      size: 18,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(width: 4),
-                    Text(field, style: const TextStyle(fontSize: 13, color: Colors.black87)),
+                    Text(
+                      field,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.black87,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -372,18 +433,28 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   // Other section builders (JobPost, Competitions, etc.) - simplified for brevity
   Widget _buildJobPost() => _buildSection('Job Post', [
-    _buildJobCard('Laboratory assistant', 'Maintaining...', '₹5000 - ₹8000', 'K.T.H.M. College', 'Part Time'),
+    _buildJobCard(
+      'Laboratory assistant',
+      'Maintaining...',
+      '₹5000 - ₹8000',
+      'K.T.H.M. College',
+      'Part Time',
+    ),
   ]);
 
-  Widget _buildCompetitions() => _buildSection('Competitions', [
-    _buildCompetitionCard('HackaThon'),
-  ]);
+  Widget _buildCompetitions() =>
+      _buildSection('Competitions', [_buildCompetitionCard('HackaThon')]);
 
-  Widget _buildCommunity() => _buildSection('Community', [_buildCommunityCard()]);
-  Widget _buildELearnEraShorts() => _buildSection('E Learn Era Shorts', [_buildVideoCard('Machine Vision')]);
-  Widget _buildChallenge() => _buildSection('Challenge', [_buildChallengeCard()]);
-  Widget _buildAvailableMentor() => _buildSection('Available Mentor', [_buildMentorCard()]);
-  Widget _buildQuiz() => _buildSection('Quiz', [_buildQuizCard('My Fifth Quiz')]);
+  Widget _buildCommunity() =>
+      _buildSection('Community', [_buildCommunityCard()]);
+  Widget _buildELearnEraShorts() =>
+      _buildSection('E Learn Era Shorts', [_buildVideoCard('Machine Vision')]);
+  Widget _buildChallenge() =>
+      _buildSection('Challenge', [_buildChallengeCard()]);
+  Widget _buildAvailableMentor() =>
+      _buildSection('Available Mentor', [_buildMentorCard()]);
+  Widget _buildQuiz() =>
+      _buildSection('Quiz', [_buildQuizCard('My Fifth Quiz')]);
 
   Widget _buildSection(String title, List<Widget> children) {
     return Column(
@@ -392,20 +463,46 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              const SizedBox(width: 4, height: 24, child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFF1565C0)))),
+              const SizedBox(
+                width: 4,
+                height: 24,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
+                ),
+              ),
               const SizedBox(width: 12),
-              Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const Spacer(),
-              TextButton(onPressed: () {}, child: const Text('View All', style: TextStyle(color: Color(0xFF1565C0), fontSize: 16))),
+              TextButton(
+                onPressed: () {},
+                child: const Text(
+                  'View All',
+                  style: TextStyle(color: Color(0xFF1565C0), fontSize: 16),
+                ),
+              ),
             ],
           ),
         ),
         const SizedBox(height: 12),
-        if (children.length == 1 && title != 'Quiz' && title != 'Competitions' && title != 'E Learn Era Shorts')
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: children[0])
+        if (children.length == 1 &&
+            title != 'Quiz' &&
+            title != 'Competitions' &&
+            title != 'E Learn Era Shorts')
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: children[0],
+          )
         else
           SizedBox(
-            height: title == 'E Learn Era Shorts' || title == 'Competitions' ? 200 : 180,
+            height: title == 'E Learn Era Shorts' || title == 'Competitions'
+                ? 200
+                : 180,
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -416,7 +513,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  Widget _buildJobCard(String title, String desc, String salary, String location, String type) {
+  Widget _buildJobCard(
+    String title,
+    String desc,
+    String salary,
+    String location,
+    String type,
+  ) {
     return Container(
       width: 320,
       margin: const EdgeInsets.only(right: 16),
@@ -424,21 +527,45 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(width: 40, height: 40, decoration: BoxDecoration(color: Colors.grey[200], borderRadius: BorderRadius.circular(8))),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.grey[200],
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), maxLines: 1),
-                    Text(desc, style: const TextStyle(fontSize: 12, color: Colors.grey), maxLines: 1),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 1,
+                    ),
+                    Text(
+                      desc,
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      maxLines: 1,
+                    ),
                   ],
                 ),
               ),
@@ -447,22 +574,39 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(color: const Color(0xFFF0F0F0), borderRadius: BorderRadius.circular(8)),
-            child: Text(salary, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF0F0F0),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              salary,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
           ),
           const SizedBox(height: 8),
           Row(
             children: [
               const Icon(Icons.location_on, size: 16, color: Colors.grey),
               const SizedBox(width: 4),
-              Expanded(child: Text(location, style: const TextStyle(fontSize: 13, color: Colors.black87))),
+              Expanded(
+                child: Text(
+                  location,
+                  style: const TextStyle(fontSize: 13, color: Colors.black87),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(color: const Color(0xFFE3F2FD), borderRadius: BorderRadius.circular(8)),
-            child: Text(type, style: const TextStyle(fontSize: 12, color: Color(0xFF1565C0))),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE3F2FD),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              type,
+              style: const TextStyle(fontSize: 12, color: Color(0xFF1565C0)),
+            ),
           ),
         ],
       ),
@@ -492,7 +636,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
                 ),
               ),
-              child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
         ],
@@ -506,7 +657,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -525,16 +682,28 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Engineering Community', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    Text(
+                      'Engineering Community',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     SizedBox(height: 4),
-                    Text('A space for all engineers: share concepts, clear doubts, col...',
-                        style: TextStyle(fontSize: 13, color: Colors.grey), maxLines: 2),
+                    Text(
+                      'A space for all engineers: share concepts, clear doubts, col...',
+                      style: TextStyle(fontSize: 13, color: Colors.grey),
+                      maxLines: 2,
+                    ),
                   ],
                 ),
               ),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(color: Color(0xFF1565C0), shape: BoxShape.circle),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF1565C0),
+                  shape: BoxShape.circle,
+                ),
                 child: const Icon(Icons.group, color: Colors.white, size: 24),
               ),
             ],
@@ -544,15 +713,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             children: [
               const Icon(Icons.people, size: 18, color: Colors.grey),
               const SizedBox(width: 6),
-              const Text('9 Members', style: TextStyle(fontSize: 14, color: Colors.black87)),
+              const Text(
+                '9 Members',
+                style: TextStyle(fontSize: 14, color: Colors.black87),
+              ),
               const Spacer(),
               OutlinedButton(
                 onPressed: () {},
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: Color(0xFF4CAF50)),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
                 ),
-                child: const Text('Unfollow', style: TextStyle(color: Color(0xFF4CAF50))),
+                child: const Text(
+                  'Unfollow',
+                  style: TextStyle(color: Color(0xFF4CAF50)),
+                ),
               ),
             ],
           ),
@@ -574,8 +751,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           Center(
             child: Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: Colors.red.withOpacity(0.9), shape: BoxShape.circle),
-              child: const Icon(Icons.play_arrow, color: Colors.white, size: 32),
+              decoration: BoxDecoration(
+                color: Colors.red.withOpacity(0.9),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.play_arrow,
+                color: Colors.white,
+                size: 32,
+              ),
             ),
           ),
           Positioned(
@@ -590,14 +774,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   end: Alignment.bottomCenter,
                   colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
                 ),
-                borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(16), bottomRight: Radius.circular(16)),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                ),
               ),
-              child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight(600)),
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
-          ),
         ],
-    )
+      ),
     );
   }
 
@@ -607,24 +800,39 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
           Container(
             width: 60,
             height: 60,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: const Color(0xFF1565C0)),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: const Color(0xFF1565C0),
+            ),
           ),
           const SizedBox(width: 12),
           const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('IT / Software / Coding', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                Text(
+                  'IT / Software / Coding',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
                 SizedBox(height: 4),
-                Text('This challenge is designed for students, freshers, and professionals...',
-                    style: TextStyle(fontSize: 13, color: Colors.grey), maxLines: 3),
+                Text(
+                  'This challenge is designed for students, freshers, and professionals...',
+                  style: TextStyle(fontSize: 13, color: Colors.grey),
+                  maxLines: 3,
+                ),
               ],
             ),
           ),
@@ -639,25 +847,50 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
           Row(
             children: [
-              Container(width: 60, height: 60, decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.grey[300])),
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.grey[300],
+                ),
+              ),
               const SizedBox(width: 12),
               const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('GAURAV PRADIP PATIL', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    Text(
+                      'GAURAV PRADIP PATIL',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     SizedBox(height: 4),
                     Row(
                       children: [
                         Icon(Icons.star, color: Colors.amber, size: 16),
                         SizedBox(width: 4),
-                        Text('5', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                        Text(
+                          '5',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -665,7 +898,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               ),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(color: Color(0xFF1565C0), shape: BoxShape.circle),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF1565C0),
+                  shape: BoxShape.circle,
+                ),
                 child: const Icon(Icons.group, color: Colors.white, size: 24),
               ),
             ],
@@ -681,9 +917,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF1565C0),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
                 ),
-                child: const Text('View Profile', style: TextStyle(color: Colors.white)),
+                child: const Text(
+                  'View Profile',
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
             ],
           ),
@@ -708,7 +949,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             right: 0,
             child: Container(
               padding: const EdgeInsets.all(16),
-              child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
         ],
@@ -759,7 +1007,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     color: Colors.white,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 8, offset: const Offset(0, 4)),
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      ),
                     ],
                   ),
                   child: FloatingActionButton(
@@ -788,7 +1040,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   heroTag: 'mainFab',
                   onPressed: _toggleFab,
                   backgroundColor: const Color(0xFF1565C0),
-                  child: Icon(_isFabOpen ? Icons.close : Icons.add, color: Colors.white, size: 28),
+                  child: Icon(
+                    _isFabOpen ? Icons.close : Icons.add,
+                    color: Colors.white,
+                    size: 28,
+                  ),
                 ),
               );
             },
@@ -805,7 +1061,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     return Container(
       decoration: const BoxDecoration(
         color: Color(0xFF1565C0),
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(24), topRight: Radius.circular(24)),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(24),
+          topRight: Radius.circular(24),
+        ),
       ),
       padding: const EdgeInsets.only(top: 12, bottom: 20),
       child: Row(
@@ -828,10 +1087,20 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: isSelected ? Colors.white : Colors.white60, size: 26),
+          Icon(
+            icon,
+            color: isSelected ? Colors.white : Colors.white60,
+            size: 26,
+          ),
           if (label.isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text(label, style: TextStyle(color: isSelected ? Colors.white : Colors.white60, fontSize: 12)),
+            Text(
+              label,
+              style: TextStyle(
+                color: isSelected ? Colors.white : Colors.white60,
+                fontSize: 12,
+              ),
+            ),
           ],
         ],
       ),
