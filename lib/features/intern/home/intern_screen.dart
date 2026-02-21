@@ -17,7 +17,7 @@ class UpxGenApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),
-      home: const HomeScreen(),
+      home: const InternHomeScreen(),
     );
   }
 }
@@ -107,14 +107,14 @@ class Quiz {
 // HOME SCREEN
 // ─────────────────────────────────────────────
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class InternHomeScreen extends StatefulWidget {
+  const InternHomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<InternHomeScreen> createState() => _InternHomeScreen();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _InternHomeScreen extends State<InternHomeScreen> {
   int _selectedIndex = 0;
 
   // ── SAMPLE DATA ──────────────────────────────
