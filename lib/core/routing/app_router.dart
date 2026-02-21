@@ -8,7 +8,7 @@ import 'package:upxgen/features/intern/home/intern_screen.dart';
 import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart'
     as employer;
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
-
+import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart';
 part 'app_router.g.dart';
 
 class AppRoutes {
@@ -28,7 +28,11 @@ GoRouter appRouter(AppRouterRef ref) {
     routes: [
       GoRoute(
         path: AppRoutes.intern,
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) => const InternHomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.employer,
+        builder: (context, state) => const EmployerHomeScreen(),
       ),
       GoRoute(
         path: AppRoutes.login,
@@ -51,7 +55,7 @@ GoRouter appRouter(AppRouterRef ref) {
       ),
       GoRoute(
         path: AppRoutes.employer,
-        builder: (context, state) => const employer.HomeScreen(),
+        builder: (context, state) => const EmployerHomeScreen(),
       ),
     ],
     errorBuilder: (context, state) =>

@@ -51,8 +51,8 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _skip() {
-    // Navigate to home or next screen
-    context.go(AppRoutes.home);
+    //Navigate to home or next screen
+    context.go(AppRoutes.employer);
   }
 
   @override
