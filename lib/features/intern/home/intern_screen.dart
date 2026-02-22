@@ -115,8 +115,6 @@ class InternHomeScreen extends StatefulWidget {
 }
 
 class _InternHomeScreen extends State<InternHomeScreen> {
-  int _selectedIndex = 0;
-
   // ── SAMPLE DATA ──────────────────────────────
 
   final List<FieldCategory> _fields = const [
@@ -126,6 +124,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
     FieldCategory('Computer / IT', '💻', Color(0xFFE8EAF6)),
     FieldCategory('Science', '⚛️', Color(0xFFE8F5E9)),
     FieldCategory('Finance', '💰', Color(0xFFFFF9C4)),
+    FieldCategory('Arts', ' ⚛️ ', Color(0xFFFFF3E0)),
   ];
 
   final List<Opportunity> _opportunities = const [
@@ -244,6 +243,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
     Quiz('My Fourth Quiz', Color(0xFF4A148C)),
     Quiz('Flutter Basics', Color(0xFF1B5E20)),
   ];
+
+  get _selectedIndex => null;
 
   // ── BUILD ────────────────────────────────────
 
@@ -1156,7 +1157,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
   Widget _navItem(IconData icon, String label, int index) {
     final selected = _selectedIndex == index;
     return GestureDetector(
-      onTap: () => setState(() => _selectedIndex = index),
+      onTap: () => setState(() => _selectedIndex == index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
