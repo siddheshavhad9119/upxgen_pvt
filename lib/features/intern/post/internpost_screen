@@ -1,26 +1,5 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const UpXGenApp());
-}
-
-class UpXGenApp extends StatelessWidget {
-  const UpXGenApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UpXGen',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
-      ),
-      home: const PostPage(),
-    );
-  }
-}
-
 class PostPage extends StatelessWidget {
   const PostPage({super.key});
 
@@ -352,34 +331,40 @@ class _PostCardState extends State<PostCard> {
 
         const Divider(height: 1, color: Color(0xFFEEEEEE)),
 
-        // Action buttons
+        // ── Action Buttons (matching image style) ──────────────────────
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
+              // Like — hand thumbs-up outline
               _ActionButton(
-                icon: _liked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                icon: _liked
+                    ? Icons.thumb_up_alt
+                    : Icons.thumb_up_alt_outlined,
                 label: 'Like',
                 color: _liked
                     ? const Color(0xFF1565C0)
                     : Colors.grey.shade600,
                 onTap: _toggleLike,
               ),
+              // Comments — speech bubble outline
               _ActionButton(
-                icon: Icons.chat_bubble_outline,
+                icon: Icons.chat_bubble_outline_rounded,
                 label: 'Comments',
                 color: Colors.grey.shade600,
                 onTap: () {},
               ),
+              // Repost — two arrows looping (repeat arrows)
               _ActionButton(
-                icon: Icons.repeat,
+                icon: Icons.repeat_rounded,
                 label: 'Repost',
                 color: Colors.grey.shade600,
                 onTap: () {},
               ),
+              // Send — paper-plane / cursor style
               _ActionButton(
-                icon: Icons.send_outlined,
+                icon: Icons.send_rounded,
                 label: 'Send',
                 color: Colors.grey.shade600,
                 onTap: () {},
@@ -419,9 +404,16 @@ class _ActionButton extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color, size: 22),
-            const SizedBox(height: 3),
-            Text(label, style: TextStyle(color: color, fontSize: 12)),
+            Icon(icon, color: color, size: 24),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ],
         ),
       ),
