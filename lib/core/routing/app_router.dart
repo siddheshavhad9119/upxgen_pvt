@@ -11,6 +11,7 @@ import 'package:upxgen/features/intern/post/internpost_screen.dart';
 import 'package:upxgen/features/intern/worklist/internworklist.dart';
 import 'package:upxgen/features/employer/dashboard/presentation/employer_home.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
+import 'package:upxgen/features/profile/profile.dart';
 part 'app_router.g.dart';
 
 class AppRoutes {
@@ -27,6 +28,7 @@ class AppRoutes {
   static const employer = '/employer';
   static const internPost = '/intern-post';
   static const internWorklist = '/intern-worklist';
+  static const profilePage = '/profile-screen';
 }
 
 @riverpod
@@ -74,8 +76,12 @@ GoRouter appRouter(AppRouterRef ref) {
           return OtpVerificationScreen(mobileNumber: mobileNumber);
         },
       ),
+      // GoRoute(
+      //   path: AppRoutes.profile,
+      //   builder: (context, state) => const ProfileScreen(),
+      // ),
       GoRoute(
-        path: AppRoutes.profile,
+        path: AppRoutes.profilePage,
         builder: (context, state) => const ProfileScreen(),
       ),
     ],
