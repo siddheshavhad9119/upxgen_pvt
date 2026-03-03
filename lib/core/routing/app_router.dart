@@ -7,7 +7,7 @@ import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/intern/home/intern_screen.dart';
 import 'package:upxgen/features/intern/post/internpost_screen.dart';
 import 'package:upxgen/features/intern/worklist/internworklist.dart';
-import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart';
+import 'package:upxgen/features/employer/dashboard/presentation/employer_home.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
 part 'app_router.g.dart';
 
