@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Selected state -->
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:drawable="@drawable/bg_nav_selected_circle" />
+            <item android:drawable="@drawable/baseline_post_add_24"
+                android:gravity="center" />
+        </layer-list>
+    </item>
+
+    <!-- Normal state -->
+    <item android:drawable="@drawable/baseline_post_add_24"
+        android:tint="@color/white" />
+
+</selector>
+
+<!--
+<selector xmlns:android="http://schemas.android.com/apk/res/android"> &lt;!&ndash; Selected &ndash;&gt;
+<item android:state_checked="true">
+    <layer-list>
+        <item android:drawable="@drawable/bg_nav_selected_circle" />
+        <item android:drawable="@drawable/baseline_post_add_24"
+            android:gravity="center" />
+    </layer-list>
+</item> &lt;!&ndash; Normal &ndash;&gt;
+<item>
+    <bitmap android:src="@drawable/baseline_post_add_24"
+        android:tint="@color/white" />
+</item>
+</selector>-->

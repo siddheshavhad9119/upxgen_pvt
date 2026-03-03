@@ -4,16 +4,22 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/authentication/login_screen.dart';
 import 'package:upxgen/features/authentication/otp_screen.dart';
 import 'package:upxgen/features/authentication/registration_screen.dart';
+import 'package:upxgen/features/common/onboarding/presentation/onboarding_screen.dart';
+import 'package:upxgen/features/common/onboarding/presentation/select_role_screen.dart';
 import 'package:upxgen/features/intern/home/intern_screen.dart';
 import 'package:upxgen/features/intern/post/internpost_screen.dart';
 import 'package:upxgen/features/intern/worklist/internworklist.dart';
-import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart';
+import 'package:upxgen/features/employer/dashboard/presentation/employer_home.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
 import 'package:upxgen/features/profile/profile.dart';
 part 'app_router.g.dart';
 
 class AppRoutes {
   static const home = '/';
+
+  static const onboarding = '/onboarding';
+  static const selectRole = '/select-role';
+
   static const login = '/login';
   static const register = '/register';
   static const otp = '/otp';
@@ -28,8 +34,17 @@ class AppRoutes {
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.profilePage,
+    initialLocation: AppRoutes.onboarding,
     routes: [
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.selectRole,
+        builder: (context, state) => const SelectRoleScreen(),
+      ),
+
       GoRoute(
         path: AppRoutes.intern,
         builder: (context, state) => const InternHomeScreen(),
