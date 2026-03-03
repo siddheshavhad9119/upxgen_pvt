@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke
+        android:width="5dp"
+        android:color="@color/sub_text"/>  <!-- same FAB pink -->
+        <!--android:color="#00C2FF"/>-->  <!-- same FAB pink -->
+    <solid android:color="@android:color/transparent"/>
+</shape>
