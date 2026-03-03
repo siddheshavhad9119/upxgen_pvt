@@ -36,7 +36,7 @@ class AppTheme {
       textTheme: textTheme,
 
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.background,
         surfaceTintColor: scheme.background,
         foregroundColor: scheme.onSurface,
         elevation: 4,
