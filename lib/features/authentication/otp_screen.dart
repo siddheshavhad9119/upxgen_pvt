@@ -85,7 +85,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
     if (!mounted) return;
 
-    context.go(AppRoutes.home);
+    context.go(AppRoutes.employer);
 
     setState(() => _isLoading = false);
   }

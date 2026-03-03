@@ -1,537 +1,942 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'dart:math' as math;
+import 'dart:async';
+import 'package:upxgen/features/Employer/dashboard/presentation/aviailable_candidate_view_all/prsentation/aviailable_candidate_view_all.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+// ─── Colors ───────────────────────────────────────────────────────
+const kBlue = Color(0xFF1A56DB);
+const kBg = Color(0xFFF1F4F8);
+const kShimmerBase = Color(0xFFE8EDF2);
+const kShimmerHigh = Color(0xFFF5F7FA);
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+// ─── Data ─────────────────────────────────────────────────────────
+const fields = [
+  {'label': 'Engineering', 'emoji': '⚙️', 'bg': 0xFFFFF8EE},
+  {'label': 'AI/ML', 'emoji': '🧠', 'bg': 0xFFEEF2FF},
+  {'label': 'Management', 'emoji': '💼', 'bg': 0xFFFFF4E8},
+  {'label': 'Computer/IT', 'emoji': '💻', 'bg': 0xFFF0F0F8},
+  {'label': 'Science', 'emoji': '⚗️', 'bg': 0xFFEEFAF4},
+  {'label': 'Finance', 'emoji': '💰', 'bg': 0xFFFFFBE8},
+];
+const candidates = [
+  {'name': 'Ganesh Jadhav', 'degree': 'MBA in Marketing', 'field': 'Marketing'},
+  {
+    'name': 'Priya Sharma',
+    'degree': 'B.Tech in Computer Sci',
+    'field': 'Software',
+  },
+  {
+    'name': 'Rahul Mehta',
+    'degree': 'BCA in Data Science',
+    'field': 'Analytics',
+  },
+  {'name': 'Sneha Patil', 'degree': 'MBA in Finance', 'field': 'Finance'},
+];
+const jobs = [
+  {
+    'title': 'Laboratory Assistant',
+    'desc':
+        'Maintaining laboratory instruments and assisting in research activities.',
+    'pay': '₹5000 – ₹8000',
+    'loc': 'K.T.H.M. College, Nashik',
+    'type': 'Part Time',
+  },
+  {
+    'title': 'React Developer',
+    'desc': 'Build modern web applications using React and TypeScript.',
+    'pay': '₹20k – ₹35k',
+    'loc': 'Remote',
+    'type': 'Full Time',
+  },
+  {
+    'title': 'UI/UX Designer',
+    'desc': 'Design intuitive user interfaces for mobile and web apps.',
+    'pay': '₹18k – ₹30k',
+    'loc': 'Pune, Maharashtra',
+    'type': 'Full Time',
+  },
+  {
+    'title': 'Data Analyst',
+    'desc': 'Analyse datasets and create reports for business decisions.',
+    'pay': '₹15k – ₹25k',
+    'loc': 'Mumbai',
+    'type': 'Full Time',
+  },
+];
+const competitions = [
+  {'label': 'HackaThon', 'emoji': '🏆', 'color': 0xFF2563EB},
+  {'label': 'CAD Design', 'emoji': '📐', 'color': 0xFF7C3AED},
+  {'label': 'Quiz Bowl', 'emoji': '🧠', 'color': 0xFF059669},
+  {'label': 'Pitch Deck', 'emoji': '📊', 'color': 0xFFDC2626},
+];
+const communities = [
+  {
+    'label': 'Engineering Community',
+    'desc': 'A space for all engineers: share concepts, clear doubts,…',
+  },
+  {
+    'label': 'AI/ML Enthusiasts',
+    'desc': 'Discuss the latest in machine learning and AI research…',
+  },
+  {
+    'label': 'Finance Hub',
+    'desc': 'Connect with finance professionals and students…',
+  },
+  {
+    'label': 'Design Minds',
+    'desc': 'Share design inspiration, get feedback, and grow…',
+  },
+];
+const challenges = [
+  {
+    'title': 'IT / Software / Coding',
+    'desc':
+        'Designed for students, freshers, and professionals who want to test, improve, and showcase their coding and software development skills.',
+  },
+  {
+    'title': 'Data Science Challenge',
+    'desc':
+        'Test your skills in Python, ML models, and data visualization. Open to all experience levels.',
+  },
+  {
+    'title': 'UI/UX Design Sprint',
+    'desc':
+        'Create a high-fidelity prototype for a given brief within 48 hours. Best designs win prizes.',
+  },
+];
+const mentors = [
+  {
+    'name': 'Gaurav Pradip Patil',
+    'rating': 5,
+    'area': 'Company Law',
+    'exp': '4-5 Years',
+    'skill': 'startup law',
+    'mentees': 10,
+  },
+  {
+    'name': 'Anita Desai',
+    'rating': 4,
+    'area': 'Finance',
+    'exp': '6+ Years',
+    'skill': 'investment',
+    'mentees': 7,
+  },
+  {
+    'name': 'Rohan Kulkarni',
+    'rating': 5,
+    'area': 'Product Management',
+    'exp': '8 Years',
+    'skill': 'product strategy',
+    'mentees': 15,
+  },
+  {
+    'name': 'Priyanka Shah',
+    'rating': 4,
+    'area': 'Digital Marketing',
+    'exp': '5 Years',
+    'skill': 'growth hacking',
+    'mentees': 9,
+  },
+];
+const quizzes = [
+  {
+    'label': 'General Knowledge',
+    'questions': 20,
+    'time': '10 min',
+    'color': 0xFF1E293B,
+  },
+  {
+    'label': 'Aptitude Test',
+    'questions': 30,
+    'time': '15 min',
+    'color': 0xFF1D4ED8,
+  },
+  {
+    'label': 'Coding Basics',
+    'questions': 25,
+    'time': '20 min',
+    'color': 0xFF7C3AED,
+  },
+  {
+    'label': 'Finance Fundamentals',
+    'questions': 15,
+    'time': '8 min',
+    'color': 0xFF065F46,
+  },
+];
 
+// ═══════════════════════════════════════════════════════════════════
+// ── Shimmer ────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+class ShimmerBox extends StatefulWidget {
+  final double width, height, radius;
+  const ShimmerBox({
+    super.key,
+    required this.width,
+    required this.height,
+    this.radius = 10,
+  });
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Home',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: false,
-      ),
-      home: const EmployerHomeScreen(),
-    );
-  }
+  State<ShimmerBox> createState() => _ShimmerBoxState();
 }
 
-class EmployerHomeScreen extends StatefulWidget {
-  const EmployerHomeScreen({super.key});
-
-  @override
-  State<EmployerHomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<EmployerHomeScreen>
-    with TickerProviderStateMixin {
-  int _selectedIndex = 0;
-  bool _isFabOpen = false;
-  late AnimationController _fabAnimationController;
-  late Animation<double> _fabAnimation;
-
+class _ShimmerBoxState extends State<ShimmerBox>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+  late Animation<double> _anim;
   @override
   void initState() {
     super.initState();
-    _fabAnimationController = AnimationController(
+    _ctrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 1400),
+    )..repeat();
+    _anim = Tween<double>(
+      begin: -1.5,
+      end: 1.5,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _anim,
+    builder: (_, __) => Container(
+      width: widget.width,
+      height: widget.height,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(widget.radius),
+        gradient: LinearGradient(
+          begin: Alignment(_anim.value - 1, 0),
+          end: Alignment(_anim.value + 1, 0),
+          colors: const [kShimmerBase, kShimmerHigh, kShimmerBase],
+        ),
+      ),
+    ),
+  );
+}
+
+// ─── Skeletons ────────────────────────────────────────────────────
+class SkeletonFieldCard extends StatelessWidget {
+  const SkeletonFieldCard({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 110,
+    height: 120,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 6),
+      ],
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ShimmerBox(width: 56, height: 56, radius: 12),
+        const SizedBox(height: 10),
+        ShimmerBox(width: 70, height: 12),
+      ],
+    ),
+  );
+}
+
+class SkeletonHCard extends StatelessWidget {
+  final double height;
+  const SkeletonHCard({super.key, this.height = 90});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 265,
+    height: height,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8),
+      ],
+    ),
+    child: Row(
+      children: [
+        ShimmerBox(width: 52, height: 52, radius: 10),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ShimmerBox(width: 120, height: 12),
+              const SizedBox(height: 8),
+              ShimmerBox(width: 90, height: 10),
+              const SizedBox(height: 8),
+              ShimmerBox(width: 70, height: 10),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class SkeletonBanner extends StatelessWidget {
+  const SkeletonBanner({super.key});
+  @override
+  Widget build(BuildContext context) =>
+      ShimmerBox(width: 260, height: 140, radius: 16);
+}
+
+// ─── FadeIn ───────────────────────────────────────────────────────
+class FadeInWidget extends StatefulWidget {
+  final Widget child;
+  final int delayMs;
+  const FadeInWidget({super.key, required this.child, this.delayMs = 0});
+  @override
+  State<FadeInWidget> createState() => _FadeInWidgetState();
+}
+
+class _FadeInWidgetState extends State<FadeInWidget>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+  late Animation<double> _opacity;
+  late Animation<Offset> _slide;
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
     );
-    _fabAnimation = CurvedAnimation(
-      parent: _fabAnimationController,
-      curve: Curves.easeInOut,
+    _opacity = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
+    _slide = Tween<Offset>(
+      begin: const Offset(0, 0.06),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
+    Future.delayed(Duration(milliseconds: widget.delayMs), () {
+      if (mounted) _ctrl.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _opacity,
+    child: SlideTransition(position: _slide, child: widget.child),
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Card Widgets (full-width versions for ViewAllScreen) ───────────
+// ═══════════════════════════════════════════════════════════════════
+
+// ─── Field Card (horizontal tile for ViewAll) ─────────────────────
+class FieldCard extends StatefulWidget {
+  final String label, emoji;
+  final Color bg;
+  final bool fullWidth;
+  const FieldCard({
+    super.key,
+    required this.label,
+    required this.emoji,
+    required this.bg,
+    this.fullWidth = false,
+  });
+  @override
+  State<FieldCard> createState() => _FieldCardState();
+}
+
+class _FieldCardState extends State<FieldCard>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 150),
+      lowerBound: 0.95,
+      upperBound: 1.0,
+      value: 1.0,
     );
   }
 
   @override
   void dispose() {
-    _fabAnimationController.dispose();
+    _ctrl.dispose();
     super.dispose();
-  }
-
-  void _toggleFab() {
-    setState(() {
-      _isFabOpen = !_isFabOpen;
-      if (_isFabOpen) {
-        _fabAnimationController.forward();
-      } else {
-        _fabAnimationController.reverse();
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: const SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-        ),
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                _buildHeader(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 20),
-                        _buildSearchBar(),
-                        const SizedBox(height: 24),
-                        _buildChooseYourField(),
-                        const SizedBox(height: 24),
-                        _buildAvailableCandidate(),
-                        const SizedBox(height: 24),
-                        _buildJobPost(),
-                        const SizedBox(height: 24),
-                        _buildCompetitions(),
-                        const SizedBox(height: 24),
-                        _buildCommunity(),
-                        const SizedBox(height: 24),
-                        _buildELearnEraShorts(),
-                        const SizedBox(height: 24),
-                        _buildChallenge(),
-                        const SizedBox(height: 24),
-                        _buildAvailableMentor(),
-                        const SizedBox(height: 24),
-                        _buildQuiz(),
-                        const SizedBox(height: 100),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            // Animated FAB Buttons
-            _buildAnimatedFabs(),
-          ],
-        ),
-      ),
-      bottomNavigationBar: _buildBottomNav(),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  HEADER
-  // ═══════════════════════════════════════════════════════════════
-  Widget _buildHeader() {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1565C0),
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(24),
-          bottomRight: Radius.circular(24),
-        ),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.menu, color: Colors.white, size: 28),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-              ),
-              const SizedBox(width: 16),
-              const Text(
-                'Home',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.all(8),
-                child: const Text('🔥', style: TextStyle(fontSize: 24)),
-              ),
-              const SizedBox(width: 12),
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(
-                  Icons.notifications_outlined,
-                  color: Colors.white,
-                  size: 28,
-                ),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  SEARCH BAR
-  // ═══════════════════════════════════════════════════════════════
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
-        ),
-        child: TextField(
-          decoration: InputDecoration(
-            hintText: 'Search',
-            hintStyle: const TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
-            prefixIcon: const Icon(
-              Icons.search,
-              color: Color(0xFF1565C0),
-              size: 24,
-            ),
-            suffixIcon: const Icon(
-              Icons.mic,
-              color: Color(0xFF666666),
-              size: 24,
-            ),
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 14,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  CHOOSE YOUR FIELD
-  // ═══════════════════════════════════════════════════════════════
-  Widget _buildChooseYourField() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 4,
-                height: 24,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
-                ),
-              ),
-              SizedBox(width: 12),
-              Text(
-                'Choose Your Field',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        SizedBox(
-          height: 180,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              _buildFieldCard('Engineering', '🏗️', const Color(0xFFFFF3E0)),
-              _buildFieldCard('AI/ML', '🧠', const Color(0xFFE8EAF6)),
-              _buildFieldCard('Management', '🏢', const Color(0xFFFFF3E0)),
-              _buildFieldCard('Computer / IT', '💻', const Color(0xFFE8EAF6)),
-              _buildFieldCard('Science', '⚛️', const Color(0xFFFFF3E0)),
-              _buildFieldCard('Finance', '💰', const Color(0xFFE8EAF6)),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFieldCard(String title, String emoji, Color bgColor) {
-    return Container(
-      width: 150,
-      margin: const EdgeInsets.only(right: 16),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(emoji, style: const TextStyle(fontSize: 60)),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  AVAILABLE CANDIDATE
-  // ═══════════════════════════════════════════════════════════════
-  Widget _buildAvailableCandidate() {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              const SizedBox(
-                width: 4,
-                height: 24,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Text(
-                'Available Candidate',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-              ),
-              const Spacer(),
-              TextButton(
-                onPressed: () {},
-                child: const Text(
-                  'View All',
-                  style: TextStyle(color: Color(0xFF1565C0), fontSize: 16),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 160,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              _buildCandidateCard(
-                'MBA in Marketing',
-                'Ganesh Jadhav',
-                'Marketing',
-              ),
-              _buildCandidateCard('MBA in Finance', 'Priya Sharma', 'Finance'),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCandidateCard(String degree, String name, String field) {
-    return Container(
-      width: 320,
-      margin: const EdgeInsets.only(right: 16),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 60,
-            height: 60,
+    if (widget.fullWidth) {
+      // Full-width tile for ViewAllScreen
+      return GestureDetector(
+        onTapDown: (_) => _ctrl.reverse(),
+        onTapUp: (_) => _ctrl.forward(),
+        onTapCancel: () => _ctrl.forward(),
+        child: ScaleTransition(
+          scale: _ctrl,
+          child: Container(
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.grey[300],
-              borderRadius: BorderRadius.circular(12),
+              color: widget.bg,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.black.withOpacity(0.05)),
             ),
-            child: const Icon(Icons.person, size: 30, color: Colors.grey),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: Row(
               children: [
+                Text(widget.emoji, style: const TextStyle(fontSize: 36)),
+                const SizedBox(width: 16),
                 Text(
-                  degree,
+                  widget.label,
                   style: const TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF333333),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  name,
-                  style: const TextStyle(fontSize: 14, color: Colors.grey),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.lightbulb_outline,
-                      size: 18,
-                      color: Colors.grey,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      field,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ],
+                const Spacer(),
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14,
+                  color: Colors.black.withOpacity(0.3),
                 ),
               ],
             ),
           ),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              color: Color(0xFF1565C0),
-              shape: BoxShape.circle,
+        ),
+      );
+    }
+    // Original compact card
+    return GestureDetector(
+      onTapDown: (_) => _ctrl.reverse(),
+      onTapUp: (_) => _ctrl.forward(),
+      onTapCancel: () => _ctrl.forward(),
+      child: ScaleTransition(
+        scale: _ctrl,
+        child: Container(
+          width: 110,
+          height: 120,
+          decoration: BoxDecoration(
+            color: widget.bg,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.black.withOpacity(0.05)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(widget.emoji, style: const TextStyle(fontSize: 34)),
+              const SizedBox(height: 8),
+              Text(
+                widget.label,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF333333),
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Candidate Card ───────────────────────────────────────────────
+class CandidateCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final bool fullWidth;
+  const CandidateCard({super.key, required this.data, this.fullWidth = false});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: fullWidth ? double.infinity : 265,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.06),
+          blurRadius: 8,
+          offset: const Offset(0, 2),
+        ),
+      ],
+    ),
+    child: Row(
+      children: [
+        Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            color: kBlue,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            data['name'][0],
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 20,
             ),
-            child: const Icon(Icons.group, color: Colors.white, size: 24),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                data['degree'],
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 14,
+                  color: Color(0xFF111111),
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                data['name'],
+                style: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  const Text('💡', style: TextStyle(fontSize: 12)),
+                  const SizedBox(width: 4),
+                  Text(
+                    data['field'],
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF888888),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        if (fullWidth)
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 14,
+            color: Color(0xFFCCCCCC),
+          ),
+      ],
+    ),
+  );
+}
+
+// ─── Job Card ─────────────────────────────────────────────────────
+class JobCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final bool fullWidth;
+  const JobCard({super.key, required this.data, this.fullWidth = false});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: fullWidth ? double.infinity : 275,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.06),
+          blurRadius: 8,
+          offset: const Offset(0, 2),
+        ),
+      ],
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE0E7FF),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: const Text('📋', style: TextStyle(fontSize: 22)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    data['title'],
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                      color: Color(0xFF111111),
+                    ),
+                  ),
+                  Text(
+                    data['desc'],
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF888888),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF0F4FF),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                data['pay'],
+                style: const TextStyle(
+                  color: kBlue,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('📍', style: TextStyle(fontSize: 11)),
+                const SizedBox(width: 3),
+                Text(
+                  data['loc'],
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF555555),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF1F5F9),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Text(
+            data['type'],
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF444444),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+// ─── Competition Card ─────────────────────────────────────────────
+class CompetitionCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final bool fullWidth;
+  const CompetitionCard({
+    super.key,
+    required this.data,
+    this.fullWidth = false,
+  });
+  @override
+  Widget build(BuildContext context) {
+    final color = Color(data['color'] as int);
+    if (fullWidth) {
+      return Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [color.withOpacity(0.9), color.withOpacity(0.6)],
+          ),
+        ),
+        child: Row(
+          children: [
+            Text(data['emoji'], style: const TextStyle(fontSize: 32)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    (data['label'] as String).toUpperCase(),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    data['label'],
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white.withOpacity(0.8),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 14,
+              color: Colors.white.withOpacity(0.7),
+            ),
+          ],
+        ),
+      );
+    }
+    return Container(
+      width: 265,
+      height: 140,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [color.withOpacity(0.9), color.withOpacity(0.6)],
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            top: 12,
+            right: 16,
+            child: Text(
+              data['emoji'],
+              style: TextStyle(
+                fontSize: 48,
+                color: Colors.white.withOpacity(0.25),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 14,
+            left: 14,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  (data['label'] as String).toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${data['emoji']} ${data['label']}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white.withOpacity(0.8),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
+}
 
-  // Other section builders (JobPost, Competitions, etc.) - simplified for brevity
-  Widget _buildJobPost() => _buildSection('Job Post', [
-    _buildJobCard(
-      'Laboratory assistant',
-      'Maintaining...',
-      '₹5000 - ₹8000',
-      'K.T.H.M. College',
-      'Part Time',
+// ─── Community Card ───────────────────────────────────────────────
+class CommunityCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final bool fullWidth;
+  const CommunityCard({super.key, required this.data, this.fullWidth = false});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: fullWidth ? double.infinity : 270,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.06),
+          blurRadius: 8,
+          offset: const Offset(0, 2),
+        ),
+      ],
     ),
-  ]);
-
-  Widget _buildCompetitions() =>
-      _buildSection('Competitions', [_buildCompetitionCard('HackaThon')]);
-
-  Widget _buildCommunity() =>
-      _buildSection('Community', [_buildCommunityCard()]);
-  Widget _buildELearnEraShorts() =>
-      _buildSection('E Learn Era Shorts', [_buildVideoCard('Machine Vision')]);
-  Widget _buildChallenge() =>
-      _buildSection('Challenge', [_buildChallengeCard()]);
-  Widget _buildAvailableMentor() =>
-      _buildSection('Available Mentor', [_buildMentorCard()]);
-  Widget _buildQuiz() =>
-      _buildSection('Quiz', [_buildQuizCard('My Fifth Quiz')]);
-
-  Widget _buildSection(String title, List<Widget> children) {
-    return Column(
+    child: Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
+        Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            color: kBlue,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          alignment: Alignment.center,
+          child: const Text('🏙️', style: TextStyle(fontSize: 24)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                width: 4,
-                height: 24,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
-                ),
-              ),
-              const SizedBox(width: 12),
               Text(
-                title,
+                data['label'],
                 style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 14,
+                  color: Color(0xFF111111),
                 ),
               ),
-              const Spacer(),
-              TextButton(
-                onPressed: () {},
-                child: const Text(
-                  'View All',
-                  style: TextStyle(color: Color(0xFF1565C0), fontSize: 16),
+              const SizedBox(height: 3),
+              Text(
+                data['desc'],
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF888888),
+                  height: 1.4,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        if (children.length == 1 &&
-            title != 'Quiz' &&
-            title != 'Competitions' &&
-            title != 'E Learn Era Shorts')
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: children[0],
-          )
-        else
-          SizedBox(
-            height: title == 'E Learn Era Shorts' || title == 'Competitions'
-                ? 200
-                : 180,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: children,
-            ),
+        if (fullWidth)
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 14,
+            color: Color(0xFFCCCCCC),
           ),
       ],
-    );
-  }
+    ),
+  );
+}
 
-  Widget _buildJobCard(
-    String title,
-    String desc,
-    String salary,
-    String location,
-    String type,
-  ) {
+// ─── Challenge Card ───────────────────────────────────────────────
+class ChallengeCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final bool fullWidth;
+  const ChallengeCard({super.key, required this.data, this.fullWidth = false});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: fullWidth ? double.infinity : 270,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.06),
+          blurRadius: 8,
+          offset: const Offset(0, 2),
+        ),
+      ],
+    ),
+    child: Row(
+      children: [
+        Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            color: const Color(0xFF1E293B),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          alignment: Alignment.center,
+          child: const Text('💻', style: TextStyle(fontSize: 24)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                data['title'],
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 14,
+                  color: Color(0xFF111111),
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                data['desc'],
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF888888),
+                  height: 1.4,
+                ),
+                maxLines: fullWidth ? 3 : 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+        if (fullWidth) const SizedBox(width: 8),
+        if (fullWidth)
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 14,
+            color: Color(0xFFCCCCCC),
+          ),
+      ],
+    ),
+  );
+}
+
+// ─── Mentor Card ──────────────────────────────────────────────────
+class MentorCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final bool fullWidth;
+  const MentorCard({super.key, required this.data, this.fullWidth = false});
+  @override
+  Widget build(BuildContext context) {
+    final initials = (data['name'] as String)
+        .split(' ')
+        .take(2)
+        .map((w) => w[0])
+        .join();
     return Container(
-      width: 320,
-      margin: const EdgeInsets.only(right: 16),
-      padding: const EdgeInsets.all(16),
+      width: fullWidth ? double.infinity : 270,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 8,
             offset: const Offset(0, 2),
           ),
         ],
@@ -542,354 +947,45 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(8),
+                  color: const Color(0xFFE8F0FF),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      maxLines: 1,
-                    ),
-                    Text(
-                      desc,
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
-                      maxLines: 1,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF0F0F0),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              salary,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Icon(Icons.location_on, size: 16, color: Colors.grey),
-              const SizedBox(width: 4),
-              Expanded(
+                alignment: Alignment.center,
                 child: Text(
-                  location,
-                  style: const TextStyle(fontSize: 13, color: Colors.black87),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: const Color(0xFFE3F2FD),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              type,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF1565C0)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCompetitionCard(String title) {
-    return Container(
-      width: 320,
-      margin: const EdgeInsets.only(right: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: const Color(0xFFE8EAF6),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
-                ),
-              ),
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCommunityCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.grey[300],
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Engineering Community',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'A space for all engineers: share concepts, clear doubts, col...',
-                      style: TextStyle(fontSize: 13, color: Colors.grey),
-                      maxLines: 2,
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF1565C0),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.group, color: Colors.white, size: 24),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              const Icon(Icons.people, size: 18, color: Colors.grey),
-              const SizedBox(width: 6),
-              const Text(
-                '9 Members',
-                style: TextStyle(fontSize: 14, color: Colors.black87),
-              ),
-              const Spacer(),
-              OutlinedButton(
-                onPressed: () {},
-                style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Color(0xFF4CAF50)),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
+                  initials,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    color: kBlue,
                   ),
                 ),
-                child: const Text(
-                  'Unfollow',
-                  style: TextStyle(color: Color(0xFF4CAF50)),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildVideoCard(String title) {
-    return Container(
-      width: 280,
-      margin: const EdgeInsets.only(right: 16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFE3F2FD),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Stack(
-        children: [
-          Center(
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.9),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.play_arrow,
-                color: Colors.white,
-                size: 32,
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
-                ),
-                borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(16),
-                  bottomRight: Radius.circular(16),
-                ),
-              ),
-              child: Text(
-                title,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildChallengeCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 60,
-            height: 60,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: const Color(0xFF1565C0),
-            ),
-          ),
-          const SizedBox(width: 12),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'IT / Software / Coding',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  'This challenge is designed for students, freshers, and professionals...',
-                  style: TextStyle(fontSize: 13, color: Colors.grey),
-                  maxLines: 3,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMentorCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.grey[300],
-                ),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'GAURAV PRADIP PATIL',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                      data['name'],
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: Color(0xFF111111),
                       ),
                     ),
-                    SizedBox(height: 4),
                     Row(
                       children: [
-                        Icon(Icons.star, color: Colors.amber, size: 16),
-                        SizedBox(width: 4),
+                        const Text('⭐', style: TextStyle(fontSize: 12)),
+                        const SizedBox(width: 2),
                         Text(
-                          '5',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                          '${data['rating']}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                            color: Color(0xFF888888),
                           ),
                         ),
                       ],
@@ -897,35 +993,66 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                   ],
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF1565C0),
-                  shape: BoxShape.circle,
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            data['area'],
+            style: const TextStyle(fontSize: 11, color: Color(0xFF666666)),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Text('💼', style: TextStyle(fontSize: 11)),
+              const SizedBox(width: 4),
+              Text(
+                data['exp'],
+                style: const TextStyle(fontSize: 11, color: Color(0xFF555555)),
+              ),
+              const SizedBox(width: 12),
+              const Text('💡', style: TextStyle(fontSize: 11)),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  'Skilled in ${data['skill']}…',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF555555),
+                  ),
                 ),
-                child: const Icon(Icons.group, color: Colors.white, size: 24),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             children: [
-              const Icon(Icons.people, size: 18, color: Colors.grey),
-              const SizedBox(width: 6),
-              const Text('10 Mentees', style: TextStyle(fontSize: 14)),
+              const Text('👤', style: TextStyle(fontSize: 11)),
+              const SizedBox(width: 4),
+              Text(
+                '${data['mentees']} Mentees',
+                style: const TextStyle(fontSize: 11, color: Color(0xFF555555)),
+              ),
               const Spacer(),
               ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1565C0),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
+                  backgroundColor: kBlue,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 6,
                   ),
+                  textStyle: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                child: const Text(
-                  'View Profile',
-                  style: TextStyle(color: Colors.white),
-                ),
+                child: const Text('View Profile'),
               ),
             ],
           ),
@@ -933,29 +1060,179 @@ class _HomeScreenState extends State<EmployerHomeScreen>
       ),
     );
   }
+}
 
-  Widget _buildQuizCard(String title) {
+// ─── Quiz Card ────────────────────────────────────────────────────
+class QuizBanner extends StatelessWidget {
+  const QuizBanner({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 260,
+    height: 140,
+    decoration: BoxDecoration(
+      color: const Color(0xFF1E293B),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: ['Q', 'U', 'I', 'Z'].asMap().entries.map((e) {
+        final colors = [
+          const Color(0xFFFDE047),
+          const Color(0xFFF87171),
+          const Color(0xFFF87171),
+          const Color(0xFF4ADE80),
+        ];
+        return Container(
+          width: 44,
+          height: 52,
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            color: colors[e.key],
+            borderRadius: BorderRadius.circular(6),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.25),
+                blurRadius: 0,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            e.value,
+            style: const TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 22,
+              color: Color(0xFF111111),
+            ),
+          ),
+        );
+      }).toList(),
+    ),
+  );
+}
+
+class QuizCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  const QuizCard({super.key, required this.data});
+  @override
+  Widget build(BuildContext context) {
+    final color = Color(data['color'] as int);
     return Container(
-      width: 280,
-      margin: const EdgeInsets.only(right: 16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: const Color(0xFF424242),
+        color: color,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            color: color.withOpacity(0.35),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
-      child: Stack(
+      child: Row(
         children: [
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
+          const Text('📝', style: TextStyle(fontSize: 28)),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  data['label'],
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    _pill('${data['questions']} Q'),
+                    const SizedBox(width: 6),
+                    _pill('⏱ ${data['time']}'),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.play_circle_outline_rounded,
+            color: Colors.white.withOpacity(0.85),
+            size: 30,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _pill(String text) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: Colors.white.withOpacity(0.2),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Section Header — now with onTap ───────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+class SectionHeader extends StatelessWidget {
+  final String title;
+  final VoidCallback? onViewAll; // ✅ clickable callback
+
+  const SectionHeader({super.key, required this.title, this.onViewAll});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Row(
+        children: [
+          Container(
+            width: 4,
+            height: 20,
+            decoration: BoxDecoration(
+              color: kBlue,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+              color: Color(0xFF111111),
+            ),
+          ),
+          const Spacer(),
+          // ✅ Tappable "View All" with ripple
+          GestureDetector(
+            onTap: onViewAll,
             child: Container(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: kBlue.withOpacity(0.08),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text(
+                'View All',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: kBlue,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
@@ -964,146 +1241,479 @@ class _HomeScreenState extends State<EmployerHomeScreen>
       ),
     );
   }
+}
 
-  // ═══════════════════════════════════════════════════════════════
-  //  ANIMATED FAB BUTTONS
-  // ═══════════════════════════════════════════════════════════════
-  Widget _buildAnimatedFabs() {
-    return Positioned(
-      right: 16,
-      bottom: 100,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Group FAB (animated)
-          ScaleTransition(
-            scale: _fabAnimation,
-            child: FadeTransition(
-              opacity: _fabAnimation,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: FloatingActionButton(
-                  heroTag: 'groupFab',
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Group FAB pressed')),
-                    );
-                  },
-                  backgroundColor: const Color(0xFF1565C0),
-                  child: const Icon(Icons.group, color: Colors.white, size: 28),
-                ),
-              ),
+// ─── Bouncing FAB ─────────────────────────────────────────────────
+class BouncingFab extends StatefulWidget {
+  final Widget child;
+  final Color background;
+  final Color? borderColor;
+  final double delay;
+  final VoidCallback onTap;
+  const BouncingFab({
+    super.key,
+    required this.child,
+    required this.background,
+    this.borderColor,
+    this.delay = 0,
+    required this.onTap,
+  });
+  @override
+  State<BouncingFab> createState() => _BouncingFabState();
+}
+
+class _BouncingFabState extends State<BouncingFab>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+  late Animation<double> _bounce;
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2500),
+    );
+    _bounce = Tween<double>(
+      begin: 0,
+      end: -4,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
+    Future.delayed(Duration(milliseconds: (widget.delay * 1000).toInt()), () {
+      if (mounted) _ctrl.repeat(reverse: true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _bounce,
+    builder: (_, child) =>
+        Transform.translate(offset: Offset(0, _bounce.value), child: child),
+    child: GestureDetector(
+      onTap: widget.onTap,
+      child: Container(
+        width: 52,
+        height: 52,
+        decoration: BoxDecoration(
+          color: widget.background,
+          shape: BoxShape.circle,
+          border: widget.borderColor != null
+              ? Border.all(color: widget.borderColor!, width: 2)
+              : null,
+          boxShadow: [
+            BoxShadow(
+              color: widget.background == Colors.white
+                  ? Colors.black.withOpacity(0.12)
+                  : kBlue.withOpacity(0.45),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
             ),
-          ),
+          ],
+        ),
+        alignment: Alignment.center,
+        child: widget.child,
+      ),
+    ),
+  );
+}
 
-          // Chat FAB (animated)
-          ScaleTransition(
-            scale: _fabAnimation,
-            child: FadeTransition(
-              opacity: _fabAnimation,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
+// ═══════════════════════════════════════════════════════════════════
+// ✅ EmployerHome — clean, no inner bottom nav
+// ═══════════════════════════════════════════════════════════════════
+class EmployerHome extends StatefulWidget {
+  const EmployerHome({super.key});
+  @override
+  State<EmployerHome> createState() => _EmployerHomeState();
+}
+
+class _EmployerHomeState extends State<EmployerHome> {
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    Timer(const Duration(milliseconds: 2200), () {
+      if (mounted) setState(() => _loading = false);
+    });
+  }
+
+  // ── Navigate to ViewAllScreen ────────────────────────────────────
+  void _goToViewAll<T>({
+    required String title,
+    required List<T> items,
+    required Widget Function(T) builder,
+  }) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            ViewAllScreen<T>(title: title, items: items, itemBuilder: builder),
+      ),
+    );
+  }
+
+  Widget _hRow({required List<Widget> children}) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children:
+            children.expand((w) => [w, const SizedBox(width: 12)]).toList()
+              ..removeLast(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: kBg,
+      child: SafeArea(
+        bottom: false,
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                // ── Header ──────────────────────────────────────
+                Container(
+                  color: kBlue,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.menu, color: Colors.white, size: 26),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          'Home',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      Stack(
+                        children: [
+                          const Text('🔥', style: TextStyle(fontSize: 22)),
+                          Positioned(
+                            top: 0,
+                            right: 0,
+                            child: Container(
+                              width: 14,
+                              height: 14,
+                              decoration: const BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
+                              ),
+                              alignment: Alignment.center,
+                              child: const Text(
+                                '1',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 8,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 14),
+                      const Text('🪙', style: TextStyle(fontSize: 22)),
+                      const SizedBox(width: 14),
+                      const Icon(
+                        Icons.notifications_none,
+                        color: Colors.white,
+                        size: 26,
                       ),
                     ],
                   ),
-                  child: FloatingActionButton(
-                    heroTag: 'chatFab',
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Chat FAB pressed')),
-                      );
-                    },
-                    backgroundColor: Colors.white,
-                    elevation: 0,
-                    child: const Text('🤖', style: TextStyle(fontSize: 28)),
+                ),
+
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.only(bottom: 100),
+                    children: [
+                      // Search Bar
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(30),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.07),
+                                blurRadius: 6,
+                              ),
+                            ],
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(
+                                Icons.search,
+                                color: Color(0xFFAAAAAA),
+                                size: 22,
+                              ),
+                              SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  'Search',
+                                  style: TextStyle(
+                                    color: Color(0xFFBBBBBB),
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ),
+                              Icon(
+                                Icons.mic,
+                                color: Color(0xFFAAAAAA),
+                                size: 22,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Choose Your Field ──────────────────────
+                      SectionHeader(
+                        title: 'Choose Your Field',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Fields',
+                          items: List<Map<String, dynamic>>.from(fields),
+                          builder: (f) => FieldCard(
+                            label: f['label'] as String,
+                            emoji: f['emoji'] as String,
+                            bg: Color(f['bg'] as int),
+                            fullWidth: true,
+                          ),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? List.generate(6, (_) => const SkeletonFieldCard())
+                            : fields
+                                  .map(
+                                    (f) => FadeInWidget(
+                                      delayMs: fields.indexOf(f) * 60,
+                                      child: FieldCard(
+                                        label: f['label'] as String,
+                                        emoji: f['emoji'] as String,
+                                        bg: Color(f['bg'] as int),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Available Candidate ────────────────────
+                      SectionHeader(
+                        title: 'Available Candidate',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'Available Candidates',
+                          items: List<Map<String, dynamic>>.from(candidates),
+                          builder: (c) =>
+                              CandidateCard(data: c, fullWidth: true),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? List.generate(2, (_) => const SkeletonHCard())
+                            : candidates
+                                  .map(
+                                    (c) => FadeInWidget(
+                                      child: CandidateCard(data: c),
+                                    ),
+                                  )
+                                  .toList(),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Job Post ───────────────────────────────
+                      SectionHeader(
+                        title: 'Job Post',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Job Posts',
+                          items: List<Map<String, dynamic>>.from(jobs),
+                          builder: (j) => JobCard(data: j, fullWidth: true),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? List.generate(
+                                2,
+                                (_) => const SkeletonHCard(height: 130),
+                              )
+                            : jobs
+                                  .map(
+                                    (j) =>
+                                        FadeInWidget(child: JobCard(data: j)),
+                                  )
+                                  .toList(),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Competitions ───────────────────────────
+                      SectionHeader(
+                        title: 'Competitions',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Competitions',
+                          items: List<Map<String, dynamic>>.from(competitions),
+                          builder: (c) =>
+                              CompetitionCard(data: c, fullWidth: true),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? List.generate(2, (_) => const SkeletonBanner())
+                            : competitions
+                                  .map(
+                                    (c) => FadeInWidget(
+                                      child: CompetitionCard(data: c),
+                                    ),
+                                  )
+                                  .toList(),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Community ──────────────────────────────
+                      SectionHeader(
+                        title: 'Community',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Communities',
+                          items: List<Map<String, dynamic>>.from(communities),
+                          builder: (c) =>
+                              CommunityCard(data: c, fullWidth: true),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? List.generate(2, (_) => const SkeletonHCard())
+                            : communities
+                                  .map(
+                                    (c) => FadeInWidget(
+                                      child: CommunityCard(data: c),
+                                    ),
+                                  )
+                                  .toList(),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Challenge ──────────────────────────────
+                      SectionHeader(
+                        title: 'Challenge',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Challenges',
+                          items: List<Map<String, dynamic>>.from(challenges),
+                          builder: (c) =>
+                              ChallengeCard(data: c, fullWidth: true),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? [const SkeletonHCard(height: 100)]
+                            : [
+                                FadeInWidget(
+                                  child: ChallengeCard(data: challenges[0]),
+                                ),
+                              ],
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Available Mentor ───────────────────────
+                      SectionHeader(
+                        title: 'Available Mentor',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Mentors',
+                          items: List<Map<String, dynamic>>.from(mentors),
+                          builder: (m) => MentorCard(data: m, fullWidth: true),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? List.generate(
+                                2,
+                                (_) => const SkeletonHCard(height: 150),
+                              )
+                            : mentors
+                                  .map(
+                                    (m) => FadeInWidget(
+                                      child: MentorCard(data: m),
+                                    ),
+                                  )
+                                  .toList(),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // ── Quiz ───────────────────────────────────
+                      SectionHeader(
+                        title: 'Quiz',
+                        onViewAll: () => _goToViewAll<Map<String, dynamic>>(
+                          title: 'All Quizzes',
+                          items: List<Map<String, dynamic>>.from(quizzes),
+                          builder: (q) => QuizCard(data: q),
+                        ),
+                      ),
+                      _hRow(
+                        children: _loading
+                            ? [const SkeletonBanner()]
+                            : [const FadeInWidget(child: QuizBanner())],
+                      ),
+
+                      const SizedBox(height: 18),
+                    ],
                   ),
                 ),
-              ),
+              ],
             ),
-          ),
 
-          // Main FAB (always visible, rotates when opened)
-          AnimatedBuilder(
-            animation: _fabAnimation,
-            builder: (context, child) {
-              return Transform.rotate(
-                angle: _fabAnimation.value * math.pi / 4,
-                child: FloatingActionButton(
-                  heroTag: 'mainFab',
-                  onPressed: _toggleFab,
-                  backgroundColor: const Color(0xFF1565C0),
-                  child: Icon(
-                    _isFabOpen ? Icons.close : Icons.add,
-                    color: Colors.white,
-                    size: 28,
+            // ── Floating Action Buttons ──────────────────────
+            Positioned(
+              right: 16,
+              bottom: 100,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  BouncingFab(
+                    background: kBlue,
+                    delay: 0,
+                    onTap: () {},
+                    child: const Text('👥', style: TextStyle(fontSize: 22)),
                   ),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  BOTTOM NAV
-  // ═══════════════════════════════════════════════════════════════
-  Widget _buildBottomNav() {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1565C0),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(24),
-          topRight: Radius.circular(24),
-        ),
-      ),
-      padding: const EdgeInsets.only(top: 12, bottom: 20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _buildNavItem(Icons.home, 'Home', 0),
-          _buildNavItem(Icons.article_outlined, '', 1),
-          const SizedBox(width: 56),
-          _buildNavItem(Icons.work_outline, '', 3),
-          _buildNavItem(Icons.person_outline, '', 4),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNavItem(IconData icon, String label, int index) {
-    final isSelected = _selectedIndex == index;
-    return GestureDetector(
-      onTap: () => setState(() => _selectedIndex = index),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            color: isSelected ? Colors.white : Colors.white60,
-            size: 26,
-          ),
-          if (label.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                color: isSelected ? Colors.white : Colors.white60,
-                fontSize: 12,
+                  const SizedBox(height: 10),
+                  BouncingFab(
+                    background: Colors.white,
+                    borderColor: const Color(0xFFE2E8F0),
+                    delay: 0.4,
+                    onTap: () {},
+                    child: const Text('🤖', style: TextStyle(fontSize: 22)),
+                  ),
+                ],
               ),
             ),
           ],
-        ],
+        ),
       ),
     );
   }
