@@ -1,27 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'dart:math' as math;
-
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Home',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: false,
-      ),
-      home: const EmployerHomeScreen(),
-    );
-  }
-}
 
 class EmployerHomeScreen extends StatefulWidget {
   const EmployerHomeScreen({super.key});
@@ -70,7 +51,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: context.colorScheme.background,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -128,8 +109,8 @@ class _HomeScreenState extends State<EmployerHomeScreen>
   // ═══════════════════════════════════════════════════════════════
   Widget _buildHeader() {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1565C0),
+      decoration: BoxDecoration(
+        color: context.colorScheme.primary,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -143,12 +124,12 @@ class _HomeScreenState extends State<EmployerHomeScreen>
             children: [
               IconButton(
                 onPressed: () {},
-                icon: const Icon(Icons.menu, color: Colors.white, size: 28),
+                icon: Icon(Icons.menu, color: Colors.white, size: 28),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
               ),
               const SizedBox(width: 16),
-              const Text(
+              Text(
                 'Home',
                 style: TextStyle(
                   color: Colors.white,
@@ -159,12 +140,12 @@ class _HomeScreenState extends State<EmployerHomeScreen>
               const Spacer(),
               Container(
                 padding: const EdgeInsets.all(8),
-                child: const Text('🔥', style: TextStyle(fontSize: 24)),
+                child: Text('🔥', style: TextStyle(fontSize: 24)),
               ),
               const SizedBox(width: 12),
               IconButton(
                 onPressed: () {},
-                icon: const Icon(
+                icon: Icon(
                   Icons.notifications_outlined,
                   color: Colors.white,
                   size: 28,
@@ -195,16 +176,12 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           decoration: InputDecoration(
             hintText: 'Search',
             hintStyle: const TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
-            prefixIcon: const Icon(
+            prefixIcon: Icon(
               Icons.search,
-              color: Color(0xFF1565C0),
+              color: context.colorScheme.primary,
               size: 24,
             ),
-            suffixIcon: const Icon(
-              Icons.mic,
-              color: Color(0xFF666666),
-              size: 24,
-            ),
+            suffixIcon: Icon(Icons.mic, color: Color(0xFF666666), size: 24),
             border: InputBorder.none,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 20,
@@ -223,7 +200,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
@@ -231,7 +208,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                 width: 4,
                 height: 24,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
+                  decoration: BoxDecoration(color: context.colorScheme.primary),
                 ),
               ),
               SizedBox(width: 12),
@@ -310,24 +287,27 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              const SizedBox(
+              SizedBox(
                 width: 4,
                 height: 24,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
+                  decoration: BoxDecoration(color: context.colorScheme.primary),
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
+              Text(
                 'Available Candidate',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
               ),
               const Spacer(),
               TextButton(
                 onPressed: () {},
-                child: const Text(
+                child: Text(
                   'View All',
-                  style: TextStyle(color: Color(0xFF1565C0), fontSize: 16),
+                  style: TextStyle(
+                    color: context.colorScheme.primary,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],
@@ -378,7 +358,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
               color: Colors.grey[300],
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.person, size: 30, color: Colors.grey),
+            child: Icon(Icons.person, size: 30, color: Colors.grey),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -401,11 +381,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(
-                      Icons.lightbulb_outline,
-                      size: 18,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.lightbulb_outline, size: 18, color: Colors.grey),
                     const SizedBox(width: 4),
                     Text(
                       field,
@@ -421,11 +397,11 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           ),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              color: Color(0xFF1565C0),
+            decoration: BoxDecoration(
+              color: context.colorScheme.primary,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.group, color: Colors.white, size: 24),
+            child: Icon(Icons.group, color: Colors.white, size: 24),
           ),
         ],
       ),
@@ -464,11 +440,11 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              const SizedBox(
+              SizedBox(
                 width: 4,
                 height: 24,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFF1565C0)),
+                  decoration: BoxDecoration(color: context.colorScheme.primary),
                 ),
               ),
               const SizedBox(width: 12),
@@ -482,9 +458,12 @@ class _HomeScreenState extends State<EmployerHomeScreen>
               const Spacer(),
               TextButton(
                 onPressed: () {},
-                child: const Text(
+                child: Text(
                   'View All',
-                  style: TextStyle(color: Color(0xFF1565C0), fontSize: 16),
+                  style: TextStyle(
+                    color: context.colorScheme.primary,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],
@@ -587,7 +566,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(Icons.location_on, size: 16, color: Colors.grey),
+              Icon(Icons.location_on, size: 16, color: Colors.grey),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
@@ -606,7 +585,10 @@ class _HomeScreenState extends State<EmployerHomeScreen>
             ),
             child: Text(
               type,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF1565C0)),
+              style: TextStyle(
+                fontSize: 12,
+                color: context.colorScheme.primary,
+              ),
             ),
           ),
         ],
@@ -701,20 +683,20 @@ class _HomeScreenState extends State<EmployerHomeScreen>
               ),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF1565C0),
+                decoration: BoxDecoration(
+                  color: context.colorScheme.primary,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.group, color: Colors.white, size: 24),
+                child: Icon(Icons.group, color: Colors.white, size: 24),
               ),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             children: [
-              const Icon(Icons.people, size: 18, color: Colors.grey),
+              Icon(Icons.people, size: 18, color: Colors.grey),
               const SizedBox(width: 6),
-              const Text(
+              Text(
                 '9 Members',
                 style: TextStyle(fontSize: 14, color: Colors.black87),
               ),
@@ -727,7 +709,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Unfollow',
                   style: TextStyle(color: Color(0xFF4CAF50)),
                 ),
@@ -756,11 +738,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                 color: Colors.red.withOpacity(0.9),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.play_arrow,
-                color: Colors.white,
-                size: 32,
-              ),
+              child: Icon(Icons.play_arrow, color: Colors.white, size: 32),
             ),
           ),
           Positioned(
@@ -816,7 +794,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
             height: 60,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              color: const Color(0xFF1565C0),
+              color: context.colorScheme.primary,
             ),
           ),
           const SizedBox(width: 12),
@@ -899,30 +877,30 @@ class _HomeScreenState extends State<EmployerHomeScreen>
               ),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF1565C0),
+                decoration: BoxDecoration(
+                  color: context.colorScheme.primary,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.group, color: Colors.white, size: 24),
+                child: Icon(Icons.group, color: Colors.white, size: 24),
               ),
             ],
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              const Icon(Icons.people, size: 18, color: Colors.grey),
+              Icon(Icons.people, size: 18, color: Colors.grey),
               const SizedBox(width: 6),
-              const Text('10 Mentees', style: TextStyle(fontSize: 14)),
+              Text('10 Mentees', style: TextStyle(fontSize: 14)),
               const Spacer(),
               ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1565C0),
+                  backgroundColor: context.colorScheme.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'View Profile',
                   style: TextStyle(color: Colors.white),
                 ),
@@ -989,8 +967,8 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                       const SnackBar(content: Text('Group FAB pressed')),
                     );
                   },
-                  backgroundColor: const Color(0xFF1565C0),
-                  child: const Icon(Icons.group, color: Colors.white, size: 28),
+                  backgroundColor: context.colorScheme.primary,
+                  child: Icon(Icons.group, color: Colors.white, size: 28),
                 ),
               ),
             ),
@@ -1024,7 +1002,7 @@ class _HomeScreenState extends State<EmployerHomeScreen>
                     },
                     backgroundColor: Colors.white,
                     elevation: 0,
-                    child: const Text('🤖', style: TextStyle(fontSize: 28)),
+                    child: Text('🤖', style: TextStyle(fontSize: 28)),
                   ),
                 ),
               ),
@@ -1034,13 +1012,13 @@ class _HomeScreenState extends State<EmployerHomeScreen>
           // Main FAB (always visible, rotates when opened)
           AnimatedBuilder(
             animation: _fabAnimation,
-            builder: (context, child) {
+            builder: (ctx, child) {
               return Transform.rotate(
                 angle: _fabAnimation.value * math.pi / 4,
                 child: FloatingActionButton(
                   heroTag: 'mainFab',
                   onPressed: _toggleFab,
-                  backgroundColor: const Color(0xFF1565C0),
+                  backgroundColor: context.colorScheme.primary,
                   child: Icon(
                     _isFabOpen ? Icons.close : Icons.add,
                     color: Colors.white,
@@ -1060,8 +1038,8 @@ class _HomeScreenState extends State<EmployerHomeScreen>
   // ═══════════════════════════════════════════════════════════════
   Widget _buildBottomNav() {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1565C0),
+      decoration: BoxDecoration(
+        color: context.colorScheme.primary,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),

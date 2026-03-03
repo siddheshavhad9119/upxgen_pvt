@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/constants/assets.dart';
 import 'package:upxgen/core/routing/app_router.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -58,8 +59,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       /// APP BAR (Always consistent)
       appBar: AppBar(
@@ -97,7 +96,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Text(
                     page.title,
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineSmall,
+                    style: context.textTheme.headlineSmall,
                   ),
 
                   const SizedBox(height: 12),
@@ -106,7 +105,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Text(
                     page.subtitle,
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge,
+                    style: context.textTheme.bodyLarge,
                   ),
 
                   const Spacer(),
@@ -125,7 +124,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               /// INDICATORS (Fixed)
-              _buildIndicators(theme),
+              _buildIndicators(context),
 
               const SizedBox(height: 20),
 
@@ -147,7 +146,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildIndicators(ThemeData theme) {
+  Widget _buildIndicators(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(
@@ -159,8 +158,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           width: _currentIndex == index ? 24 : 8,
           decoration: BoxDecoration(
             color: _currentIndex == index
-                ? theme.colorScheme.primary
-                : theme.colorScheme.outlineVariant,
+                ? context.colorScheme.primary
+                : context.colorScheme.outlineVariant,
             borderRadius: BorderRadius.circular(20),
           ),
         ),

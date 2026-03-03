@@ -1,26 +1,5 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const UpXGenApp());
-}
-
-class UpXGenApp extends StatelessWidget {
-  const UpXGenApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UpXGen',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
-      ),
-      home: const NetworkPage(),
-    );
-  }
-}
-
 class NetworkPage extends StatefulWidget {
   const NetworkPage({super.key});
 

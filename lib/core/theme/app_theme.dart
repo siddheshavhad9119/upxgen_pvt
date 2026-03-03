@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:upxgen/core/constants/colors.dart';
 
+extension ThemeContext on BuildContext {
+  ThemeData get theme => Theme.of(this);
+  TextTheme get textTheme => theme.textTheme;
+  ColorScheme get colorScheme => theme.colorScheme;
+}
+
 /// ---------------------------------------------------------------------------
 /// THEME ROOT
 /// ---------------------------------------------------------------------------

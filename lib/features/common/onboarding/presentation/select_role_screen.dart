@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/routing/app_router.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
 
 class SelectRoleScreen extends StatefulWidget {
   const SelectRoleScreen({super.key});
@@ -41,8 +44,6 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       appBar: AppBar(centerTitle: true, title: const Text("Select Your Role")),
 
@@ -54,7 +55,9 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
             /// ROW 1 (TRUE FULL WIDTH)
             Row(
               children: [
-                Expanded(child: _buildRoleCard(roles[0], fullWidth: true)),
+                Expanded(
+                  child: _buildRoleCard(context, roles[0], fullWidth: true),
+                ),
               ],
             ),
 
@@ -63,9 +66,9 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
             /// ROW 2
             Row(
               children: [
-                Expanded(child: _buildRoleCard(roles[1])),
+                Expanded(child: _buildRoleCard(context, roles[1])),
                 const SizedBox(width: 16),
-                Expanded(child: _buildRoleCard(roles[2])),
+                Expanded(child: _buildRoleCard(context, roles[2])),
               ],
             ),
 
@@ -74,9 +77,9 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
             /// ROW 3
             Row(
               children: [
-                Expanded(child: _buildRoleCard(roles[3])),
+                Expanded(child: _buildRoleCard(context, roles[3])),
                 const SizedBox(width: 16),
-                Expanded(child: _buildRoleCard(roles[4])),
+                Expanded(child: _buildRoleCard(context, roles[4])),
               ],
             ),
 
@@ -94,7 +97,7 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
               ? OutlinedButton(onPressed: null, child: const Text("Continue"))
               : ElevatedButton(
                   onPressed: () {
-                    // Navigate
+                    context.push(AppRoutes.login);
                   },
                   child: const Text("Continue"),
                 ),
@@ -103,7 +106,11 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
     );
   }
 
-  Widget _buildRoleCard(_RoleModel role, {bool fullWidth = false}) {
+  Widget _buildRoleCard(
+    BuildContext context,
+    _RoleModel role, {
+    bool fullWidth = false,
+  }) {
     final isSelected = selectedRole == role.title;
     final isOtherSelected = selectedRole != null && selectedRole != role.title;
 

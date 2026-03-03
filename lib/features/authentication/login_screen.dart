@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/routing/app_router.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -70,7 +71,10 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [const Color(0xFF6DD5ED), const Color(0xFF2193B0)],
+            colors: [
+              context.colorScheme.primary.withOpacity(0.7),
+              context.colorScheme.primary,
+            ],
           ),
         ),
         child: SafeArea(
@@ -90,9 +94,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 flex: 7,
                 child: Container(
                   width: double.infinity,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.surface,
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
                     ),
@@ -104,20 +108,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Welcome Back',
-                            style: TextStyle(
-                              fontSize: 28,
+                            style: context.textTheme.headlineLarge?.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: Colors.black,
+                              color: context.colorScheme.onSurface,
                             ),
                           ),
                           const SizedBox(height: 6),
-                          const Text(
+                          Text(
                             'Please Login To Your Account',
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: Colors.black54,
+                            style: context.textTheme.bodyMedium?.copyWith(
+                              color: context.colorScheme.onSurface.withOpacity(
+                                0.6,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 25),
@@ -149,8 +153,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFF2193B0),
+                                borderSide: BorderSide(
+                                  color: context.colorScheme.primary,
                                   width: 2,
                                 ),
                               ),
@@ -218,8 +222,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFF2193B0),
+                                borderSide: BorderSide(
+                                  color: context.colorScheme.primary,
                                   width: 2,
                                 ),
                               ),
@@ -276,19 +280,19 @@ class _LoginScreenState extends State<LoginScreen> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(4),
                                   ),
-                                  activeColor: const Color(0xFF2193B0),
+                                  activeColor: context.colorScheme.primary,
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: RichText(
-                                  text: const TextSpan(
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Color(0xFF2193B0),
-                                      height: 1.4,
-                                    ),
-                                    children: [
+                                  text: TextSpan(
+                                    style: context.textTheme.bodySmall
+                                        ?.copyWith(
+                                          color: context.colorScheme.primary,
+                                          height: 1.4,
+                                        ),
+                                    children: const [
                                       TextSpan(text: 'I Agree To '),
                                       TextSpan(
                                         text: 'Terms & Conditions',
@@ -339,12 +343,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                         strokeWidth: 2.5,
                                       ),
                                     )
-                                  : const Text(
+                                  : Text(
                                       'Get OTP',
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: context.textTheme.titleMedium
+                                          ?.copyWith(
+                                            color:
+                                                context.colorScheme.onPrimary,
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                     ),
                             ),
                           ),
@@ -361,11 +367,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   vertical: 12,
                                 ),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'Skip',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Color(0xFF2193B0),
+                                style: context.textTheme.bodyLarge?.copyWith(
+                                  color: context.colorScheme.primary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
