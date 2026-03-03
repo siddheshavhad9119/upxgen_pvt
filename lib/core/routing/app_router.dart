@@ -1,124 +1,70 @@
-/*
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:upxgen/features/authentication/login_screen.dart';
+import 'package:upxgen/features/authentication/otp_screen.dart';
+import 'package:upxgen/features/authentication/registration_screen.dart';
+import 'package:upxgen/features/intern/home/intern_screen.dart';
+import 'package:upxgen/features/intern/post/internpost_screen.dart';
+import 'package:upxgen/features/intern/worklist/internworklist.dart';
+import 'package:upxgen/features/employer/dashboard/presentation/employer_home.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
-
 part 'app_router.g.dart';
 
-@riverpod
-GoRouter appRouter(AppRouterRef ref) {
-  return GoRouter(
-    initialLocation: '/',
-    routes: [
-      GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
-      GoRoute(
-        path: '/profile',
-        builder: (context, state) => const ProfileScreen(),
-      ),
-    ],
-    errorBuilder: (context, state) =>
-        Scaffold(body: Center(child: Text('Error: ${state.error}'))),
-  );
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Home')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              'Welcome to upXgen!',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              onPressed: () => context.push('/profile'),
-              icon: const Icon(Icons.person),
-              label: const Text('Go to Profile'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-*/
-
-
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart';
-import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
-
-import '../../features/authentication/login_screen.dart';
-
-part 'app_router.g.dart';
-
-//  AppRoutes class
 class AppRoutes {
-  static const String home = '/';
-  static const String profile = '/profile';
-  static const String login = '/login';
-  static const String otp = '/otp';
-  static const String register = '/register';
-  static const String employer = '/employer';
+  static const home = '/';
+  static const login = '/login';
+  static const register = '/register';
+  static const otp = '/otp';
+  static const profile = '/profile';
+  static const intern = '/intern';
+  static const employer = '/employer';
+  static const internPost = '/intern-post';
+  static const internWorklist = '/intern-worklist';
 }
 
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.login,
+    initialLocation: AppRoutes.intern,
     routes: [
       GoRoute(
-        path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.profile,
-        builder: (context, state) => const ProfileScreen(),
+        path: AppRoutes.intern,
+        builder: (context, state) => const InternHomeScreen(),
       ),
       GoRoute(
         path: AppRoutes.employer,
         builder: (context, state) => const EmployerHomeScreen(),
       ),
+      GoRoute(
+        path: AppRoutes.internPost,
+        builder: (context, state) => const PostPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.internWorklist,
+        builder: (context, state) => const WorkListPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.otp,
+        builder: (context, state) {
+          final mobileNumber = state.uri.queryParameters['mobileNumber'] ?? '';
+          return OtpVerificationScreen(mobileNumber: mobileNumber);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (context, state) => const ProfileScreen(),
+      ),
     ],
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Error: ${state.error}'))),
   );
 }
-
-// class HomeScreen extends StatelessWidget {
-//   const HomeScreen({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(title: const Text('Home')),
-//       body: Center(
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.center,
-//           children: [
-//             const Text(
-//               'Welcome to upXgen!',
-//               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-//             ),
-//             const SizedBox(height: 20),
-//             ElevatedButton.icon(
-//               onPressed: () => context.push(AppRoutes.profile),
-//               icon: const Icon(Icons.person),
-//               label: const Text('Go to Profile'),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }

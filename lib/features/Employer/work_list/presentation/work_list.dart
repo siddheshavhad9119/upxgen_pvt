@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 //import '../widgets/common_widgets.dart';
-import 'package:upxgen/features/Employer/work_list/presentation/posted_job_tab.dart';
-import 'package:upxgen/features/Employer/work_list/presentation/accepted_job_tab.dart';
-import 'package:upxgen/features/Employer/work_list/presentation/requested_job_tab.dart';
+import 'package:upxgen/features/employer/work_list/presentation/posted_job_tab.dart';
+import 'package:upxgen/features/employer/work_list/presentation/accepted_job_tab.dart';
+import 'package:upxgen/features/employer/work_list/presentation/requested_job_tab.dart';
 
 class WorkListScreen extends StatefulWidget {
   const WorkListScreen({super.key});

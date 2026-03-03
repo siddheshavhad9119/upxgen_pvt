@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:upxgen/features/Employer/work_list/presentation/work_list.dart';
+import 'package:upxgen/features/employer/work_list/presentation/work_list.dart';
 import 'package:upxgen/widgets/employer/work_list.dart';
 
 class PostedJobScreen extends StatelessWidget {
