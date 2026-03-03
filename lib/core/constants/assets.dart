@@ -12,12 +12,15 @@ class AppAssets {
   static const String baner = 'assets/baner.jpeg';
   static const String baselineArrowBack32 = 'assets/baseline_arrow_back_32.png';
   static const String baselineCall20 = 'assets/baseline_call_20.png';
-  static const String baselineLocationOn24 = 'assets/baseline_location_on_24.png';
-  static const String baselineNotifications24 = 'assets/baseline_notifications_24.png';
+  static const String baselineLocationOn24 =
+      'assets/baseline_location_on_24.png';
+  static const String baselineNotifications24 =
+      'assets/baseline_notifications_24.png';
   static const String baselinePerson24 = 'assets/baseline_person_24.png';
   static const String baselinePerson241 = 'assets/baseline_person_24_1.png';
   static const String baselinePerson242 = 'assets/baseline_person_24_2.png';
-  static const String baselinePerson24Blue = 'assets/baseline_person_24_blue.png';
+  static const String baselinePerson24Blue =
+      'assets/baseline_person_24_blue.png';
   static const String baselineWork24 = 'assets/baseline_work_24.png';
   static const String baselineWork24Blue = 'assets/baseline_work_24_blue.png';
   static const String bgSignupPattern = 'assets/bg_signup_pattern.jpeg';
@@ -96,7 +99,8 @@ class AppAssets {
   static const String report = 'assets/report.png';
   static const String repost = 'assets/repost.png';
   static const String save = 'assets/save.png';
-  static const String selectLanguageBgOrange = 'assets/select_language_bg_orange.png';
+  static const String selectLanguageBgOrange =
+      'assets/select_language_bg_orange.png';
   static const String send = 'assets/send.png';
   static const String setting = 'assets/setting.png';
   static const String share = 'assets/share.png';
