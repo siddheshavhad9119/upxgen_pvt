@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/features/authentication/login_screen.dart';
-import 'package:upxgen/features/authentication/otp_screen.dart';
+import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
 import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/select_role_screen.dart';
@@ -12,6 +11,8 @@ import 'package:upxgen/features/intern/worklist/internworklist.dart';
 import 'package:upxgen/features/employer/dashboard/presentation/employer_home.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
 import 'package:upxgen/features/profile/profile.dart';
+
+import '../../features/authentication/verify_otp/presentation/screens/otp_screen.dart';
 part 'app_router.g.dart';
 
 class AppRoutes {
