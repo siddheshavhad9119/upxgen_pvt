@@ -1,26 +1,5 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const UpXGenApp());
-}
-
-class UpXGenApp extends StatelessWidget {
-  const UpXGenApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UpXGen',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
-      ),
-      home: const PostPage(),
-    );
-  }
-}
-
 class PostPage extends StatelessWidget {
   const PostPage({super.key});
 
@@ -67,8 +46,11 @@ class PostPage extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.edit_square,
-                        color: Colors.white, size: 26),
+                    icon: const Icon(
+                      Icons.edit_square,
+                      color: Colors.white,
+                      size: 26,
+                    ),
                     onPressed: () {},
                   ),
                 ],
@@ -109,8 +91,9 @@ class PostPage extends StatelessWidget {
                         hintStyle: TextStyle(color: Colors.grey.shade400),
                         border: InputBorder.none,
                         isDense: true,
-                        contentPadding:
-                            const EdgeInsets.symmetric(vertical: 12),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                        ),
                       ),
                     ),
                   ),
@@ -262,8 +245,11 @@ class _PostCardState extends State<PostCard> {
                     width: 52,
                     height: 52,
                     color: Colors.grey.shade400,
-                    child: const Icon(Icons.person,
-                        size: 32, color: Colors.white),
+                    child: const Icon(
+                      Icons.person,
+                      size: 32,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -284,13 +270,17 @@ class _PostCardState extends State<PostCard> {
                     Text(
                       widget.userRole,
                       style: TextStyle(
-                          fontSize: 13, color: Colors.grey.shade600),
+                        fontSize: 13,
+                        color: Colors.grey.shade600,
+                      ),
                     ),
                     const SizedBox(height: 1),
                     Text(
                       widget.timePosted,
                       style: TextStyle(
-                          fontSize: 12, color: Colors.grey.shade500),
+                        fontSize: 12,
+                        color: Colors.grey.shade500,
+                      ),
                     ),
                   ],
                 ),
@@ -330,21 +320,22 @@ class _PostCardState extends State<PostCard> {
                       color: const Color(0xFF1565C0),
                       borderRadius: BorderRadius.circular(50),
                     ),
-                    child: const Icon(Icons.thumb_up,
-                        color: Colors.white, size: 14),
+                    child: const Icon(
+                      Icons.thumb_up,
+                      color: Colors.white,
+                      size: 14,
+                    ),
                   ),
                   const SizedBox(width: 5),
                   Text(
                     '$_likeCount',
-                    style: TextStyle(
-                        color: Colors.grey.shade600, fontSize: 13),
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                   ),
                 ],
               ),
               Text(
                 '${widget.commentCount} Comments',
-                style:
-                    TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
               ),
             ],
           ),
@@ -360,13 +351,9 @@ class _PostCardState extends State<PostCard> {
             children: [
               // Like — hand thumbs-up outline
               _ActionButton(
-                icon: _liked
-                    ? Icons.thumb_up_alt
-                    : Icons.thumb_up_alt_outlined,
+                icon: _liked ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
                 label: 'Like',
-                color: _liked
-                    ? const Color(0xFF1565C0)
-                    : Colors.grey.shade600,
+                color: _liked ? const Color(0xFF1565C0) : Colors.grey.shade600,
                 onTap: _toggleLike,
               ),
               // Comments — speech bubble outline
@@ -491,11 +478,12 @@ class _EngineeringDrawingPainter extends CustomPainter {
     canvas.drawCircle(Offset(cx, cy - 10), 40, stroke);
     // Inner bore
     canvas.drawCircle(
-        Offset(cx, cy - 10),
-        20,
-        Paint()
-          ..color = Colors.grey.shade400
-          ..style = PaintingStyle.fill);
+      Offset(cx, cy - 10),
+      20,
+      Paint()
+        ..color = Colors.grey.shade400
+        ..style = PaintingStyle.fill,
+    );
     canvas.drawCircle(Offset(cx, cy - 10), 20, stroke);
 
     // Bolt holes
@@ -526,24 +514,25 @@ class _EngineeringDrawingPainter extends CustomPainter {
         canvas.drawLine(b, Offset(b.dx + 3, b.dy - arr), dimPaint);
       }
       final tp = TextPainter(
-          text: TextSpan(text: txt, style: ts),
-          textDirection: TextDirection.ltr)
-        ..layout();
+        text: TextSpan(text: txt, style: ts),
+        textDirection: TextDirection.ltr,
+      )..layout();
       final mid = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
-      tp.paint(
-          canvas, Offset(mid.dx - tp.width / 2, mid.dy - tp.height - 2));
+      tp.paint(canvas, Offset(mid.dx - tp.width / 2, mid.dy - tp.height - 2));
     }
 
+    drawDim(Offset(cx - 100, cy + 108), Offset(cx + 100, cy + 108), '200');
     drawDim(
-        Offset(cx - 100, cy + 108), Offset(cx + 100, cy + 108), '200');
-    drawDim(Offset(cx + 115, cy + 90), Offset(cx + 115, cy - 60), '150',
-        horiz: false);
-    canvas.drawLine(
-        Offset(cx, cy - 10), Offset(cx + 55, cy - 55), dimPaint);
+      Offset(cx + 115, cy + 90),
+      Offset(cx + 115, cy - 60),
+      '150',
+      horiz: false,
+    );
+    canvas.drawLine(Offset(cx, cy - 10), Offset(cx + 55, cy - 55), dimPaint);
     final rTp = TextPainter(
-        text: const TextSpan(text: 'R40', style: ts),
-        textDirection: TextDirection.ltr)
-      ..layout();
+      text: const TextSpan(text: 'R40', style: ts),
+      textDirection: TextDirection.ltr,
+    )..layout();
     rTp.paint(canvas, Offset(cx + 57, cy - 63));
   }
 

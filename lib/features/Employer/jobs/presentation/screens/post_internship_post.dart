@@ -1,27 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Job Post',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0D5EAF)),
-        useMaterial3: false,
-      ),
-      home: const JobPostScreen(),
-    );
-  }
-}
-
 class JobPostScreen extends StatefulWidget {
   const JobPostScreen({super.key});
 
@@ -35,12 +14,15 @@ class _JobPostScreenState extends State<JobPostScreen> {
   // Controllers for text inputs
   final _jobTitleController = TextEditingController();
   final _jobDescriptionController = TextEditingController();
-  final _companyNameController = TextEditingController(text: 'UVK technologies Pvt Ltd');
+  final _companyNameController = TextEditingController(
+    text: 'UVK technologies Pvt Ltd',
+  );
   final _keyResponsibilityController = TextEditingController();
   final _skillController = TextEditingController();
   final _workExperienceController = TextEditingController();
   final _companyDescriptionController = TextEditingController(
-    text: 'solutions in web, mobile, and enterprise application development. We focus on quality, performance, and client satisfaction.',
+    text:
+        'solutions in web, mobile, and enterprise application development. We focus on quality, performance, and client satisfaction.',
   );
   final _workLocationController = TextEditingController();
 
@@ -109,7 +91,10 @@ class _JobPostScreenState extends State<JobPostScreen> {
             _buildHeader(),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 20,
+                ),
                 child: Form(
                   key: _formKey,
                   child: Column(
@@ -128,7 +113,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Business Analyst',
                           'Data Scientist',
                         ],
-                        onChanged: (value) => setState(() => _selectedJobRole = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedJobRole = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -164,7 +150,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Diploma',
                           'High School',
                         ],
-                        onChanged: (value) => setState(() => _selectedQualification = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedQualification = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -181,7 +168,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Mechanical',
                           'Civil',
                         ],
-                        onChanged: (value) => setState(() => _selectedSpecialization = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedSpecialization = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -198,7 +186,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Freelance',
                           'Internship',
                         ],
-                        onChanged: (value) => setState(() => _selectedJobType = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedJobType = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -223,7 +212,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Hourly',
                           'Commission Based',
                         ],
-                        onChanged: (value) => setState(() => _selectedSalaryType = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedSalaryType = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -284,7 +274,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Gujarat',
                           'Tamil Nadu',
                         ],
-                        onChanged: (value) => setState(() => _selectedState = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedState = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -301,7 +292,8 @@ class _JobPostScreenState extends State<JobPostScreen> {
                           'Delhi',
                           'Ahmedabad',
                         ],
-                        onChanged: (value) => setState(() => _selectedCity = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedCity = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -348,7 +340,11 @@ class _JobPostScreenState extends State<JobPostScreen> {
             children: [
               IconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.arrow_back, color: Colors.white, size: 24),
+                icon: const Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                  size: 24,
+                ),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
               ),
@@ -391,18 +387,12 @@ class _JobPostScreenState extends State<JobPostScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: const Color(0xFFD0D0D0),
-          width: 1.5,
-        ),
+        border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
       ),
       child: TextField(
         controller: controller,
         maxLines: maxLines,
-        style: const TextStyle(
-          fontSize: 15,
-          color: Color(0xFF333333),
-        ),
+        style: const TextStyle(fontSize: 15, color: Color(0xFF333333)),
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: const TextStyle(
@@ -431,10 +421,7 @@ class _JobPostScreenState extends State<JobPostScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: const Color(0xFFD0D0D0),
-          width: 1.5,
-        ),
+        border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       child: DropdownButtonHideUnderline(
@@ -454,16 +441,10 @@ class _JobPostScreenState extends State<JobPostScreen> {
             color: Color(0xFF666666),
             size: 24,
           ),
-          style: const TextStyle(
-            fontSize: 15,
-            color: Color(0xFF333333),
-          ),
+          style: const TextStyle(fontSize: 15, color: Color(0xFF333333)),
           dropdownColor: Colors.white,
           items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
+            return DropdownMenuItem<String>(value: item, child: Text(item));
           }).toList(),
           onChanged: onChanged,
         ),
@@ -478,10 +459,7 @@ class _JobPostScreenState extends State<JobPostScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(30),
-          border: Border.all(
-            color: const Color(0xFFD0D0D0),
-            width: 1.5,
-          ),
+          border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         child: Row(

@@ -19,9 +19,9 @@ class MyApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'upXgen',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
+      theme: AppTheme.lightTheme(context),
+      darkTheme: AppTheme.darkTheme(context),
+      themeMode: ThemeMode.light,
       routerConfig: router,
     );
   }
