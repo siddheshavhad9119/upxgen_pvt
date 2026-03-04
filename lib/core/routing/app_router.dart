@@ -35,7 +35,7 @@ class AppRoutes {
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.onboarding,
+    initialLocation: AppRoutes.login,
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,

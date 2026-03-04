@@ -6,36 +6,66 @@ import 'package:upxgen/features/authentication/login/data/model/otp_response.dar
 
 part 'login_repository.g.dart';
 
-/// Flutter/Dio equivalent of the Kotlin Retrofit Login endpoint.
+/// Flutter/Dio equivalent of the Kotlin Retrofit Login endpoints.
 ///
-/// Kotlin original:
-/// ```kotlin
-/// @FormUrlEncoded
-/// @POST("AuthController/new_direct_login")
-/// suspend fun mobileOTP(
-///     @Field("key") key: String,
-///     @Field("iv") iv: String,
-///     @Field("mobile_no") mobile_no: String,
-///     @Field("user_name") user_name: String,
-/// ): Response<OtpResponse>
-/// ```
+/// Covers:
+///   - GET  AppController/generate_key        → [getEncryptionKey]
+///   - POST AuthController/new_direct_login   → [mobileOtp]
 class LoginRepository {
   LoginRepository(this._dio);
 
   final Dio _dio;
 
-  // Active endpoint — mirrors the uncommented @POST in Kotlin.
-  static const String _endpoint = 'AuthController/new_direct_login';
+  static const String _generateKeyEndpoint = 'AppController/generate_key';
+  static const String _loginEndpoint = 'AuthController/new_direct_login';
 
   // Commented-out alternative (kept for reference):
-  // static const String _endpoint = 'AuthController/new_login';
+  // static const String _loginEndpoint = 'AuthController/new_login';
 
-  /// Requests an OTP for the given mobile number (Login / Get OTP button).
+  // ---------------------------------------------------------------------------
+  // Step 1 — Generate encryption key
+  // ---------------------------------------------------------------------------
+
+  /// Fetches the AES [key] and [iv] required before calling [mobileOtp].
   ///
-  /// [key]      – AES encryption key (Base64).
-  /// [iv]       – AES IV (Base64).
+  /// Kotlin original:
+  /// ```kotlin
+  /// @GET("AppController/generate_key")
+  /// suspend fun getEncryptionKey(): Response<OtpResponse>
+  /// ```
+  ///
+  /// Returns [OtpResponse] whose [OtpResponse.key] and [OtpResponse.iv]
+  /// are used as inputs to [mobileOtp].
+  /// Throws [DioException] on network / server errors.
+  Future<OtpResponse> getEncryptionKey() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      _generateKeyEndpoint,
+    );
+    return OtpResponse.fromJson(response.data!);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Step 2 — Request OTP (Get OTP button)
+  // ---------------------------------------------------------------------------
+
+  /// Requests an OTP for the given mobile number.
+  ///
+  /// Kotlin original:
+  /// ```kotlin
+  /// @FormUrlEncoded
+  /// @POST("AuthController/new_direct_login")
+  /// suspend fun mobileOTP(
+  ///     @Field("key") key: String,
+  ///     @Field("iv") iv: String,
+  ///     @Field("mobile_no") mobile_no: String,
+  ///     @Field("user_name") user_name: String,
+  /// ): Response<OtpResponse>
+  /// ```
+  ///
+  /// [key]      – AES key from [getEncryptionKey].
+  /// [iv]       – AES IV from [getEncryptionKey].
   /// [mobileNo] – Mobile number entered by the user.
-  /// [userName] – Username entered by the user.
+  /// [userName] – Full name entered by the user.
   ///
   /// Returns [OtpResponse] on success.
   /// Throws [DioException] on network / server errors.
@@ -46,7 +76,7 @@ class LoginRepository {
     required String userName,
   }) async {
     final response = await _dio.post<Map<String, dynamic>>(
-      _endpoint,
+      _loginEndpoint,
       data: FormData.fromMap({
         'key': key,
         'iv': iv,

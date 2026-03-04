@@ -21,16 +21,24 @@ OtpResponse _$OtpResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$OtpResponse {
+  @_StringConverter()
   String get code => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get status => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get key => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get iv => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get message => throw _privateConstructorUsedError;
   @JsonKey(name: 'privacy_policy_url')
+  @_StringConverter()
   String get privacyPolicyUrl => throw _privateConstructorUsedError;
   @JsonKey(name: 'terms_and_conditions_url')
+  @_StringConverter()
   String get termsAndConditionsUrl => throw _privateConstructorUsedError;
   @JsonKey(name: 'how_it_works_url')
+  @_StringConverter()
   String get howItWorksUrl => throw _privateConstructorUsedError;
   List<LoginData> get data => throw _privateConstructorUsedError;
 
@@ -52,14 +60,18 @@ abstract class $OtpResponseCopyWith<$Res> {
   ) = _$OtpResponseCopyWithImpl<$Res, OtpResponse>;
   @useResult
   $Res call({
-    String code,
-    String status,
-    String key,
-    String iv,
-    String message,
-    @JsonKey(name: 'privacy_policy_url') String privacyPolicyUrl,
-    @JsonKey(name: 'terms_and_conditions_url') String termsAndConditionsUrl,
-    @JsonKey(name: 'how_it_works_url') String howItWorksUrl,
+    @_StringConverter() String code,
+    @_StringConverter() String status,
+    @_StringConverter() String key,
+    @_StringConverter() String iv,
+    @_StringConverter() String message,
+    @JsonKey(name: 'privacy_policy_url')
+    @_StringConverter()
+    String privacyPolicyUrl,
+    @JsonKey(name: 'terms_and_conditions_url')
+    @_StringConverter()
+    String termsAndConditionsUrl,
+    @JsonKey(name: 'how_it_works_url') @_StringConverter() String howItWorksUrl,
     List<LoginData> data,
   });
 }
@@ -143,14 +155,18 @@ abstract class _$$OtpResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
-    String status,
-    String key,
-    String iv,
-    String message,
-    @JsonKey(name: 'privacy_policy_url') String privacyPolicyUrl,
-    @JsonKey(name: 'terms_and_conditions_url') String termsAndConditionsUrl,
-    @JsonKey(name: 'how_it_works_url') String howItWorksUrl,
+    @_StringConverter() String code,
+    @_StringConverter() String status,
+    @_StringConverter() String key,
+    @_StringConverter() String iv,
+    @_StringConverter() String message,
+    @JsonKey(name: 'privacy_policy_url')
+    @_StringConverter()
+    String privacyPolicyUrl,
+    @JsonKey(name: 'terms_and_conditions_url')
+    @_StringConverter()
+    String termsAndConditionsUrl,
+    @JsonKey(name: 'how_it_works_url') @_StringConverter() String howItWorksUrl,
     List<LoginData> data,
   });
 }
@@ -226,42 +242,61 @@ class __$$OtpResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$OtpResponseImpl implements _OtpResponse {
   const _$OtpResponseImpl({
-    required this.code,
-    required this.status,
-    required this.key,
-    required this.iv,
-    required this.message,
-    @JsonKey(name: 'privacy_policy_url') required this.privacyPolicyUrl,
+    @_StringConverter() this.code = '',
+    @_StringConverter() this.status = '',
+    @_StringConverter() this.key = '',
+    @_StringConverter() this.iv = '',
+    @_StringConverter() this.message = '',
+    @JsonKey(name: 'privacy_policy_url')
+    @_StringConverter()
+    this.privacyPolicyUrl = '',
     @JsonKey(name: 'terms_and_conditions_url')
-    required this.termsAndConditionsUrl,
-    @JsonKey(name: 'how_it_works_url') required this.howItWorksUrl,
-    required final List<LoginData> data,
+    @_StringConverter()
+    this.termsAndConditionsUrl = '',
+    @JsonKey(name: 'how_it_works_url')
+    @_StringConverter()
+    this.howItWorksUrl = '',
+    final List<LoginData> data = const [],
   }) : _data = data;
 
   factory _$OtpResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$OtpResponseImplFromJson(json);
 
   @override
+  @JsonKey()
+  @_StringConverter()
   final String code;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String status;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String key;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String iv;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String message;
   @override
   @JsonKey(name: 'privacy_policy_url')
+  @_StringConverter()
   final String privacyPolicyUrl;
   @override
   @JsonKey(name: 'terms_and_conditions_url')
+  @_StringConverter()
   final String termsAndConditionsUrl;
   @override
   @JsonKey(name: 'how_it_works_url')
+  @_StringConverter()
   final String howItWorksUrl;
   final List<LoginData> _data;
   @override
+  @JsonKey()
   List<LoginData> get data {
     if (_data is EqualUnmodifiableListView) return _data;
     // ignore: implicit_dynamic_type
@@ -323,39 +358,52 @@ class _$OtpResponseImpl implements _OtpResponse {
 
 abstract class _OtpResponse implements OtpResponse {
   const factory _OtpResponse({
-    required final String code,
-    required final String status,
-    required final String key,
-    required final String iv,
-    required final String message,
-    @JsonKey(name: 'privacy_policy_url') required final String privacyPolicyUrl,
+    @_StringConverter() final String code,
+    @_StringConverter() final String status,
+    @_StringConverter() final String key,
+    @_StringConverter() final String iv,
+    @_StringConverter() final String message,
+    @JsonKey(name: 'privacy_policy_url')
+    @_StringConverter()
+    final String privacyPolicyUrl,
     @JsonKey(name: 'terms_and_conditions_url')
-    required final String termsAndConditionsUrl,
-    @JsonKey(name: 'how_it_works_url') required final String howItWorksUrl,
-    required final List<LoginData> data,
+    @_StringConverter()
+    final String termsAndConditionsUrl,
+    @JsonKey(name: 'how_it_works_url')
+    @_StringConverter()
+    final String howItWorksUrl,
+    final List<LoginData> data,
   }) = _$OtpResponseImpl;
 
   factory _OtpResponse.fromJson(Map<String, dynamic> json) =
       _$OtpResponseImpl.fromJson;
 
   @override
+  @_StringConverter()
   String get code;
   @override
+  @_StringConverter()
   String get status;
   @override
+  @_StringConverter()
   String get key;
   @override
+  @_StringConverter()
   String get iv;
   @override
+  @_StringConverter()
   String get message;
   @override
   @JsonKey(name: 'privacy_policy_url')
+  @_StringConverter()
   String get privacyPolicyUrl;
   @override
   @JsonKey(name: 'terms_and_conditions_url')
+  @_StringConverter()
   String get termsAndConditionsUrl;
   @override
   @JsonKey(name: 'how_it_works_url')
+  @_StringConverter()
   String get howItWorksUrl;
   @override
   List<LoginData> get data;
@@ -374,29 +422,45 @@ LoginData _$LoginDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$LoginData {
+  @_StringConverter()
   String get token => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get id => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get name => throw _privateConstructorUsedError;
   @JsonKey(name: 'encryption_key')
+  @_StringConverter()
   String get encryptionKey => throw _privateConstructorUsedError;
   @JsonKey(name: 'mobile_no')
+  @_StringConverter()
   String get mobileNo => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get email => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get address => throw _privateConstructorUsedError;
   @JsonKey(name: 'state_id')
+  @_StringConverter()
   String get stateId => throw _privateConstructorUsedError;
   @JsonKey(name: 'district_id')
+  @_StringConverter()
   String get districtId => throw _privateConstructorUsedError;
   @JsonKey(name: 'profile_image')
+  @_StringConverter()
   String get profileImage => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get designation => throw _privateConstructorUsedError;
   @JsonKey(name: 'company_name')
+  @_StringConverter()
   String get companyName => throw _privateConstructorUsedError;
   @JsonKey(name: 'role_id')
+  @_StringConverter()
   String get roleId => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get role => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get otp => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_logged_in')
+  @_IntConverter()
   int get isLoggedIn => throw _privateConstructorUsedError;
 
   /// Serializes this LoginData to a JSON map.
@@ -415,22 +479,22 @@ abstract class $LoginDataCopyWith<$Res> {
       _$LoginDataCopyWithImpl<$Res, LoginData>;
   @useResult
   $Res call({
-    String token,
-    String id,
-    String name,
-    @JsonKey(name: 'encryption_key') String encryptionKey,
-    @JsonKey(name: 'mobile_no') String mobileNo,
-    String email,
-    String address,
-    @JsonKey(name: 'state_id') String stateId,
-    @JsonKey(name: 'district_id') String districtId,
-    @JsonKey(name: 'profile_image') String profileImage,
-    String designation,
-    @JsonKey(name: 'company_name') String companyName,
-    @JsonKey(name: 'role_id') String roleId,
-    String role,
-    String otp,
-    @JsonKey(name: 'is_logged_in') int isLoggedIn,
+    @_StringConverter() String token,
+    @_StringConverter() String id,
+    @_StringConverter() String name,
+    @JsonKey(name: 'encryption_key') @_StringConverter() String encryptionKey,
+    @JsonKey(name: 'mobile_no') @_StringConverter() String mobileNo,
+    @_StringConverter() String email,
+    @_StringConverter() String address,
+    @JsonKey(name: 'state_id') @_StringConverter() String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() String districtId,
+    @JsonKey(name: 'profile_image') @_StringConverter() String profileImage,
+    @_StringConverter() String designation,
+    @JsonKey(name: 'company_name') @_StringConverter() String companyName,
+    @JsonKey(name: 'role_id') @_StringConverter() String roleId,
+    @_StringConverter() String role,
+    @_StringConverter() String otp,
+    @JsonKey(name: 'is_logged_in') @_IntConverter() int isLoggedIn,
   });
 }
 
@@ -548,22 +612,22 @@ abstract class _$$LoginDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String token,
-    String id,
-    String name,
-    @JsonKey(name: 'encryption_key') String encryptionKey,
-    @JsonKey(name: 'mobile_no') String mobileNo,
-    String email,
-    String address,
-    @JsonKey(name: 'state_id') String stateId,
-    @JsonKey(name: 'district_id') String districtId,
-    @JsonKey(name: 'profile_image') String profileImage,
-    String designation,
-    @JsonKey(name: 'company_name') String companyName,
-    @JsonKey(name: 'role_id') String roleId,
-    String role,
-    String otp,
-    @JsonKey(name: 'is_logged_in') int isLoggedIn,
+    @_StringConverter() String token,
+    @_StringConverter() String id,
+    @_StringConverter() String name,
+    @JsonKey(name: 'encryption_key') @_StringConverter() String encryptionKey,
+    @JsonKey(name: 'mobile_no') @_StringConverter() String mobileNo,
+    @_StringConverter() String email,
+    @_StringConverter() String address,
+    @JsonKey(name: 'state_id') @_StringConverter() String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() String districtId,
+    @JsonKey(name: 'profile_image') @_StringConverter() String profileImage,
+    @_StringConverter() String designation,
+    @JsonKey(name: 'company_name') @_StringConverter() String companyName,
+    @JsonKey(name: 'role_id') @_StringConverter() String roleId,
+    @_StringConverter() String role,
+    @_StringConverter() String otp,
+    @JsonKey(name: 'is_logged_in') @_IntConverter() int isLoggedIn,
   });
 }
 
@@ -673,66 +737,92 @@ class __$$LoginDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$LoginDataImpl implements _LoginData {
   const _$LoginDataImpl({
-    required this.token,
-    required this.id,
-    required this.name,
-    @JsonKey(name: 'encryption_key') required this.encryptionKey,
-    @JsonKey(name: 'mobile_no') required this.mobileNo,
-    required this.email,
-    required this.address,
-    @JsonKey(name: 'state_id') required this.stateId,
-    @JsonKey(name: 'district_id') required this.districtId,
-    @JsonKey(name: 'profile_image') required this.profileImage,
-    required this.designation,
-    @JsonKey(name: 'company_name') required this.companyName,
-    @JsonKey(name: 'role_id') required this.roleId,
-    required this.role,
-    required this.otp,
-    @JsonKey(name: 'is_logged_in') required this.isLoggedIn,
+    @_StringConverter() this.token = '',
+    @_StringConverter() this.id = '',
+    @_StringConverter() this.name = '',
+    @JsonKey(name: 'encryption_key')
+    @_StringConverter()
+    this.encryptionKey = '',
+    @JsonKey(name: 'mobile_no') @_StringConverter() this.mobileNo = '',
+    @_StringConverter() this.email = '',
+    @_StringConverter() this.address = '',
+    @JsonKey(name: 'state_id') @_StringConverter() this.stateId = '',
+    @JsonKey(name: 'district_id') @_StringConverter() this.districtId = '',
+    @JsonKey(name: 'profile_image') @_StringConverter() this.profileImage = '',
+    @_StringConverter() this.designation = '',
+    @JsonKey(name: 'company_name') @_StringConverter() this.companyName = '',
+    @JsonKey(name: 'role_id') @_StringConverter() this.roleId = '',
+    @_StringConverter() this.role = '',
+    @_StringConverter() this.otp = '',
+    @JsonKey(name: 'is_logged_in') @_IntConverter() this.isLoggedIn = 0,
   });
 
   factory _$LoginDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$LoginDataImplFromJson(json);
 
   @override
+  @JsonKey()
+  @_StringConverter()
   final String token;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String id;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String name;
   @override
   @JsonKey(name: 'encryption_key')
+  @_StringConverter()
   final String encryptionKey;
   @override
   @JsonKey(name: 'mobile_no')
+  @_StringConverter()
   final String mobileNo;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String email;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String address;
   @override
   @JsonKey(name: 'state_id')
+  @_StringConverter()
   final String stateId;
   @override
   @JsonKey(name: 'district_id')
+  @_StringConverter()
   final String districtId;
   @override
   @JsonKey(name: 'profile_image')
+  @_StringConverter()
   final String profileImage;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String designation;
   @override
   @JsonKey(name: 'company_name')
+  @_StringConverter()
   final String companyName;
   @override
   @JsonKey(name: 'role_id')
+  @_StringConverter()
   final String roleId;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String role;
   @override
+  @JsonKey()
+  @_StringConverter()
   final String otp;
   @override
   @JsonKey(name: 'is_logged_in')
+  @_IntConverter()
   final int isLoggedIn;
 
   @override
@@ -808,66 +898,86 @@ class _$LoginDataImpl implements _LoginData {
 
 abstract class _LoginData implements LoginData {
   const factory _LoginData({
-    required final String token,
-    required final String id,
-    required final String name,
-    @JsonKey(name: 'encryption_key') required final String encryptionKey,
-    @JsonKey(name: 'mobile_no') required final String mobileNo,
-    required final String email,
-    required final String address,
-    @JsonKey(name: 'state_id') required final String stateId,
-    @JsonKey(name: 'district_id') required final String districtId,
-    @JsonKey(name: 'profile_image') required final String profileImage,
-    required final String designation,
-    @JsonKey(name: 'company_name') required final String companyName,
-    @JsonKey(name: 'role_id') required final String roleId,
-    required final String role,
-    required final String otp,
-    @JsonKey(name: 'is_logged_in') required final int isLoggedIn,
+    @_StringConverter() final String token,
+    @_StringConverter() final String id,
+    @_StringConverter() final String name,
+    @JsonKey(name: 'encryption_key')
+    @_StringConverter()
+    final String encryptionKey,
+    @JsonKey(name: 'mobile_no') @_StringConverter() final String mobileNo,
+    @_StringConverter() final String email,
+    @_StringConverter() final String address,
+    @JsonKey(name: 'state_id') @_StringConverter() final String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() final String districtId,
+    @JsonKey(name: 'profile_image')
+    @_StringConverter()
+    final String profileImage,
+    @_StringConverter() final String designation,
+    @JsonKey(name: 'company_name') @_StringConverter() final String companyName,
+    @JsonKey(name: 'role_id') @_StringConverter() final String roleId,
+    @_StringConverter() final String role,
+    @_StringConverter() final String otp,
+    @JsonKey(name: 'is_logged_in') @_IntConverter() final int isLoggedIn,
   }) = _$LoginDataImpl;
 
   factory _LoginData.fromJson(Map<String, dynamic> json) =
       _$LoginDataImpl.fromJson;
 
   @override
+  @_StringConverter()
   String get token;
   @override
+  @_StringConverter()
   String get id;
   @override
+  @_StringConverter()
   String get name;
   @override
   @JsonKey(name: 'encryption_key')
+  @_StringConverter()
   String get encryptionKey;
   @override
   @JsonKey(name: 'mobile_no')
+  @_StringConverter()
   String get mobileNo;
   @override
+  @_StringConverter()
   String get email;
   @override
+  @_StringConverter()
   String get address;
   @override
   @JsonKey(name: 'state_id')
+  @_StringConverter()
   String get stateId;
   @override
   @JsonKey(name: 'district_id')
+  @_StringConverter()
   String get districtId;
   @override
   @JsonKey(name: 'profile_image')
+  @_StringConverter()
   String get profileImage;
   @override
+  @_StringConverter()
   String get designation;
   @override
   @JsonKey(name: 'company_name')
+  @_StringConverter()
   String get companyName;
   @override
   @JsonKey(name: 'role_id')
+  @_StringConverter()
   String get roleId;
   @override
+  @_StringConverter()
   String get role;
   @override
+  @_StringConverter()
   String get otp;
   @override
   @JsonKey(name: 'is_logged_in')
+  @_IntConverter()
   int get isLoggedIn;
 
   /// Create a copy of LoginData

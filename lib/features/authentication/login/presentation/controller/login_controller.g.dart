@@ -6,9 +6,15 @@ part of 'login_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$loginControllerHash() => r'50c1d730d7740173167cfce4ea4bef9f84aed19a';
+String _$loginControllerHash() => r'67de634d6676823ca871fdaa3c472d0063c700c8';
 
-/// State controller for the Login screen (Get OTP button).
+/// State controller for the Login screen.
+///
+/// Full "Get OTP" flow (mirrors Kotlin exactly):
+///   1. GET  AppController/generate_key       → server returns Base64 key + iv
+///   2. AES-encrypt mobile_no and user_name   → using AESUtil with that key + iv
+///   3. POST AuthController/new_direct_login  → sends raw key, raw iv,
+///                                              encrypted mobile_no, encrypted user_name
 ///
 /// Copied from [LoginController].
 @ProviderFor(LoginController)
