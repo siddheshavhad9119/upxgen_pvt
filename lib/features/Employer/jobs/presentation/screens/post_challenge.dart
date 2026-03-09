@@ -1,27 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Post Challenge',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1976D2)),
-        useMaterial3: false,
-      ),
-      home: const PostChallengeScreen(),
-    );
-  }
-}
-
 class PostChallengeScreen extends StatefulWidget {
   const PostChallengeScreen({super.key});
 
@@ -99,7 +78,10 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
             _buildHeader(),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 20,
+                ),
                 child: Form(
                   key: _formKey,
                   child: Column(
@@ -118,7 +100,8 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
                           'Environment',
                           'Social Impact',
                         ],
-                        onChanged: (value) => setState(() => _selectedAreaType = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedAreaType = value),
                       ),
                       const SizedBox(height: 20),
 
@@ -213,7 +196,11 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
             children: [
               IconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.arrow_back, color: Colors.white, size: 24),
+                icon: const Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                  size: 24,
+                ),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
               ),
@@ -256,18 +243,12 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: const Color(0xFFD0D0D0),
-          width: 1.5,
-        ),
+        border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
       ),
       child: TextField(
         controller: controller,
         maxLines: maxLines,
-        style: const TextStyle(
-          fontSize: 15,
-          color: Color(0xFF333333),
-        ),
+        style: const TextStyle(fontSize: 15, color: Color(0xFF333333)),
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: const TextStyle(
@@ -296,10 +277,7 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: const Color(0xFFD0D0D0),
-          width: 1.5,
-        ),
+        border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       child: DropdownButtonHideUnderline(
@@ -319,16 +297,10 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
             color: Color(0xFF666666),
             size: 24,
           ),
-          style: const TextStyle(
-            fontSize: 15,
-            color: Color(0xFF333333),
-          ),
+          style: const TextStyle(fontSize: 15, color: Color(0xFF333333)),
           dropdownColor: Colors.white,
           items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
+            return DropdownMenuItem<String>(value: item, child: Text(item));
           }).toList(),
           onChanged: onChanged,
         ),
@@ -343,10 +315,7 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(30),
-          border: Border.all(
-            color: const Color(0xFFD0D0D0),
-            width: 1.5,
-          ),
+          border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         child: Row(
@@ -399,10 +368,7 @@ class _PostChallengeScreenState extends State<PostChallengeScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(
-                color: const Color(0xFFD0D0D0),
-                width: 1.5,
-              ),
+              border: Border.all(color: const Color(0xFFD0D0D0), width: 1.5),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

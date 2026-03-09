@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/routing/app_router.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   final String mobileNumber;
@@ -100,12 +101,13 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colorScheme.background,
+
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: context.colorScheme.onSurface),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -125,11 +127,11 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       const SizedBox(height: 20),
 
                       /// Title
-                      const Text(
+                      Text(
                         'OTP Verification',
-                        style: TextStyle(
-                          fontSize: 28,
+                        style: context.textTheme.headlineLarge?.copyWith(
                           fontWeight: FontWeight.bold,
+                          color: context.colorScheme.onBackground,
                         ),
                       ),
 
@@ -138,10 +140,10 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       /// Description
                       RichText(
                         text: TextSpan(
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.black54,
-                            height: 1.5,
+                          style: context.textTheme.bodyLarge?.copyWith(
+                            color: context.colorScheme.onBackground.withOpacity(
+                              0.6,
+                            ),
                           ),
                           children: [
                             const TextSpan(
@@ -150,9 +152,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                             ),
                             TextSpan(
                               text: widget.mobileNumber,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.black,
+                                color: context.colorScheme.onBackground,
                               ),
                             ),
                             const TextSpan(text: ' mobile number.'),
@@ -185,15 +187,15 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                 fillColor: Colors.white,
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFF2193B0),
+                                  borderSide: BorderSide(
+                                    color: context.colorScheme.primary,
                                     width: 2,
                                   ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFF2193B0),
+                                  borderSide: BorderSide(
+                                    color: context.colorScheme.primary,
                                     width: 2.5,
                                   ),
                                 ),
@@ -238,8 +240,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                               const TextSpan(text: 'The OTP will expire in '),
                               TextSpan(
                                 text: _formatTime(_remainingSeconds),
-                                style: const TextStyle(
-                                  color: Color(0xFF2193B0),
+                                style: TextStyle(
+                                  color: context.colorScheme.primary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -262,10 +264,10 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                   : null,
                               child: Text(
                                 'Resend again',
-                                style: TextStyle(
+                                style: context.textTheme.labelLarge?.copyWith(
                                   color: _remainingSeconds == 0
-                                      ? const Color(0xFF2193B0)
-                                      : Colors.grey,
+                                      ? context.colorScheme.primary
+                                      : context.colorScheme.outline,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),

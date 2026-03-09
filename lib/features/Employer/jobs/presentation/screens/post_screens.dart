@@ -1,27 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Add Post',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
-      ),
-      home: const AddPostScreen(),
-    );
-  }
-}
-
 // ═══════════════════════════════════════════════════════════════════════════════
 //  ADD POST SCREEN
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -114,7 +93,13 @@ class _AddPostScreenState extends State<AddPostScreen> {
                       Positioned(
                         bottom: -26,
                         right: 18,
-                        child: _fabCircle(const Icon(Icons.group, color: Colors.white, size: 26)),
+                        child: _fabCircle(
+                          const Icon(
+                            Icons.group,
+                            color: Colors.white,
+                            size: 26,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -136,11 +121,7 @@ class _AddPostScreenState extends State<AddPostScreen> {
                             Expanded(child: _label('Add Projects')),
                           ],
                         ),
-                        Positioned(
-                          top: 12,
-                          right: 12,
-                          child: _chatbotBubble(),
-                        ),
+                        Positioned(top: 12, right: 12, child: _chatbotBubble()),
                       ],
                     ),
                   ),
@@ -189,7 +170,11 @@ class _AddPostScreenState extends State<AddPostScreen> {
               ),
               _fireButton(),
               const SizedBox(width: 14),
-              const Icon(Icons.notifications_outlined, color: Colors.white, size: 26),
+              const Icon(
+                Icons.notifications_outlined,
+                color: Colors.white,
+                size: 26,
+              ),
             ],
           ),
         ),
@@ -223,8 +208,14 @@ class _AddPostScreenState extends State<AddPostScreen> {
               border: Border.all(color: kPrimary, width: 2),
             ),
             alignment: Alignment.center,
-            child: const Text('1',
-                style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w800)),
+            child: const Text(
+              '1',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
         ),
       ],
@@ -242,7 +233,13 @@ class _AddPostScreenState extends State<AddPostScreen> {
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),
         ),
-        boxShadow: [BoxShadow(color: Color(0x221565C0), blurRadius: 16, offset: Offset(0, -4))],
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x221565C0),
+            blurRadius: 16,
+            offset: Offset(0, -4),
+          ),
+        ],
       ),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
       child: Row(
@@ -263,8 +260,14 @@ class _AddPostScreenState extends State<AddPostScreen> {
                 children: [
                   Icon(Icons.add, color: kPrimary, size: 20),
                   SizedBox(width: 4),
-                  Text('Add',
-                      style: TextStyle(color: kPrimary, fontWeight: FontWeight.w700, fontSize: 14)),
+                  Text(
+                    'Add',
+                    style: TextStyle(
+                      color: kPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -279,21 +282,34 @@ class _AddPostScreenState extends State<AddPostScreen> {
   Widget _navIcon(IconData icon, int index) {
     return GestureDetector(
       onTap: () => setState(() => _selectedIndex = index),
-      child: Icon(icon,
-          color: _selectedIndex == index ? Colors.white : Colors.white54, size: 26),
+      child: Icon(
+        icon,
+        color: _selectedIndex == index ? Colors.white : Colors.white54,
+        size: 26,
+      ),
     );
   }
 
   // ─────────────────────────────────────────────────────────────────────────
   //  HELPERS
   // ─────────────────────────────────────────────────────────────────────────
-  Widget _buildCard({required Color backgroundColor, required double height, required Widget child}) {
+  Widget _buildCard({
+    required Color backgroundColor,
+    required double height,
+    required Widget child,
+  }) {
     return Container(
       height: height,
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 4))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       clipBehavior: Clip.hardEdge,
       child: child,
@@ -301,9 +317,15 @@ class _AddPostScreenState extends State<AddPostScreen> {
   }
 
   Widget _label(String text) {
-    return Text(text,
-        style: const TextStyle(
-            fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF1A1A1A), height: 1.35));
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        color: Color(0xFF1A1A1A),
+        height: 1.35,
+      ),
+    );
   }
 
   Widget _fabCircle(Widget child) {
@@ -313,7 +335,13 @@ class _AddPostScreenState extends State<AddPostScreen> {
       decoration: BoxDecoration(
         color: kPrimary,
         shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: kPrimary.withOpacity(0.4), blurRadius: 14, offset: const Offset(0, 5))],
+        boxShadow: [
+          BoxShadow(
+            color: kPrimary.withOpacity(0.4),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: child,
     );
@@ -326,7 +354,13 @@ class _AddPostScreenState extends State<AddPostScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 6, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       alignment: Alignment.center,
       child: const Text('🤖', style: TextStyle(fontSize: 26)),
@@ -337,19 +371,40 @@ class _AddPostScreenState extends State<AddPostScreen> {
 // ═══════════════════════════════════════════════════════════════════════════════
 //  PAINTER UTILITIES
 // ═══════════════════════════════════════════════════════════════════════════════
-void _rr(Canvas c, double x, double y, double w, double h, double r, Color color) {
-  c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r)), Paint()..color = color);
+void _rr(
+  Canvas c,
+  double x,
+  double y,
+  double w,
+  double h,
+  double r,
+  Color color,
+) {
+  c.drawRRect(
+    RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r)),
+    Paint()..color = color,
+  );
 }
 
 void _oval(Canvas c, double cx, double cy, double w, double h, Color color) {
-  c.drawOval(Rect.fromCenter(center: Offset(cx, cy), width: w, height: h), Paint()..color = color);
+  c.drawOval(
+    Rect.fromCenter(center: Offset(cx, cy), width: w, height: h),
+    Paint()..color = color,
+  );
 }
 
 void _circle(Canvas c, double cx, double cy, double r, Color color) {
   c.drawCircle(Offset(cx, cy), r, Paint()..color = color);
 }
 
-void _emoji(Canvas c, String text, double x, double y, double size, {Color? color}) {
+void _emoji(
+  Canvas c,
+  String text,
+  double x,
+  double y,
+  double size, {
+  Color? color,
+}) {
   final tp = TextPainter(
     text: TextSpan(
       text: text,
@@ -363,7 +418,9 @@ void _emoji(Canvas c, String text, double x, double y, double size, {Color? colo
 void _smile(Canvas c, double cx, double cy, double w, double h, Color color) {
   c.drawArc(
     Rect.fromCenter(center: Offset(cx, cy), width: w, height: h),
-    0.15, 2.85, false,
+    0.15,
+    2.85,
+    false,
     Paint()
       ..color = color
       ..style = PaintingStyle.stroke
@@ -450,10 +507,34 @@ class _InternPainter extends CustomPainter {
     _oval(canvas, cx, cy * 0.10, 22, 10, const Color(0xFF455A64));
 
     // Floating dots
-    _circle(canvas, cx + 42, cy * 0.14, 6, const Color(0xFF42A5F5).withOpacity(0.85));
-    _circle(canvas, cx - 36, cy * 0.30, 5, const Color(0xFFEF5350).withOpacity(0.80));
-    _circle(canvas, cx + 46, cy * 0.52, 5, const Color(0xFF66BB6A).withOpacity(0.80));
-    _circle(canvas, cx - 34, cy * 0.60, 4, const Color(0xFFFFA726).withOpacity(0.80));
+    _circle(
+      canvas,
+      cx + 42,
+      cy * 0.14,
+      6,
+      const Color(0xFF42A5F5).withOpacity(0.85),
+    );
+    _circle(
+      canvas,
+      cx - 36,
+      cy * 0.30,
+      5,
+      const Color(0xFFEF5350).withOpacity(0.80),
+    );
+    _circle(
+      canvas,
+      cx + 46,
+      cy * 0.52,
+      5,
+      const Color(0xFF66BB6A).withOpacity(0.80),
+    );
+    _circle(
+      canvas,
+      cx - 34,
+      cy * 0.60,
+      4,
+      const Color(0xFFFFA726).withOpacity(0.80),
+    );
     _emoji(canvas, '🎓', cx + 28, cy * 0.04, 14);
   }
 
@@ -478,10 +559,22 @@ class _VolunteerPainter extends CustomPainter {
     _rr(canvas, w * 0.10, h * 0.42, 18, 8, 6, const Color(0xFF5D4037));
     _rr(canvas, w * 0.06, h * 0.74, 26, 4, 2, const Color(0xFF78909C));
     _rr(canvas, w * 0.29, h * 0.58, 4, 18, 2, const Color(0xFF78909C));
-    canvas.drawCircle(Offset(w * 0.16, h * 0.80), 12,
-        Paint()..color = const Color(0xFF546E7A)..style = PaintingStyle.stroke..strokeWidth = 2.5);
-    canvas.drawCircle(Offset(w * 0.30, h * 0.80), 8,
-        Paint()..color = const Color(0xFF546E7A)..style = PaintingStyle.stroke..strokeWidth = 2.5);
+    canvas.drawCircle(
+      Offset(w * 0.16, h * 0.80),
+      12,
+      Paint()
+        ..color = const Color(0xFF546E7A)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5,
+    );
+    canvas.drawCircle(
+      Offset(w * 0.30, h * 0.80),
+      8,
+      Paint()
+        ..color = const Color(0xFF546E7A)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5,
+    );
 
     // Middle person (blue)
     _standingPerson(canvas, w * 0.47, h * 0.46, h, const Color(0xFF42A5F5));
@@ -503,7 +596,13 @@ class _VolunteerPainter extends CustomPainter {
     _leaf(canvas, Offset(w * 0.86, h * 0.53));
   }
 
-  void _standingPerson(Canvas c, double cx, double topY, double h, Color shirtColor) {
+  void _standingPerson(
+    Canvas c,
+    double cx,
+    double topY,
+    double h,
+    Color shirtColor,
+  ) {
     _rr(c, cx - 8, topY + h * 0.30, 7, 20, 3, const Color(0xFF5B9BD5));
     _rr(c, cx + 1, topY + h * 0.30, 7, 20, 3, const Color(0xFF4A8BC5));
     _rr(c, cx - 12, topY + h * 0.14, 24, 20, 7, shirtColor);
@@ -516,8 +615,22 @@ class _VolunteerPainter extends CustomPainter {
   void _heart(Canvas c, Offset center, double r, Color color) {
     final path = Path()
       ..moveTo(center.dx, center.dy + r * 0.7)
-      ..cubicTo(center.dx - r * 1.2, center.dy, center.dx - r * 1.2, center.dy - r, center.dx, center.dy - r * 0.3)
-      ..cubicTo(center.dx + r * 1.2, center.dy - r, center.dx + r * 1.2, center.dy, center.dx, center.dy + r * 0.7);
+      ..cubicTo(
+        center.dx - r * 1.2,
+        center.dy,
+        center.dx - r * 1.2,
+        center.dy - r,
+        center.dx,
+        center.dy - r * 0.3,
+      )
+      ..cubicTo(
+        center.dx + r * 1.2,
+        center.dy - r,
+        center.dx + r * 1.2,
+        center.dy,
+        center.dx,
+        center.dy + r * 0.7,
+      );
     c.drawPath(path, Paint()..color = color);
   }
 
@@ -526,7 +639,10 @@ class _VolunteerPainter extends CustomPainter {
       ..moveTo(o.dx, o.dy)
       ..quadraticBezierTo(o.dx + 12, o.dy - 14, o.dx + 18, o.dy)
       ..quadraticBezierTo(o.dx + 12, o.dy + 14, o.dx, o.dy);
-    c.drawPath(path, Paint()..color = const Color(0xFF66BB6A).withOpacity(0.85));
+    c.drawPath(
+      path,
+      Paint()..color = const Color(0xFF66BB6A).withOpacity(0.85),
+    );
   }
 
   @override
@@ -579,8 +695,19 @@ class _ChallengePainter extends CustomPainter {
     _rr(canvas, cx - 40, h * 0.42, 18, 8, 6, const Color(0xFF5D4037));
 
     // Curved arrows
-    _curvedArrow(canvas, Offset(cx + 28, h * 0.12), 24, const Color(0xFFFFA726));
-    _curvedArrow(canvas, Offset(cx - 12, h * 0.80), 20, const Color(0xFFFFA726), flip: true);
+    _curvedArrow(
+      canvas,
+      Offset(cx + 28, h * 0.12),
+      24,
+      const Color(0xFFFFA726),
+    );
+    _curvedArrow(
+      canvas,
+      Offset(cx - 12, h * 0.80),
+      20,
+      const Color(0xFFFFA726),
+      flip: true,
+    );
 
     // Lightbulb
     _circle(canvas, cx - 10, h * 0.15, 14, const Color(0xFFFFF9C4));
@@ -600,14 +727,26 @@ class _ChallengePainter extends CustomPainter {
     _circle(canvas, cx + 36, h * 0.69, 4, const Color(0xFF80CBC4));
   }
 
-  void _curvedArrow(Canvas c, Offset center, double r, Color color, {bool flip = false}) {
+  void _curvedArrow(
+    Canvas c,
+    Offset center,
+    double r,
+    Color color, {
+    bool flip = false,
+  }) {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.5
       ..strokeCap = StrokeCap.round;
     final startAngle = flip ? math.pi : 0.0;
-    c.drawArc(Rect.fromCenter(center: center, width: r * 2, height: r * 2), startAngle, 2.2, false, paint);
+    c.drawArc(
+      Rect.fromCenter(center: center, width: r * 2, height: r * 2),
+      startAngle,
+      2.2,
+      false,
+      paint,
+    );
     final end = startAngle + 2.2;
     final ax = center.dx + r * math.cos(end);
     final ay = center.dy + r * math.sin(end);
@@ -689,17 +828,31 @@ class _ProjectPainter extends CustomPainter {
     _rr(canvas, cx - 51, h * 0.33, 13, 2, 1, const Color(0xFFBBBBBB));
 
     // Code tag
-    _emoji(canvas, '</>', cx - 16, h * 0.80, 11, color: const Color(0xFF546E7A));
+    _emoji(
+      canvas,
+      '</>',
+      cx - 16,
+      h * 0.80,
+      11,
+      color: const Color(0xFF546E7A),
+    );
   }
 
   void _gear(Canvas c, Offset center, double r, Color color) {
     c.drawCircle(center, r, Paint()..color = color.withOpacity(0.75));
-    c.drawCircle(center, r * 0.45, Paint()..color = Colors.white.withOpacity(0.85));
+    c.drawCircle(
+      center,
+      r * 0.45,
+      Paint()..color = Colors.white.withOpacity(0.85),
+    );
     final Paint toothPaint = Paint()..color = color.withOpacity(0.75);
     for (int i = 0; i < 6; i++) {
       final angle = i * (math.pi / 3);
       c.drawCircle(
-        Offset(center.dx + r * 1.1 * math.cos(angle), center.dy + r * 1.1 * math.sin(angle)),
+        Offset(
+          center.dx + r * 1.1 * math.cos(angle),
+          center.dy + r * 1.1 * math.sin(angle),
+        ),
         r * 0.28,
         toothPaint,
       );

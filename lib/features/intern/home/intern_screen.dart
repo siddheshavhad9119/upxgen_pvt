@@ -1,26 +1,5 @@
 import 'package:flutter/material.dart';
-
-void main() {
-  runApp(const UpxGenApp());
-}
-
-class UpxGenApp extends StatelessWidget {
-  const UpxGenApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UpxGen',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
-        fontFamily: 'Roboto',
-      ),
-      home: const InternHomeScreen(),
-    );
-  }
-}
+import 'package:upxgen/core/theme/app_theme.dart';
 
 // ─────────────────────────────────────────────
 // DATA MODELS
@@ -115,8 +94,6 @@ class InternHomeScreen extends StatefulWidget {
 }
 
 class _InternHomeScreen extends State<InternHomeScreen> {
-  int _selectedIndex = 0;
-
   // ── SAMPLE DATA ──────────────────────────────
 
   final List<FieldCategory> _fields = const [
@@ -126,6 +103,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
     FieldCategory('Computer / IT', '💻', Color(0xFFE8EAF6)),
     FieldCategory('Science', '⚛️', Color(0xFFE8F5E9)),
     FieldCategory('Finance', '💰', Color(0xFFFFF9C4)),
+    FieldCategory('Arts', ' ⚛️ ', Color(0xFFFFF3E0)),
   ];
 
   final List<Opportunity> _opportunities = const [
@@ -245,12 +223,14 @@ class _InternHomeScreen extends State<InternHomeScreen> {
     Quiz('Flutter Basics', Color(0xFF1B5E20)),
   ];
 
+  get _selectedIndex => null;
+
   // ── BUILD ────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colorScheme.background,
       body: Column(
         children: [
           _buildAppBar(),
@@ -307,9 +287,9 @@ class _InternHomeScreen extends State<InternHomeScreen> {
 
   Widget _buildAppBar() {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1565C0),
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: context.colorScheme.primary,
+        borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
         ),
@@ -322,22 +302,22 @@ class _InternHomeScreen extends State<InternHomeScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.menu, color: Colors.white, size: 26),
+          Icon(Icons.menu, color: context.colorScheme.background, size: 26),
           const SizedBox(width: 16),
-          const Text(
+          Text(
             'Home',
             style: TextStyle(
-              color: Colors.white,
+              color: context.colorScheme.background,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
           ),
           const Spacer(),
-          const Text('🔥', style: TextStyle(fontSize: 26)),
+          Text('🔥', style: context.textTheme.headlineMedium),
           const SizedBox(width: 16),
-          const Icon(
+          Icon(
             Icons.notifications_outlined,
-            color: Colors.white,
+            color: context.colorScheme.background,
             size: 26,
           ),
         ],
@@ -356,7 +336,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
             width: 4,
             height: 22,
             decoration: BoxDecoration(
-              color: const Color(0xFF1565C0),
+              color: context.colorScheme.primary,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -455,7 +435,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
             margin: const EdgeInsets.only(right: 14),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colorScheme.background,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -608,8 +588,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                     ),
                     child: Text(
                       c.title,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: context.colorScheme.background,
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),
@@ -641,7 +621,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
             margin: const EdgeInsets.only(right: 14),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colorScheme.background,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -661,8 +641,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                       radius: 24,
                       child: Text(
                         c.name[0],
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: context.colorScheme.background,
                           fontWeight: FontWeight.bold,
                           fontSize: 18,
                         ),
@@ -700,11 +680,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                 const Spacer(),
                 Row(
                   children: [
-                    const Icon(
-                      Icons.person_outline,
-                      size: 16,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.person_outline, size: 16, color: Colors.grey),
                     const SizedBox(width: 4),
                     Text(
                       '${c.members} Members',
@@ -714,8 +690,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                     ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1565C0),
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.colorScheme.primary,
+                        foregroundColor: context.colorScheme.background,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,
                           vertical: 8,
@@ -726,7 +702,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text(
+                      child: Text(
                         'Follow',
                         style: TextStyle(
                           fontSize: 13,
@@ -800,8 +776,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                       children: [
                         Text(
                           s.title,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: context.colorScheme.background,
                             fontWeight: FontWeight.bold,
                             fontSize: 13,
                           ),
@@ -844,7 +820,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
             margin: const EdgeInsets.only(right: 14),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colorScheme.background,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -916,7 +892,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
             margin: const EdgeInsets.only(right: 14),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colorScheme.background,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -959,11 +935,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                           ),
                           Row(
                             children: [
-                              const Icon(
-                                Icons.star,
-                                color: Colors.amber,
-                                size: 16,
-                              ),
+                              Icon(Icons.star, color: Colors.amber, size: 16),
                               Text(
                                 ' ${m.rating}',
                                 style: const TextStyle(
@@ -988,21 +960,13 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    const Icon(
-                      Icons.work_outline,
-                      size: 14,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.work_outline, size: 14, color: Colors.grey),
                     Text(
                       '  ${m.experience} Years',
                       style: const TextStyle(fontSize: 12, color: Colors.grey),
                     ),
                     const SizedBox(width: 12),
-                    const Icon(
-                      Icons.lightbulb_outline,
-                      size: 14,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.lightbulb_outline, size: 14, color: Colors.grey),
                     Text(
                       '  ${m.education}',
                       style: const TextStyle(fontSize: 12, color: Colors.grey),
@@ -1012,11 +976,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                 const Spacer(),
                 Row(
                   children: [
-                    const Icon(
-                      Icons.person_outline,
-                      size: 14,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.person_outline, size: 14, color: Colors.grey),
                     Text(
                       '  ${m.mentees} Mentees',
                       style: const TextStyle(fontSize: 12, color: Colors.grey),
@@ -1025,8 +985,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                     ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1565C0),
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.colorScheme.primary,
+                        foregroundColor: context.colorScheme.background,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 7,
@@ -1037,7 +997,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text(
+                      child: Text(
                         'View Profile',
                         style: TextStyle(
                           fontSize: 12,
@@ -1087,7 +1047,7 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                   child: Icon(
                     Icons.quiz,
                     size: 50,
-                    color: Colors.white.withOpacity(0.2),
+                    color: context.colorScheme.background.withOpacity(0.2),
                   ),
                 ),
                 Positioned(
@@ -1108,8 +1068,8 @@ class _InternHomeScreen extends State<InternHomeScreen> {
                     ),
                     child: Text(
                       q.title,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: context.colorScheme.background,
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),
@@ -1156,17 +1116,23 @@ class _InternHomeScreen extends State<InternHomeScreen> {
   Widget _navItem(IconData icon, String label, int index) {
     final selected = _selectedIndex == index;
     return GestureDetector(
-      onTap: () => setState(() => _selectedIndex = index),
+      onTap: () => setState(() => _selectedIndex == index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: selected ? Colors.white : Colors.white60, size: 26),
+          Icon(
+            icon,
+            color: selected
+                ? context.colorScheme.background
+                : context.colorScheme.background.withOpacity(0.6),
+            size: 26,
+          ),
           if (selected) ...[
             const SizedBox(height: 2),
             Text(
               label,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: context.colorScheme.background,
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
               ),
