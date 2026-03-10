@@ -2,7 +2,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/challenge/data/challengeModels/challenge_list_models.dart';
 import '../../data/challenge_repository/challenge_list_repository.dart';
 
-
 part 'challenge_list_controller.g.dart';
 
 // ---------------------------------------------------------------------------
