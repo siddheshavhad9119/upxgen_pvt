@@ -24,10 +24,10 @@ class BaseUrlRepository {
   final Dio _dio;
 
   // Active endpoint — mirrors the uncommented @GET in Kotlin.
-  static const String _endpoint = 'UpxgenProd.php';
+  //static const String _endpoint = 'UpxgenProd.php';
 
   // Dev endpoint (swap _endpoint above when needed):
-  // static const String _endpoint = 'UpxgenDev/UpxgenDev.php';
+  static const String _endpoint = 'UpxgenDev/UpxgenDev.php';
 
   /// Fetches the remote base URL configuration.
   ///
