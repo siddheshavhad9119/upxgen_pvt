@@ -97,6 +97,13 @@ class AppliedUser with _$AppliedUser {
     @JsonKey(name: 'apply_id') String? applyId,
     @JsonKey(name: 'applicant_user_id') String? applicantUserId,
     @JsonKey(name: 'challenge_id') String? challengeId,
+    // fields from posted package AppliedUsers
+    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'user_name') String? userName,
+    @JsonKey(name: 'user_email') String? userEmail,
+    @JsonKey(name: 'user_mobile') String? userMobile,
+    @JsonKey(name: 'accepted_date') String? acceptedDate,
+    // fields from both packages
     @JsonKey(name: 'applicant_name') String? applicantName,
     @JsonKey(name: 'applicant_email') String? applicantEmail,
     String? designation,

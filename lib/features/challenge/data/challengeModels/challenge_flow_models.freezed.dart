@@ -1667,7 +1667,17 @@ mixin _$AppliedUser {
   @JsonKey(name: 'applicant_user_id')
   String? get applicantUserId => throw _privateConstructorUsedError;
   @JsonKey(name: 'challenge_id')
-  String? get challengeId => throw _privateConstructorUsedError;
+  String? get challengeId => throw _privateConstructorUsedError; // fields from posted package AppliedUsers
+  @JsonKey(name: 'user_id')
+  String? get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_name')
+  String? get userName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_email')
+  String? get userEmail => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_mobile')
+  String? get userMobile => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accepted_date')
+  String? get acceptedDate => throw _privateConstructorUsedError; // fields from both packages
   @JsonKey(name: 'applicant_name')
   String? get applicantName => throw _privateConstructorUsedError;
   @JsonKey(name: 'applicant_email')
@@ -1710,6 +1720,11 @@ abstract class $AppliedUserCopyWith<$Res> {
     @JsonKey(name: 'apply_id') String? applyId,
     @JsonKey(name: 'applicant_user_id') String? applicantUserId,
     @JsonKey(name: 'challenge_id') String? challengeId,
+    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'user_name') String? userName,
+    @JsonKey(name: 'user_email') String? userEmail,
+    @JsonKey(name: 'user_mobile') String? userMobile,
+    @JsonKey(name: 'accepted_date') String? acceptedDate,
     @JsonKey(name: 'applicant_name') String? applicantName,
     @JsonKey(name: 'applicant_email') String? applicantEmail,
     String? designation,
@@ -1743,6 +1758,11 @@ class _$AppliedUserCopyWithImpl<$Res, $Val extends AppliedUser>
     Object? applyId = freezed,
     Object? applicantUserId = freezed,
     Object? challengeId = freezed,
+    Object? userId = freezed,
+    Object? userName = freezed,
+    Object? userEmail = freezed,
+    Object? userMobile = freezed,
+    Object? acceptedDate = freezed,
     Object? applicantName = freezed,
     Object? applicantEmail = freezed,
     Object? designation = freezed,
@@ -1767,6 +1787,26 @@ class _$AppliedUserCopyWithImpl<$Res, $Val extends AppliedUser>
             challengeId: freezed == challengeId
                 ? _value.challengeId
                 : challengeId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userId: freezed == userId
+                ? _value.userId
+                : userId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userName: freezed == userName
+                ? _value.userName
+                : userName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userEmail: freezed == userEmail
+                ? _value.userEmail
+                : userEmail // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userMobile: freezed == userMobile
+                ? _value.userMobile
+                : userMobile // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            acceptedDate: freezed == acceptedDate
+                ? _value.acceptedDate
+                : acceptedDate // ignore: cast_nullable_to_non_nullable
                       as String?,
             applicantName: freezed == applicantName
                 ? _value.applicantName
@@ -1827,6 +1867,11 @@ abstract class _$$AppliedUserImplCopyWith<$Res>
     @JsonKey(name: 'apply_id') String? applyId,
     @JsonKey(name: 'applicant_user_id') String? applicantUserId,
     @JsonKey(name: 'challenge_id') String? challengeId,
+    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'user_name') String? userName,
+    @JsonKey(name: 'user_email') String? userEmail,
+    @JsonKey(name: 'user_mobile') String? userMobile,
+    @JsonKey(name: 'accepted_date') String? acceptedDate,
     @JsonKey(name: 'applicant_name') String? applicantName,
     @JsonKey(name: 'applicant_email') String? applicantEmail,
     String? designation,
@@ -1859,6 +1904,11 @@ class __$$AppliedUserImplCopyWithImpl<$Res>
     Object? applyId = freezed,
     Object? applicantUserId = freezed,
     Object? challengeId = freezed,
+    Object? userId = freezed,
+    Object? userName = freezed,
+    Object? userEmail = freezed,
+    Object? userMobile = freezed,
+    Object? acceptedDate = freezed,
     Object? applicantName = freezed,
     Object? applicantEmail = freezed,
     Object? designation = freezed,
@@ -1883,6 +1933,26 @@ class __$$AppliedUserImplCopyWithImpl<$Res>
         challengeId: freezed == challengeId
             ? _value.challengeId
             : challengeId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userId: freezed == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userName: freezed == userName
+            ? _value.userName
+            : userName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userEmail: freezed == userEmail
+            ? _value.userEmail
+            : userEmail // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userMobile: freezed == userMobile
+            ? _value.userMobile
+            : userMobile // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        acceptedDate: freezed == acceptedDate
+            ? _value.acceptedDate
+            : acceptedDate // ignore: cast_nullable_to_non_nullable
                   as String?,
         applicantName: freezed == applicantName
             ? _value.applicantName
@@ -1936,6 +2006,11 @@ class _$AppliedUserImpl implements _AppliedUser {
     @JsonKey(name: 'apply_id') this.applyId,
     @JsonKey(name: 'applicant_user_id') this.applicantUserId,
     @JsonKey(name: 'challenge_id') this.challengeId,
+    @JsonKey(name: 'user_id') this.userId,
+    @JsonKey(name: 'user_name') this.userName,
+    @JsonKey(name: 'user_email') this.userEmail,
+    @JsonKey(name: 'user_mobile') this.userMobile,
+    @JsonKey(name: 'accepted_date') this.acceptedDate,
     @JsonKey(name: 'applicant_name') this.applicantName,
     @JsonKey(name: 'applicant_email') this.applicantEmail,
     this.designation,
@@ -1962,6 +2037,23 @@ class _$AppliedUserImpl implements _AppliedUser {
   @override
   @JsonKey(name: 'challenge_id')
   final String? challengeId;
+  // fields from posted package AppliedUsers
+  @override
+  @JsonKey(name: 'user_id')
+  final String? userId;
+  @override
+  @JsonKey(name: 'user_name')
+  final String? userName;
+  @override
+  @JsonKey(name: 'user_email')
+  final String? userEmail;
+  @override
+  @JsonKey(name: 'user_mobile')
+  final String? userMobile;
+  @override
+  @JsonKey(name: 'accepted_date')
+  final String? acceptedDate;
+  // fields from both packages
   @override
   @JsonKey(name: 'applicant_name')
   final String? applicantName;
@@ -2000,7 +2092,7 @@ class _$AppliedUserImpl implements _AppliedUser {
 
   @override
   String toString() {
-    return 'AppliedUser(applyId: $applyId, applicantUserId: $applicantUserId, challengeId: $challengeId, applicantName: $applicantName, applicantEmail: $applicantEmail, designation: $designation, applicantMobile: $applicantMobile, userImage: $userImage, applyDate: $applyDate, proposedProblemSolution: $proposedProblemSolution, proposedProblemDescription: $proposedProblemDescription, appliedStatus: $appliedStatus, applicantDocuments: $applicantDocuments)';
+    return 'AppliedUser(applyId: $applyId, applicantUserId: $applicantUserId, challengeId: $challengeId, userId: $userId, userName: $userName, userEmail: $userEmail, userMobile: $userMobile, acceptedDate: $acceptedDate, applicantName: $applicantName, applicantEmail: $applicantEmail, designation: $designation, applicantMobile: $applicantMobile, userImage: $userImage, applyDate: $applyDate, proposedProblemSolution: $proposedProblemSolution, proposedProblemDescription: $proposedProblemDescription, appliedStatus: $appliedStatus, applicantDocuments: $applicantDocuments)';
   }
 
   @override
@@ -2013,6 +2105,15 @@ class _$AppliedUserImpl implements _AppliedUser {
                 other.applicantUserId == applicantUserId) &&
             (identical(other.challengeId, challengeId) ||
                 other.challengeId == challengeId) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.userName, userName) ||
+                other.userName == userName) &&
+            (identical(other.userEmail, userEmail) ||
+                other.userEmail == userEmail) &&
+            (identical(other.userMobile, userMobile) ||
+                other.userMobile == userMobile) &&
+            (identical(other.acceptedDate, acceptedDate) ||
+                other.acceptedDate == acceptedDate) &&
             (identical(other.applicantName, applicantName) ||
                 other.applicantName == applicantName) &&
             (identical(other.applicantEmail, applicantEmail) ||
@@ -2051,6 +2152,11 @@ class _$AppliedUserImpl implements _AppliedUser {
     applyId,
     applicantUserId,
     challengeId,
+    userId,
+    userName,
+    userEmail,
+    userMobile,
+    acceptedDate,
     applicantName,
     applicantEmail,
     designation,
@@ -2082,6 +2188,11 @@ abstract class _AppliedUser implements AppliedUser {
     @JsonKey(name: 'apply_id') final String? applyId,
     @JsonKey(name: 'applicant_user_id') final String? applicantUserId,
     @JsonKey(name: 'challenge_id') final String? challengeId,
+    @JsonKey(name: 'user_id') final String? userId,
+    @JsonKey(name: 'user_name') final String? userName,
+    @JsonKey(name: 'user_email') final String? userEmail,
+    @JsonKey(name: 'user_mobile') final String? userMobile,
+    @JsonKey(name: 'accepted_date') final String? acceptedDate,
     @JsonKey(name: 'applicant_name') final String? applicantName,
     @JsonKey(name: 'applicant_email') final String? applicantEmail,
     final String? designation,
@@ -2108,7 +2219,22 @@ abstract class _AppliedUser implements AppliedUser {
   String? get applicantUserId;
   @override
   @JsonKey(name: 'challenge_id')
-  String? get challengeId;
+  String? get challengeId; // fields from posted package AppliedUsers
+  @override
+  @JsonKey(name: 'user_id')
+  String? get userId;
+  @override
+  @JsonKey(name: 'user_name')
+  String? get userName;
+  @override
+  @JsonKey(name: 'user_email')
+  String? get userEmail;
+  @override
+  @JsonKey(name: 'user_mobile')
+  String? get userMobile;
+  @override
+  @JsonKey(name: 'accepted_date')
+  String? get acceptedDate; // fields from both packages
   @override
   @JsonKey(name: 'applicant_name')
   String? get applicantName;
