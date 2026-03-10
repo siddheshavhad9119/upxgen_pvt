@@ -38,7 +38,7 @@ class AppRoutes {
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.onboarding,
+    initialLocation: AppRoutes.BottomNavScreen,
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -74,7 +74,7 @@ GoRouter appRouter(AppRouterRef ref) {
         builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
-        path: AppRoutes.register,
+        path: AppRoutes.BottomNavScreen,
         builder: (context, state) => const BottomNavScreen(),
       ),
       GoRoute(

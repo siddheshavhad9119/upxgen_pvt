@@ -22,7 +22,7 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true, // ✅ fixes bottom nav hidden behind system nav bar
+      extendBody: true, // fixes bottom nav hidden behind system nav bar
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 300),
         child: _screens[_currentIndex],
