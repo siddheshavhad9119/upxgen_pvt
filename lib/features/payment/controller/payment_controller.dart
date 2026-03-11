@@ -1,6 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:upxgen/features/common/payment/models/wallet_models.dart';
+import 'package:upxgen/features/common/payment/repository/payment_repository.dart';
 import 'package:upxgen/features/payment/repository/payment_repository.dart';
-import '../models/wallet_models.dart';
+import 'package:upxgen/features/payment/models/wallet_models.dart';
 
 part 'payment_controller.g.dart';
 
@@ -16,7 +18,7 @@ class WalletBalanceController extends _$WalletBalanceController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).getViewBalance(userId: userId),
+      () => ref.read(paymentRepositoryProvider).getViewBalance(userId: userId),
     );
   }
 }
@@ -33,9 +35,8 @@ class WalletHistoryController extends _$WalletHistoryController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
-          .read(paymentRepositoryProvider)
-          .getWalletHistory(userId: userId),
+      () =>
+          ref.read(paymentRepositoryProvider).getWalletHistory(userId: userId),
     );
   }
 }
@@ -55,10 +56,9 @@ class CreateOrderController extends _$CreateOrderController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).createOrder(
-        userId: userId,
-        amount: amount,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .createOrder(userId: userId, amount: amount),
     );
   }
 }
@@ -79,11 +79,13 @@ class PaymentSuccessController extends _$PaymentSuccessController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).paymentSuccess(
-        userId: userId,
-        razorpayPaymentId: razorpayPaymentId,
-        razorpayOrderId: razorpayOrderId,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .paymentSuccess(
+            userId: userId,
+            razorpayPaymentId: razorpayPaymentId,
+            razorpayOrderId: razorpayOrderId,
+          ),
     );
   }
 }
@@ -103,10 +105,9 @@ class CallEmployeeController extends _$CallEmployeeController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).callEmployee(
-        employerId: employerId,
-        employeeId: employeeId,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .callEmployee(employerId: employerId, employeeId: employeeId),
     );
   }
 }
@@ -126,10 +127,9 @@ class CheckFreeCallController extends _$CheckFreeCallController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).checkFreeCall(
-        employerId: employerId,
-        employeeId: employeeId,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .checkFreeCall(employerId: employerId, employeeId: employeeId),
     );
   }
 }
@@ -150,11 +150,13 @@ class CallDeductionController extends _$CallDeductionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).getCallDeductionStatus(
-        employerId: employerId,
-        employeeId: employeeId,
-        action: action,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .getCallDeductionStatus(
+            employerId: employerId,
+            employeeId: employeeId,
+            action: action,
+          ),
     );
   }
 }
@@ -175,11 +177,13 @@ class InsertGotCallController extends _$InsertGotCallController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).insertGotCall(
-        token: token,
-        employerId: employerId,
-        employeeId: employeeId,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .insertGotCall(
+            token: token,
+            employerId: employerId,
+            employeeId: employeeId,
+          ),
     );
   }
 }
@@ -197,12 +201,14 @@ class GotCallStatusController extends _$GotCallStatusController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(paymentRepositoryProvider).gotCallStatus(
-        token: token,
-        userId: userId,
-        otherUserId: otherUserId,
-        action: action,
-      ),
+      () => ref
+          .read(paymentRepositoryProvider)
+          .gotCallStatus(
+            token: token,
+            userId: userId,
+            otherUserId: otherUserId,
+            action: action,
+          ),
     );
   }
 }
@@ -215,9 +221,7 @@ class GotCallDataController extends _$GotCallDataController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
-          .read(paymentRepositoryProvider)
-          .getGotCallData(userId: userId),
+      () => ref.read(paymentRepositoryProvider).getGotCallData(userId: userId),
     );
   }
 }
