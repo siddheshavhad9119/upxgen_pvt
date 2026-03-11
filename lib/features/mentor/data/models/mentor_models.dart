@@ -1,0 +1,552 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'mentor_models.g.dart';
+
+// ---------------------------------------------------------------------------
+// MentorResponse  (used for list, details, send/cancel/remove request)
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MentorResponse {
+  final int code;
+  final String status;
+  final String message;
+  final List<MentorDatas> data;
+
+  const MentorResponse({
+    required this.code,
+    required this.status,
+    required this.message,
+    required this.data,
+  });
+
+  factory MentorResponse.fromJson(Map<String, dynamic> json) =>
+      _$MentorResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorResponseToJson(this);
+}
+
+@JsonSerializable()
+class MentorDatas {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+  @JsonKey(name: 'mobile_no') final String? mobileNo;
+  @JsonKey(name: 'email') final String? email;
+  @JsonKey(name: 'address') final String? address;
+  @JsonKey(name: 'role_id') final String? roleId;
+  @JsonKey(name: 'role_name') final String? roleName;
+  @JsonKey(name: 'state_id') final String? stateId;
+  @JsonKey(name: 'district_id') final String? districtId;
+  @JsonKey(name: 'state_name') final String? stateName;
+  @JsonKey(name: 'district_name') final String? districtName;
+  @JsonKey(name: 'pincode') final String? pincode;
+  @JsonKey(name: 'profile_image') final String? profileImage;
+  @JsonKey(name: 'aadhar_image') final String? aadharImage;
+  @JsonKey(name: 'designation') final String? designation;
+  @JsonKey(name: 'mentor_company_name') final String? mentorCompanyName;
+  @JsonKey(name: 'mentor_skill') final String? mentorSkill;
+  @JsonKey(name: 'total_mentees_count') final String? totalMenteesCount;
+  @JsonKey(name: 'mentor_experience') final String? mentorExperience;
+  @JsonKey(name: 'mentor_education') final String? mentorEducation;
+  @JsonKey(name: 'about_me') final String? aboutMe;
+  @JsonKey(name: 'mentor_specialization') final String? mentorSpecialization;
+  @JsonKey(name: 'average_rating') final String? averageRating;
+  @JsonKey(name: 'mentor_document') final String? mentorDocument;
+  @JsonKey(name: 'mentor_main_category') final List<MentorMainCategorys> mentorMainCategory;
+  @JsonKey(name: 'category_id') final List<String> categoryId;
+  @JsonKey(name: 'sub_category_id') final String? subCategoryId;
+  @JsonKey(name: 'gender_id') final String? genderId;
+  @JsonKey(name: 'created_at') final String? createdAt;
+  @JsonKey(name: 'updated_at') final String? updatedAt;
+  @JsonKey(name: 'is_join') final String? isJoin;
+  @JsonKey(name: 'mentor_status') final String? mentorStatus;
+  @JsonKey(name: 'is_mentor_rating') final String? isMentorRating;
+
+  const MentorDatas({
+    this.id,
+    this.name,
+    this.mobileNo,
+    this.email,
+    this.address,
+    this.roleId,
+    this.roleName,
+    this.stateId,
+    this.districtId,
+    this.stateName,
+    this.districtName,
+    this.pincode,
+    this.profileImage,
+    this.aadharImage,
+    this.designation,
+    this.mentorCompanyName,
+    this.mentorSkill,
+    this.totalMenteesCount,
+    this.mentorExperience,
+    this.mentorEducation,
+    this.aboutMe,
+    this.mentorSpecialization,
+    this.averageRating,
+    this.mentorDocument,
+    this.mentorMainCategory = const [],
+    this.categoryId = const [],
+    this.subCategoryId,
+    this.genderId,
+    this.createdAt,
+    this.updatedAt,
+    this.isJoin,
+    this.mentorStatus,
+    this.isMentorRating,
+  });
+
+  factory MentorDatas.fromJson(Map<String, dynamic> json) =>
+      _$MentorDatasFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorDatasToJson(this);
+}
+
+@JsonSerializable()
+class MentorMainCategorys {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+
+  const MentorMainCategorys({this.id, this.name});
+
+  factory MentorMainCategorys.fromJson(Map<String, dynamic> json) =>
+      _$MentorMainCategorysFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorMainCategorysToJson(this);
+}
+
+// ---------------------------------------------------------------------------
+// MentorRequest
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MentorRequest {
+  @JsonKey(name: 'key') final String? key;
+  @JsonKey(name: 'iv') final String? iv;
+  @JsonKey(name: 'user_id') final String? userId;
+  @JsonKey(name: 'mentor_id') final String? mentorId;
+
+  const MentorRequest({this.key, this.iv, this.userId, this.mentorId});
+
+  factory MentorRequest.fromJson(Map<String, dynamic> json) =>
+      _$MentorRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorRequestToJson(this);
+}
+
+// ---------------------------------------------------------------------------
+// MentorRatingResponse
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MentorRatingResponse {
+  @JsonKey(name: 'code') final int? code;
+  @JsonKey(name: 'status') final String? status;
+  @JsonKey(name: 'message') final String? message;
+  @JsonKey(name: 'data') final List<RatingData> data;
+
+  const MentorRatingResponse({
+    this.code,
+    this.status,
+    this.message,
+    this.data = const [],
+  });
+
+  factory MentorRatingResponse.fromJson(Map<String, dynamic> json) =>
+      _$MentorRatingResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorRatingResponseToJson(this);
+}
+
+@JsonSerializable()
+class RatingData {
+  @JsonKey(name: 'mentor_id') final String? mentorId;
+  @JsonKey(name: 'mentor_name') final String? mentorName;
+  @JsonKey(name: 'mentor_email') final String? mentorEmail;
+  @JsonKey(name: 'mentor_mobile') final String? mentorMobile;
+  @JsonKey(name: 'mentor_profile_image') final String? mentorProfileImage;
+  @JsonKey(name: 'user_ratings') final List<UserRatings> userRatings;
+
+  const RatingData({
+    this.mentorId,
+    this.mentorName,
+    this.mentorEmail,
+    this.mentorMobile,
+    this.mentorProfileImage,
+    this.userRatings = const [],
+  });
+
+  factory RatingData.fromJson(Map<String, dynamic> json) =>
+      _$RatingDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RatingDataToJson(this);
+}
+
+@JsonSerializable()
+class UserRatings {
+  @JsonKey(name: 'user_id') final String? userId;
+  @JsonKey(name: 'name') final String? name;
+  @JsonKey(name: 'email') final String? email;
+  @JsonKey(name: 'mobile_no') final String? mobileNo;
+  @JsonKey(name: 'profile_image') final String? profileImage;
+  @JsonKey(name: 'rating') final String? rating;
+  @JsonKey(name: 'rating_date') final String? ratingDate;
+  @JsonKey(name: 'comment') final String? comment;
+
+  const UserRatings({
+    this.userId,
+    this.name,
+    this.email,
+    this.mobileNo,
+    this.profileImage,
+    this.rating,
+    this.ratingDate,
+    this.comment,
+  });
+
+  factory UserRatings.fromJson(Map<String, dynamic> json) =>
+      _$UserRatingsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UserRatingsToJson(this);
+}
+
+// ---------------------------------------------------------------------------
+// MentorHomeResponse  (accept / reject / add-rating response)
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MentorHomeResponse {
+  final int code;
+  final String status;
+  final String message;
+  final List<MentorHomeMainData> data;
+
+  const MentorHomeResponse({
+    required this.code,
+    required this.status,
+    required this.message,
+    required this.data,
+  });
+
+  factory MentorHomeResponse.fromJson(Map<String, dynamic> json) =>
+      _$MentorHomeResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorHomeResponseToJson(this);
+}
+
+@JsonSerializable()
+class MentorHomeMainData {
+  @JsonKey(name: 'available_job_status') final String? availableJobStatus;
+  @JsonKey(name: 'got_job_status') final String? gotJobStatus;
+  @JsonKey(name: 'community_status') final String? communityStatus;
+  @JsonKey(name: 'mentor_data') final List<MenteesData> mentorData;
+  @JsonKey(name: 'new_mentor_data') final List<MentorData> newMentorData;
+
+  const MentorHomeMainData({
+    this.availableJobStatus,
+    this.gotJobStatus,
+    this.communityStatus,
+    this.mentorData = const [],
+    this.newMentorData = const [],
+  });
+
+  factory MentorHomeMainData.fromJson(Map<String, dynamic> json) =>
+      _$MentorHomeMainDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorHomeMainDataToJson(this);
+}
+
+// ---------------------------------------------------------------------------
+// MenteesData  (mentor_data list in home – includes join_mentorship_id)
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MenteesData {
+  @JsonKey(name: 'join_mentorship_id') final String? joinMentorshipId;
+  @JsonKey(name: 'user_id') final String? userId;
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+  @JsonKey(name: 'mobile_no') final String? mobileNo;
+  @JsonKey(name: 'email') final String? email;
+  @JsonKey(name: 'address') final String? address;
+  @JsonKey(name: 'role_id') final String? roleId;
+  @JsonKey(name: 'role_name') final String? roleName;
+  @JsonKey(name: 'state_id') final String? stateId;
+  @JsonKey(name: 'district_id') final String? districtId;
+  @JsonKey(name: 'state_name') final String? stateName;
+  @JsonKey(name: 'district_name') final String? districtName;
+  @JsonKey(name: 'pincode') final String? pincode;
+  @JsonKey(name: 'profile_image') final String? profileImage;
+  @JsonKey(name: 'aadhar_image') final String? aadharImage;
+  @JsonKey(name: 'designation') final String? designation;
+  @JsonKey(name: 'mentor_company_name') final String? mentorCompanyName;
+  @JsonKey(name: 'mentor_skill') final String? mentorSkill;
+  @JsonKey(name: 'mentor_experience') final String? mentorExperience;
+  @JsonKey(name: 'about_me') final String? aboutMe;
+  @JsonKey(name: 'average_rating') final String? averageRating;
+  @JsonKey(name: 'mentor_document') final String? mentorDocument;
+  @JsonKey(name: 'mentor_main_category') final List<MentorMainCategory> mentorMainCategory;
+  @JsonKey(name: 'category_id') final List<String> categoryId;
+  @JsonKey(name: 'sub_category_id') final List<String> subCategoryId;
+  @JsonKey(name: 'gender_id') final String? genderId;
+  @JsonKey(name: 'created_at') final String? createdAt;
+  @JsonKey(name: 'updated_at') final String? updatedAt;
+  @JsonKey(name: 'mentor_status') final String? mentorStatus;
+  @JsonKey(name: 'is_join') final int? isJoin;
+
+  const MenteesData({
+    this.joinMentorshipId,
+    this.userId,
+    this.id,
+    this.name,
+    this.mobileNo,
+    this.email,
+    this.address,
+    this.roleId,
+    this.roleName,
+    this.stateId,
+    this.districtId,
+    this.stateName,
+    this.districtName,
+    this.pincode,
+    this.profileImage,
+    this.aadharImage,
+    this.designation,
+    this.mentorCompanyName,
+    this.mentorSkill,
+    this.mentorExperience,
+    this.aboutMe,
+    this.averageRating,
+    this.mentorDocument,
+    this.mentorMainCategory = const [],
+    this.categoryId = const [],
+    this.subCategoryId = const [],
+    this.genderId,
+    this.createdAt,
+    this.updatedAt,
+    this.mentorStatus,
+    this.isJoin,
+  });
+
+  factory MenteesData.fromJson(Map<String, dynamic> json) =>
+      _$MenteesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MenteesDataToJson(this);
+}
+
+// ---------------------------------------------------------------------------
+// MentorData  (new_mentor_data list in home)
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MentorData {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+  @JsonKey(name: 'mobile_no') final String? mobileNo;
+  @JsonKey(name: 'email') final String? email;
+  @JsonKey(name: 'address') final String? address;
+  @JsonKey(name: 'role_id') final String? roleId;
+  @JsonKey(name: 'role_name') final String? roleName;
+  @JsonKey(name: 'state_id') final String? stateId;
+  @JsonKey(name: 'district_id') final String? districtId;
+  @JsonKey(name: 'state_name') final String? stateName;
+  @JsonKey(name: 'district_name') final String? districtName;
+  @JsonKey(name: 'pincode') final String? pincode;
+  @JsonKey(name: 'profile_image') final String? profileImage;
+  @JsonKey(name: 'aadhar_image') final String? aadharImage;
+  @JsonKey(name: 'designation') final String? designation;
+  @JsonKey(name: 'mentor_company_name') final String? mentorCompanyName;
+  @JsonKey(name: 'mentor_skill') final String? mentorSkill;
+  @JsonKey(name: 'mentor_experience') final String? mentorExperience;
+  @JsonKey(name: 'mentor_education') final String? mentorEducation;
+  @JsonKey(name: 'about_me') final String? aboutMe;
+  @JsonKey(name: 'average_rating') final String? averageRating;
+  @JsonKey(name: 'mentor_document') final String? mentorDocument;
+  @JsonKey(name: 'mentor_specialization') final String? mentorSpecialization;
+  @JsonKey(name: 'total_mentees_count') final String? totalMenteesCount;
+  @JsonKey(name: 'mentor_main_category') final List<MentorMainCategory> mentorMainCategory;
+  @JsonKey(name: 'category_id') final List<String> categoryId;
+  @JsonKey(name: 'sub_category_id') final List<String> subCategoryId;
+  @JsonKey(name: 'gender_id') final String? genderId;
+  @JsonKey(name: 'created_at') final String? createdAt;
+  @JsonKey(name: 'updated_at') final String? updatedAt;
+  @JsonKey(name: 'is_join') final int? isJoin;
+
+  const MentorData({
+    this.id,
+    this.name,
+    this.mobileNo,
+    this.email,
+    this.address,
+    this.roleId,
+    this.roleName,
+    this.stateId,
+    this.districtId,
+    this.stateName,
+    this.districtName,
+    this.pincode,
+    this.profileImage,
+    this.aadharImage,
+    this.designation,
+    this.mentorCompanyName,
+    this.mentorSkill,
+    this.mentorExperience,
+    this.mentorEducation,
+    this.aboutMe,
+    this.averageRating,
+    this.mentorDocument,
+    this.mentorSpecialization,
+    this.totalMenteesCount,
+    this.mentorMainCategory = const [],
+    this.categoryId = const [],
+    this.subCategoryId = const [],
+    this.genderId,
+    this.createdAt,
+    this.updatedAt,
+    this.isJoin,
+  });
+
+  factory MentorData.fromJson(Map<String, dynamic> json) =>
+      _$MentorDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorDataToJson(this);
+}
+
+@JsonSerializable()
+class MentorMainCategory {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+
+  const MentorMainCategory({this.id, this.name});
+
+  factory MentorMainCategory.fromJson(Map<String, dynamic> json) =>
+      _$MentorMainCategoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentorMainCategoryToJson(this);
+}
+
+// ---------------------------------------------------------------------------
+// MentiesResponse  (mentor see-all mentees list)
+// ---------------------------------------------------------------------------
+
+@JsonSerializable()
+class MentiesResponse {
+  @JsonKey(name: 'code') final int? code;
+  @JsonKey(name: 'status') final String? status;
+  @JsonKey(name: 'message') final String? message;
+  @JsonKey(name: 'data') final List<MentiesData> data;
+
+  const MentiesResponse({
+    this.code,
+    this.status,
+    this.message,
+    this.data = const [],
+  });
+
+  factory MentiesResponse.fromJson(Map<String, dynamic> json) =>
+      _$MentiesResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentiesResponseToJson(this);
+}
+
+@JsonSerializable()
+class MentiesData {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'join_mentorship_id') final String? joinMentorshipId;
+  @JsonKey(name: 'name') final String? name;
+  @JsonKey(name: 'mobile_no') final String? mobileNo;
+  @JsonKey(name: 'email') final String? email;
+  @JsonKey(name: 'designation') final String? designation;
+  @JsonKey(name: 'address') final String? address;
+  @JsonKey(name: 'role_id') final String? roleId;
+  @JsonKey(name: 'role_name') final String? roleName;
+  @JsonKey(name: 'state_id') final String? stateId;
+  @JsonKey(name: 'district_id') final String? districtId;
+  @JsonKey(name: 'state_name') final String? stateName;
+  @JsonKey(name: 'district_name') final String? districtName;
+  @JsonKey(name: 'pincode') final String? pincode;
+  @JsonKey(name: 'profile_image') final String? profileImage;
+  @JsonKey(name: 'aadhar_image') final String? aadharImage;
+  @JsonKey(name: 'main_category') final List<MainCategory> mainCategory;
+  @JsonKey(name: 'categories') final List<MentieCategories> categories;
+
+  /// Backend returns either List<String> or null for this field.
+  /// We keep it as dynamic and provide a helper getter.
+  @JsonKey(name: 'sub_category_id') final dynamic subCategoryId;
+
+  @JsonKey(name: 'gender_id') final String? genderId;
+  @JsonKey(name: 'created_at') final String? createdAt;
+  @JsonKey(name: 'updated_at') final String? updatedAt;
+  @JsonKey(name: 'is_join') final String? isJoin;
+  @JsonKey(name: 'mentor_status') final String? mentorStatus;
+
+  const MentiesData({
+    this.id,
+    this.joinMentorshipId,
+    this.name,
+    this.mobileNo,
+    this.email,
+    this.designation,
+    this.address,
+    this.roleId,
+    this.roleName,
+    this.stateId,
+    this.districtId,
+    this.stateName,
+    this.districtName,
+    this.pincode,
+    this.profileImage,
+    this.aadharImage,
+    this.mainCategory = const [],
+    this.categories = const [],
+    this.subCategoryId,
+    this.genderId,
+    this.createdAt,
+    this.updatedAt,
+    this.isJoin,
+    this.mentorStatus,
+  });
+
+  /// Safe accessor – always returns a List<String> regardless of what the
+  /// server sends (null / List / single String).
+  List<String> get subCategoryIds {
+    if (subCategoryId == null) return [];
+    if (subCategoryId is List) {
+      return (subCategoryId as List).map((e) => e.toString()).toList();
+    }
+    return [subCategoryId.toString()];
+  }
+
+  factory MentiesData.fromJson(Map<String, dynamic> json) =>
+      _$MentiesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentiesDataToJson(this);
+}
+
+@JsonSerializable()
+class MainCategory {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+
+  const MainCategory({this.id, this.name});
+
+  factory MainCategory.fromJson(Map<String, dynamic> json) =>
+      _$MainCategoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MainCategoryToJson(this);
+}
+
+@JsonSerializable()
+class MentieCategories {
+  @JsonKey(name: 'id') final String? id;
+  @JsonKey(name: 'name') final String? name;
+
+  const MentieCategories({this.id, this.name});
+
+  factory MentieCategories.fromJson(Map<String, dynamic> json) =>
+      _$MentieCategoriesFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MentieCategoriesToJson(this);
+}
