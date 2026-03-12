@@ -7,8 +7,8 @@ import 'package:upxgen/features/authentication/login/presentation/screen/login_s
 import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/select_role_screen.dart';
+import 'package:upxgen/features/common/story_post/presentation/post.dart';
 import 'package:upxgen/features/intern/home/intern_screen.dart';
-import 'package:upxgen/features/intern/post/internpost_screen.dart';
 import 'package:upxgen/features/intern/worklist/internworklist.dart';
 import 'package:upxgen/features/Employer/dashboard/presentation/employer_home.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile_screen.dart';
