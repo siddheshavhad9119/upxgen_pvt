@@ -6,7 +6,7 @@ part of 'app_router.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appRouterHash() => r'ee3acf943ebce79b2ca78570655e38fdf29c0e9e';
+String _$appRouterHash() => r'af1f215e60cc007081888e2fb0f1fe7456a2c0af';
 
 /// See also [appRouter].
 @ProviderFor(appRouter)

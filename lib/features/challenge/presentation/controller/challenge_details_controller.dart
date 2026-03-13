@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../data/challengeModels/challenge_details_models.dart';
-import '../../data/challenge_repository/challenge_details_repository.dart';
+import '../../data/models/challenge_details_models.dart';
+import '../../data/repository/challenge_details_repository.dart';
 
 part 'challenge_details_controller.g.dart';
 
@@ -15,10 +15,9 @@ class ChallengeDetailsController extends _$ChallengeDetailsController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeDetailsRepositoryProvider).getChallengeDetails(
-        challengeId: challengeId,
-        userId: userId,
-      ),
+      () => ref
+          .read(challengeDetailsRepositoryProvider)
+          .getChallengeDetails(challengeId: challengeId, userId: userId),
     );
   }
 }

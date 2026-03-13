@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/features/challenge/data/challengeModels/challenge_list_models.dart';
-import '../../data/challenge_repository/challenge_list_repository.dart';
+import 'package:upxgen/features/challenge/data/models/challenge_list_models.dart';
+import '../../data/repository/challenge_list_repository.dart';
 
 part 'challenge_list_controller.g.dart';
 
@@ -19,10 +19,9 @@ class ChallengeListController extends _$ChallengeListController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeListRepositoryProvider).getChallengeList(
-        challengeTypeId: challengeTypeId,
-        userId: userId,
-      ),
+      () => ref
+          .read(challengeListRepositoryProvider)
+          .getChallengeList(challengeTypeId: challengeTypeId, userId: userId),
     );
   }
 }
@@ -44,10 +43,9 @@ class DeleteChallengeController extends _$DeleteChallengeController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeListRepositoryProvider).deleteChallenge(
-        challengeId: challengeId,
-        userId: userId,
-      ),
+      () => ref
+          .read(challengeListRepositoryProvider)
+          .deleteChallenge(challengeId: challengeId, userId: userId),
     );
   }
 }

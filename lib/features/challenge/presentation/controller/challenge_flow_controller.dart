@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../data/challengeModels/challenge_flow_models.dart';
-import '../../data/challenge_repository/challenge_flow_repository.dart';
+import '../../data/models/challenge_flow_models.dart';
+import '../../data/repository/challenge_flow_repository.dart';
 
 part 'challenge_flow_controller.g.dart';
 
@@ -16,7 +16,7 @@ class EmployerAppliedListController extends _$EmployerAppliedListController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getEmployerAppliedChallengeList(userId: userId),
     );
@@ -35,12 +35,9 @@ class EmployerAppliedDetailsController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
-          .getAppliedChallengeDetails(
-        challengeId: challengeId,
-        userId: userId,
-      ),
+          .getAppliedChallengeDetails(challengeId: challengeId, userId: userId),
     );
   }
 }
@@ -57,12 +54,12 @@ class AppliedApplicantDetailsController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getAppliedApplicantDetails(
-        applicantUserId: applicantUserId,
-        challengeId: challengeId,
-      ),
+            applicantUserId: applicantUserId,
+            challengeId: challengeId,
+          ),
     );
   }
 }
@@ -79,7 +76,7 @@ class EmployeeAppliedListController extends _$EmployeeAppliedListController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getEmployeeAppliedChallengeList(userId: userId),
     );
@@ -98,12 +95,12 @@ class EmployeeAppliedDetailsController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getEmployeeAppliedChallengeDetails(
-        challengeId: challengeId,
-        userId: userId,
-      ),
+            challengeId: challengeId,
+            userId: userId,
+          ),
     );
   }
 }
@@ -120,12 +117,12 @@ class EmployeeAppliedApplicantController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getAppliedChallengeApplicantDetails(
-        challengeId: challengeId,
-        applicantUserId: applicantUserId,
-      ),
+            challengeId: challengeId,
+            applicantUserId: applicantUserId,
+          ),
     );
   }
 }
@@ -142,7 +139,7 @@ class EmployerOngoingListController extends _$EmployerOngoingListController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getOngoingChallengeList(userId: userId),
     );
@@ -161,12 +158,9 @@ class EmployerOngoingDetailsController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
-          .getOngoingChallengeDetails(
-        challengeId: challengeId,
-        userId: userId,
-      ),
+          .getOngoingChallengeDetails(challengeId: challengeId, userId: userId),
     );
   }
 }
@@ -183,12 +177,12 @@ class EmployerOngoingApplicantController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getOngoingChallengeApplicantDetails(
-        challengeId: challengeId,
-        applicantUserId: applicantUserId,
-      ),
+            challengeId: challengeId,
+            applicantUserId: applicantUserId,
+          ),
     );
   }
 }
@@ -205,7 +199,7 @@ class EmployeeOngoingListController extends _$EmployeeOngoingListController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getEmployeeOngoingChallengeList(userId: userId),
     );
@@ -224,12 +218,12 @@ class EmployeeOngoingDetailsController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getEmployeeOngoingChallengeDetails(
-        userId: userId,
-        challengeId: challengeId,
-      ),
+            userId: userId,
+            challengeId: challengeId,
+          ),
     );
   }
 }
@@ -246,12 +240,12 @@ class EmployeeOngoingApplicantController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getEmployeeOngoingApplicantDetails(
-        applicantUserId: applicantUserId,
-        challengeId: challengeId,
-      ),
+            applicantUserId: applicantUserId,
+            challengeId: challengeId,
+          ),
     );
   }
 }
@@ -273,12 +267,14 @@ class ChallengeActionController extends _$ChallengeActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).acceptChallenge(
-        applyChallengeId: applyChallengeId,
-        appliedUserId: appliedUserId,
-        userId: userId,
-        challengeId: challengeId,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .acceptChallenge(
+            applyChallengeId: applyChallengeId,
+            appliedUserId: appliedUserId,
+            userId: userId,
+            challengeId: challengeId,
+          ),
     );
   }
 
@@ -290,12 +286,14 @@ class ChallengeActionController extends _$ChallengeActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).rejectChallenge(
-        applyChallengeId: applyChallengeId,
-        appliedUserId: appliedUserId,
-        userId: userId,
-        challengeId: challengeId,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .rejectChallenge(
+            applyChallengeId: applyChallengeId,
+            appliedUserId: appliedUserId,
+            userId: userId,
+            challengeId: challengeId,
+          ),
     );
   }
 
@@ -308,13 +306,15 @@ class ChallengeActionController extends _$ChallengeActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).reviewDocument(
-        applyChallengeId: applyChallengeId,
-        appliedUserId: appliedUserId,
-        userId: userId,
-        challengeId: challengeId,
-        documentId: documentId,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .reviewDocument(
+            applyChallengeId: applyChallengeId,
+            appliedUserId: appliedUserId,
+            userId: userId,
+            challengeId: challengeId,
+            documentId: documentId,
+          ),
     );
   }
 }
@@ -336,12 +336,14 @@ class ChallengeFinalActionController extends _$ChallengeFinalActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).finalSubmitChallenge(
-        userId: userId,
-        employerId: employerId,
-        challengeId: challengeId,
-        applyChallengeId: applyChallengeId,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .finalSubmitChallenge(
+            userId: userId,
+            employerId: employerId,
+            challengeId: challengeId,
+            applyChallengeId: applyChallengeId,
+          ),
     );
   }
 
@@ -353,12 +355,14 @@ class ChallengeFinalActionController extends _$ChallengeFinalActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).finalAcceptChallenge(
-        applicantId: applicantId,
-        userId: userId,
-        challengeId: challengeId,
-        applyChallengeId: applyChallengeId,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .finalAcceptChallenge(
+            applicantId: applicantId,
+            userId: userId,
+            challengeId: challengeId,
+            applyChallengeId: applyChallengeId,
+          ),
     );
   }
 
@@ -370,12 +374,14 @@ class ChallengeFinalActionController extends _$ChallengeFinalActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).finalRejectChallenge(
-        applicantId: applicantId,
-        userId: userId,
-        challengeId: challengeId,
-        applyChallengeId: applyChallengeId,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .finalRejectChallenge(
+            applicantId: applicantId,
+            userId: userId,
+            challengeId: challengeId,
+            applyChallengeId: applyChallengeId,
+          ),
     );
   }
 
@@ -389,14 +395,16 @@ class ChallengeFinalActionController extends _$ChallengeFinalActionController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeFlowRepositoryProvider).addRating(
-        ratedTo: ratedTo,
-        userId: userId,
-        challengeId: challengeId,
-        applyChallengeId: applyChallengeId,
-        rating: rating,
-        comment: comment,
-      ),
+      () => ref
+          .read(challengeFlowRepositoryProvider)
+          .addRating(
+            ratedTo: ratedTo,
+            userId: userId,
+            challengeId: challengeId,
+            applyChallengeId: applyChallengeId,
+            rating: rating,
+            comment: comment,
+          ),
     );
   }
 }
@@ -413,7 +421,7 @@ class ClosedChallengeListController extends _$ClosedChallengeListController {
   Future<void> load({required String userId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
           .getClosedChallengeList(userId: userId),
     );
@@ -432,12 +440,9 @@ class ClosedChallengeDetailsController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeFlowRepositoryProvider)
-          .getClosedChallengeDetails(
-        challengeId: challengeId,
-        userId: userId,
-      ),
+          .getClosedChallengeDetails(challengeId: challengeId, userId: userId),
     );
   }
 }

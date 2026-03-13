@@ -1,9 +1,8 @@
 import 'dart:io';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/features/challenge/data/challengeModels/challenge_models.dart';
+import 'package:upxgen/features/challenge/data/models/challenge_models.dart';
 
-import '../../data/challenge_repository/challenge_repository.dart';
-
+import '../../data/repository/challenge_repository.dart';
 
 part 'challenge_controller.g.dart';
 
@@ -19,7 +18,7 @@ class ChallengeTypeController extends _$ChallengeTypeController {
   Future<void> load() async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeRepositoryProvider).getChallengeTypeList(),
+      () => ref.read(challengeRepositoryProvider).getChallengeTypeList(),
     );
   }
 }
@@ -36,7 +35,7 @@ class AddChallengeController extends _$AddChallengeController {
   Future<void> submit(ChallengeRequest request) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeRepositoryProvider).addChallenge(request),
+      () => ref.read(challengeRepositoryProvider).addChallenge(request),
     );
   }
 }
@@ -65,18 +64,20 @@ class AddChallengeMultipartController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeRepositoryProvider).addChallengeMultipart(
-        userId: userId,
-        challengeTypeId: challengeTypeId,
-        title: title,
-        problemStatement: problemStatement,
-        problemDescription: problemDescription,
-        reward: reward,
-        startDate: startDate,
-        endDate: endDate,
-        duration: duration,
-        documents: documents,
-      ),
+      () => ref
+          .read(challengeRepositoryProvider)
+          .addChallengeMultipart(
+            userId: userId,
+            challengeTypeId: challengeTypeId,
+            title: title,
+            problemStatement: problemStatement,
+            problemDescription: problemDescription,
+            reward: reward,
+            startDate: startDate,
+            endDate: endDate,
+            duration: duration,
+            documents: documents,
+          ),
     );
   }
 }
@@ -93,7 +94,7 @@ class EditChallengeController extends _$EditChallengeController {
   Future<void> submit(EditChallengeRequest request) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeRepositoryProvider).editChallenge(request),
+      () => ref.read(challengeRepositoryProvider).editChallenge(request),
     );
   }
 }
@@ -114,11 +115,13 @@ class DeleteChallengeDocController extends _$DeleteChallengeDocController {
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeRepositoryProvider).deleteDocChallenge(
-        documentId: documentId,
-        userId: userId,
-        challengeId: challengeId,
-      ),
+      () => ref
+          .read(challengeRepositoryProvider)
+          .deleteDocChallenge(
+            documentId: documentId,
+            userId: userId,
+            challengeId: challengeId,
+          ),
     );
   }
 }
@@ -135,7 +138,7 @@ class ApplyChallengeController extends _$ApplyChallengeController {
   Future<void> submit(ApplyChallengeRequest request) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref.read(challengeRepositoryProvider).addApplyChallenge(request),
+      () => ref.read(challengeRepositoryProvider).addApplyChallenge(request),
     );
   }
 }
@@ -159,15 +162,15 @@ class ApplyChallengeMultipartController
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-          () => ref
+      () => ref
           .read(challengeRepositoryProvider)
           .addApplyChallengeMultipart(
-        userId: userId,
-        challengeId: challengeId,
-        solution: solution,
-        description: description,
-        documents: documents,
-      ),
+            userId: userId,
+            challengeId: challengeId,
+            solution: solution,
+            description: description,
+            documents: documents,
+          ),
     );
   }
 }
