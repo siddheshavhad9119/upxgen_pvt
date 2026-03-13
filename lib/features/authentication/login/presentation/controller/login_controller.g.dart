@@ -6,7 +6,7 @@ part of 'login_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$loginControllerHash() => r'67de634d6676823ca871fdaa3c472d0063c700c8';
+String _$loginControllerHash() => r'7597b3ba4dd9bd180a86d04ab58ed4d8fae12776';
 
 /// State controller for the Login screen.
 ///
@@ -15,6 +15,10 @@ String _$loginControllerHash() => r'67de634d6676823ca871fdaa3c472d0063c700c8';
 ///   2. AES-encrypt mobile_no and user_name   → using AESUtil with that key + iv
 ///   3. POST AuthController/new_direct_login  → sends raw key, raw iv,
 ///                                              encrypted mobile_no, encrypted user_name
+///
+/// Additional flow — Send Location:
+///   POST LocationController/send_location_data → sends Authorization header,
+///                                                 user_id, longitude, latitude
 ///
 /// Copied from [LoginController].
 @ProviderFor(LoginController)
