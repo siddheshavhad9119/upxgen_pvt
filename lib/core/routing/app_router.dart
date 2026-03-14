@@ -10,14 +10,18 @@ import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
 import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile.dart';
 import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
+import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
+import 'package:upxgen/features/common/chat/presentation/chat.dart';
+
 part 'app_router.g.dart';
 
 class AppRoutes {
   static const home = '/';
+  static const chatList = '/chat-list';
+  static const chat = '/chat';
 
   static const onboarding = '/onboarding';
   static const selectRole = '/select-role';
-
   static const login = '/login';
   static const register = '/register';
   static const otp = '/otp';
@@ -33,7 +37,7 @@ class AppRoutes {
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.intern,
+    initialLocation: AppRoutes.chatList,
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -43,7 +47,6 @@ GoRouter appRouter(AppRouterRef ref) {
         path: AppRoutes.selectRole,
         builder: (context, state) => const SelectRoleScreen(),
       ),
-
       GoRoute(
         path: AppRoutes.intern,
         builder: (context, state) => const InternHomeScreen(),
@@ -64,10 +67,7 @@ GoRouter appRouter(AppRouterRef ref) {
         path: AppRoutes.register,
         builder: (context, state) => const RegisterScreen(),
       ),
-      // GoRoute(
-      //   path: AppRoutes.bottomNavScreen,
-      //   builder: (context, state) => const BottomNavScreen(),
-      // ),
+
       GoRoute(
         path: AppRoutes.otp,
         builder: (context, state) {
@@ -78,6 +78,22 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.profilePage,
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chatList,
+        builder: (context, state) => const ChatListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chat,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, String>;
+          return ChatScreen(
+            receiverId: extra['receiverId']!,
+            receiverName: extra['receiverName']!,
+            receiverImage: extra['receiverImage'] ?? '',
+            currentUserId: extra['currentUserId']!,
+          );
+        },
       ),
     ],
     errorBuilder: (context, state) =>
