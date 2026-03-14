@@ -12,6 +12,7 @@ import 'package:upxgen/features/profile/presentation/screens/profile.dart';
 import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat.dart';
+import 'package:upxgen/features/authentication/presentation/field_detail.dart';
 
 part 'app_router.g.dart';
 
@@ -33,12 +34,13 @@ class AppRoutes {
   static const internWorklist = '/intern-worklist';
   static const profilePage = '/profile-screen';
   static const bottomNavScreen = '/bottom-nav';
+  static const fieldDetail = '/field_detail';
 }
 
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.chatList,
+    initialLocation: AppRoutes.fieldDetail,
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -78,6 +80,10 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.profilePage,
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.fieldDetail,
+        builder: (context, state) => const OpportunitiesScreen(),
       ),
 
       // ── Chat routes ────────────────────────────────────────────────────────
