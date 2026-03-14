@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/features/Employer/bottom_nav_/presentation/bottom_nav_screen.dart';
 import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
 import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
@@ -65,10 +64,10 @@ GoRouter appRouter(AppRouterRef ref) {
         path: AppRoutes.register,
         builder: (context, state) => const RegisterScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.bottomNavScreen,
-        builder: (context, state) => const BottomNavScreen(),
-      ),
+      // GoRoute(
+      //   path: AppRoutes.bottomNavScreen,
+      //   builder: (context, state) => const BottomNavScreen(),
+      // ),
       GoRoute(
         path: AppRoutes.otp,
         builder: (context, state) {
