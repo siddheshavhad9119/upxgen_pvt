@@ -15,6 +15,8 @@ import 'package:upxgen/features/common/chat/presentation/chat.dart';
 import 'package:upxgen/features/authentication/presentation/field_detail.dart';
 import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart'
     as jd;
+import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart'
+    as cd;
 
 part 'app_router.g.dart';
 
@@ -38,12 +40,13 @@ class AppRoutes {
   static const bottomNavScreen = '/bottom-nav';
   static const fieldDetail = '/field_detail';
   static const jobDetail = '/job-detail';
+  static const communityDetail = '/community-detail';
 }
 
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.jobDetail,
+    initialLocation: AppRoutes.communityDetail,
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -92,6 +95,11 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.jobDetail,
         builder: (context, state) => const jd.JobDetailPage(),
+      ),
+
+      GoRoute(
+        path: AppRoutes.communityDetail,
+        builder: (context, state) => const cd.SubCommunityListPage(),
       ),
 
       // ── Chat routes ────────────────────────────────────────────────────────
