@@ -12,6 +12,11 @@ import 'package:upxgen/features/profile/presentation/screens/profile.dart';
 import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat.dart';
+import 'package:upxgen/features/authentication/presentation/field_detail.dart';
+import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart'
+    as jd;
+import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart'
+    as cd;
 
 part 'app_router.g.dart';
 
@@ -32,12 +37,16 @@ class AppRoutes {
   static const internWorklist = '/intern-worklist';
   static const profilePage = '/profile-screen';
   static const bottomNavScreen = '/bottom-nav';
+  static const fieldDetail = '/field_detail';
+  static const jobDetail = '/job-detail';
+  static const communityDetail = '/community-detail';
 }
 
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.chatList,
+    initialLocation: AppRoutes.chatList, // kept one (removed duplicate)
+
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -75,10 +84,27 @@ GoRouter appRouter(AppRouterRef ref) {
           return OtpVerificationScreen(mobileNumber: mobileNumber);
         },
       ),
+
       GoRoute(
         path: AppRoutes.profilePage,
         builder: (context, state) => const ProfileScreen(),
       ),
+
+      // ✅ kept your additional routes
+      GoRoute(
+        path: AppRoutes.fieldDetail,
+        builder: (context, state) => const OpportunitiesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.jobDetail,
+        builder: (context, state) => const jd.JobDetailPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.communityDetail,
+        builder: (context, state) => const cd.SubCommunityListPage(),
+      ),
+
+      //  Chat routes
       GoRoute(
         path: AppRoutes.chatList,
         builder: (context, state) => const ChatListScreen(),
@@ -96,6 +122,7 @@ GoRouter appRouter(AppRouterRef ref) {
         },
       ),
     ],
+
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Error: ${state.error}'))),
   );
