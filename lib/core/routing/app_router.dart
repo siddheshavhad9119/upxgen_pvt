@@ -1,3 +1,296 @@
+// import 'package:flutter/material.dart';
+// import 'package:go_router/go_router.dart';
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
+// import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
+// import 'package:upxgen/features/authentication/registration_screen.dart';
+// import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
+// import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
+// import 'package:upxgen/features/common/post/presentation/screens/post.dart';
+// import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
+// import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
+// import 'package:upxgen/features/profile/presentation/screens/profile.dart';
+// import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
+// import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
+// import 'package:upxgen/features/common/chat/presentation/chat.dart';
+// import 'package:upxgen/features/authentication/presentation/field_detail.dart';
+// import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart' as jd;
+// import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart' as cd;
+// import 'package:upxgen/splash_screen/splash_screen.dart';
+//
+// part 'app_router.g.dart';
+//
+// class AppRoutes {
+//   static const home = '/';
+//   static const chatList = '/chat-list';
+//   static const chat = '/chat';
+//
+//   static const splash = '/splash';
+//   static const onboarding = '/onboarding';
+//   static const selectRole = '/select-role';
+//   static const login = '/login';
+//   static const register = '/register';
+//   static const otp = '/otp';
+//   static const profile = '/profile';
+//   static const intern = '/intern';
+//   static const employer = '/employer';
+//   static const internPost = '/intern-post';
+//   static const internWorklist = '/intern-worklist';
+//   static const profilePage = '/profile-screen';
+//   static const bottomNavScreen = '/bottom-nav';
+//   static const fieldDetail = '/field_detail';
+//   static const jobDetail = '/job-detail';
+//   static const communityDetail = '/community-detail';
+// }
+//
+// @riverpod
+// GoRouter appRouter(AppRouterRef ref) {
+//   return GoRouter(
+//     initialLocation: AppRoutes.intern, // kept one (removed duplicate)
+//
+//     routes: [
+//       GoRoute(
+//         path: AppRoutes.splash,
+//         builder: (context, state) => const SplashScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.onboarding,
+//         builder: (context, state) => const OnboardingScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.selectRole,
+//         builder: (context, state) => const SelectRoleScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.intern,
+//         builder: (context, state) => const InternHomeScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.internPost,
+//         builder: (context, state) => const PostPage(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.internWorklist,
+//         builder: (context, state) => const WorkListPage(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.login,
+//         builder: (context, state) => const LoginScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.register,
+//         builder: (context, state) => const RegisterScreen(),
+//       ),
+//
+//       GoRoute(
+//         path: AppRoutes.otp,
+//         builder: (context, state) {
+//           final mobileNumber = state.uri.queryParameters['mobileNumber'] ?? '';
+//           return OtpVerificationScreen(mobileNumber: mobileNumber);
+//         },
+//       ),
+//
+//       GoRoute(
+//         path: AppRoutes.profilePage,
+//         builder: (context, state) => const ProfileScreen(),
+//       ),
+//
+//       // ✅ kept your additional routes
+//       GoRoute(
+//         path: AppRoutes.fieldDetail,
+//         builder: (context, state) => const OpportunitiesScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.jobDetail,
+//         builder: (context, state) => const jd.JobDetailPage(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.communityDetail,
+//         builder: (context, state) => const cd.SubCommunityListPage(),
+//       ),
+//
+//       //  Chat routes
+//       GoRoute(
+//         path: AppRoutes.chatList,
+//         builder: (context, state) => const ChatListScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.chat,
+//         builder: (context, state) {
+//           final extra = state.extra as Map<String, String>;
+//           return ChatScreen(
+//             receiverId: extra['receiverId']!,
+//             receiverName: extra['receiverName']!,
+//             receiverImage: extra['receiverImage'] ?? '',
+//             currentUserId: extra['currentUserId']!,
+//           );
+//         },
+//       ),
+//     ],
+//
+//     errorBuilder: (context, state) =>
+//         Scaffold(body: Center(child: Text('Error: ${state.error}'))),
+//   );
+// }
+
+// lib/core/routing/app_router.dart
+
+///part
+// import 'package:flutter/material.dart';
+// import 'package:go_router/go_router.dart';
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
+// import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
+// import 'package:upxgen/features/authentication/registration_screen.dart';
+// import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
+// import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
+// import 'package:upxgen/features/common/post/presentation/screens/post.dart';
+// import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
+// import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
+// import 'package:upxgen/features/profile/presentation/screens/profile.dart';
+// import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
+// import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
+// import 'package:upxgen/features/common/chat/presentation/chat.dart';
+// import 'package:upxgen/features/authentication/presentation/field_detail.dart';
+// import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart' as jd;
+// import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart' as cd;
+// import 'package:upxgen/splash_screen/splash_screen.dart';
+// import 'package:upxgen/widgets/AppShell/appshell.dart';
+//
+// part 'app_router.g.dart';
+//
+// class AppRoutes {
+//   // ── Shell (tabbed) routes ──────────────────────────────────────────────────
+//   static const intern         = '/intern';
+//   static const internPost     = '/intern-post';
+//   static const internNetwork  = '/intern-network';
+//   static const internWorklist = '/intern-worklist';
+//   static const profilePage    = '/profile-screen';
+//   static const addPost        = '/add-post';          // employer FAB → Add Post page
+//
+//   // ── Standalone routes (no shell / bottom nav) ─────────────────────────────
+//   static const splash         = '/splash';
+//   static const onboarding     = '/onboarding';
+//   static const selectRole     = '/select-role';
+//   static const login          = '/login';
+//   static const register       = '/register';
+//   static const otp            = '/otp';
+//   static const fieldDetail    = '/field_detail';
+//   static const jobDetail      = '/job-detail';
+//   static const communityDetail= '/community-detail';
+//   static const chatList       = '/chat-list';
+//   static const chat           = '/chat';
+//   static const employer       = '/employer';
+//   static const mentor       = '/mentor';
+// }
+//
+// @riverpod
+// GoRouter appRouter(AppRouterRef ref) {
+//   return GoRouter(
+//     initialLocation: AppRoutes.intern,
+//
+//     routes: [
+//       // ── Standalone (pre-login) ─────────────────────────────────────────────
+//       GoRoute(
+//         path: AppRoutes.splash,
+//         builder: (context, state) => const SplashScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.onboarding,
+//         builder: (context, state) => const OnboardingScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.selectRole,
+//         builder: (context, state) => const SelectRoleScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.login,
+//         builder: (context, state) => const LoginScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.register,
+//         builder: (context, state) => const RegisterScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.otp,
+//         builder: (context, state) {
+//           final mobileNumber = state.uri.queryParameters['mobileNumber'] ?? '';
+//           return OtpVerificationScreen(mobileNumber: mobileNumber);
+//         },
+//       ),
+//
+//       // ── Detail screens (push on top, no shell) ────────────────────────────
+//       GoRoute(
+//         path: AppRoutes.fieldDetail,
+//         builder: (context, state) => const OpportunitiesScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.jobDetail,
+//         builder: (context, state) => const jd.JobDetailPage(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.communityDetail,
+//         builder: (context, state) => const cd.SubCommunityListPage(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.chatList,
+//         builder: (context, state) => const ChatListScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.chat,
+//         builder: (context, state) {
+//           final extra = state.extra as Map<String, String>;
+//           return ChatScreen(
+//             receiverId:    extra['receiverId']!,
+//             receiverName:  extra['receiverName']!,
+//             receiverImage: extra['receiverImage'] ?? '',
+//             currentUserId: extra['currentUserId']!,
+//           );
+//         },
+//       ),
+//
+//       // ── Shell (post-login, shows BottomNav + Drawer) ───────────────────────
+//       ShellRoute(
+//         builder: (context, state, child) => AppShell(child: child),
+//         routes: [
+//           GoRoute(
+//             path: AppRoutes.intern,
+//             pageBuilder: (context, state) =>
+//             const NoTransitionPage(child: InternHomeScreen()),
+//           ),
+//           GoRoute(
+//             path: AppRoutes.internPost,
+//             pageBuilder: (context, state) =>
+//             const NoTransitionPage(child: PostPage()),
+//           ),
+//           GoRoute(
+//             path: AppRoutes.internNetwork,
+//             pageBuilder: (context, state) =>
+//                 NoTransitionPage(child: Scaffold(
+//                   body: Center(child: Text('Network – coming soon')),
+//                 )),
+//           ),
+//           GoRoute(
+//             path: AppRoutes.internWorklist,
+//             pageBuilder: (context, state) =>
+//             const NoTransitionPage(child: WorkListPage()),
+//           ),
+//           GoRoute(
+//             path: AppRoutes.profilePage,
+//             pageBuilder: (context, state) =>
+//             const NoTransitionPage(child: ProfileScreen()),
+//           ),
+//         ],
+//       ),
+//     ],
+//
+//     errorBuilder: (context, state) =>
+//         Scaffold(body: Center(child: Text('Error: ${state.error}'))),
+//   );
+// }
+
+///new
+
+// lib/core/routing/app_router.dart
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -6,6 +299,7 @@ import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
 import 'package:upxgen/features/common/post/presentation/screens/post.dart';
+import 'package:upxgen/features/home/employer_home/employer_home_screen.dart';
 import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
 import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile.dart';
@@ -13,117 +307,166 @@ import 'package:upxgen/features/authentication/verify_otp/presentation/screens/o
 import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat.dart';
 import 'package:upxgen/features/authentication/presentation/field_detail.dart';
-import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart'
-    as jd;
-import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart'
-    as cd;
+import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart' as jd;
+import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart' as cd;
+import 'package:upxgen/splash_screen/splash_screen.dart';
+import 'package:upxgen/widgets/AppShell/appshell.dart';
 
 part 'app_router.g.dart';
 
 class AppRoutes {
-  static const home = '/';
-  static const chatList = '/chat-list';
-  static const chat = '/chat';
-
-  static const onboarding = '/onboarding';
-  static const selectRole = '/select-role';
-  static const login = '/login';
-  static const register = '/register';
-  static const otp = '/otp';
-  static const profile = '/profile';
-  static const intern = '/intern';
-  static const employer = '/employer';
-  static const internPost = '/intern-post';
+  // ── Shell (tabbed) routes ─────────────────────────────────────────────────
+  static const intern         = '/intern';
+  static const employer       = '/employer';
+  static const internPost     = '/intern-post';
+  static const addPost        = '/add-post';          // employer FAB → Add Post page
+  static const internNetwork  = '/intern-network';
   static const internWorklist = '/intern-worklist';
-  static const profilePage = '/profile-screen';
-  static const bottomNavScreen = '/bottom-nav';
-  static const fieldDetail = '/field_detail';
-  static const jobDetail = '/job-detail';
+  static const profilePage    = '/profile-screen';
+
+  // ── Standalone (no shell) ────────────────────────────────────────────────
+  static const splash          = '/splash';
+  static const onboarding      = '/onboarding';
+  static const selectRole      = '/select-role';
+  static const login           = '/login';
+  static const register        = '/register';
+  static const otp             = '/otp';
+  static const fieldDetail     = '/field_detail';
+  static const jobDetail       = '/job-detail';
   static const communityDetail = '/community-detail';
+  static const chatList        = '/chat-list';
+  static const chat            = '/chat';
 }
 
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
+  // TODO: read actual role from your auth provider
+  // final role = ref.watch(authProvider).role;
+  const role = UserRole.intern; // change to UserRole.employer to test
+
   return GoRouter(
-    initialLocation: AppRoutes.chatList, // kept one (removed duplicate)
+    initialLocation: AppRoutes.splash,
 
     routes: [
+      // ── Standalone pre-login ──────────────────────────────────────────────
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (c, s) => const SplashScreen(),
+      ),
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (c, s) => const OnboardingScreen(),
       ),
       GoRoute(
         path: AppRoutes.selectRole,
-        builder: (context, state) => const SelectRoleScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.intern,
-        builder: (context, state) => const InternHomeScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.internPost,
-        builder: (context, state) => const PostPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.internWorklist,
-        builder: (context, state) => const WorkListPage(),
+        builder: (c, s) => const SelectRoleScreen(),
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
+        builder: (c, s) => const LoginScreen(),
       ),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const RegisterScreen(),
+        builder: (c, s) => const RegisterScreen(),
       ),
-
       GoRoute(
         path: AppRoutes.otp,
-        builder: (context, state) {
-          final mobileNumber = state.uri.queryParameters['mobileNumber'] ?? '';
-          return OtpVerificationScreen(mobileNumber: mobileNumber);
+        builder: (c, s) {
+          final mob = s.uri.queryParameters['mobileNumber'] ?? '';
+          return OtpVerificationScreen(mobileNumber: mob);
         },
       ),
 
-      GoRoute(
-        path: AppRoutes.profilePage,
-        builder: (context, state) => const ProfileScreen(),
-      ),
-
-      // ✅ kept your additional routes
-      GoRoute(
-        path: AppRoutes.fieldDetail,
-        builder: (context, state) => const OpportunitiesScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.jobDetail,
-        builder: (context, state) => const jd.JobDetailPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.communityDetail,
-        builder: (context, state) => const cd.SubCommunityListPage(),
-      ),
-
-      //  Chat routes
-      GoRoute(
-        path: AppRoutes.chatList,
-        builder: (context, state) => const ChatListScreen(),
-      ),
+      // ── Detail / overlay screens (no shell) ───────────────────────────────
+      GoRoute(path: AppRoutes.fieldDetail,
+          builder: (c, s) => const OpportunitiesScreen()),
+      GoRoute(path: AppRoutes.jobDetail,
+          builder: (c, s) => const jd.JobDetailPage()),
+      GoRoute(path: AppRoutes.communityDetail,
+          builder: (c, s) => const cd.SubCommunityListPage()),
+      GoRoute(path: AppRoutes.chatList,
+          builder: (c, s) => const ChatListScreen()),
       GoRoute(
         path: AppRoutes.chat,
-        builder: (context, state) {
-          final extra = state.extra as Map<String, String>;
+        builder: (c, s) {
+          final extra = s.extra as Map<String, String>;
           return ChatScreen(
-            receiverId: extra['receiverId']!,
-            receiverName: extra['receiverName']!,
+            receiverId:    extra['receiverId']!,
+            receiverName:  extra['receiverName']!,
             receiverImage: extra['receiverImage'] ?? '',
             currentUserId: extra['currentUserId']!,
           );
         },
       ),
+
+      // ── Intern Shell ──────────────────────────────────────────────────────
+      ShellRoute(
+        builder: (c, s, child) =>
+            AppShell(child: child, role: UserRole.intern),
+        routes: [
+          GoRoute(
+            path: AppRoutes.intern,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: InternHomeScreen()),
+          ),
+          GoRoute(
+            path: AppRoutes.internPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internNetwork,
+            pageBuilder: (c, s) => NoTransitionPage(
+              child: Scaffold(
+                body: Center(
+                    child: Text('Network – coming soon',
+                        style: TextStyle(fontSize: 18))),
+              ),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.internWorklist,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: WorkListPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.profilePage,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: ProfileScreen()),
+          ),
+        ],
+      ),
+
+      // ── Employer Shell ────────────────────────────────────────────────────
+      ShellRoute(
+        builder: (c, s, child) =>
+            AppShell(child: child, role: UserRole.employer),
+        routes: [
+          GoRoute(
+            path: AppRoutes.employer,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: EmployerHomeScreen()),
+          ),
+          GoRoute(
+            path: AppRoutes.addPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internWorklist,   // shared route, different shell
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: WorkListPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.profilePage,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: ProfileScreen()),
+          ),
+        ],
+      ),
     ],
 
-    errorBuilder: (context, state) =>
-        Scaffold(body: Center(child: Text('Error: ${state.error}'))),
+    errorBuilder: (c, s) =>
+        Scaffold(body: Center(child: Text('Error: ${s.error}'))),
   );
 }

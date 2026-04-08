@@ -116,7 +116,7 @@ class _ChatListScreenState extends State<ChatListScreen>
     return PreferredSize(
       preferredSize: const Size.fromHeight(
         112,
-      ), // ✅ 64 (title row) + 48 (tab bar)
+      ), //  64 (title row) + 48 (tab bar)
       child: Container(
         decoration: BoxDecoration(
           color: scheme.primary,
@@ -133,9 +133,9 @@ class _ChatListScreenState extends State<ChatListScreen>
           ],
         ),
         child: SafeArea(
-          bottom: false, // ✅ Only pad top (status bar), not bottom
+          bottom: false, //  Only pad top (status bar), not bottom
           child: Column(
-            mainAxisSize: MainAxisSize.min, // ✅ Shrink-wrap, no overflow
+            mainAxisSize: MainAxisSize.min, //  Shrink-wrap, no overflow
             children: [
               // Title row
               Padding(
