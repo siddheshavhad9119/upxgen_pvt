@@ -86,7 +86,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
     if (!mounted) return;
 
-    context.go(AppRoutes.employer);
+    context.go(AppRoutes.intern);
 
     setState(() => _isLoading = false);
   }
@@ -112,7 +112,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         ),
       ),
 
-      /// ⭐ FIX → Scrollable + full height
+      ///  FIX → Scrollable + full height
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {

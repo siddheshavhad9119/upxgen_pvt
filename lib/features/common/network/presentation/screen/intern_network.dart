@@ -1,4 +1,50 @@
+// lib/features/common/network/presentation/screen/intern_network.dart
+//
+// Network screen — exact match of Kotlin UI:
+//
+// TAB 1 — Connections ("Network" AppBar, people icon top-right)
+//   • Search bar
+//   • "Incoming Invitations →" banner → taps to Invitation sub-screen
+//   • 2-column grid of connection cards: avatar, name, Connect button
+//
+// TAB 2 — Friends ("Network" AppBar)
+//   • Tab bar: FRIENDS | MY MENTOR
+//   • Friends tab → list: avatar, name, last message, date, unread badge
+//   • My Mentor tab → empty state (oops! No Data Found)
+//
+// TAB 3 — Invitation ("Invitation" AppBar, chat icon top-right)
+//   • Tab bar: RECEIVED INVITATIONS | SENT INVITATIONS
+//   • Both tabs → empty state (oops! No Data Found)
+//
+// All screens are plain Column (no Scaffold) — AppShell owns the Scaffold.
+
 import 'package:flutter/material.dart';
+import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/widgets/AppShell/appshell.dart';
+
+// ─────────────────────────────────────────────
+// DUMMY DATA MODELS
+// ─────────────────────────────────────────────
+
+class _Connection {
+  final String name;
+  final String? avatarUrl;
+  bool connected;
+  _Connection(this.name, {this.avatarUrl, this.connected = false});
+}
+
+class _Friend {
+  final String name, lastMsg, date;
+  final String? avatarUrl;
+  final int unread;
+  const _Friend(this.name, this.lastMsg, this.date,
+      {this.avatarUrl, this.unread = 0});
+}
+
+// ─────────────────────────────────────────────
+// NETWORK PAGE  (entry point — registered in router)
+// ─────────────────────────────────────────────
 
 class NetworkPage extends StatefulWidget {
   const NetworkPage({super.key});
@@ -7,623 +53,482 @@ class NetworkPage extends StatefulWidget {
   State<NetworkPage> createState() => _NetworkPageState();
 }
 
-class _NetworkPageState extends State<NetworkPage>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-  int _bottomNavIndex = 2; // Network tab active
+class _NetworkPageState extends State<NetworkPage> {
+  // Which sub-view is active: 0=Connections, 1=Friends, 2=Invitation
+  // We start at Connections (the grid view shown in image 3)
+  int _view = 0;
 
   @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+  Widget build(BuildContext context) {
+    switch (_view) {
+      case 1:
+        return _FriendsView(onBack: () => setState(() => _view = 0));
+      case 2:
+        return _InvitationView(onBack: () => setState(() => _view = 0));
+      default:
+        return _ConnectionsView(
+          onInvitationTap: () => setState(() => _view = 2),
+          onFriendsTap:    () => setState(() => _view = 1),
+        );
+    }
   }
+}
+
+// ─────────────────────────────────────────────
+// VIEW 1 — CONNECTIONS  (image 3)
+// ─────────────────────────────────────────────
+
+class _ConnectionsView extends StatefulWidget {
+  final VoidCallback onInvitationTap;
+  final VoidCallback onFriendsTap;
+  const _ConnectionsView(
+      {required this.onInvitationTap, required this.onFriendsTap});
+
+  @override
+  State<_ConnectionsView> createState() => _ConnectionsViewState();
+}
+
+class _ConnectionsViewState extends State<_ConnectionsView> {
+  final _searchCtrl = TextEditingController();
+
+  final List<_Connection> _connections = [
+    _Connection('Miss Gauri'),
+    _Connection('Anushka Deshmukh'),
+    _Connection('Vedika Pawar'),
+    _Connection('Aniket Badhe'),
+    _Connection('Rahul Sharma'),
+    _Connection('Priya Verma'),
+  ];
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _searchCtrl.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    final scheme = context.colorScheme;
+    return Column(
+      children: [
+        // ── AppBar ──────────────────────────────────────────────────────
+        _buildAppBar(context, 'Connections',
+            trailing: GestureDetector(
+              onTap: widget.onFriendsTap,
+              child: Icon(Icons.people, color: scheme.onPrimary, size: 26),
+            )),
 
-      // ── Curved AppBar ──────────────────────────────────────────────
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(60),
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF1565C0),
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(24),
-              bottomRight: Radius.circular(24),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 8,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.menu, color: Colors.white, size: 26),
-                    onPressed: () {},
-                  ),
-                  const Expanded(
-                    child: Text(
-                      'Network',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(
-                      Icons.group,
-                      color: Colors.white,
-                      size: 28,
-                    ),
-                    onPressed: () {},
-                  ),
-                ],
-              ),
+        // ── Search bar ──────────────────────────────────────────────────
+        _buildSearchBar(context, _searchCtrl),
+
+        // ── Incoming Invitations banner ─────────────────────────────────
+        GestureDetector(
+          onTap: widget.onInvitationTap,
+          child: Container(
+            width: double.infinity,
+            color: const Color(0xFFE8EAF6),
+            padding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Text('Incoming Invitations',
+                    style: context.textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.bold)),
+                const Spacer(),
+                const Icon(Icons.arrow_forward, size: 20),
+              ],
             ),
           ),
         ),
-      ),
 
-      // ── Body ───────────────────────────────────────────────────────
-      body: Column(
-        children: [
-          // ── Tab Bar ──────────────────────────────────────────────
-          Container(
-            color: Colors.white,
-            child: TabBar(
-              controller: _tabController,
-              labelColor: const Color(0xFF1565C0),
-              unselectedLabelColor: Colors.grey,
-              labelStyle: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-                letterSpacing: 0.8,
-              ),
-              unselectedLabelStyle: const TextStyle(
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-                letterSpacing: 0.8,
-              ),
-              indicator: const UnderlineTabIndicator(
-                borderSide: BorderSide(color: Color(0xFF1565C0), width: 3),
-              ),
-              tabs: [
-                Tab(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _tabController.index == 0
-                          ? const Color(0xFFBBD3F5)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Text('FRIENDS'),
-                  ),
-                ),
-                const Tab(text: 'MY MENTOR'),
-              ],
-              onTap: (_) => setState(() {}),
+        // ── 2-column grid ───────────────────────────────────────────────
+        Expanded(
+          child: GridView.builder(
+            padding: const EdgeInsets.all(12),
+            physics: const BouncingScrollPhysics(),
+            gridDelegate:
+            const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 0.82,
             ),
+            itemCount: _connections.length,
+            itemBuilder: (_, i) {
+              final c = _connections[i];
+              return _connectionCard(context, c, i);
+            },
           ),
+        ),
+      ],
+    );
+  }
 
-          // ── Tab Views ─────────────────────────────────────────────
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: const [_EmptyNetworkView(), _EmptyNetworkView()],
+  Widget _connectionCard(
+      BuildContext context, _Connection c, int i) {
+    final scheme = context.colorScheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF0F2FF),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          // Avatar
+          CircleAvatar(
+            radius: 34,                          // reduced from 40
+            backgroundColor: const Color(0xFF1565C0),
+            backgroundImage:
+            c.avatarUrl != null ? NetworkImage(c.avatarUrl!) : null,
+            child: c.avatarUrl == null
+                ? const Icon(Icons.person, size: 34, color: Colors.white)
+                : null,
+          ),
+          // Name
+          Text(c.name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.labelMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
+          // Connect button
+          GestureDetector(
+            onTap: () => setState(() => c.connected = !c.connected),
+            child: Container(
+              padding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+              decoration: BoxDecoration(
+                color: c.connected ? scheme.primary : Colors.transparent,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: scheme.primary),
+              ),
+              child: Text(
+                c.connected ? 'Connected' : 'Connect',
+                style: context.textTheme.labelSmall?.copyWith(
+                  color: c.connected ? scheme.onPrimary : scheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
         ],
-      ),
-
-      // ── Curved Bottom Navigation Bar ───────────────────────────────
-      bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(24),
-          topRight: Radius.circular(24),
-        ),
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF1565C0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10,
-                offset: Offset(0, -4),
-              ),
-            ],
-          ),
-          child: BottomNavigationBar(
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            selectedItemColor: Colors.white,
-            unselectedItemColor: Colors.white60,
-            currentIndex: _bottomNavIndex,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
-            onTap: (i) => setState(() => _bottomNavIndex = i),
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_outlined),
-                activeIcon: Icon(Icons.home),
-                label: 'Home',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.post_add),
-                label: 'Post',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.people),
-                activeIcon: Icon(Icons.people),
-                label: 'Network',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.work_outline),
-                label: 'Jobs',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person_outline),
-                label: 'Profile',
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
 }
 
-// ── Empty State View with cartoon illustration ──────────────────────────────
+// ─────────────────────────────────────────────
+// VIEW 2 — FRIENDS  (image 5 + image 4)
+// Tab: FRIENDS | MY MENTOR
+// ─────────────────────────────────────────────
 
-class _EmptyNetworkView extends StatelessWidget {
-  const _EmptyNetworkView();
+class _FriendsView extends StatefulWidget {
+  final VoidCallback onBack;
+  const _FriendsView({required this.onBack});
+
+  @override
+  State<_FriendsView> createState() => _FriendsViewState();
+}
+
+class _FriendsViewState extends State<_FriendsView>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabCtrl;
+
+  final List<_Friend> _friends = const [
+    _Friend('upXgen',          'Hello', '06-03-2026'),
+    _Friend('Siddhesh avhad',  'Hello', '06-03-2026', unread: 1),
+    _Friend('Gauri Bote',      '',      ''),
+    _Friend('Bhavesh Bhavsar', '',      ''),
+    _Friend('Archana Rajput',  '',      ''),
+    _Friend('Bhakti',          '',      ''),
+    _Friend('Deven',           '',      ''),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _tabCtrl = TabController(length: 2, vsync: this);
+    _tabCtrl.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _tabCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Cartoon character holding "Oops! No Data Found" sign
-          SizedBox(
-            width: 260,
-            height: 300,
-            child: CustomPaint(painter: _CartoonCharacterPainter()),
+    final scheme = context.colorScheme;
+    return Column(
+      children: [
+        // ── AppBar ──────────────────────────────────────────────────────
+        _buildAppBar(context, 'Network',
+            trailing: Icon(Icons.people,
+                color: scheme.onPrimary, size: 26)),
+
+        // ── Tab bar ─────────────────────────────────────────────────────
+        _buildTabBar(context, _tabCtrl, ['FRIENDS', 'MY MENTOR']),
+
+        // ── Tab content ─────────────────────────────────────────────────
+        Expanded(
+          child: TabBarView(
+            controller: _tabCtrl,
+            children: [
+              // FRIENDS list
+              ListView.separated(
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                itemCount: _friends.length,
+                separatorBuilder: (_, __) => Divider(
+                    height: 1,
+                    color: scheme.outlineVariant,
+                    indent: 76),
+                itemBuilder: (_, i) =>
+                    _friendTile(context, _friends[i]),
+              ),
+              // MY MENTOR — empty
+              _emptyState(context),
+            ],
           ),
-          const SizedBox(height: 16),
+        ),
+      ],
+    );
+  }
+
+  Widget _friendTile(BuildContext context, _Friend f) {
+    final scheme = context.colorScheme;
+    return ListTile(
+      contentPadding:
+      const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      leading: CircleAvatar(
+        radius: 26,
+        backgroundColor: scheme.surfaceVariant,
+        backgroundImage:
+        f.avatarUrl != null ? NetworkImage(f.avatarUrl!) : null,
+        child: f.avatarUrl == null
+            ? Image.asset(AppAssets.worker, width: 36, height: 36)
+            : null,
+      ),
+      title: Row(
+        children: [
+          Text(f.name,
+              style: context.textTheme.labelLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
+          if (f.unread > 0) ...[
+            const SizedBox(width: 8),
+            Container(
+              width: 20, height: 20,
+              decoration: const BoxDecoration(
+                  color: Color(0xFF1565C0), shape: BoxShape.circle),
+              alignment: Alignment.center,
+              child: Text('${f.unread}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold)),
+            ),
+          ],
         ],
       ),
+      subtitle: f.lastMsg.isNotEmpty
+          ? Text(f.lastMsg, style: context.textTheme.bodySmall)
+          : null,
+      trailing: f.date.isNotEmpty
+          ? Text(f.date, style: context.textTheme.bodySmall)
+          : null,
+      onTap: () {},
     );
   }
 }
 
-// ── Cartoon Character Painter ───────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// VIEW 3 — INVITATION  (image 1 + image 2)
+// Tab: RECEIVED INVITATIONS | SENT INVITATIONS
+// ─────────────────────────────────────────────
 
-class _CartoonCharacterPainter extends CustomPainter {
+class _InvitationView extends StatefulWidget {
+  final VoidCallback onBack;
+  const _InvitationView({required this.onBack});
+
   @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
+  State<_InvitationView> createState() => _InvitationViewState();
+}
 
-    // ── Colors ──────────────────────────────────────────────────────
-    final skinColor = const Color(0xFFF4A261);
-    final skinDark = const Color(0xFFE07B39);
-    final hairColor = const Color(0xFF1A1A2E);
-    final suitColor = const Color(0xFF2C3E6B);
-    final suitDark = const Color(0xFF1A2540);
-    final shirtColor = Colors.white;
-    final tieColor = const Color(0xFF2ECC71);
-    final backpackColor = const Color(0xFF48CAE4);
-    final shoeColor = const Color(0xFF555555);
-    final outlineColor = Colors.black;
-    final outlinePaint = Paint()
-      ..color = outlineColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
+class _InvitationViewState extends State<_InvitationView>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabCtrl;
 
-    Paint filled(Color c) => Paint()
-      ..color = c
-      ..style = PaintingStyle.fill;
-
-    // ── LEGS ────────────────────────────────────────────────────────
-    // Left leg
-    final leftLeg = Path()
-      ..moveTo(w * 0.35, h * 0.72)
-      ..lineTo(w * 0.30, h * 0.88)
-      ..lineTo(w * 0.38, h * 0.88)
-      ..lineTo(w * 0.42, h * 0.72)
-      ..close();
-    canvas.drawPath(leftLeg, filled(suitColor));
-    canvas.drawPath(leftLeg, outlinePaint);
-
-    // Right leg
-    final rightLeg = Path()
-      ..moveTo(w * 0.55, h * 0.72)
-      ..lineTo(w * 0.54, h * 0.88)
-      ..lineTo(w * 0.62, h * 0.88)
-      ..lineTo(w * 0.60, h * 0.72)
-      ..close();
-    canvas.drawPath(rightLeg, filled(suitDark));
-    canvas.drawPath(rightLeg, outlinePaint);
-
-    // ── SHOES ───────────────────────────────────────────────────────
-    final leftShoe = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.27, h * 0.88, w * 0.14, h * 0.045),
-      const Radius.circular(8),
-    );
-    canvas.drawRRect(leftShoe, filled(shoeColor));
-    canvas.drawRRect(leftShoe, outlinePaint);
-
-    final rightShoe = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.51, h * 0.88, w * 0.14, h * 0.045),
-      const Radius.circular(8),
-    );
-    canvas.drawRRect(rightShoe, filled(shoeColor));
-    canvas.drawRRect(rightShoe, outlinePaint);
-
-    // ── BACKPACK ────────────────────────────────────────────────────
-    final backpack = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.56, h * 0.30, w * 0.14, h * 0.26),
-      const Radius.circular(10),
-    );
-    canvas.drawRRect(backpack, filled(backpackColor));
-    canvas.drawRRect(backpack, outlinePaint);
-
-    // ── BODY / SUIT ─────────────────────────────────────────────────
-    final body = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.25, h * 0.44, w * 0.42, h * 0.30),
-      const Radius.circular(14),
-    );
-    canvas.drawRRect(body, filled(suitColor));
-    canvas.drawRRect(body, outlinePaint);
-
-    // Shirt / collar area
-    final shirt = Path()
-      ..moveTo(w * 0.42, h * 0.44)
-      ..lineTo(w * 0.38, h * 0.64)
-      ..lineTo(w * 0.55, h * 0.64)
-      ..lineTo(w * 0.51, h * 0.44)
-      ..close();
-    canvas.drawPath(shirt, filled(shirtColor));
-
-    // Tie
-    final tie = Path()
-      ..moveTo(w * 0.44, h * 0.45)
-      ..lineTo(w * 0.42, h * 0.63)
-      ..lineTo(w * 0.465, h * 0.66)
-      ..lineTo(w * 0.49, h * 0.63)
-      ..lineTo(w * 0.47, h * 0.45)
-      ..close();
-    canvas.drawPath(tie, filled(tieColor));
-    canvas.drawPath(tie, outlinePaint);
-
-    // Lapels
-    final leftLapel = Path()
-      ..moveTo(w * 0.42, h * 0.44)
-      ..lineTo(w * 0.25, h * 0.46)
-      ..lineTo(w * 0.34, h * 0.60)
-      ..lineTo(w * 0.38, h * 0.56)
-      ..close();
-    canvas.drawPath(leftLapel, filled(suitDark));
-
-    final rightLapel = Path()
-      ..moveTo(w * 0.51, h * 0.44)
-      ..lineTo(w * 0.67, h * 0.46)
-      ..lineTo(w * 0.59, h * 0.60)
-      ..lineTo(w * 0.55, h * 0.56)
-      ..close();
-    canvas.drawPath(rightLapel, filled(suitDark));
-
-    // ── LEFT ARM (holding sign) ──────────────────────────────────────
-    final leftArm = Path()
-      ..moveTo(w * 0.25, h * 0.46)
-      ..quadraticBezierTo(w * 0.10, h * 0.52, w * 0.15, h * 0.64)
-      ..lineTo(w * 0.22, h * 0.62)
-      ..quadraticBezierTo(w * 0.18, h * 0.54, w * 0.30, h * 0.50)
-      ..close();
-    canvas.drawPath(leftArm, filled(suitColor));
-    canvas.drawPath(leftArm, outlinePaint);
-
-    // Left hand
-    canvas.drawCircle(
-      Offset(w * 0.175, h * 0.635),
-      w * 0.04,
-      filled(skinColor),
-    );
-    canvas.drawCircle(Offset(w * 0.175, h * 0.635), w * 0.04, outlinePaint);
-
-    // ── RIGHT ARM ───────────────────────────────────────────────────
-    final rightArm = Path()
-      ..moveTo(w * 0.67, h * 0.46)
-      ..quadraticBezierTo(w * 0.80, h * 0.52, w * 0.78, h * 0.62)
-      ..lineTo(w * 0.72, h * 0.60)
-      ..quadraticBezierTo(w * 0.74, h * 0.54, w * 0.63, h * 0.50)
-      ..close();
-    canvas.drawPath(rightArm, filled(suitColor));
-    canvas.drawPath(rightArm, outlinePaint);
-
-    // Right hand
-    canvas.drawCircle(
-      Offset(w * 0.775, h * 0.625),
-      w * 0.04,
-      filled(skinColor),
-    );
-    canvas.drawCircle(Offset(w * 0.775, h * 0.625), w * 0.04, outlinePaint);
-
-    // ── SIGN ────────────────────────────────────────────────────────
-    final signRect = Rect.fromLTWH(w * 0.22, h * 0.55, w * 0.56, h * 0.20);
-    final signRRect = RRect.fromRectAndRadius(
-      signRect,
-      const Radius.circular(6),
-    );
-    canvas.drawRRect(signRRect, filled(Colors.white));
-    canvas.drawRRect(
-      signRRect,
-      Paint()
-        ..color = Colors.black
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5,
-    );
-
-    // "oops!" text
-    final oopsPainter = TextPainter(
-      text: const TextSpan(
-        text: 'oops!',
-        style: TextStyle(
-          color: Colors.black,
-          fontSize: 28,
-          fontWeight: FontWeight.w900,
-          fontStyle: FontStyle.italic,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: signRect.width - 12);
-    oopsPainter.paint(
-      canvas,
-      Offset(
-        signRect.left + (signRect.width - oopsPainter.width) / 2,
-        signRect.top + 10,
-      ),
-    );
-
-    // "No Data Found" text
-    final subPainter = TextPainter(
-      text: const TextSpan(
-        text: 'No Data Found',
-        style: TextStyle(
-          color: Colors.black,
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: signRect.width - 12);
-    subPainter.paint(
-      canvas,
-      Offset(
-        signRect.left + (signRect.width - subPainter.width) / 2,
-        signRect.top + 46,
-      ),
-    );
-
-    // ── NECK ────────────────────────────────────────────────────────
-    final neck = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.43, h * 0.35, w * 0.10, h * 0.10),
-      const Radius.circular(5),
-    );
-    canvas.drawRRect(neck, filled(skinColor));
-
-    // ── HEAD ────────────────────────────────────────────────────────
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.48, h * 0.24),
-        width: w * 0.30,
-        height: h * 0.22,
-      ),
-      filled(skinColor),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.48, h * 0.24),
-        width: w * 0.30,
-        height: h * 0.22,
-      ),
-      outlinePaint,
-    );
-
-    // ── HAIR ────────────────────────────────────────────────────────
-    final hair = Path()
-      ..moveTo(w * 0.33, h * 0.22)
-      ..quadraticBezierTo(w * 0.34, h * 0.10, w * 0.48, h * 0.10)
-      ..quadraticBezierTo(w * 0.64, h * 0.10, w * 0.63, h * 0.22)
-      ..quadraticBezierTo(w * 0.60, h * 0.14, w * 0.48, h * 0.13)
-      ..quadraticBezierTo(w * 0.36, h * 0.14, w * 0.33, h * 0.22)
-      ..close();
-    canvas.drawPath(hair, filled(hairColor));
-
-    // Side hair tuft
-    final tuft = Path()
-      ..moveTo(w * 0.44, h * 0.12)
-      ..quadraticBezierTo(w * 0.48, h * 0.07, w * 0.53, h * 0.11)
-      ..quadraticBezierTo(w * 0.48, h * 0.09, w * 0.44, h * 0.12)
-      ..close();
-    canvas.drawPath(tuft, filled(hairColor));
-
-    // ── EAR ────────────────────────────────────────────────────────
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.635, h * 0.245),
-        width: w * 0.06,
-        height: h * 0.06,
-      ),
-      filled(skinDark),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.635, h * 0.245),
-        width: w * 0.06,
-        height: h * 0.06,
-      ),
-      outlinePaint,
-    );
-
-    // ── GLASSES ─────────────────────────────────────────────────────
-    // Left lens
-    canvas.drawCircle(
-      Offset(w * 0.41, h * 0.245),
-      w * 0.065,
-      filled(Colors.white.withOpacity(0.5)),
-    );
-    canvas.drawCircle(
-      Offset(w * 0.41, h * 0.245),
-      w * 0.065,
-      Paint()
-        ..color = Colors.black87
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2,
-    );
-    // Right lens
-    canvas.drawCircle(
-      Offset(w * 0.545, h * 0.245),
-      w * 0.065,
-      filled(Colors.white.withOpacity(0.5)),
-    );
-    canvas.drawCircle(
-      Offset(w * 0.545, h * 0.245),
-      w * 0.065,
-      Paint()
-        ..color = Colors.black87
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2,
-    );
-    // Bridge
-    canvas.drawLine(
-      Offset(w * 0.476, h * 0.245),
-      Offset(w * 0.48, h * 0.245),
-      Paint()
-        ..color = Colors.black87
-        ..strokeWidth = 2.0,
-    );
-    // Temple arms
-    canvas.drawLine(
-      Offset(w * 0.345, h * 0.245),
-      Offset(w * 0.33, h * 0.24),
-      Paint()
-        ..color = Colors.black87
-        ..strokeWidth = 2.0,
-    );
-    canvas.drawLine(
-      Offset(w * 0.61, h * 0.245),
-      Offset(w * 0.63, h * 0.24),
-      Paint()
-        ..color = Colors.black87
-        ..strokeWidth = 2.0,
-    );
-
-    // Pupils
-    canvas.drawCircle(
-      Offset(w * 0.41, h * 0.245),
-      w * 0.025,
-      filled(Colors.black87),
-    );
-    canvas.drawCircle(
-      Offset(w * 0.545, h * 0.245),
-      w * 0.025,
-      filled(Colors.black87),
-    );
-    // Eye shine
-    canvas.drawCircle(
-      Offset(w * 0.42, h * 0.238),
-      w * 0.010,
-      filled(Colors.white),
-    );
-    canvas.drawCircle(
-      Offset(w * 0.555, h * 0.238),
-      w * 0.010,
-      filled(Colors.white),
-    );
-
-    // ── EYEBROWS ────────────────────────────────────────────────────
-    final browPaint = Paint()
-      ..color = hairColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      Rect.fromCenter(
-        center: Offset(w * 0.41, h * 0.21),
-        width: w * 0.12,
-        height: h * 0.04,
-      ),
-      3.3,
-      2.2,
-      false,
-      browPaint,
-    );
-    canvas.drawArc(
-      Rect.fromCenter(
-        center: Offset(w * 0.545, h * 0.21),
-        width: w * 0.12,
-        height: h * 0.04,
-      ),
-      3.3,
-      2.2,
-      false,
-      browPaint,
-    );
-
-    // ── SMILE ───────────────────────────────────────────────────────
-    canvas.drawArc(
-      Rect.fromCenter(
-        center: Offset(w * 0.48, h * 0.285),
-        width: w * 0.12,
-        height: h * 0.04,
-      ),
-      0.2,
-      2.7,
-      false,
-      Paint()
-        ..color = Colors.black87
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0
-        ..strokeCap = StrokeCap.round,
-    );
-
-    // ── NOSE ────────────────────────────────────────────────────────
-    canvas.drawCircle(Offset(w * 0.48, h * 0.270), w * 0.018, filled(skinDark));
-
-    // ── ID BADGE ────────────────────────────────────────────────────
-    final badge = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.435, h * 0.565, w * 0.055, h * 0.045),
-      const Radius.circular(3),
-    );
-    canvas.drawRRect(badge, filled(Colors.amber));
-    canvas.drawRRect(badge, outlinePaint);
+  @override
+  void initState() {
+    super.initState();
+    _tabCtrl = TabController(length: 2, vsync: this);
+    _tabCtrl.addListener(() => setState(() {}));
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  void dispose() {
+    _tabCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Column(
+      children: [
+        // ── AppBar with chat icon ────────────────────────────────────────
+        _buildAppBar(context, 'Invitation',
+            trailing: Icon(Icons.chat_bubble_outline,
+                color: scheme.onPrimary, size: 26)),
+
+        // ── Tab bar ─────────────────────────────────────────────────────
+        _buildTabBar(context, _tabCtrl,
+            ['RECEIVED INVITATIONS', 'SENT INVITATIONS']),
+
+        // ── Both tabs empty ──────────────────────────────────────────────
+        Expanded(
+          child: TabBarView(
+            controller: _tabCtrl,
+            children: [
+              _emptyState(context),
+              _emptyState(context),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// SHARED HELPERS
+// ─────────────────────────────────────────────
+
+/// Blue rounded AppBar — same style as Home/Post/etc.
+Widget _buildAppBar(BuildContext context, String title,
+    {Widget? trailing}) {
+  final scheme = context.colorScheme;
+  return Container(
+    decoration: BoxDecoration(
+      color: scheme.primary,
+      borderRadius: const BorderRadius.only(
+        bottomLeft:  Radius.circular(24),
+        bottomRight: Radius.circular(24),
+      ),
+      boxShadow: const [
+        BoxShadow(
+            color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
+      ],
+    ),
+    padding: EdgeInsets.only(
+      top:    MediaQuery.of(context).padding.top + 12,
+      bottom: 16,
+      left:   16,
+      right:  16,
+    ),
+    child: Row(
+      children: [
+        GestureDetector(
+          onTap: AppShell.openDrawer,
+          child: Icon(Icons.menu, color: scheme.onPrimary, size: 26),
+        ),
+        const SizedBox(width: 16),
+        Text(title,
+            style: context.textTheme.titleLarge
+                ?.copyWith(color: scheme.onPrimary)),
+        const Spacer(),
+        if (trailing != null) trailing,
+      ],
+    ),
+  );
+}
+
+/// Rounded search bar
+Widget _buildSearchBar(
+    BuildContext context, TextEditingController ctrl) {
+  return Container(
+    color: context.colorScheme.background,
+    padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+    child: Container(
+      height: 48,
+      decoration: BoxDecoration(
+        color: context.colorScheme.surface,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withOpacity(0.07),
+              blurRadius: 8,
+              offset: const Offset(0, 2)),
+        ],
+      ),
+      child: Row(
+        children: [
+          const SizedBox(width: 14),
+          Icon(Icons.search,
+              color: context.colorScheme.onBackground.withOpacity(0.5),
+              size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              controller: ctrl,
+              decoration: InputDecoration(
+                hintText: 'Search....',
+                hintStyle: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onBackground
+                        .withOpacity(0.4)),
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+              style: context.textTheme.bodyMedium,
+            ),
+          ),
+          Icon(Icons.mic_none_outlined,
+              color:
+              context.colorScheme.onBackground.withOpacity(0.5),
+              size: 22),
+          const SizedBox(width: 14),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Pill-style tab bar matching Kotlin — selected tab has blue/purple bg pill
+Widget _buildTabBar(BuildContext context, TabController ctrl,
+    List<String> labels) {
+  final scheme = context.colorScheme;
+  return Container(
+    color: scheme.background,
+    child: TabBar(
+      controller: ctrl,
+      indicator: BoxDecoration(
+        color: const Color(0xFFBBCCFF), // light purple-blue pill
+        borderRadius: BorderRadius.circular(28),
+      ),
+      indicatorSize: TabBarIndicatorSize.tab,
+      dividerColor: Colors.transparent,
+      labelColor: scheme.onBackground,
+      unselectedLabelColor: scheme.onBackground.withOpacity(0.45),
+      labelStyle: context.textTheme.labelMedium
+          ?.copyWith(fontWeight: FontWeight.bold, letterSpacing: 0.5),
+      unselectedLabelStyle: context.textTheme.labelMedium
+          ?.copyWith(fontWeight: FontWeight.w500, letterSpacing: 0.5),
+      tabs: labels.map((l) => Tab(text: l)).toList(),
+    ),
+  );
+}
+
+/// Oops! No Data Found — used in empty tab states
+Widget _emptyState(BuildContext context) {
+  return Center(
+    child: Image.asset(
+      AppAssets.noDataFound,
+      width: 280,
+      fit: BoxFit.contain,
+    ),
+  );
 }

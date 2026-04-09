@@ -1,541 +1,819 @@
-import 'package:flutter/material.dart';
+// lib/features/common/post/presentation/screens/post.dart
+//
+// Post screen — exact match of the Kotlin Post screen:
+//  • Blue rounded AppBar with hamburger, "Post" title, edit/compose icon
+//  • Search bar below AppBar
+//  • Feed of posts: avatar, name, field, date-time, body text, image, like/comment/repost/send
+//  • 3-dot menu bottom sheet → Save / Share
+//  • Comments bottom sheet with input + send button
+//  • Compose bottom sheet (triggered by AppBar edit icon):
+//      avatar, name, "Uvk Link", description field, camera + gallery buttons, send icon
+//  • Floating Network FAB (employer only)
 
-class PostPage extends StatelessWidget {
+import 'package:flutter/material.dart';
+import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/widgets/AppShell/appshell.dart';
+
+// ─────────────────────────────────────────────
+// DATA MODELS
+// ─────────────────────────────────────────────
+
+class _Post {
+  final String  id, authorName, field, dateTime, body;
+  final String? imageUrl, authorAvatar;
+  int           likes;
+  int           comments;
+  bool          liked;
+
+  _Post({
+    required this.id,
+    required this.authorName,
+    required this.field,
+    required this.dateTime,
+    required this.body,
+    this.imageUrl,
+    this.authorAvatar,
+    this.likes    = 0,
+    this.comments = 0,
+    this.liked    = false,
+  });
+}
+
+class _Comment {
+  final String author, text;
+  _Comment(this.author, this.text);
+}
+
+// ─────────────────────────────────────────────
+// POST PAGE
+// ─────────────────────────────────────────────
+
+class PostPage extends StatefulWidget {
   const PostPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+  State<PostPage> createState() => _PostPageState();
+}
 
-      // ── Curved AppBar (rounded bottom corners) ─────────────────────
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(60),
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF1565C0),
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(24),
-              bottomRight: Radius.circular(24),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 8,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.menu, color: Colors.white, size: 26),
-                    onPressed: () {},
-                  ),
-                  const Expanded(
-                    child: Text(
-                      'Post',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(
-                      Icons.edit_square,
-                      color: Colors.white,
-                      size: 26,
-                    ),
-                    onPressed: () {},
-                  ),
-                ],
-              ),
-            ),
+class _PostPageState extends State<PostPage> {
+
+  // ── dummy feed ────────────────────────────────────────────────────────────
+  final List<_Post> _posts = [
+    _Post(
+      id: '1',
+      authorName: 'Gauri Bote',
+      field: 'Diploma in Mechanical Engineering',
+      dateTime: '21-03-2026 10:56 AM',
+      body: 'Internal Combustion Engine (Cutaway View)\n'
+          'Labels to include: Piston, Cylinder, Crankshaft, '
+          'Intake Valve, Exhaust Valve, Spark Plug, Connecting Rod...',
+      imageUrl: null, // replace with actual network URL
+      likes: 4, comments: 0,
+    ),
+    _Post(
+      id: '2',
+      authorName: 'Harsh Mavlikar',
+      field: 'Industrial Engineering',
+      dateTime: '21-03-2026 10:28 AM',
+      body: 'Inventory Management (EOQ Model)\n'
+          'Labels: Ordering Cost, Holding Cost, EOQ Point\n\nExplanation:...',
+      imageUrl: null,
+      likes: 3, comments: 0,
+    ),
+    _Post(
+      id: '3',
+      authorName: 'Mayur Gaikwad',
+      field: 'Computer Science and Engineering',
+      dateTime: '20-03-2026 07:17 PM',
+      body: 'Fuel Injection System\n'
+          'Labels: Fuel Pump, Injector, Fuel Rail, Throttle Body\n\nExplanation:...',
+      imageUrl: null,
+      likes: 0, comments: 0,
+    ),
+  ];
+
+  // dummy comments per post
+  final Map<String, List<_Comment>> _comments = {};
+
+  final TextEditingController _searchCtrl  = TextEditingController();
+  final TextEditingController _composeCtrl = TextEditingController();
+  final TextEditingController _commentCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    _composeCtrl.dispose();
+    _commentCtrl.dispose();
+    super.dispose();
+  }
+
+  // ── BUILD ─────────────────────────────────────────────────────────────────
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _buildAppBar(context),
+        _buildSearchBar(context),
+        Expanded(
+          child: ListView.separated(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.only(bottom: 16),
+            itemCount: _posts.length,
+            separatorBuilder: (_, __) =>
+                Divider(height: 1, color: context.colorScheme.outlineVariant),
+            itemBuilder: (_, i) => _buildPostCard(context, _posts[i]),
           ),
         ),
+      ],
+    );
+  }
+
+  // ── APP BAR ───────────────────────────────────────────────────────────────
+  Widget _buildAppBar(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.primary,
+        borderRadius: const BorderRadius.only(
+          bottomLeft:  Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
+        boxShadow: const [
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
+        ],
       ),
-
-      // ── Body ────────────────────────────────────────────────────────
-      body: Column(
+      padding: EdgeInsets.only(
+        top:    MediaQuery.of(context).padding.top + 12,
+        bottom: 16,
+        left:   16,
+        right:  16,
+      ),
+      child: Row(
         children: [
-          // Search Bar
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: Colors.grey.shade300),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.shade100,
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  const SizedBox(width: 14),
-                  Icon(Icons.search, color: Colors.grey.shade500),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Search',
-                        hintStyle: TextStyle(color: Colors.grey.shade400),
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 12,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Icon(Icons.mic, color: Colors.grey.shade500),
-                  const SizedBox(width: 14),
-                ],
-              ),
-            ),
+          // Hamburger
+          GestureDetector(
+            onTap: AppShell.openDrawer,
+            child: Icon(Icons.menu, color: scheme.onPrimary, size: 26),
           ),
-
-          const Divider(height: 1, color: Color(0xFFE0E0E0)),
-
-          // Posts List
-          Expanded(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: const [
-                PostCard(
-                  userName: 'Siddhesh Avhad',
-                  userRole: 'Diploma in Computer Engineering',
-                  timePosted: '29-01-2026 12:49 PM',
-                  caption: 'Can anyone explain this???',
-                  likeCount: 5,
-                  commentCount: 0,
-                  imageAsset: null,
-                ),
-              ],
+          const SizedBox(width: 16),
+          Text('Post',
+              style: context.textTheme.titleLarge
+                  ?.copyWith(color: scheme.onPrimary)),
+          const Spacer(),
+          // Compose icon (top-right)
+          GestureDetector(
+            onTap: () => _showComposeSheet(context),
+            child: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                border: Border.all(color: scheme.onPrimary.withOpacity(0.6)),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(Icons.edit_outlined,
+                  color: scheme.onPrimary, size: 20),
             ),
           ),
         ],
       ),
-
-      // ── Curved Bottom Navigation Bar (rounded top corners) ──────────
-      bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(24),
-          topRight: Radius.circular(24),
-        ),
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF1565C0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10,
-                offset: Offset(0, -4),
-              ),
-            ],
-          ),
-          child: BottomNavigationBar(
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            selectedItemColor: Colors.white,
-            unselectedItemColor: Colors.white60,
-            currentIndex: 1,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_outlined),
-                activeIcon: Icon(Icons.home),
-                label: 'Home',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.post_add),
-                label: 'Post',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.people_outline),
-                label: 'Network',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.work_outline),
-                label: 'Jobs',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person_outline),
-                label: 'Profile',
-              ),
-            ],
-            onTap: (index) {},
-          ),
-        ),
-      ),
     );
   }
-}
 
-// ── PostCard ────────────────────────────────────────────────────────────────
-
-class PostCard extends StatefulWidget {
-  final String userName;
-  final String userRole;
-  final String timePosted;
-  final String caption;
-  final int likeCount;
-  final int commentCount;
-  final String? imageAsset;
-
-  const PostCard({
-    super.key,
-    required this.userName,
-    required this.userRole,
-    required this.timePosted,
-    required this.caption,
-    required this.likeCount,
-    required this.commentCount,
-    this.imageAsset,
-  });
-
-  @override
-  State<PostCard> createState() => _PostCardState();
-}
-
-class _PostCardState extends State<PostCard> {
-  bool _liked = false;
-  late int _likeCount;
-
-  @override
-  void initState() {
-    super.initState();
-    _likeCount = widget.likeCount;
-  }
-
-  void _toggleLike() {
-    setState(() {
-      _liked = !_liked;
-      _likeCount += _liked ? 1 : -1;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Header Row
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CircleAvatar(
-                radius: 26,
-                backgroundColor: Colors.grey.shade300,
-                child: ClipOval(
-                  child: Container(
-                    width: 52,
-                    height: 52,
-                    color: Colors.grey.shade400,
-                    child: const Icon(
-                      Icons.person,
-                      size: 32,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.userName,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15.5,
-                        color: Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      widget.userRole,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      widget.timePosted,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey.shade500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.more_vert, color: Colors.grey.shade600),
-            ],
-          ),
+  // ── SEARCH BAR ────────────────────────────────────────────────────────────
+  Widget _buildSearchBar(BuildContext context) {
+    return Container(
+      color: context.colorScheme.background,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      child: Container(
+        height: 48,
+        decoration: BoxDecoration(
+          color: context.colorScheme.surface,
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withOpacity(0.07),
+                blurRadius: 8,
+                offset: const Offset(0, 2)),
+          ],
         ),
-
-        // Caption
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-          child: Text(
-            widget.caption,
-            style: const TextStyle(fontSize: 14.5, color: Colors.black87),
-          ),
-        ),
-
-        // Engineering Drawing (CustomPainter)
-        SizedBox(
-          width: double.infinity,
-          height: 280,
-          child: CustomPaint(painter: _EngineeringDrawingPainter()),
-        ),
-
-        // Like / Comment count
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF1565C0),
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                    child: const Icon(
-                      Icons.thumb_up,
-                      color: Colors.white,
-                      size: 14,
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    '$_likeCount',
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
-                  ),
-                ],
-              ),
-              Text(
-                '${widget.commentCount} Comments',
-                style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
-              ),
-            ],
-          ),
-        ),
-
-        const Divider(height: 1, color: Color(0xFFEEEEEE)),
-
-        // ── Action Buttons (matching image style) ──────────────────────
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              // Like — hand thumbs-up outline
-              _ActionButton(
-                icon: _liked ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
-                label: 'Like',
-                color: _liked ? const Color(0xFF1565C0) : Colors.grey.shade600,
-                onTap: _toggleLike,
-              ),
-              // Comments — speech bubble outline
-              _ActionButton(
-                icon: Icons.chat_bubble_outline_rounded,
-                label: 'Comments',
-                color: Colors.grey.shade600,
-                onTap: () {},
-              ),
-              // Repost — two arrows looping (repeat arrows)
-              _ActionButton(
-                icon: Icons.repeat_rounded,
-                label: 'Repost',
-                color: Colors.grey.shade600,
-                onTap: () {},
-              ),
-              // Send — paper-plane / cursor style
-              _ActionButton(
-                icon: Icons.send_rounded,
-                label: 'Send',
-                color: Colors.grey.shade600,
-                onTap: () {},
-              ),
-            ],
-          ),
-        ),
-
-        const Divider(height: 1, color: Color(0xFFEEEEEE)),
-      ],
-    );
-  }
-}
-
-// ── Action Button ───────────────────────────────────────────────────────────
-
-class _ActionButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _ActionButton({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Row(
           children: [
-            Icon(icon, color: color, size: 24),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                color: color,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
+            const SizedBox(width: 14),
+            Icon(Icons.search,
+                color: context.colorScheme.onBackground.withOpacity(0.5),
+                size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: _searchCtrl,
+                decoration: InputDecoration(
+                  hintText: 'Search...',
+                  hintStyle: context.textTheme.bodyMedium?.copyWith(
+                      color: context.colorScheme.onBackground.withOpacity(0.4)),
+                  border: InputBorder.none,
+                  isDense: true,
+                  contentPadding: EdgeInsets.zero,
+                ),
+                style: context.textTheme.bodyMedium,
               ),
             ),
+            Icon(Icons.mic_none_outlined,
+                color: context.colorScheme.onBackground.withOpacity(0.5),
+                size: 22),
+            const SizedBox(width: 14),
           ],
         ),
       ),
     );
   }
-}
 
-// ── Engineering Drawing Painter ─────────────────────────────────────────────
+  // ── POST CARD ─────────────────────────────────────────────────────────────
+  Widget _buildPostCard(BuildContext context, _Post post) {
+    final scheme = context.colorScheme;
+    final expanded = ValueNotifier(false);
 
-class _EngineeringDrawingPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Faint background grid
-    final grid = Paint()
-      ..color = Colors.grey.shade200
-      ..strokeWidth = 0.7
-      ..style = PaintingStyle.stroke;
-    for (double x = 0; x < size.width; x += 20) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    }
-    for (double y = 0; y < size.height; y += 20) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // ── Header row ──────────────────────────────────────────────────
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Avatar
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: scheme.surfaceVariant,
+                backgroundImage: post.authorAvatar != null
+                    ? NetworkImage(post.authorAvatar!)
+                    : null,
+                child: post.authorAvatar == null
+                    ? Text(post.authorName[0],
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: scheme.primary))
+                    : null,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(post.authorName,
+                        style: context.textTheme.labelLarge
+                            ?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(post.field,
+                        style: context.textTheme.bodySmall
+                            ?.copyWith(fontWeight: FontWeight.w600)),
+                    Text(post.dateTime,
+                        style: context.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+              // 3-dot menu
+              GestureDetector(
+                onTap: () => _showPostMenu(context, post),
+                child: Icon(Icons.more_vert,
+                    color: scheme.onBackground.withOpacity(0.6), size: 22),
+              ),
+            ],
+          ),
 
-    final stroke = Paint()
-      ..color = Colors.grey.shade700
-      ..strokeWidth = 1.5
-      ..style = PaintingStyle.stroke;
-    final fill = Paint()
-      ..color = Colors.grey.shade200
-      ..style = PaintingStyle.fill;
+          const SizedBox(height: 10),
 
-    final cx = size.width / 2;
-    final cy = size.height / 2;
+          // ── Body text with Read More ──────────────────────────────────
+          ValueListenableBuilder<bool>(
+            valueListenable: expanded,
+            builder: (_, isExp, __) {
+              final lines = isExp ? null : 4;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(post.body,
+                      style: context.textTheme.bodyMedium,
+                      maxLines: lines,
+                      overflow:
+                      isExp ? TextOverflow.visible : TextOverflow.ellipsis),
+                  if (!isExp && post.body.length > 120)
+                    GestureDetector(
+                      onTap: () => expanded.value = true,
+                      child: Text('Read More',
+                          style: context.textTheme.labelMedium
+                              ?.copyWith(color: scheme.primary)),
+                    ),
+                ],
+              );
+            },
+          ),
 
-    // Base plate
-    canvas.drawRect(Rect.fromLTWH(cx - 100, cy + 40, 200, 50), fill);
-    canvas.drawRect(Rect.fromLTWH(cx - 100, cy + 40, 200, 50), stroke);
+          // ── Post image ────────────────────────────────────────────────
+          if (post.imageUrl != null) ...[
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                post.imageUrl!,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  height: 180,
+                  color: scheme.surfaceVariant,
+                  child: Icon(Icons.image_outlined,
+                      size: 48, color: scheme.onBackground.withOpacity(0.3)),
+                ),
+              ),
+            ),
+          ],
 
-    // Left pillar
-    canvas.drawRect(Rect.fromLTWH(cx - 100, cy - 60, 55, 100), fill);
-    canvas.drawRect(Rect.fromLTWH(cx - 100, cy - 60, 55, 100), stroke);
+          const SizedBox(height: 10),
 
-    // Right pillar
-    canvas.drawRect(Rect.fromLTWH(cx + 45, cy - 60, 55, 100), fill);
-    canvas.drawRect(Rect.fromLTWH(cx + 45, cy - 60, 55, 100), stroke);
+          // ── Like count + comment count row ────────────────────────────
+          Row(
+            children: [
+              Icon(Icons.thumb_up_outlined,
+                  size: 16, color: scheme.primary),
+              const SizedBox(width: 4),
+              Text('${post.likes}',
+                  style: context.textTheme.bodySmall
+                      ?.copyWith(color: scheme.primary)),
+              const Spacer(),
+              Text('${post.comments} Comments',
+                  style: context.textTheme.bodySmall),
+            ],
+          ),
 
-    // Top connecting bar
-    canvas.drawRect(Rect.fromLTWH(cx - 100, cy - 60, 200, 30), fill);
-    canvas.drawRect(Rect.fromLTWH(cx - 100, cy - 60, 200, 30), stroke);
+          Divider(color: scheme.outlineVariant, height: 16),
 
-    // Main bore (outer circle)
-    canvas.drawCircle(Offset(cx, cy - 10), 40, fill);
-    canvas.drawCircle(Offset(cx, cy - 10), 40, stroke);
-    // Inner bore
-    canvas.drawCircle(
-      Offset(cx, cy - 10),
-      20,
-      Paint()
-        ..color = Colors.grey.shade400
-        ..style = PaintingStyle.fill,
+          // ── Action bar: Like | Comments | Repost | Send ───────────────
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _actionBtn(
+                context,
+                icon: post.liked
+                    ? Icons.thumb_up
+                    : Icons.thumb_up_outlined,
+                label: 'Like',
+                color: post.liked ? scheme.primary : null,
+                onTap: () => setState(() {
+                  post.liked = !post.liked;
+                  post.likes += post.liked ? 1 : -1;
+                }),
+              ),
+              _actionBtn(
+                context,
+                icon: Icons.chat_bubble_outline,
+                label: 'Comments',
+                onTap: () => _showCommentsSheet(context, post),
+              ),
+              _actionBtn(
+                context,
+                assetIcon: AppAssets.repost,
+                label: 'Repost',
+                onTap: () {},
+              ),
+              _actionBtn(
+                context,
+                assetIcon: AppAssets.send,
+                label: 'Send',
+                onTap: () {},
+              ),
+            ],
+          ),
+        ],
+      ),
     );
-    canvas.drawCircle(Offset(cx, cy - 10), 20, stroke);
-
-    // Bolt holes
-    for (final dx in [-70.0, 70.0]) {
-      canvas.drawCircle(Offset(cx + dx, cy + 65), 8, fill);
-      canvas.drawCircle(Offset(cx + dx, cy + 65), 8, stroke);
-    }
-
-    // Dimension lines
-    final dimPaint = Paint()
-      ..color = Colors.black45
-      ..strokeWidth = 0.8
-      ..style = PaintingStyle.stroke;
-    const ts = TextStyle(color: Colors.black54, fontSize: 10);
-
-    void drawDim(Offset a, Offset b, String txt, {bool horiz = true}) {
-      canvas.drawLine(a, b, dimPaint);
-      const arr = 6.0;
-      if (horiz) {
-        canvas.drawLine(a, Offset(a.dx + arr, a.dy - 3), dimPaint);
-        canvas.drawLine(a, Offset(a.dx + arr, a.dy + 3), dimPaint);
-        canvas.drawLine(b, Offset(b.dx - arr, b.dy - 3), dimPaint);
-        canvas.drawLine(b, Offset(b.dx - arr, b.dy + 3), dimPaint);
-      } else {
-        canvas.drawLine(a, Offset(a.dx - 3, a.dy + arr), dimPaint);
-        canvas.drawLine(a, Offset(a.dx + 3, a.dy + arr), dimPaint);
-        canvas.drawLine(b, Offset(b.dx - 3, b.dy - arr), dimPaint);
-        canvas.drawLine(b, Offset(b.dx + 3, b.dy - arr), dimPaint);
-      }
-      final tp = TextPainter(
-        text: TextSpan(text: txt, style: ts),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      final mid = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
-      tp.paint(canvas, Offset(mid.dx - tp.width / 2, mid.dy - tp.height - 2));
-    }
-
-    drawDim(Offset(cx - 100, cy + 108), Offset(cx + 100, cy + 108), '200');
-    drawDim(
-      Offset(cx + 115, cy + 90),
-      Offset(cx + 115, cy - 60),
-      '150',
-      horiz: false,
-    );
-    canvas.drawLine(Offset(cx, cy - 10), Offset(cx + 55, cy - 55), dimPaint);
-    final rTp = TextPainter(
-      text: const TextSpan(text: 'R40', style: ts),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    rTp.paint(canvas, Offset(cx + 57, cy - 63));
   }
 
-  @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  // ── action button helper ──────────────────────────────────────────────────
+  Widget _actionBtn(
+      BuildContext context, {
+        IconData?  icon,
+        String?    assetIcon,
+        required String    label,
+        Color?     color,
+        required VoidCallback onTap,
+      }) {
+    final c = color ?? context.colorScheme.onBackground.withOpacity(0.65);
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          if (icon != null)
+            Icon(icon, size: 22, color: c)
+          else if (assetIcon != null)
+            Image.asset(assetIcon, width: 22, height: 22, color: c),
+          const SizedBox(height: 3),
+          Text(label,
+              style: context.textTheme.bodySmall?.copyWith(color: c)),
+        ],
+      ),
+    );
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // BOTTOM SHEETS
+  // ─────────────────────────────────────────────────────────────────────────
+
+  // ── 3-dot menu: Save / Share ──────────────────────────────────────────────
+  void _showPostMenu(BuildContext context, _Post post) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (_) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // drag handle
+              Container(
+                width: 40, height: 4,
+                margin: const EdgeInsets.only(bottom: 12),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              ListTile(
+                leading: Image.asset(AppAssets.save,
+                    width: 22, height: 22,
+                    color: context.colorScheme.onBackground),
+                title: const Text('Save'),
+                onTap: () { Navigator.pop(context); },
+              ),
+              ListTile(
+                leading: Image.asset(AppAssets.share,
+                    width: 22, height: 22,
+                    color: context.colorScheme.onBackground),
+                title: const Text('Share'),
+                onTap: () { Navigator.pop(context); },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  // ── Comments bottom sheet ─────────────────────────────────────────────────
+  void _showCommentsSheet(BuildContext context, _Post post) {
+    _commentCtrl.clear();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setSheet) {
+            final comments = _comments[post.id] ?? [];
+            final prefs    = AppPrefs.instance;
+            final avatar   = prefs.userProfile;
+
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.7,
+              minChildSize: 0.4,
+              maxChildSize: 0.95,
+              builder: (_, scrollCtrl) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(ctx).viewInsets.bottom),
+                  child: Column(
+                    children: [
+                      // drag handle
+                      Container(
+                        width: 40, height: 4,
+                        margin: const EdgeInsets.symmetric(vertical: 12),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text('Comments',
+                          style: context.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: comments.isEmpty
+                            ? const SizedBox()
+                            : ListView.builder(
+                          controller: scrollCtrl,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
+                          itemCount: comments.length,
+                          itemBuilder: (_, i) {
+                            final c = comments[i];
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Row(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                children: [
+                                  CircleAvatar(
+                                    radius: 18,
+                                    backgroundColor: context
+                                        .colorScheme.surfaceVariant,
+                                    child: Text(c.author[0],
+                                        style: TextStyle(
+                                            color: context
+                                                .colorScheme.primary,
+                                            fontWeight:
+                                            FontWeight.bold)),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Text(c.author,
+                                            style: context.textTheme
+                                                .labelMedium
+                                                ?.copyWith(
+                                                fontWeight:
+                                                FontWeight.bold)),
+                                        Text(c.text,
+                                            style: context
+                                                .textTheme.bodySmall),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      // ── Comment input row ──────────────────────────────
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 20,
+                              backgroundColor:
+                              context.colorScheme.surfaceVariant,
+                              backgroundImage: avatar.isNotEmpty
+                                  ? NetworkImage(avatar)
+                                  : null,
+                              child: avatar.isEmpty
+                                  ? Image.asset(AppAssets.worker,
+                                  width: 28, height: 28)
+                                  : null,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Container(
+                                height: 44,
+                                decoration: BoxDecoration(
+                                  color: context.colorScheme.surface,
+                                  borderRadius: BorderRadius.circular(22),
+                                  border: Border.all(
+                                      color: context
+                                          .colorScheme.outlineVariant),
+                                ),
+                                child: Row(
+                                  children: [
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: TextField(
+                                        controller: _commentCtrl,
+                                        decoration: InputDecoration(
+                                          hintText: 'Write a comment...',
+                                          hintStyle: context.textTheme
+                                              .bodySmall?.copyWith(
+                                              color: context.colorScheme
+                                                  .onBackground
+                                                  .withOpacity(0.4)),
+                                          border: InputBorder.none,
+                                          isDense: true,
+                                          contentPadding: EdgeInsets.zero,
+                                        ),
+                                        style: context.textTheme.bodyMedium,
+                                      ),
+                                    ),
+                                    // Send button
+                                    GestureDetector(
+                                      onTap: () {
+                                        final txt =
+                                        _commentCtrl.text.trim();
+                                        if (txt.isEmpty) return;
+                                        final name = prefs.userName
+                                            .isNotEmpty
+                                            ? prefs.userName
+                                            : 'You';
+                                        setSheet(() {
+                                          _comments
+                                              .putIfAbsent(post.id,
+                                                  () => [])
+                                              .add(_Comment(name, txt));
+                                          post.comments++;
+                                        });
+                                        setState(() {});
+                                        _commentCtrl.clear();
+                                      },
+                                      child: Container(
+                                        margin: const EdgeInsets.all(4),
+                                        width: 36, height: 36,
+                                        decoration: BoxDecoration(
+                                          color: context.colorScheme.primary,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(Icons.send_rounded,
+                                            color: context
+                                                .colorScheme.onPrimary,
+                                            size: 18),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // ── Compose sheet (write new post) ────────────────────────────────────────
+  void _showComposeSheet(BuildContext context) {
+    _composeCtrl.clear();
+    final prefs  = AppPrefs.instance;
+    final name   = prefs.userName.isNotEmpty ? prefs.userName : 'User';
+    final avatar = prefs.userProfile;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) {
+        return Padding(
+          padding: EdgeInsets.only(
+              bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ── Header row ────────────────────────────────────────
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 22,
+                      backgroundColor: context.colorScheme.surfaceVariant,
+                      backgroundImage: avatar.isNotEmpty
+                          ? NetworkImage(avatar)
+                          : null,
+                      child: avatar.isEmpty
+                          ? Image.asset(AppAssets.worker,
+                          width: 30, height: 30)
+                          : null,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(name,
+                              style: context.textTheme.labelLarge
+                                  ?.copyWith(fontWeight: FontWeight.bold)),
+                          Text('Uvk Link',
+                              style: context.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    // Send / publish icon
+                    GestureDetector(
+                      onTap: () {
+                        final txt = _composeCtrl.text.trim();
+                        if (txt.isEmpty) return;
+                        setState(() {
+                          _posts.insert(
+                            0,
+                            _Post(
+                              id: DateTime.now()
+                                  .millisecondsSinceEpoch
+                                  .toString(),
+                              authorName: name,
+                              field:      prefs.designationName.isNotEmpty
+                                  ? prefs.designationName
+                                  : 'Uvk Link',
+                              dateTime: _nowFormatted(),
+                              body:     txt,
+                            ),
+                          );
+                        });
+                        Navigator.pop(ctx);
+                      },
+                      child: Container(
+                        width: 40, height: 40,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFF5C6BC0),
+                        ),
+                        child: const Icon(Icons.send_rounded,
+                            color: Colors.white, size: 20),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+
+                // ── Description field ─────────────────────────────────
+                Container(
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.surface,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                        color: context.colorScheme.outlineVariant),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: TextField(
+                    controller: _composeCtrl,
+                    decoration: InputDecoration(
+                      hintText: 'Add a description to your post...',
+                      hintStyle: context.textTheme.bodyMedium?.copyWith(
+                          color: context.colorScheme.onBackground
+                              .withOpacity(0.4)),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    style: context.textTheme.bodyMedium,
+                  ),
+                ),
+
+                // ── Large blank writing area ───────────────────────────
+                const SizedBox(height: 120),
+
+                // ── Camera + Gallery icons ────────────────────────────
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _circleIconBtn(
+                      context,
+                      asset: AppAssets.camera,
+                      onTap: () {},
+                    ),
+                    const SizedBox(width: 16),
+                    _circleIconBtn(
+                      context,
+                      asset: AppAssets.gallery,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _circleIconBtn(BuildContext context,
+      {required String asset, required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 50, height: 50,
+        decoration: BoxDecoration(
+          color: context.colorScheme.surfaceVariant,
+          shape: BoxShape.circle,
+        ),
+        padding: const EdgeInsets.all(12),
+        child: Image.asset(asset,
+            color: context.colorScheme.onBackground.withOpacity(0.7)),
+      ),
+    );
+  }
+
+  String _nowFormatted() {
+    final n = DateTime.now();
+    final dd = n.day.toString().padLeft(2, '0');
+    final mm = n.month.toString().padLeft(2, '0');
+    final yyyy = n.year;
+    final hh = n.hour.toString().padLeft(2, '0');
+    final min = n.minute.toString().padLeft(2, '0');
+    final ampm = n.hour < 12 ? 'AM' : 'PM';
+    final h12 = n.hour % 12 == 0 ? 12 : n.hour % 12;
+    return '$dd-$mm-$yyyy ${h12.toString().padLeft(2, '0')}:$min $ampm';
+  }
 }

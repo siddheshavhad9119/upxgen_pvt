@@ -296,6 +296,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
 import 'package:upxgen/features/authentication/registration_screen.dart';
+import 'package:upxgen/features/common/network/presentation/screen/intern_network.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
 import 'package:upxgen/features/common/post/presentation/screens/post.dart';
@@ -318,8 +319,8 @@ class AppRoutes {
   // ── Shell (tabbed) routes ─────────────────────────────────────────────────
   static const intern         = '/intern';
   static const employer       = '/employer';
-  static const internPost     = '/intern-post';
-  static const addPost        = '/add-post';          // employer FAB → Add Post page
+  static const internPost     = '/intern-post';   // used by BOTH intern + employer shells
+  static const addPost        = '/add-post';       // employer FAB → Add Post chooser page
   static const internNetwork  = '/intern-network';
   static const internWorklist = '/intern-worklist';
   static const profilePage    = '/profile-screen';
@@ -342,8 +343,17 @@ class AppRoutes {
 GoRouter appRouter(AppRouterRef ref) {
   // TODO: read actual role from your auth provider
   // final role = ref.watch(authProvider).role;
-  const role = UserRole.intern; // change to UserRole.employer to test
+  //const role = UserRole.intern; // change to UserRole.employer to test
 
+  // ── Read role from AppPrefs after login ───────────────────────────────────
+  // Replace the line below with your Riverpod auth provider when ready:
+  //   final appRole = ref.watch(authProvider).appRole;
+  // For now it reads directly from prefs (already set after OTP verify):
+  // import 'package:upxgen/core/local/app_prefs.dart';
+  // final storedRole = AppPrefs.instance.appRole.toLowerCase();
+  // final role = storedRole == 'employer' ? UserRole.employer
+  //            : storedRole == 'mentor'   ? UserRole.mentor
+  //            : UserRole.intern;
   return GoRouter(
     initialLocation: AppRoutes.splash,
 
@@ -399,7 +409,9 @@ GoRouter appRouter(AppRouterRef ref) {
         },
       ),
 
-      // ── Intern Shell ──────────────────────────────────────────────────────
+      // INTERN SHELL
+      // Shows: Home | Post | Network | Jobs | Profile  (5 equal tabs)
+      // ────────────────────────────────────────────────────────────────────
       ShellRoute(
         builder: (c, s, child) =>
             AppShell(child: child, role: UserRole.intern),
@@ -416,14 +428,19 @@ GoRouter appRouter(AppRouterRef ref) {
           ),
           GoRoute(
             path: AppRoutes.internNetwork,
-            pageBuilder: (c, s) => NoTransitionPage(
-              child: Scaffold(
-                body: Center(
-                    child: Text('Network – coming soon',
-                        style: TextStyle(fontSize: 18))),
-              ),
-            ),
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: NetworkPage()),
           ),
+          // GoRoute(
+          //   path: AppRoutes.internNetwork,
+          //   pageBuilder: (c, s) => NoTransitionPage(
+          //     child: Scaffold(
+          //       body: Center(
+          //           child: Text('Network – coming soon',
+          //               style: TextStyle(fontSize: 18))),
+          //     ),
+          //   ),
+          // ),
           GoRoute(
             path: AppRoutes.internWorklist,
             pageBuilder: (c, s) =>
@@ -437,8 +454,13 @@ GoRouter appRouter(AppRouterRef ref) {
         ],
       ),
 
-      // ── Employer Shell ────────────────────────────────────────────────────
-      ShellRoute(
+  // ────────────────────────────────────────────────────────────────────
+  // EMPLOYER SHELL
+  // Shows: Home | Post | [+FAB] | Jobs | Profile
+  // internPost  → Post tab (same PostPage, employer bottom nav shown)
+  // addPost     → FAB tapped → Add Post chooser page
+  // ────────────────────────────────────────────────────────────────────
+  ShellRoute(
         builder: (c, s, child) =>
             AppShell(child: child, role: UserRole.employer),
         routes: [
@@ -447,10 +469,30 @@ GoRouter appRouter(AppRouterRef ref) {
             pageBuilder: (c, s) =>
             const NoTransitionPage(child: EmployerHomeScreen()),
           ),
+          // ── Post tab (/intern-post is the shared route for the Post tab)
+          // Both intern + employer navigate here when tapping Post tab.
+          // AppShell automatically shows the correct bottom nav based on role.
+          GoRoute(
+            path: AppRoutes.internPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          // ── FAB (+) → Add Post chooser screen
           GoRoute(
             path: AppRoutes.addPost,
             pageBuilder: (c, s) =>
             const NoTransitionPage(child: PostPage()),
+          ),
+          // ── Shared tabs
+          GoRoute(
+            path: AppRoutes.internNetwork,
+            pageBuilder: (c, s) => NoTransitionPage(
+              child: Scaffold(
+                body: Center(
+                    child: Text('Network – coming soon',
+                        style: TextStyle(fontSize: 18))),
+              ),
+            ),
           ),
           GoRoute(
             path: AppRoutes.internWorklist,   // shared route, different shell
