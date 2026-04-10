@@ -1,22 +1,27 @@
 // lib/features/common/network/presentation/screen/intern_network.dart
 //
-// Network screen — exact match of Kotlin UI:
+// Correct navigation flow (matches video):
 //
-// TAB 1 — Connections ("Network" AppBar, people icon top-right)
-//   • Search bar
-//   • "Incoming Invitations →" banner → taps to Invitation sub-screen
-//   • 2-column grid of connection cards: avatar, name, Connect button
+//  VIEW 0 — Friends / My Mentor  ← DEFAULT
+//    AppBar: "Network"
+//      • people/network icon top-right → VIEW 1 (Connections)
+//      • chat icon                     → VIEW 2 (Invitation)
+//    TabBar: FRIENDS | MY MENTOR
+//    Friends  → list rows
+//    My Mentor → empty state
 //
-// TAB 2 — Friends ("Network" AppBar)
-//   • Tab bar: FRIENDS | MY MENTOR
-//   • Friends tab → list: avatar, name, last message, date, unread badge
-//   • My Mentor tab → empty state (oops! No Data Found)
+//  VIEW 1 — Connections grid
+//    AppBar: "Connections"
+//      • network icon top-right → back to VIEW 0
+//    Search bar
+//    "Incoming Invitations →" banner → VIEW 2
+//    2-col grid of people cards
 //
-// TAB 3 — Invitation ("Invitation" AppBar, chat icon top-right)
-//   • Tab bar: RECEIVED INVITATIONS | SENT INVITATIONS
-//   • Both tabs → empty state (oops! No Data Found)
-//
-// All screens are plain Column (no Scaffold) — AppShell owns the Scaffold.
+//  VIEW 2 — Invitation
+//    AppBar: "Invitation"
+//      • chat icon top-right → back to VIEW 0
+//    TabBar: RECEIVED INVITATIONS | SENT INVITATIONS
+//    Both tabs → empty state
 
 import 'package:flutter/material.dart';
 import 'package:upxgen/core/constants/assets.dart';
@@ -24,26 +29,26 @@ import 'package:upxgen/core/theme/app_theme.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
 // ─────────────────────────────────────────────
-// DUMMY DATA MODELS
+// DATA MODELS
 // ─────────────────────────────────────────────
 
 class _Connection {
-  final String name;
+  final String  name;
   final String? avatarUrl;
   bool connected;
   _Connection(this.name, {this.avatarUrl, this.connected = false});
 }
 
 class _Friend {
-  final String name, lastMsg, date;
+  final String  name, lastMsg, date;
   final String? avatarUrl;
-  final int unread;
+  final int     unread;
   const _Friend(this.name, this.lastMsg, this.date,
       {this.avatarUrl, this.unread = 0});
 }
 
 // ─────────────────────────────────────────────
-// NETWORK PAGE  (entry point — registered in router)
+// NETWORK PAGE
 // ─────────────────────────────────────────────
 
 class NetworkPage extends StatefulWidget {
@@ -54,179 +59,44 @@ class NetworkPage extends StatefulWidget {
 }
 
 class _NetworkPageState extends State<NetworkPage> {
-  // Which sub-view is active: 0=Connections, 1=Friends, 2=Invitation
-  // We start at Connections (the grid view shown in image 3)
+  // 0 = Friends/Mentor (default), 1 = Connections, 2 = Invitation
   int _view = 0;
+
+  void _goTo(int v)   => setState(() => _view = v);
+  void _goHome()      => setState(() => _view = 0);
 
   @override
   Widget build(BuildContext context) {
     switch (_view) {
       case 1:
-        return _FriendsView(onBack: () => setState(() => _view = 0));
-      case 2:
-        return _InvitationView(onBack: () => setState(() => _view = 0));
-      default:
         return _ConnectionsView(
-          onInvitationTap: () => setState(() => _view = 2),
-          onFriendsTap:    () => setState(() => _view = 1),
+          onNetworkIconTap: _goHome,              // network icon → back to Friends
+          onInvitationTap:  () => _goTo(2),       // banner → Invitation
+        );
+      case 2:
+        return _InvitationView(
+          onChatIconTap: _goHome,                 // chat icon → back to Friends
+        );
+      default:
+        return _FriendsView(
+          onNetworkIconTap: () => _goTo(1),       // network icon → Connections
+          onChatIconTap:    () => _goTo(2),       // chat icon → Invitation
         );
     }
   }
 }
 
 // ─────────────────────────────────────────────
-// VIEW 1 — CONNECTIONS  (image 3)
-// ─────────────────────────────────────────────
-
-class _ConnectionsView extends StatefulWidget {
-  final VoidCallback onInvitationTap;
-  final VoidCallback onFriendsTap;
-  const _ConnectionsView(
-      {required this.onInvitationTap, required this.onFriendsTap});
-
-  @override
-  State<_ConnectionsView> createState() => _ConnectionsViewState();
-}
-
-class _ConnectionsViewState extends State<_ConnectionsView> {
-  final _searchCtrl = TextEditingController();
-
-  final List<_Connection> _connections = [
-    _Connection('Miss Gauri'),
-    _Connection('Anushka Deshmukh'),
-    _Connection('Vedika Pawar'),
-    _Connection('Aniket Badhe'),
-    _Connection('Rahul Sharma'),
-    _Connection('Priya Verma'),
-  ];
-
-  @override
-  void dispose() {
-    _searchCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    return Column(
-      children: [
-        // ── AppBar ──────────────────────────────────────────────────────
-        _buildAppBar(context, 'Connections',
-            trailing: GestureDetector(
-              onTap: widget.onFriendsTap,
-              child: Icon(Icons.people, color: scheme.onPrimary, size: 26),
-            )),
-
-        // ── Search bar ──────────────────────────────────────────────────
-        _buildSearchBar(context, _searchCtrl),
-
-        // ── Incoming Invitations banner ─────────────────────────────────
-        GestureDetector(
-          onTap: widget.onInvitationTap,
-          child: Container(
-            width: double.infinity,
-            color: const Color(0xFFE8EAF6),
-            padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Row(
-              children: [
-                Text('Incoming Invitations',
-                    style: context.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.bold)),
-                const Spacer(),
-                const Icon(Icons.arrow_forward, size: 20),
-              ],
-            ),
-          ),
-        ),
-
-        // ── 2-column grid ───────────────────────────────────────────────
-        Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.all(12),
-            physics: const BouncingScrollPhysics(),
-            gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 0.82,
-            ),
-            itemCount: _connections.length,
-            itemBuilder: (_, i) {
-              final c = _connections[i];
-              return _connectionCard(context, c, i);
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _connectionCard(
-      BuildContext context, _Connection c, int i) {
-    final scheme = context.colorScheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFFF0F2FF),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          // Avatar
-          CircleAvatar(
-            radius: 34,                          // reduced from 40
-            backgroundColor: const Color(0xFF1565C0),
-            backgroundImage:
-            c.avatarUrl != null ? NetworkImage(c.avatarUrl!) : null,
-            child: c.avatarUrl == null
-                ? const Icon(Icons.person, size: 34, color: Colors.white)
-                : null,
-          ),
-          // Name
-          Text(c.name,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: context.textTheme.labelMedium
-                  ?.copyWith(fontWeight: FontWeight.bold)),
-          // Connect button
-          GestureDetector(
-            onTap: () => setState(() => c.connected = !c.connected),
-            child: Container(
-              padding:
-              const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: BoxDecoration(
-                color: c.connected ? scheme.primary : Colors.transparent,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: scheme.primary),
-              ),
-              child: Text(
-                c.connected ? 'Connected' : 'Connect',
-                style: context.textTheme.labelSmall?.copyWith(
-                  color: c.connected ? scheme.onPrimary : scheme.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────
-// VIEW 2 — FRIENDS  (image 5 + image 4)
-// Tab: FRIENDS | MY MENTOR
+// VIEW 0 — FRIENDS / MY MENTOR  (default)
 // ─────────────────────────────────────────────
 
 class _FriendsView extends StatefulWidget {
-  final VoidCallback onBack;
-  const _FriendsView({required this.onBack});
+  final VoidCallback onNetworkIconTap;
+  final VoidCallback onChatIconTap;
+  const _FriendsView({
+    required this.onNetworkIconTap,
+    required this.onChatIconTap,
+  });
 
   @override
   State<_FriendsView> createState() => _FriendsViewState();
@@ -234,9 +104,9 @@ class _FriendsView extends StatefulWidget {
 
 class _FriendsViewState extends State<_FriendsView>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabCtrl;
+  late final TabController _tab;
 
-  final List<_Friend> _friends = const [
+  static const List<_Friend> _friends = [
     _Friend('upXgen',          'Hello', '06-03-2026'),
     _Friend('Siddhesh avhad',  'Hello', '06-03-2026', unread: 1),
     _Friend('Gauri Bote',      '',      ''),
@@ -249,47 +119,68 @@ class _FriendsViewState extends State<_FriendsView>
   @override
   void initState() {
     super.initState();
-    _tabCtrl = TabController(length: 2, vsync: this);
-    _tabCtrl.addListener(() => setState(() {}));
+    _tab = TabController(length: 2, vsync: this);
+    _tab.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    _tabCtrl.dispose();
+    _tab.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
     return Column(
       children: [
-        // ── AppBar ──────────────────────────────────────────────────────
-        _buildAppBar(context, 'Network',
-            trailing: Icon(Icons.people,
-                color: scheme.onPrimary, size: 26)),
+        // AppBar — network icon + chat icon both visible
+        _appBar(
+          context,
+          title: 'Network',
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Network/people icon → Connections
+              GestureDetector(
+                onTap: widget.onNetworkIconTap,
+                child: Image.asset(
+                  AppAssets.networkBlue,
+                  width: 26, height: 26,
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
+              const SizedBox(width: 16),
+              // Chat icon → Invitation
+              GestureDetector(
+                onTap: widget.onChatIconTap,
+                child: Image.asset(
+                  AppAssets.chat,
+                  width: 26, height: 26,
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
 
-        // ── Tab bar ─────────────────────────────────────────────────────
-        _buildTabBar(context, _tabCtrl, ['FRIENDS', 'MY MENTOR']),
+        _tabBar(context, _tab, ['FRIENDS', 'MY MENTOR']),
 
-        // ── Tab content ─────────────────────────────────────────────────
         Expanded(
           child: TabBarView(
-            controller: _tabCtrl,
+            controller: _tab,
             children: [
-              // FRIENDS list
+              // FRIENDS
               ListView.separated(
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 itemCount: _friends.length,
                 separatorBuilder: (_, __) => Divider(
                     height: 1,
-                    color: scheme.outlineVariant,
+                    color: context.colorScheme.outlineVariant,
                     indent: 76),
-                itemBuilder: (_, i) =>
-                    _friendTile(context, _friends[i]),
+                itemBuilder: (_, i) => _friendRow(context, _friends[i]),
               ),
-              // MY MENTOR — empty
+              // MY MENTOR
               _emptyState(context),
             ],
           ),
@@ -298,7 +189,7 @@ class _FriendsViewState extends State<_FriendsView>
     );
   }
 
-  Widget _friendTile(BuildContext context, _Friend f) {
+  Widget _friendRow(BuildContext context, _Friend f) {
     final scheme = context.colorScheme;
     return ListTile(
       contentPadding:
@@ -314,9 +205,12 @@ class _FriendsViewState extends State<_FriendsView>
       ),
       title: Row(
         children: [
-          Text(f.name,
-              style: context.textTheme.labelLarge
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Flexible(
+            child: Text(f.name,
+                overflow: TextOverflow.ellipsis,
+                style: context.textTheme.labelLarge
+                    ?.copyWith(fontWeight: FontWeight.bold)),
+          ),
           if (f.unread > 0) ...[
             const SizedBox(width: 8),
             Container(
@@ -345,13 +239,158 @@ class _FriendsViewState extends State<_FriendsView>
 }
 
 // ─────────────────────────────────────────────
-// VIEW 3 — INVITATION  (image 1 + image 2)
-// Tab: RECEIVED INVITATIONS | SENT INVITATIONS
+// VIEW 1 — CONNECTIONS GRID
+// ─────────────────────────────────────────────
+
+class _ConnectionsView extends StatefulWidget {
+  final VoidCallback onNetworkIconTap; // back to Friends
+  final VoidCallback onInvitationTap;  // banner → Invitation
+  const _ConnectionsView({
+    required this.onNetworkIconTap,
+    required this.onInvitationTap,
+  });
+
+  @override
+  State<_ConnectionsView> createState() => _ConnectionsViewState();
+}
+
+class _ConnectionsViewState extends State<_ConnectionsView> {
+  final _searchCtrl = TextEditingController();
+
+  final List<_Connection> _people = [
+    _Connection('Miss Gauri'),
+    _Connection('Anushka Deshmukh'),
+    _Connection('Vedika Pawar'),
+    _Connection('Aniket Badhe'),
+    _Connection('Rahul Sharma'),
+    _Connection('Priya Verma'),
+  ];
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _appBar(
+          context,
+          title: 'Connections',
+          trailing: GestureDetector(
+            onTap: widget.onNetworkIconTap,   // back to Friends
+            child: Image.asset(
+              AppAssets.networkBlue,
+              width: 26, height: 26,
+              color: context.colorScheme.onPrimary,
+            ),
+          ),
+        ),
+
+        _searchBar(context, _searchCtrl),
+
+        // Incoming Invitations banner
+        GestureDetector(
+          onTap: widget.onInvitationTap,
+          child: Container(
+            width: double.infinity,
+            color: const Color(0xFFE8EAF6),
+            padding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Text('Incoming Invitations',
+                    style: context.textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.bold)),
+                const Spacer(),
+                const Icon(Icons.arrow_forward, size: 20),
+              ],
+            ),
+          ),
+        ),
+
+        // 2-col grid
+        Expanded(
+          child: GridView.builder(
+            padding: const EdgeInsets.all(12),
+            physics: const BouncingScrollPhysics(),
+            gridDelegate:
+            const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 0.78,
+            ),
+            itemCount: _people.length,
+            itemBuilder: (_, i) => _card(context, _people[i]),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _card(BuildContext context, _Connection c) {
+    final scheme = context.colorScheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF0F2FF),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          CircleAvatar(
+            radius: 34,
+            backgroundColor: const Color(0xFF1565C0),
+            backgroundImage: c.avatarUrl != null
+                ? NetworkImage(c.avatarUrl!)
+                : null,
+            child: c.avatarUrl == null
+                ? Image.asset(AppAssets.people,
+                width: 36, height: 36, color: Colors.white)
+                : null,
+          ),
+          Text(c.name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.labelMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
+          GestureDetector(
+            onTap: () => setState(() => c.connected = !c.connected),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 20, vertical: 6),
+              decoration: BoxDecoration(
+                color: c.connected ? scheme.primary : Colors.transparent,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: scheme.primary),
+              ),
+              child: Text(
+                c.connected ? 'Connected' : 'Connect',
+                style: context.textTheme.labelSmall?.copyWith(
+                  color: c.connected ? scheme.onPrimary : scheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// VIEW 2 — INVITATION
 // ─────────────────────────────────────────────
 
 class _InvitationView extends StatefulWidget {
-  final VoidCallback onBack;
-  const _InvitationView({required this.onBack});
+  final VoidCallback onChatIconTap; // chat icon → back to Friends
+  const _InvitationView({required this.onChatIconTap});
 
   @override
   State<_InvitationView> createState() => _InvitationViewState();
@@ -359,39 +398,42 @@ class _InvitationView extends StatefulWidget {
 
 class _InvitationViewState extends State<_InvitationView>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabCtrl;
+  late final TabController _tab;
 
   @override
   void initState() {
     super.initState();
-    _tabCtrl = TabController(length: 2, vsync: this);
-    _tabCtrl.addListener(() => setState(() {}));
+    _tab = TabController(length: 2, vsync: this);
+    _tab.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    _tabCtrl.dispose();
+    _tab.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
     return Column(
       children: [
-        // ── AppBar with chat icon ────────────────────────────────────────
-        _buildAppBar(context, 'Invitation',
-            trailing: Icon(Icons.chat_bubble_outline,
-                color: scheme.onPrimary, size: 26)),
-
-        // ── Tab bar ─────────────────────────────────────────────────────
-        _buildTabBar(context, _tabCtrl,
+        _appBar(
+          context,
+          title: 'Invitation',
+          trailing: GestureDetector(
+            onTap: widget.onChatIconTap,    // chat icon → back to Friends
+            child: Image.asset(
+              AppAssets.chat,
+              width: 26, height: 26,
+              color: context.colorScheme.onPrimary,
+            ),
+          ),
+        ),
+        _tabBar(context, _tab,
             ['RECEIVED INVITATIONS', 'SENT INVITATIONS']),
-
-        // ── Both tabs empty ──────────────────────────────────────────────
         Expanded(
           child: TabBarView(
-            controller: _tabCtrl,
+            controller: _tab,
             children: [
               _emptyState(context),
               _emptyState(context),
@@ -407,9 +449,8 @@ class _InvitationViewState extends State<_InvitationView>
 // SHARED HELPERS
 // ─────────────────────────────────────────────
 
-/// Blue rounded AppBar — same style as Home/Post/etc.
-Widget _buildAppBar(BuildContext context, String title,
-    {Widget? trailing}) {
+Widget _appBar(BuildContext context,
+    {required String title, Widget? trailing}) {
   final scheme = context.colorScheme;
   return Container(
     decoration: BoxDecoration(
@@ -446,9 +487,7 @@ Widget _buildAppBar(BuildContext context, String title,
   );
 }
 
-/// Rounded search bar
-Widget _buildSearchBar(
-    BuildContext context, TextEditingController ctrl) {
+Widget _searchBar(BuildContext context, TextEditingController ctrl) {
   return Container(
     color: context.colorScheme.background,
     padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
@@ -468,7 +507,8 @@ Widget _buildSearchBar(
         children: [
           const SizedBox(width: 14),
           Icon(Icons.search,
-              color: context.colorScheme.onBackground.withOpacity(0.5),
+              color:
+              context.colorScheme.onBackground.withOpacity(0.5),
               size: 22),
           const SizedBox(width: 10),
           Expanded(
@@ -487,8 +527,7 @@ Widget _buildSearchBar(
             ),
           ),
           Icon(Icons.mic_none_outlined,
-              color:
-              context.colorScheme.onBackground.withOpacity(0.5),
+              color: context.colorScheme.onBackground.withOpacity(0.5),
               size: 22),
           const SizedBox(width: 14),
         ],
@@ -497,8 +536,7 @@ Widget _buildSearchBar(
   );
 }
 
-/// Pill-style tab bar matching Kotlin — selected tab has blue/purple bg pill
-Widget _buildTabBar(BuildContext context, TabController ctrl,
+Widget _tabBar(BuildContext context, TabController ctrl,
     List<String> labels) {
   final scheme = context.colorScheme;
   return Container(
@@ -506,7 +544,7 @@ Widget _buildTabBar(BuildContext context, TabController ctrl,
     child: TabBar(
       controller: ctrl,
       indicator: BoxDecoration(
-        color: const Color(0xFFBBCCFF), // light purple-blue pill
+        color: const Color(0xFFBBCCFF),
         borderRadius: BorderRadius.circular(28),
       ),
       indicatorSize: TabBarIndicatorSize.tab,
@@ -522,7 +560,6 @@ Widget _buildTabBar(BuildContext context, TabController ctrl,
   );
 }
 
-/// Oops! No Data Found — used in empty tab states
 Widget _emptyState(BuildContext context) {
   return Center(
     child: Image.asset(

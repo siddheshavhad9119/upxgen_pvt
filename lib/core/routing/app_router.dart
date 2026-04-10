@@ -355,7 +355,7 @@ GoRouter appRouter(AppRouterRef ref) {
   //            : storedRole == 'mentor'   ? UserRole.mentor
   //            : UserRole.intern;
   return GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.intern,
 
     routes: [
       // ── Standalone pre-login ──────────────────────────────────────────────
