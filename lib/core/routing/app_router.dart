@@ -295,7 +295,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
-import 'package:upxgen/features/authentication/registration_screen.dart';
 import 'package:upxgen/features/common/network/presentation/screen/intern_network.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
@@ -355,7 +354,7 @@ GoRouter appRouter(AppRouterRef ref) {
   //            : storedRole == 'mentor'   ? UserRole.mentor
   //            : UserRole.intern;
   return GoRouter(
-    initialLocation: AppRoutes.intern,
+    initialLocation: AppRoutes.register,
 
     routes: [
       // ── Standalone pre-login ──────────────────────────────────────────────
@@ -374,10 +373,6 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.login,
         builder: (c, s) => const LoginScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.register,
-        builder: (c, s) => const RegisterScreen(),
       ),
       GoRoute(
         path: AppRoutes.otp,
