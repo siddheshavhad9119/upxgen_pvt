@@ -329,7 +329,6 @@ class AppRoutes {
   static const onboarding      = '/onboarding';
   static const selectRole      = '/select-role';
   static const login           = '/login';
-  static const register        = '/register';
   static const otp             = '/otp';
   static const fieldDetail     = '/field_detail';
   static const jobDetail       = '/job-detail';
@@ -354,7 +353,7 @@ GoRouter appRouter(AppRouterRef ref) {
   //            : storedRole == 'mentor'   ? UserRole.mentor
   //            : UserRole.intern;
   return GoRouter(
-    initialLocation: AppRoutes.register,
+    initialLocation: AppRoutes.intern,
 
     routes: [
       // ── Standalone pre-login ──────────────────────────────────────────────

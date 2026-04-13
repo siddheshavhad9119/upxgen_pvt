@@ -1,10 +1,60 @@
 // lib/features/profile/presentation/screens/profile.dart
 //
-// Plain Column — NO Scaffold, NO bottom nav, NO _NavItem.
-// AppShell (ShellRoute) owns the Scaffold + bottom nav + drawer.
+// Enhanced ProfileScreen — matches all 4 Kotlin UI images exactly:
+//
+//  • AppBar: hamburger + "Profile" (no bottom nav — AppShell owns it)
+//  • Banner (assets/profile_banner.png) + avatar with green ring + 100% badge
+//  • Name, field, Edit button (top-right) → opens Edit Profile bottom sheet (Image 4)
+//  • 4 scrollable tabs: PERSONAL INFO | POST | SAVE POST | CONNECTIONS
+//
+//  PERSONAL INFO tab (Image 1):
+//    • "Edit" link → opens Edit Profile Details bottom sheet (Image 3)
+//    • Info card with asset icons: email, phone, gender, state, city,
+//      address, zipcode, university, college, year, experience, company
+//    • Skills card: skill chip, Qualification, Specialization chips
+//    • Upload Resume card: dashed border, PDF icon + filename
+//
+//  CONNECTIONS tab (Image 2):
+//    • "Followers 7" header
+//    • List of connection cards: avatar, name, field, Message button, 3-dot menu
+//
+//  POST / SAVE POST tabs:
+//    • Empty state (assets/no_data_found.png)
+//
+//  Edit Profile bottom sheet (Image 4):
+//    • Circular avatar + camera icon overlay → image picker
+//    • Name text field with person icon
+//    • Cancel / Submit buttons
+//
+//  Edit Profile Details bottom sheet (Image 3):
+//    • Full form: email, gender dropdown, qualification dropdown,
+//      specialization chips, skill, year dropdown, experience dropdown,
+//      company, university, college, state dropdown, city dropdown,
+//      address, pincode
+//    • Upload Resume dashed box + Upload button
+//    • CANCEL / SUBMIT blue buttons
 
+import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:upxgen/widgets/AppShell/appshell.dart';   // ← ADD
+import 'package:image_picker/image_picker.dart';
+import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
+import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/widgets/AppShell/appshell.dart';
+
+// ─────────────────────────────────────────────
+// DUMMY DATA
+// ─────────────────────────────────────────────
+
+class _Connection {
+  final String name, field;
+  final String? avatarUrl;
+  const _Connection(this.name, this.field, {this.avatarUrl});
+}
+
+// ─────────────────────────────────────────────
+// PROFILE SCREEN
+// ─────────────────────────────────────────────
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -17,12 +67,49 @@ class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  // ── REMOVED: _selectedNavIndex (AppShell handles this now) ───────────────
+  // Profile data (in real app comes from Riverpod provider / API)
+  File?  _avatarFile;
+  String _name        = AppPrefs.instance.userName.isNotEmpty
+      ? AppPrefs.instance.userName : 'Aditi';
+  String _field       = AppPrefs.instance.designationName.isNotEmpty
+      ? AppPrefs.instance.designationName : 'Software Engineering';
+  int    _profilePct  = 100;
+
+  // Personal info fields
+  String _email       = AppPrefs.instance.mobileNo.isNotEmpty
+      ? 'aditi.g@uvktech.com' : 'aditi.g@uvktech.com';
+  String _phone       = AppPrefs.instance.mobileNo.isNotEmpty
+      ? AppPrefs.instance.mobileNo : '7887332832';
+  String _gender      = 'Female';
+  String _state       = 'Maharashtra';
+  String _city        = 'Nashik';
+  String _address     = 'Mumbai - Nashik Expy';
+  String _pincode     = '422009';
+  String _university  = 'SPPU';
+  String _college     = 'K.T.H.M. College Nashik';
+  String _year        = 'Pass Out';
+  String _experience  = '0-1 years';
+  String _company     = 'Uvk Link Pvt Ltd.';
+  String _skill       = 'Mobile App Developer';
+  String _qualification = 'Computer / IT';
+  List<String> _specs = ['Software Engineering', 'M.Sc Computer Science'];
+  String _resumeName  = 'resume_697b68a0c04cc.pdf';
+
+  static const _connections = [
+    _Connection('DEVEN',          'MBA in Supply Chain Management SCM'),
+    _Connection('Archana Rajput', 'Uvk Link'),
+    _Connection('upXgen',         'UVK technologies Pvt Ltd'),
+    _Connection('Bhakti',         'Diploma in Computer Engineering'),
+    _Connection('Bhavesh Bhavsar','MBA in Information Technology IT (Mana...'),
+    _Connection('Gauri Bote',     'Diploma in Mechanical Engineer...'),
+    _Connection('Siddhesh Avhad', 'Diploma in Computer Engineering'),
+  ];
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
+    _tabController.addListener(() => setState(() {}));
   }
 
   @override
@@ -31,44 +118,79 @@ class _ProfileScreenState extends State<ProfileScreen>
     super.dispose();
   }
 
+  // ── Image picker ──────────────────────────────────────────────────────────
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Image.asset(AppAssets.camera, width: 24, height: 24),
+              title: const Text('Camera'),
+              onTap: () async {
+                Navigator.pop(context);
+                final f = await picker.pickImage(source: ImageSource.camera);
+                if (f != null) setState(() => _avatarFile = File(f.path));
+              },
+            ),
+            ListTile(
+              leading: Image.asset(AppAssets.gallery, width: 24, height: 24),
+              title: const Text('Gallery'),
+              onTap: () async {
+                Navigator.pop(context);
+                final f = await picker.pickImage(source: ImageSource.gallery);
+                if (f != null) setState(() => _avatarFile = File(f.path));
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // BUILD
+  // ─────────────────────────────────────────────
+
   @override
   Widget build(BuildContext context) {
-    // ── CHANGED: Column instead of Scaffold ──────────────────────────────────
     return ColoredBox(
       color: const Color(0xFFF2F2F2),
       child: Column(
         children: [
-          _buildAppBar(),
+          // ── FIXED top section (never scrolls) ──────────────────────────
+          _buildAppBar(context),
+          _buildBannerAndAvatar(context),
+          _buildProfileInfo(context),
+          _buildTabBar(context),
+
+          // ── SCROLLABLE tab content below tabs ───────────────────────────
           Expanded(
             child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
               child: Column(
                 children: [
-                  _buildBannerAndAvatar(),
-                  _buildProfileInfo(),
-                  _buildTabBar(),
-                  const SizedBox(height: 8),
-                  _buildInfoEditButton(),
-                  const SizedBox(height: 8),
-                  _buildPersonalInfoCard(),
-                  const SizedBox(height: 12),
-                  _buildSkillsQualificationCard(),
-                  const SizedBox(height: 12),
-                  _buildUploadResumeCard(),
+                  _buildTabContent(context),
                   const SizedBox(height: 20),
                 ],
               ),
             ),
           ),
-          // ── REMOVED: _buildBottomNavBar() — AppShell owns it now ──────────
         ],
       ),
     );
   }
 
-  // ─── APP BAR ─────────────────────────────────────────────────────────────────
-  Widget _buildAppBar() {
+  // ── APP BAR ────────────────────────────────────────────────────────────────
+  Widget _buildAppBar(BuildContext context) {
+    final scheme = context.colorScheme;
     return Container(
-      color: const Color(0xFF1A6FD4),
+      color: scheme.primary,
       child: SafeArea(
         bottom: false,
         child: Container(
@@ -76,21 +198,15 @@ class _ProfileScreenState extends State<ProfileScreen>
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              // ── CHANGED: calls AppShell.openDrawer() instead of () {} ────
               GestureDetector(
                 onTap: AppShell.openDrawer,
-                child: const Icon(Icons.menu, color: Colors.white, size: 26),
+                child:
+                Icon(Icons.menu, color: scheme.onPrimary, size: 26),
               ),
               const SizedBox(width: 20),
-              const Text(
-                'Profile',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.3,
-                ),
-              ),
+              Text('Profile',
+                  style: context.textTheme.titleLarge
+                      ?.copyWith(color: scheme.onPrimary)),
             ],
           ),
         ),
@@ -98,163 +214,222 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  // ─── BANNER + AVATAR ─────────────────────────────────────────────────────────
-  Widget _buildBannerAndAvatar() {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        SizedBox(
-          height: 150,
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.network(
-                'https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=800&q=80',
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
-                  color: Colors.grey[300],
-                  child: const Icon(Icons.keyboard_alt_outlined,
-                      size: 60, color: Colors.grey),
-                ),
-              ),
-              Positioned(
-                left: 0, top: 0, bottom: 0, width: 100,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color(0xFF7B2FBE), Colors.transparent],
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                right: 0, bottom: 0, width: 220, height: 90,
-                child: CustomPaint(painter: _CircuitPainter()),
-              ),
-            ],
-          ),
-        ),
-        Positioned(left: 10, bottom: -72, child: _buildAvatarWithProgress()),
-      ],
-    );
-  }
+  // ── BANNER + AVATAR ────────────────────────────────────────────────────────
+  // Avatar is centred on the banner's bottom edge — half inside banner,
+  // half below it — exactly like the Kotlin screenshot.
+  Widget _buildBannerAndAvatar(BuildContext context) {
+    const double bannerH    = 110;
+    const double avatarSize = 75;    // diameter of the photo circle
+    const double ringExtra  = 6;     // padding for the progress ring arc
+    const double ringSize   = avatarSize + ringExtra * 2;
+    const double badgeH     = 24;
+    // Total height = banner + bottom half of avatar + ring extra + badge only
+    const double totalH = bannerH + avatarSize / 2 + ringExtra + badgeH + 2;
 
-  Widget _buildAvatarWithProgress() {
     return SizedBox(
-      width: 130,
-      height: 155,
+      width: double.infinity,
+      height: totalH,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
+          // ── White fill below banner so no grey gap shows ──────────────
           Positioned(
-            top: 0, left: 0,
-            child: SizedBox(
-              width: 115, height: 115,
-              child: CustomPaint(painter: _LeftArcPainter()),
-            ),
+            top: bannerH, left: 0, right: 0, bottom: 0,
+            child: Container(color: Colors.white),
           ),
-          Positioned(
-            top: 0, left: 5,
-            child: SizedBox(
-              width: 105, height: 105,
-              child: CustomPaint(painter: _WorkerPainter()),
-            ),
-          ),
-          Positioned(
-            bottom: 0, left: 0, right: 0,
-            child: Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 9),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.13),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Text(
-                  '40%',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                      color: Colors.black87),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
-  // ─── PROFILE INFO ─────────────────────────────────────────────────────────────
-  Widget _buildProfileInfo() {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.only(top: 80, left: 16, right: 12, bottom: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          // ── Banner image ──────────────────────────────────────────────
+          Positioned(
+            top: 0, left: 0, right: 0, height: bannerH,
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                Text('Aditya',
-                    style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87)),
-                SizedBox(height: 3),
-                Text('Information Technology',
-                    style: TextStyle(fontSize: 14, color: Colors.black54)),
+                Image.asset(
+                  AppAssets.profileBanner,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Image.network(
+                    'https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=800&q=80',
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) =>
+                        Container(color: Colors.grey[300]),
+                  ),
+                ),
+                // Purple gradient left
+                Positioned(
+                  left: 0, top: 0, bottom: 0, width: 100,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Color(0xFF7B2FBE), Colors.transparent],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                      ),
+                    ),
+                  ),
+                ),
+                // Circuit lines right
+                Positioned(
+                  right: 0, bottom: 0, width: 220, height: 90,
+                  child: CustomPaint(painter: _CircuitPainter()),
+                ),
               ],
             ),
           ),
-          Column(
-            children: [
-              Container(
-                width: 34, height: 34,
-                decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xFF1A6FD4), width: 1.5),
-                  borderRadius: BorderRadius.circular(6),
+
+          // ── Avatar — centred on banner bottom edge ────────────────────
+          // Top = bannerH - avatarSize/2 - ringExtra  → overlaps banner
+          Positioned(
+            top: bannerH - avatarSize / 2 - ringExtra,
+            left: 16,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Progress ring + photo
+                SizedBox(
+                  width: ringSize,
+                  height: ringSize,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Grey track (full circle)
+                      CustomPaint(
+                        size: Size(ringSize, ringSize),
+                        painter: _ProgressRingPainter(
+                          progress: 1.0,
+                          color: Colors.grey[300]!,
+                          strokeWidth: 4,
+                        ),
+                      ),
+                      // Green arc = profile completion %
+                      CustomPaint(
+                        size: Size(ringSize, ringSize),
+                        painter: _ProgressRingPainter(
+                          progress: _profilePct / 100.0,
+                          color: Colors.green,
+                          strokeWidth: 4,
+                        ),
+                      ),
+                      // Photo
+                      CircleAvatar(
+                        radius: avatarSize / 2,
+                        backgroundColor: Colors.grey[200],
+                        backgroundImage: _avatarFile != null
+                            ? FileImage(_avatarFile!) as ImageProvider
+                            : AppPrefs.instance.userProfile.isNotEmpty
+                            ? NetworkImage(AppPrefs.instance.userProfile)
+                            : null,
+                        child: (_avatarFile == null &&
+                            AppPrefs.instance.userProfile.isEmpty)
+                            ? Image.asset(AppAssets.worker,
+                            width: avatarSize * 0.65,
+                            height: avatarSize * 0.65)
+                            : null,
+                      ),
+                    ],
+                  ),
                 ),
-                child: const Icon(Icons.edit_outlined,
-                    color: Color(0xFF1A6FD4), size: 18),
-              ),
-              const SizedBox(height: 4),
-              const Text('Edit',
-                  style: TextStyle(
-                      color: Color(0xFF1A6FD4),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500)),
-            ],
+
+                const SizedBox(height: 4),
+
+                // % badge below avatar
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                          color: Colors.black.withOpacity(0.12),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2)),
+                    ],
+                  ),
+                  child: Text(
+                    '$_profilePct%',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                        color: Colors.black87),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  // ─── TAB BAR ──────────────────────────────────────────────────────────────────
-  Widget _buildTabBar() {
+  // ── PROFILE INFO ──────────────────────────────────────────────────────────
+  Widget _buildProfileInfo(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.only(
+          top: 4, left: 16, right: 12, bottom: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_name,
+                    style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87)),
+                const SizedBox(height: 3),
+                Text(_field,
+                    style: const TextStyle(
+                        fontSize: 14, color: Colors.black54)),
+              ],
+            ),
+          ),
+          // Edit button → Edit Profile bottom sheet
+          GestureDetector(
+            onTap: () => _showEditProfileSheet(context),
+            child: Column(
+              children: [
+                Container(
+                  width: 34, height: 34,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: scheme.primary, width: 1.5),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Icon(Icons.edit_outlined,
+                      color: scheme.primary, size: 18),
+                ),
+                const SizedBox(height: 4),
+                Text('Edit',
+                    style: TextStyle(
+                        color: scheme.primary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── TAB BAR ────────────────────────────────────────────────────────────────
+  Widget _buildTabBar(BuildContext context) {
+    final scheme = context.colorScheme;
     return Container(
       color: Colors.white,
       child: TabBar(
         controller: _tabController,
         isScrollable: true,
-        labelColor: const Color(0xFF1A6FD4),
+        labelColor: scheme.primary,
         unselectedLabelColor: Colors.black45,
-        labelStyle:
-        const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-        unselectedLabelStyle:
-        const TextStyle(fontWeight: FontWeight.w400, fontSize: 13),
-        indicatorColor: const Color(0xFF1A6FD4),
+        labelStyle: const TextStyle(
+            fontWeight: FontWeight.w700, fontSize: 13),
+        unselectedLabelStyle: const TextStyle(
+            fontWeight: FontWeight.w400, fontSize: 13),
+        indicatorColor: scheme.primary,
         indicatorWeight: 2.5,
         tabs: const [
           Tab(text: 'PERSONAL INFO'),
@@ -266,303 +441,181 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  // ─── EDIT BUTTON BELOW TABS ───────────────────────────────────────────────────
-  Widget _buildInfoEditButton() {
-    return Padding(
-      padding: const EdgeInsets.only(right: 12),
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 30, height: 30,
-              decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFF1A6FD4), width: 1.5),
-                borderRadius: BorderRadius.circular(6),
+  // ── TAB CONTENT ───────────────────────────────────────────────────────────
+  Widget _buildTabContent(BuildContext context) {
+    switch (_tabController.index) {
+      case 0: return _buildPersonalInfoTab(context);
+      case 1: return _emptyState();
+      case 2: return _emptyState();
+      case 3: return _buildConnectionsTab(context);
+      default: return _emptyState();
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // TAB 0 — PERSONAL INFO
+  // ─────────────────────────────────────────────
+  Widget _buildPersonalInfoTab(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Edit link
+        Padding(
+          padding: const EdgeInsets.only(right: 12, top: 8, bottom: 4),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: GestureDetector(
+              onTap: () => _showEditDetailsSheet(context),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Container(
+                  //   width: 30, height: 30,
+                  //   decoration: BoxDecoration(
+                  //     border: Border.all(color: scheme.primary, width: 1.5),
+                  //     borderRadius: BorderRadius.circular(6),
+                  //   ),
+                  //   child: Icon(Icons.edit_outlined,
+                  //       color: scheme.primary, size: 16),
+                  // ),
+                  // const SizedBox(width: 4),
+                  Text('Edit',
+                      style: TextStyle(
+                          color: scheme.primary,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold)),
+                ],
               ),
-              child: const Icon(Icons.edit_outlined,
-                  color: Color(0xFF1A6FD4), size: 16),
             ),
-            const SizedBox(width: 4),
-            const Text('Edit',
-                style: TextStyle(
-                    color: Color(0xFF1A6FD4),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500)),
-          ],
+          ),
         ),
-      ),
-    );
-  }
 
-  // ─── PERSONAL INFO CARD ───────────────────────────────────────────────────────
-  Widget _buildPersonalInfoCard() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 6,
-              offset: const Offset(0, 2)),
-        ],
-      ),
-      child: Column(
-        children: [
-          _infoRow(Icons.email_outlined, 'adityasalve9999z@gmail.com', false),
-          _divider(),
-          _infoRow(Icons.phone_android_outlined, '8999483487', false),
-          _divider(),
-          _infoRow(Icons.person_outline, 'Gender', true),
-          _divider(),
-          _infoRow(Icons.location_on_outlined, 'Maharashtra', false),
-          _divider(),
-          _infoRow(Icons.location_on_outlined, 'Nashik', false),
-          _divider(),
-          _infoRow(Icons.home_outlined, 'Address', true),
-          _divider(),
-          _zipCodeRow(),
-          _divider(),
-          _customIconRow(Icons.account_balance_outlined, 'University Name', true),
-          _divider(),
-          _customIconRow(Icons.business_outlined, 'College Name', true),
-          _divider(),
-          _infoRow(Icons.school_outlined, 'Current Year', true),
-        ],
-      ),
-    );
-  }
-
-  Widget _infoRow(IconData icon, String text, bool isPlaceholder) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        children: [
-          Icon(icon, color: Colors.grey[500], size: 22),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(text,
-                style: TextStyle(
-                    fontSize: 14.5,
-                    color: isPlaceholder ? Colors.grey[450] : Colors.black87)),
+        // Personal Info card
+        _card(
+          child: Column(
+            children: [
+              _infoRow(AppAssets.baselinePerson24, _email,      false),
+              _div(),
+              _infoRow(AppAssets.baselineCall20,   _phone,      false),
+              _div(),
+              _infoRow(AppAssets.baselinePerson241, _gender,    false),
+              _div(),
+              _infoRow(AppAssets.baselineLocationOn24, _state,  false),
+              _div(),
+              _infoRow(AppAssets.pin,              _city,       false),
+              _div(),
+              _infoRow(AppAssets.user,             _address,    false),
+              _div(),
+              _infoRow(AppAssets.zipCode,          _pincode,    false),
+              _div(),
+              _infoRow(AppAssets.university,       _university, false),
+              _div(),
+              _infoRow(AppAssets.college,          _college,    false),
+              _div(),
+              _infoRow(AppAssets.degree,           _year,       false),
+              _div(),
+              _infoRow(AppAssets.baselineWork24,   _experience, false),
+              _div(),
+              _infoRow(AppAssets.user,             _company,    false),
+            ],
           ),
-        ],
-      ),
-    );
-  }
+        ),
 
-  Widget _customIconRow(IconData icon, String text, bool isPlaceholder) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        children: [
-          Icon(icon, color: Colors.grey[500], size: 22),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(text,
-                style: TextStyle(
-                    fontSize: 14.5,
-                    color: isPlaceholder ? Colors.grey[450] : Colors.black87)),
-          ),
-        ],
-      ),
-    );
-  }
+        const SizedBox(height: 12),
 
-  Widget _zipCodeRow() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        children: [
-          Container(
-            width: 24, height: 24,
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey[400]!, width: 1.2),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('ZIP',
-                    style: TextStyle(
-                        fontSize: 6,
-                        color: Colors.grey[500],
-                        fontWeight: FontWeight.bold)),
-                Text('CODE',
-                    style: TextStyle(
-                        fontSize: 4.5,
-                        color: Colors.grey[500],
-                        fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ),
-          const SizedBox(width: 16),
-          Text('Pincode',
-              style: TextStyle(fontSize: 14.5, color: Colors.grey[450])),
-        ],
-      ),
-    );
-  }
-
-  Widget _divider() => Divider(
-      height: 1,
-      thickness: 0.5,
-      indent: 54,
-      endIndent: 16,
-      color: Colors.grey[200]);
-
-  // ─── SKILLS & QUALIFICATION CARD ──────────────────────────────────────────────
-  Widget _buildSkillsQualificationCard() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 6,
-              offset: const Offset(0, 2)),
-        ],
-      ),
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Skill',
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87)),
-          const SizedBox(height: 10),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-            child: CustomPaint(
-              painter: _DashedBorderPainter(),
-              child: Padding(
-                padding:
-                const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+        // Skills + Qualification + Specialization card
+        _card(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _sectionTitle('Skill'),
+              const SizedBox(height: 10),
+              _dashedBox(
                 child: Row(
                   children: [
                     Container(
-                      width: 40, height: 40,
+                      width: 38, height: 38,
                       decoration: BoxDecoration(
-                          color: Colors.grey[100], shape: BoxShape.circle),
-                      child: const Icon(Icons.lightbulb_outline,
-                          color: Colors.grey, size: 22),
+                          color: Colors.grey[100],
+                          shape: BoxShape.circle),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Image.asset(AppAssets.skill,
+                            color: Colors.grey),
+                      ),
                     ),
-                    const SizedBox(width: 14),
-                    Text('Add your skills',
-                        style:
-                        TextStyle(fontSize: 14, color: Colors.grey[500])),
+                    const SizedBox(width: 12),
+                    Text(_skill,
+                        style: TextStyle(
+                            fontSize: 14, color: Colors.grey[600])),
                   ],
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          const Text('Qualification',
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87)),
-          const SizedBox(height: 10),
-          Container(
-            width: double.infinity,
-            padding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(
-              color: Colors.grey[50],
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.grey[200]!, width: 1),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.workspace_premium_outlined,
-                    color: Colors.grey[500], size: 20),
-                const SizedBox(width: 12),
-                Text('Computer / IT',
-                    style:
-                    TextStyle(fontSize: 14, color: Colors.grey[700])),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          const Text('Specialization',
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87)),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
+              const SizedBox(height: 16),
+              _sectionTitle('Qualification'),
+              const SizedBox(height: 8),
               Container(
+                width: double.infinity,
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 8),
+                    horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(22),
+                  color: Colors.grey[50],
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.grey[200]!),
                 ),
-                child: const Text('Information Technology',
-                    style:
-                    TextStyle(fontSize: 13.5, color: Colors.black87)),
+                child: Row(
+                  children: [
+                    Image.asset(AppAssets.degree,
+                        width: 20, height: 20,
+                        color: Colors.grey[500]),
+                    const SizedBox(width: 12),
+                    Text(_qualification,
+                        style: TextStyle(
+                            fontSize: 14, color: Colors.grey[700])),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              _sectionTitle('Specialization'),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8, runSpacing: 8,
+                children: _specs.map((s) => Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(s,
+                      style: const TextStyle(
+                          fontSize: 13, color: Colors.black87)),
+                )).toList(),
               ),
             ],
           ),
-        ],
-      ),
-    );
-  }
+        ),
 
-  // ─── UPLOAD RESUME CARD ───────────────────────────────────────────────────────
-  Widget _buildUploadResumeCard() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 6,
-              offset: const Offset(0, 2)),
-        ],
-      ),
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Upload a Resume',
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87)),
-          const SizedBox(height: 14),
-          GestureDetector(
-            onTap: () {},
-            child: Container(
-              width: double.infinity,
-              height: 110,
-              decoration:
-              BoxDecoration(borderRadius: BorderRadius.circular(8)),
-              child: CustomPaint(
-                painter: _DashedBorderPainter(),
+        const SizedBox(height: 12),
+
+        // Upload Resume card
+        _card(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _sectionTitle('Upload a Resume'),
+              const SizedBox(height: 12),
+              _dashedBox(
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    // PDF icon block
                     SizedBox(
-                      width: 52, height: 62,
+                      width: 48, height: 58,
                       child: Stack(
                         children: [
                           Container(
-                            width: 52, height: 62,
+                            width: 48, height: 58,
                             decoration: BoxDecoration(
                               color: const Color(0xFFFFF3F3),
                               borderRadius: BorderRadius.circular(4),
@@ -571,9 +624,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                           ),
                           const Positioned(
-                            top: 8, left: 0, right: 0,
+                            top: 6, left: 0, right: 0,
                             child: Icon(Icons.picture_as_pdf,
-                                color: Colors.red, size: 28),
+                                color: Colors.red, size: 26),
                           ),
                           Positioned(
                             bottom: 0, left: 0, right: 0,
@@ -586,59 +639,754 @@ class _ProfileScreenState extends State<ProfileScreen>
                                 ),
                               ),
                               padding:
-                              const EdgeInsets.symmetric(vertical: 3),
+                              const EdgeInsets.symmetric(vertical: 2),
                               child: const Text('PDF',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       color: Colors.white,
-                                      fontSize: 11,
+                                      fontSize: 10,
                                       fontWeight: FontWeight.bold)),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(width: 18),
-                    const Text('Upload a resume.',
-                        style: TextStyle(
-                            fontSize: 15, color: Colors.black54)),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(_resumeName,
+                          style: const TextStyle(
+                              fontSize: 14, color: Colors.black54)),
+                    ),
                   ],
                 ),
               ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // TAB 3 — CONNECTIONS
+  // ─────────────────────────────────────────────
+  Widget _buildConnectionsTab(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+          child: Row(
+            children: [
+              Text('Followers ',
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: scheme.primary)),
+              Text('${_connections.length}',
+                  style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87)),
+            ],
+          ),
+        ),
+        ..._connections.map((c) => _connectionCard(context, c)).toList(),
+      ],
+    );
+  }
+
+  Widget _connectionCard(BuildContext context, _Connection c) {
+    final scheme = context.colorScheme;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 6,
+              offset: const Offset(0, 2)),
+        ],
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 26,
+            backgroundColor: Colors.grey[200],
+            backgroundImage: c.avatarUrl != null
+                ? NetworkImage(c.avatarUrl!) : null,
+            child: c.avatarUrl == null
+                ? Image.asset(AppAssets.worker, width: 34, height: 34)
+                : null,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(c.name,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                        color: Colors.black87)),
+                const SizedBox(height: 3),
+                Text(c.field,
+                    style: TextStyle(
+                        fontSize: 12, color: Colors.grey[600]),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis),
+              ],
             ),
+          ),
+          const SizedBox(width: 8),
+          // Message button
+          ElevatedButton(
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(
+              backgroundColor: scheme.primary,
+              foregroundColor: scheme.onPrimary,
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 16, vertical: 8),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
+              textStyle: const TextStyle(
+                  fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+            child: const Text('Message'),
+          ),
+          const SizedBox(width: 4),
+          // 3-dot
+          Icon(Icons.more_vert,
+              color: Colors.grey[500], size: 20),
+        ],
+      ),
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // EDIT PROFILE BOTTOM SHEET (Image 4)
+  // Avatar picker + name field + Cancel/Submit
+  // ─────────────────────────────────────────────
+  void _showEditProfileSheet(BuildContext context) {
+    final scheme  = context.colorScheme;
+    final nameCtrl = TextEditingController(text: _name);
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          return Padding(
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(ctx).viewInsets.bottom),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Drag handle
+                  Container(
+                    width: 40, height: 4,
+                    margin: const EdgeInsets.only(bottom: 12),
+                    decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(2)),
+                  ),
+                  const Text('Edit Profile',
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 20),
+
+                  // Avatar with camera badge
+                  GestureDetector(
+                    onTap: () async {
+                      Navigator.pop(ctx);
+                      await _pickImage();
+                    },
+                    child: Stack(
+                      children: [
+                        CircleAvatar(
+                          radius: 52,
+                          backgroundColor: Colors.grey[200],
+                          backgroundImage: _avatarFile != null
+                              ? FileImage(_avatarFile!) as ImageProvider
+                              : AppPrefs.instance.userProfile.isNotEmpty
+                              ? NetworkImage(AppPrefs.instance.userProfile)
+                              : null,
+                          child: (_avatarFile == null &&
+                              AppPrefs.instance.userProfile.isEmpty)
+                              ? Image.asset(AppAssets.worker,
+                              width: 60, height: 60)
+                              : null,
+                        ),
+                        Positioned(
+                          bottom: 2, right: 2,
+                          child: Container(
+                            width: 32, height: 32,
+                            decoration: BoxDecoration(
+                              color: scheme.primary,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                  color: Colors.white, width: 2),
+                            ),
+                            child: Icon(Icons.camera_alt,
+                                color: scheme.onPrimary, size: 16),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Name field
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.grey[300]!),
+                    ),
+                    child: TextField(
+                      controller: nameCtrl,
+                      decoration: InputDecoration(
+                        prefixIcon: Icon(Icons.person_outline,
+                            color: Colors.grey[500]),
+                        hintText: 'Name',
+                        border: InputBorder.none,
+                        contentPadding:
+                        const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Cancel / Submit
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          style: OutlinedButton.styleFrom(
+                            padding:
+                            const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
+                            side: BorderSide(color: scheme.primary),
+                          ),
+                          child: Text('Cancel',
+                              style: TextStyle(color: scheme.primary)),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            setState(() => _name = nameCtrl.text.trim());
+                            Navigator.pop(ctx);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: scheme.primary,
+                            foregroundColor: scheme.onPrimary,
+                            padding:
+                            const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
+                          ),
+                          child: const Text('Submit'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // EDIT DETAILS BOTTOM SHEET (Image 3)
+  // Full form with all personal info fields
+  // ─────────────────────────────────────────────
+  void _showEditDetailsSheet(BuildContext context) {
+    final scheme = context.colorScheme;
+
+    // Local controllers
+    final emailCtrl   = TextEditingController(text: _email);
+    final skillCtrl   = TextEditingController(text: _skill);
+    final companyCtrl = TextEditingController(text: _company);
+    final uniCtrl     = TextEditingController(text: _university);
+    final collegeCtrl = TextEditingController(text: _college);
+    final addrCtrl    = TextEditingController(text: _address);
+    final pinCtrl     = TextEditingController(text: _pincode);
+
+    String genderSel  = _gender;
+    String qualSel    = _qualification;
+    String yearSel    = _year;
+    String expSel     = _experience;
+    String stateSel   = _state;
+    String citySel    = _city;
+
+    final genders       = ['Male', 'Female', 'Other'];
+    final quals         = ['Computer / IT', 'Engineering', 'Management', 'Science'];
+    final years         = ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Pass Out'];
+    final experiences   = ['0-1 years', '1-3 years', '3-5 years', '5+ years'];
+    final states        = ['Maharashtra', 'Gujarat', 'Delhi', 'Karnataka'];
+    final cities        = ['Nashik', 'Pune', 'Mumbai', 'Nagpur'];
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          Widget field(Widget child) => Padding(
+              padding: const EdgeInsets.only(bottom: 12), child: child);
+
+          Widget textField(TextEditingController ctrl, String hint,
+              {Widget? prefix}) {
+            return field(
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.grey[300]!),
+                ),
+                child: TextField(
+                  controller: ctrl,
+                  decoration: InputDecoration(
+                    hintText: hint,
+                    prefixIcon: prefix,
+                    border: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 14),
+                  ),
+                ),
+              ),
+            );
+          }
+
+          Widget dropdown(String val, List<String> items,
+              ValueChanged<String?> onChanged) {
+            return field(
+              Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 14, vertical: 4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.grey[300]!),
+                ),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    value: items.contains(val) ? val : null,
+                    isExpanded: true,
+                    hint: Text(val),
+                    items: items
+                        .map((e) => DropdownMenuItem(
+                        value: e, child: Text(e)))
+                        .toList(),
+                    onChanged: onChanged,
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.92,
+            minChildSize: 0.5,
+            maxChildSize: 0.97,
+            builder: (_, scrollCtrl) => Padding(
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(ctx).viewInsets.bottom),
+              child: Column(
+                children: [
+                  // drag handle
+                  Container(
+                    width: 40, height: 4,
+                    margin: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(2)),
+                  ),
+                  const Text('Edit Profile',
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+
+                  Expanded(
+                    child: ListView(
+                      controller: scrollCtrl,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      children: [
+                        // Email (read-only)
+                        textField(emailCtrl, 'Email',
+                            prefix: Icon(Icons.email_outlined,
+                                color: Colors.grey[500])),
+                        // Gender
+                        dropdown(genderSel, genders,
+                                (v) => setSheet(() => genderSel = v!)),
+                        // Qualification
+                        dropdown(qualSel, quals,
+                                (v) => setSheet(() => qualSel = v!)),
+                        // Specialization chips
+                        field(Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: Colors.grey[300]!),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Specialization *',
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey[500])),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8, runSpacing: 8,
+                                children: _specs
+                                    .map((s) => Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[200],
+                                    borderRadius:
+                                    BorderRadius.circular(20),
+                                  ),
+                                  child: Text(s,
+                                      style: const TextStyle(
+                                          fontSize: 13)),
+                                ))
+                                    .toList(),
+                              ),
+                            ],
+                          ),
+                        )),
+                        // Skill
+                        textField(skillCtrl, 'Mobile App Developer',
+                            prefix: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Image.asset(AppAssets.skill,
+                                  width: 20, height: 20,
+                                  color: Colors.grey[500]),
+                            )),
+                        // Year
+                        dropdown(yearSel, years,
+                                (v) => setSheet(() => yearSel = v!)),
+                        // Experience
+                        dropdown(expSel, experiences,
+                                (v) => setSheet(() => expSel = v!)),
+                        // Company
+                        textField(companyCtrl, 'Company',
+                            prefix: Icon(Icons.home_outlined,
+                                color: Colors.grey[500])),
+                        // University
+                        textField(uniCtrl, 'University',
+                            prefix: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Image.asset(AppAssets.university,
+                                  width: 20, height: 20,
+                                  color: Colors.grey[500]),
+                            )),
+                        // College
+                        textField(collegeCtrl, 'College',
+                            prefix: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Image.asset(AppAssets.college,
+                                  width: 20, height: 20,
+                                  color: Colors.grey[500]),
+                            )),
+                        // State
+                        dropdown(stateSel, states,
+                                (v) => setSheet(() => stateSel = v!)),
+                        // City
+                        dropdown(citySel, cities,
+                                (v) => setSheet(() => citySel = v!)),
+                        // Address
+                        textField(addrCtrl, 'Address',
+                            prefix: Icon(Icons.home_outlined,
+                                color: Colors.grey[500])),
+                        // Pincode
+                        textField(pinCtrl, 'Pincode',
+                            prefix: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Image.asset(AppAssets.zipCode,
+                                  width: 20, height: 20,
+                                  color: Colors.grey[500]),
+                            )),
+
+                        // Upload Resume
+                        const Text('Upload a Resume *',
+                            style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87)),
+                        const SizedBox(height: 10),
+                        _dashedBox(
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 48, height: 56,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFFF3F3),
+                                        borderRadius:
+                                        BorderRadius.circular(4),
+                                        border: Border.all(
+                                            color: Colors.red[200]!,
+                                            width: 0.5),
+                                      ),
+                                    ),
+                                    const Positioned(
+                                      top: 6, left: 0, right: 0,
+                                      child: Icon(Icons.picture_as_pdf,
+                                          color: Colors.red, size: 24),
+                                    ),
+                                    Positioned(
+                                      bottom: 0, left: 0, right: 0,
+                                      child: Container(
+                                        color: Colors.red,
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 2),
+                                        child: const Text('PDF',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 9,
+                                                fontWeight:
+                                                FontWeight.bold)),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                  child: Text(_resumeName,
+                                      style: const TextStyle(
+                                          fontSize: 13,
+                                          color: Colors.black54))),
+                              TextButton.icon(
+                                onPressed: () {},
+                                icon: Icon(Icons.upload,
+                                    color: scheme.primary, size: 18),
+                                label: Text('Upload',
+                                    style: TextStyle(
+                                        color: scheme.primary,
+                                        fontWeight: FontWeight.w600)),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+
+                  // CANCEL / SUBMIT
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: scheme.primary,
+                              padding:
+                              const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                side: BorderSide(color: scheme.primary),
+                              ),
+                            ),
+                            child: const Text('CANCEL',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1)),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: () {
+                              setState(() {
+                                _email      = emailCtrl.text.trim();
+                                _gender     = genderSel;
+                                _qualification = qualSel;
+                                _skill      = skillCtrl.text.trim();
+                                _year       = yearSel;
+                                _experience = expSel;
+                                _company    = companyCtrl.text.trim();
+                                _university = uniCtrl.text.trim();
+                                _college    = collegeCtrl.text.trim();
+                                _state      = stateSel;
+                                _city       = citySel;
+                                _address    = addrCtrl.text.trim();
+                                _pincode    = pinCtrl.text.trim();
+                              });
+                              Navigator.pop(ctx);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: scheme.primary,
+                              foregroundColor: scheme.onPrimary,
+                              padding:
+                              const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10)),
+                            ),
+                            child: const Text('SUBMIT',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // SHARED HELPERS
+  // ─────────────────────────────────────────────
+
+  Widget _emptyState() => Padding(
+    padding: const EdgeInsets.only(top: 60),
+    child: Center(
+      child: Image.asset(AppAssets.noDataFound,
+          width: 260, fit: BoxFit.contain),
+    ),
+  );
+
+  Widget _card({required Widget child}) => Container(
+    margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(12),
+      boxShadow: [
+        BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 6,
+            offset: const Offset(0, 2)),
+      ],
+    ),
+    child: child,
+  );
+
+  Widget _infoRow(String assetPath, String text, bool isPlaceholder) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      child: Row(
+        children: [
+          Image.asset(assetPath,
+              width: 20, height: 20,
+              color: Colors.grey[500],
+              errorBuilder: (_, __, ___) =>
+                  Icon(Icons.info_outline, size: 20, color: Colors.grey[400])),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(text,
+                style: TextStyle(
+                    fontSize: 14,
+                    color: isPlaceholder
+                        ? Colors.grey[400]
+                        : Colors.black87)),
           ),
         ],
       ),
     );
   }
 
-// ── REMOVED: _buildBottomNavBar() ────────────────────────────────────────────
-// AppShell handles the bottom nav bar. No code needed here.
+  Widget _div() => Divider(
+      height: 1, thickness: 0.5, indent: 36, color: Colors.grey[200]);
+
+  Widget _sectionTitle(String t) => Text(t,
+      style: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.bold,
+          color: Colors.black87));
+
+  Widget _dashedBox({required Widget child}) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.symmetric(
+        horizontal: 14, vertical: 16),
+    decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8)),
+    child: CustomPaint(
+      painter: _DashedBorderPainter(),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: child,
+      ),
+    ),
+  );
 }
 
-// ─── CUSTOM PAINTERS (unchanged) ─────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// CUSTOM PAINTERS
+// ─────────────────────────────────────────────
 
-class _LeftArcPainter extends CustomPainter {
+/// Draws a circular progress arc starting from the top (-π/2).
+/// progress = 0.0 → 1.0 (1.0 = full circle = 100%)
+class _ProgressRingPainter extends CustomPainter {
+  final double progress;
+  final Color  color;
+  final double strokeWidth;
+  const _ProgressRingPainter({
+    required this.progress,
+    required this.color,
+    required this.strokeWidth,
+  });
+
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 5;
+    final rect = Rect.fromLTWH(
+      strokeWidth / 2,
+      strokeWidth / 2,
+      size.width  - strokeWidth,
+      size.height - strokeWidth,
+    );
     canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      3.14159 * 0.65,
-      -3.14159 * 1.22,
+      rect,
+      -3.14159 / 2,             // start at top
+      2 * 3.14159 * progress,   // sweep clockwise
       false,
       Paint()
-        ..color = const Color(0xFFE53935)
-        ..strokeWidth = 5.5
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round,
+        ..color       = color
+        ..strokeWidth = strokeWidth
+        ..style       = PaintingStyle.stroke
+        ..strokeCap   = StrokeCap.round,
     );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(_ProgressRingPainter old) =>
+      old.progress != progress || old.color != color;
 }
+
 
 class _CircuitPainter extends CustomPainter {
   @override
@@ -648,11 +1396,9 @@ class _CircuitPainter extends CustomPainter {
       ..strokeWidth = 1.3
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
-
     final dotPaint = Paint()
       ..color = const Color(0xFF9B59B6).withOpacity(0.85)
       ..style = PaintingStyle.fill;
-
     double y1 = size.height * 0.30;
     canvas.drawLine(Offset(size.width * 0.05, y1), Offset(size.width * 0.35, y1), paint);
     canvas.drawLine(Offset(size.width * 0.35, y1), Offset(size.width * 0.48, y1 + 14), paint);
@@ -663,7 +1409,6 @@ class _CircuitPainter extends CustomPainter {
     canvas.drawCircle(Offset(size.width * 0.35, y1), 3, dotPaint);
     canvas.drawCircle(Offset(size.width * 0.56, y1 + 14), 3, dotPaint);
     canvas.drawCircle(Offset(size.width * 0.78, y1), 3, dotPaint);
-
     double y2 = size.height * 0.65;
     canvas.drawLine(Offset(size.width * 0.10, y2), Offset(size.width * 0.28, y2), paint);
     canvas.drawLine(Offset(size.width * 0.28, y2), Offset(size.width * 0.42, y2 - 12), paint);
@@ -674,80 +1419,11 @@ class _CircuitPainter extends CustomPainter {
     canvas.drawCircle(Offset(size.width * 0.28, y2), 3, dotPaint);
     canvas.drawCircle(Offset(size.width * 0.51, y2 - 12), 3, dotPaint);
     canvas.drawCircle(Offset(size.width * 0.72, y2), 3, dotPaint);
-
-    double xConn = size.width * 0.56;
-    canvas.drawLine(Offset(xConn, y1 + 14), Offset(xConn, y2 - 12), paint);
+    canvas.drawLine(Offset(size.width * 0.56, y1 + 14), Offset(size.width * 0.56, y2 - 12), paint);
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _WorkerPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    canvas.drawCircle(Offset(w / 2, h / 2), w / 2, Paint()..color = Colors.white);
-
-    final hatPaint = Paint()..color = const Color(0xFFF5A623);
-    final hatPath = Path();
-    hatPath.moveTo(w * 0.22, h * 0.42);
-    hatPath.quadraticBezierTo(w * 0.50, h * 0.12, w * 0.78, h * 0.42);
-    hatPath.close();
-    canvas.drawPath(hatPath, hatPaint);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * 0.16, h * 0.40, w * 0.68, h * 0.06),
-          const Radius.circular(4)),
-      hatPaint,
-    );
-    final stripePaint = Paint()
-      ..color = const Color(0xFFFFD580)
-      ..strokeWidth = 2.5
-      ..style = PaintingStyle.stroke;
-    canvas.drawLine(Offset(w * 0.37, h * 0.27), Offset(w * 0.44, h * 0.20), stripePaint);
-
-    final skinPaint = Paint()..color = const Color(0xFFFFCC99);
-    canvas.drawCircle(Offset(w * 0.50, h * 0.52), w * 0.165, skinPaint);
-    final eyePaint = Paint()..color = const Color(0xFF4A3728);
-    canvas.drawCircle(Offset(w * 0.42, h * 0.50), w * 0.025, eyePaint);
-    canvas.drawCircle(Offset(w * 0.58, h * 0.50), w * 0.025, eyePaint);
-    final smilePaint = Paint()
-      ..color = const Color(0xFFCC8866)
-      ..strokeWidth = 1.8
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    final smilePath = Path();
-    smilePath.moveTo(w * 0.42, h * 0.555);
-    smilePath.quadraticBezierTo(w * 0.50, h * 0.585, w * 0.58, h * 0.555);
-    canvas.drawPath(smilePath, smilePaint);
-
-    final bodyPaint = Paint()..color = const Color(0xFF2B6CB0);
-    final bodyPath = Path();
-    bodyPath.moveTo(w * 0.20, h * 1.02);
-    bodyPath.lineTo(w * 0.20, h * 0.70);
-    bodyPath.quadraticBezierTo(w * 0.30, h * 0.64, w * 0.50, h * 0.66);
-    bodyPath.quadraticBezierTo(w * 0.70, h * 0.64, w * 0.80, h * 0.70);
-    bodyPath.lineTo(w * 0.80, h * 1.02);
-    bodyPath.close();
-    canvas.drawPath(bodyPath, bodyPaint);
-    final strapPaint = Paint()..color = const Color(0xFF1A4F8A);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.38, h * 0.63, w * 0.08, h * 0.10), const Radius.circular(3)), strapPaint);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.54, h * 0.63, w * 0.08, h * 0.10), const Radius.circular(3)), strapPaint);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.40, h * 0.76, w * 0.20, h * 0.10), const Radius.circular(3)), Paint()..color = const Color(0xFF1A4F8A));
-
-    final armPaint = Paint()..color = const Color(0xFF2B6CB0);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.08, h * 0.68, w * 0.13, h * 0.22), const Radius.circular(6)), armPaint);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.79, h * 0.68, w * 0.13, h * 0.22), const Radius.circular(6)), armPaint);
-    final handPaint = Paint()..color = const Color(0xFFFFCC99);
-    canvas.drawCircle(Offset(w * 0.145, h * 0.915), w * 0.07, handPaint);
-    canvas.drawCircle(Offset(w * 0.855, h * 0.915), w * 0.07, handPaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant CustomPainter _) => false;
 }
 
 class _DashedBorderPainter extends CustomPainter {
@@ -757,27 +1433,23 @@ class _DashedBorderPainter extends CustomPainter {
       ..color = Colors.grey[350]!
       ..strokeWidth = 1.4
       ..style = PaintingStyle.stroke;
-    const double dashW = 6;
-    const double gapW = 4;
-    const double r = 8;
+    const double dashW = 6, gapW = 4;
     final path = Path()
       ..addRRect(RRect.fromRectAndRadius(
           Rect.fromLTWH(0, 0, size.width, size.height),
-          const Radius.circular(r)));
-    for (final metric in path.computeMetrics()) {
-      double dist = 0;
+          const Radius.circular(8)));
+    for (final m in path.computeMetrics()) {
+      double d = 0;
       bool draw = true;
-      while (dist < metric.length) {
-        final len = draw ? dashW : gapW;
-        if (draw) canvas.drawPath(metric.extractPath(dist, dist + len), paint);
-        dist += len;
+      while (d < m.length) {
+        final l = draw ? dashW : gapW;
+        if (draw) canvas.drawPath(m.extractPath(d, d + l), paint);
+        d += l;
         draw = !draw;
       }
     }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant CustomPainter _) => false;
 }
-
-// ── REMOVED: _NavItem class — not needed, AppShell handles navigation ────────
