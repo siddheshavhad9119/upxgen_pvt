@@ -299,6 +299,9 @@ import 'package:upxgen/features/common/network/presentation/screen/intern_networ
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
 import 'package:upxgen/features/common/post/presentation/screens/post.dart';
+import 'package:upxgen/features/community/presentation/screens/question_list_page.dart';
+import 'package:upxgen/features/elearn_shorts/presentation/screens/video_list_screen.dart';
+import 'package:upxgen/features/hackathon/presentation/screens/competitions_screen.dart';
 import 'package:upxgen/features/home/employer_home/employer_home_screen.dart';
 import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
 import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
@@ -308,9 +311,11 @@ import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat.dart';
 import 'package:upxgen/features/authentication/presentation/field_detail.dart';
 import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart' as jd;
-import 'package:upxgen/features/authentication/presentation/home_screen.dart/communitydetail.dart' as cd;
 import 'package:upxgen/splash_screen/splash_screen.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
+
+import '../../features/community/presentation/screens/community_list_page.dart';
+import '../../features/community/presentation/screens/sub_community_list_page.dart';
 
 part 'app_router.g.dart';
 
@@ -335,6 +340,12 @@ class AppRoutes {
   static const communityDetail = '/community-detail';
   static const chatList        = '/chat-list';
   static const chat            = '/chat';
+  static const competitions = '/competitions';
+  static const communityList = '/community-list';   // ADD
+  static const questionList   = '/question-list';    // ADD
+  static const videoList = '/video-list';   // ADD
+
+
 }
 
 @riverpod
@@ -386,8 +397,6 @@ GoRouter appRouter(AppRouterRef ref) {
           builder: (c, s) => const OpportunitiesScreen()),
       GoRoute(path: AppRoutes.jobDetail,
           builder: (c, s) => const jd.JobDetailPage()),
-      GoRoute(path: AppRoutes.communityDetail,
-          builder: (c, s) => const cd.SubCommunityListPage()),
       GoRoute(path: AppRoutes.chatList,
           builder: (c, s) => const ChatListScreen()),
       GoRoute(
@@ -402,6 +411,24 @@ GoRouter appRouter(AppRouterRef ref) {
           );
         },
       ),
+      GoRoute(
+        path: AppRoutes.competitions,
+        builder: (c, s) => const CompetitionsScreen(),
+      ),
+      GoRoute(path: AppRoutes.communityList,
+          builder: (c, s) => const CommunityListPage()),
+      GoRoute(path: AppRoutes.communityDetail,
+          builder: (c, s) => const SubCommunityListPage()),
+      GoRoute(path: AppRoutes.questionList,
+          builder: (c, s) {
+            final name = s.uri.queryParameters['name'] ?? '';
+            return QuestionListPage(communityName: name);
+          }),
+      GoRoute(
+        path: AppRoutes.videoList,
+        builder: (c, s) => const VideoListScreen(),
+      ),
+
 
       // INTERN SHELL
       // Shows: Home | Post | Network | Jobs | Profile  (5 equal tabs)

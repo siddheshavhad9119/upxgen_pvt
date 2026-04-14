@@ -5,7 +5,10 @@
 // is now always in the widget tree via ShellRoute.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/features/hackathon/presentation/screens/competitions_screen.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
 // ─────────────────────────────────────────────
@@ -296,7 +299,7 @@ class InternHomeScreen extends StatelessWidget {
 
   // ── SECTION HEADER ────────────────────────────────────────────────────────
 
-  Widget _header(BuildContext context, String title, String? action) {
+ /* Widget _header(BuildContext context, String title, String? action) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -321,6 +324,71 @@ class InternHomeScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+*/
+  // PATCH for lib/features/home/presentation/screens/home_screen.dart
+//
+// 1. Add import at top of home_screen.dart:
+//  import 'package:upxgen/features/common/competitions/presentation/screens/competitions_screen.dart';
+//
+// 2. Replace _header() widget with this version that handles
+//    "View All" navigation per section title:
+
+  Widget _header(BuildContext context, String title, String? action) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          Container(
+            width: 4, height: 22,
+            decoration: BoxDecoration(
+              color: context.colorScheme.primary,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(title, style: context.textTheme.titleMedium),
+          const Spacer(),
+          if (action != null)
+            GestureDetector(
+              onTap: () => _onViewAll(context, title),  // ← passes title
+              child: Text(action,
+                  style: context.textTheme.labelLarge
+                      ?.copyWith(color: context.colorScheme.primary)),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // Handles View All navigation per section
+  void _onViewAll(BuildContext context, String section) {
+    switch (section) {
+      case 'Competitions':
+        context.push(AppRoutes.competitions);
+        break;
+    // case 'Available Opportunities':
+    //   context.push(AppRoutes.opportunities);
+    //   break;
+      case 'Community':
+        context.push(AppRoutes.communityList);
+        break;
+
+    // case 'Challenge':
+    //   context.push(AppRoutes.challenges);
+    //   break;
+    // case 'Available Mentor':
+    //   context.push(AppRoutes.mentors);
+    //   break;
+    // case 'Quiz':
+    //   context.push(AppRoutes.quiz);
+    //   break;
+      case 'E Learn Era Shorts':
+        context.push(AppRoutes.videoList);
+        break;
+      default:
+        break;
+    }
   }
 
   // ── FIELDS GRID ───────────────────────────────────────────────────────────
@@ -994,4 +1062,5 @@ class InternHomeScreen extends StatelessWidget {
       ),
     );
   }
+
 }
