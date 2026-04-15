@@ -309,6 +309,8 @@ import 'package:upxgen/features/home/employer_home/employer_home_screen.dart';
 import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
 import 'package:upxgen/features/mentor_details/presentation/screens/mentor_detail_screen.dart';
 import 'package:upxgen/features/mentor_details/presentation/screens/mentor_list_screen.dart';
+import 'package:upxgen/features/quiz/presentation/screens/quiz_list_screen.dart';
+import 'package:upxgen/features/testimonials/presentation/screens/testimonial_list_screen.dart';
 import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile.dart';
 import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
@@ -354,6 +356,8 @@ class AppRoutes {
   static const challengeDetail   = '/challenge-detail';
   static const mentorList   = '/mentor-list';
   static const mentorDetail = '/mentor-detail';
+  static const quizList = '/quiz-list';
+  static const testimonialList = '/testimonial-list';
 
 
 }
@@ -462,6 +466,14 @@ GoRouter appRouter(AppRouterRef ref) {
           final name = s.uri.queryParameters['name'] ?? '';
           return MentorDetailScreen(mentorName: name);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.quizList,
+        builder: (c, s) => const QuizListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.testimonialList,
+        builder: (c, s) => const TestimonialListScreen(),
       ),
 
 

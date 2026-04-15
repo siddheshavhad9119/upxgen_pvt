@@ -373,18 +373,23 @@ class InternHomeScreen extends StatelessWidget {
       case 'Community':
         context.push(AppRoutes.communityList);
         break;
-
     case 'Challenge':
       context.push(AppRoutes.challengeTypeList);
       break;
     case 'Available Mentor':
       context.push(AppRoutes.mentorList);
       break;
-    // case 'Quiz':
-    //   context.push(AppRoutes.quiz);
-    //   break;
+    case 'Quiz':
+      context.push(AppRoutes.quizList);
+      break;
       case 'E Learn Era Shorts':
         context.push(AppRoutes.videoList);
+        break;
+    // case 'Available Opportunities':
+    //   context.push(AppRoutes.opportunities);
+    //   break;
+      case 'Testimonial':
+        context.push(AppRoutes.testimonialList);
         break;
       default:
         break;
