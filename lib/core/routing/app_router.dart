@@ -499,16 +499,6 @@ GoRouter appRouter(AppRouterRef ref) {
             pageBuilder: (c, s) =>
             const NoTransitionPage(child: NetworkPage()),
           ),
-          // GoRoute(
-          //   path: AppRoutes.internNetwork,
-          //   pageBuilder: (c, s) => NoTransitionPage(
-          //     child: Scaffold(
-          //       body: Center(
-          //           child: Text('Network – coming soon',
-          //               style: TextStyle(fontSize: 18))),
-          //     ),
-          //   ),
-          // ),
           GoRoute(
             path: AppRoutes.internWorklist,
             pageBuilder: (c, s) =>
@@ -554,13 +544,8 @@ GoRouter appRouter(AppRouterRef ref) {
           // ── Shared tabs
           GoRoute(
             path: AppRoutes.internNetwork,
-            pageBuilder: (c, s) => NoTransitionPage(
-              child: Scaffold(
-                body: Center(
-                    child: Text('Network – coming soon',
-                        style: TextStyle(fontSize: 18))),
-              ),
-            ),
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: NetworkPage()),
           ),
           GoRoute(
             path: AppRoutes.internWorklist,   // shared route, different shell
