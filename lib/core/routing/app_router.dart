@@ -295,6 +295,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/authentication/login/presentation/screen/login_screen.dart';
+import 'package:upxgen/features/challenge/presentation/screens/challenge_detail_screen.dart';
+import 'package:upxgen/features/challenge/presentation/screens/challenge_list_screen.dart';
+import 'package:upxgen/features/challenge/presentation/screens/challenge_type_list_screen.dart';
 import 'package:upxgen/features/common/network/presentation/screen/intern_network.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
@@ -304,6 +307,8 @@ import 'package:upxgen/features/elearn_shorts/presentation/screens/video_list_sc
 import 'package:upxgen/features/hackathon/presentation/screens/competitions_screen.dart';
 import 'package:upxgen/features/home/employer_home/employer_home_screen.dart';
 import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
+import 'package:upxgen/features/mentor_details/presentation/screens/mentor_detail_screen.dart';
+import 'package:upxgen/features/mentor_details/presentation/screens/mentor_list_screen.dart';
 import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile.dart';
 import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
@@ -344,6 +349,11 @@ class AppRoutes {
   static const communityList = '/community-list';   // ADD
   static const questionList   = '/question-list';    // ADD
   static const videoList = '/video-list';   // ADD
+  static const challengeTypeList = '/challenge-type-list';
+  static const challengeList     = '/challenge-list';
+  static const challengeDetail   = '/challenge-detail';
+  static const mentorList   = '/mentor-list';
+  static const mentorDetail = '/mentor-detail';
 
 
 }
@@ -427,6 +437,31 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: AppRoutes.videoList,
         builder: (c, s) => const VideoListScreen(),
+      ),
+      GoRoute(path: AppRoutes.challengeTypeList,
+          builder: (c, s) => const ChallengeTypeListScreen()),
+      GoRoute(
+        path: AppRoutes.challengeList,
+        builder: (c, s) {
+          final type = s.uri.queryParameters['type'] ?? '';
+          return ChallengeListScreen(challengeType: type);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.challengeDetail,
+        builder: (c, s) {
+          final title = s.uri.queryParameters['title'] ?? '';
+          return ChallengeDetailScreen(challengeTitle: title);
+        },
+      ),
+      GoRoute(path: AppRoutes.mentorList,
+          builder: (c, s) => const MentorListScreen()),
+      GoRoute(
+        path: AppRoutes.mentorDetail,
+        builder: (c, s) {
+          final name = s.uri.queryParameters['name'] ?? '';
+          return MentorDetailScreen(mentorName: name);
+        },
       ),
 
 

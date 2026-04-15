@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../common/chat/data/models/chat_models.dart';
-import '../data/models/mentor_models.dart';
-import '../data/repository/mentor_repository.dart';
+import '../../../common/chat/data/models/chat_models.dart';
+import '../../data/models/mentor_models.dart';
+import '../../data/repository/mentor_repository.dart';
 
 part 'mentor_controller.g.dart';
 
