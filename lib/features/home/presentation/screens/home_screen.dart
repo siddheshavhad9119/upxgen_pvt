@@ -350,10 +350,40 @@ class InternHomeScreen extends StatelessWidget {
             const SizedBox(width: 14),
 
             // 🔔 Notification bell + orange badge count
-            _badgeIcon(
-              asset: AppAssets.baselineNotifications24,
-              count: 3,
-              color: scheme.onPrimary,
+            // _badgeIcon(
+            //   asset: AppAssets.baselineNotifications24,
+            //   count: 3,
+            //   color: scheme.onPrimary,
+            // ),
+            // 🔔 Notification bell + orange badge count
+// Use Material Icon instead (matches baseline_notifications_none_24 style)
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Icon(
+                  Icons.notifications_none_outlined,
+                  color: scheme.onPrimary,
+                  size: 26,
+                ),
+                Positioned(
+                  top: -6, right: -8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.orange,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text(
+                      '3',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
