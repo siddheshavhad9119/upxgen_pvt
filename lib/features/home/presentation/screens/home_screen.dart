@@ -6,6 +6,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:upxgen/core/constants/assets.dart';
 import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
 import 'package:upxgen/features/hackathon/presentation/screens/competitions_screen.dart';
@@ -219,7 +220,7 @@ class InternHomeScreen extends StatelessWidget {
 
   // ── APP BAR ───────────────────────────────────────────────────────────────
 
-  Widget _AppBar() {
+ /* Widget _AppBar() {
     return Builder(builder: (context) {
       final scheme = context.colorScheme;
       return Container(
@@ -295,6 +296,108 @@ class InternHomeScreen extends StatelessWidget {
         ),
       );
     });
+  }*/
+
+  // Replace your existing _AppBar() in home_screen.dart with this
+
+  Widget _AppBar() {
+    return Builder(builder: (context) {
+      final scheme = context.colorScheme;
+      return Container(
+        decoration: BoxDecoration(
+          color: scheme.primary,
+          borderRadius: const BorderRadius.only(
+            bottomLeft:  Radius.circular(24),
+            bottomRight: Radius.circular(24),
+          ),
+          boxShadow: const [
+            BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
+          ],
+        ),
+        padding: EdgeInsets.only(
+          top:    MediaQuery.of(context).padding.top + 12,
+          bottom: 16,
+          left:   16,
+          right:  16,
+        ),
+        child: Row(
+          children: [
+            // Hamburger
+            GestureDetector(
+              onTap: AppShell.openDrawer,
+              child: Icon(Icons.menu, color: scheme.onPrimary, size: 26),
+            ),
+            const SizedBox(width: 16),
+            Text('Home',
+                style: context.textTheme.titleLarge
+                    ?.copyWith(color: scheme.onPrimary)),
+            const Spacer(),
+
+            // 🔥 Fire icon + orange badge count
+            _badgeIcon(
+              asset: AppAssets.fire,
+              count: 1,
+              color: null
+            ),
+            const SizedBox(width: 14),
+
+            // 🪙 Coin icon + orange badge count
+            _badgeIcon(
+              asset: AppAssets.coin,
+              count: 110,
+              color: null
+            ),
+            const SizedBox(width: 14),
+
+            // 🔔 Notification bell + orange badge count
+            _badgeIcon(
+              asset: AppAssets.baselineNotifications24,
+              count: 3,
+              color: scheme.onPrimary,
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  /// Icon with orange circular badge (count) at top-right — matches Kotlin AppBar
+  Widget _badgeIcon({
+    required String asset,
+    required int    count,
+    Color?          color,
+  }) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Image.asset(
+          asset,
+          width: 28,
+          height: 28,
+          //color: color ?? Colors.white,
+          color: color,
+        ),
+        // Orange badge top-right
+        Positioned(
+          top: -6, right: -8,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+            decoration: BoxDecoration(
+              color: Colors.orange,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '$count',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   // ── SECTION HEADER ────────────────────────────────────────────────────────

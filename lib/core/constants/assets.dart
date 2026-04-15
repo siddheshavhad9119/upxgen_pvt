@@ -14,6 +14,8 @@ class AppAssets {
   static const String baselineCall20 = 'assets/baseline_call_20.png';
   static const String baselineLocationOn24 =
       'assets/baseline_location_on_24.png';
+  // static const String baselineNotifications24 =
+  //     'assets/baseline_s_24.png';
   static const String baselineNotifications24 =
       'assets/baseline_notifications_24.png';
   static const String baselinePerson24 = 'assets/baseline_person_24.png';
