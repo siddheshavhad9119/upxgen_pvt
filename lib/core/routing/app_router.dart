@@ -298,6 +298,8 @@ import 'package:upxgen/features/authentication/login/presentation/screen/login_s
 import 'package:upxgen/features/challenge/presentation/screens/challenge_detail_screen.dart';
 import 'package:upxgen/features/challenge/presentation/screens/challenge_list_screen.dart';
 import 'package:upxgen/features/challenge/presentation/screens/challenge_type_list_screen.dart';
+import 'package:upxgen/features/coins/presenatation/screens/coin_rewards_screen.dart';
+import 'package:upxgen/features/coins/presenatation/screens/rewards_history_screen.dart';
 import 'package:upxgen/features/common/network/presentation/screen/intern_network.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:upxgen/features/common/onboarding/presentation/screens/select_role_screen.dart';
@@ -309,7 +311,9 @@ import 'package:upxgen/features/home/employer_home/employer_home_screen.dart';
 import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
 import 'package:upxgen/features/mentor_details/presentation/screens/mentor_detail_screen.dart';
 import 'package:upxgen/features/mentor_details/presentation/screens/mentor_list_screen.dart';
+import 'package:upxgen/features/notification/presentation/screens/notification_screen.dart';
 import 'package:upxgen/features/quiz/presentation/screens/quiz_list_screen.dart';
+import 'package:upxgen/features/streaks/presentation/screens/streak_screen.dart';
 import 'package:upxgen/features/testimonials/presentation/screens/testimonial_list_screen.dart';
 import 'package:upxgen/features/worklist/presentation/screens/internworklist.dart';
 import 'package:upxgen/features/profile/presentation/screens/profile.dart';
@@ -358,6 +362,10 @@ class AppRoutes {
   static const mentorDetail = '/mentor-detail';
   static const quizList = '/quiz-list';
   static const testimonialList = '/testimonial-list';
+  static const notifications = '/notifications';
+  static const streakSummary = '/streak-summary';
+  static const coinRewards    = '/coin-rewards';
+  static const rewardsHistory = '/rewards-history';
 
 
 }
@@ -475,6 +483,18 @@ GoRouter appRouter(AppRouterRef ref) {
         path: AppRoutes.testimonialList,
         builder: (c, s) => const TestimonialListScreen(),
       ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (c, s) => const NotificationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.streakSummary,
+        builder: (c, s) => const StreakScreen(),
+      ),
+      GoRoute(path: AppRoutes.coinRewards,
+          builder: (c, s) => const CoinRewardsScreen()),
+      GoRoute(path: AppRoutes.rewardsHistory,
+          builder: (c, s) => const RewardsHistoryScreen()),
 
 
       // INTERN SHELL

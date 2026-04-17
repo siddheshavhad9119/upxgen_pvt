@@ -334,18 +334,24 @@ class InternHomeScreen extends StatelessWidget {
             const Spacer(),
 
             // 🔥 Fire icon + orange badge count
-            _badgeIcon(
-              asset: AppAssets.fire,
-              count: 1,
-              color: null
+            GestureDetector(
+              onTap: () => context.push(AppRoutes.streakSummary),
+              child: _badgeIcon(
+                asset: AppAssets.fire,
+                count: 1,
+                color: null
+              ),
             ),
             const SizedBox(width: 14),
 
             // 🪙 Coin icon + orange badge count
-            _badgeIcon(
-              asset: AppAssets.coin,
-              count: 110,
-              color: null
+            GestureDetector(
+              onTap: () => context.push(AppRoutes.coinRewards),
+              child: _badgeIcon(
+                asset: AppAssets.coin,
+                count: 110,
+                color: null
+              ),
             ),
             const SizedBox(width: 14),
 
@@ -357,33 +363,36 @@ class InternHomeScreen extends StatelessWidget {
             // ),
             // 🔔 Notification bell + orange badge count
 // Use Material Icon instead (matches baseline_notifications_none_24 style)
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Icon(
-                  Icons.notifications_none_outlined,
-                  color: scheme.onPrimary,
-                  size: 26,
-                ),
-                Positioned(
-                  top: -6, right: -8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.orange,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Text(
-                      '3',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
+            GestureDetector(
+              onTap: () => context.push(AppRoutes.notifications),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(
+                    Icons.notifications_none_outlined,
+                    color: scheme.onPrimary,
+                    size: 26,
+                  ),
+                  Positioned(
+                    top: -6, right: -8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: Colors.orange,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Text(
+                        '3',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
