@@ -3,7 +3,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/authentication/login/data/model/otp_response.dart';
 
-
 part 'login_repository.g.dart';
 
 /// Flutter/Dio equivalent of the Kotlin Retrofit Login endpoints.

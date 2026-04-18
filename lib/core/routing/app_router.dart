@@ -307,6 +307,8 @@ import 'package:upxgen/features/common/post/presentation/screens/post.dart';
 import 'package:upxgen/features/community/presentation/screens/question_list_page.dart';
 import 'package:upxgen/features/elearn_shorts/presentation/screens/video_list_screen.dart';
 import 'package:upxgen/features/hackathon/presentation/screens/competitions_screen.dart';
+import 'package:upxgen/features/home/dashboard/employee/available_jobs/screens/available_jobs_screen.dart';
+import 'package:upxgen/features/home/dashboard/employee/available_jobs/screens/field_detail.dart';
 import 'package:upxgen/features/home/employer_home/employer_home_screen.dart';
 import 'package:upxgen/features/home/presentation/screens/home_screen.dart';
 import 'package:upxgen/features/mentor_details/presentation/screens/mentor_detail_screen.dart';
@@ -320,11 +322,9 @@ import 'package:upxgen/features/profile/presentation/screens/profile.dart';
 import 'package:upxgen/features/authentication/verify_otp/presentation/screens/otp_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat_list_screen.dart';
 import 'package:upxgen/features/common/chat/presentation/chat.dart';
-import 'package:upxgen/features/authentication/presentation/field_detail.dart';
 import 'package:upxgen/features/authentication/presentation/home_screen.dart/jobdetail.dart' as jd;
 import 'package:upxgen/splash_screen/splash_screen.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
-
 import '../../features/community/presentation/screens/community_list_page.dart';
 import '../../features/community/presentation/screens/sub_community_list_page.dart';
 
@@ -366,6 +366,7 @@ class AppRoutes {
   static const streakSummary = '/streak-summary';
   static const coinRewards    = '/coin-rewards';
   static const rewardsHistory = '/rewards-history';
+  static const opportunities = '/opportunities';
 
 
 }
@@ -415,8 +416,7 @@ GoRouter appRouter(AppRouterRef ref) {
       ),
 
       // ── Detail / overlay screens (no shell) ───────────────────────────────
-      GoRoute(path: AppRoutes.fieldDetail,
-          builder: (c, s) => const OpportunitiesScreen()),
+      //GoRoute(path: AppRoutes.fieldDetail, builder: (c, s) => const OpportunitiesScreen()),
       GoRoute(path: AppRoutes.jobDetail,
           builder: (c, s) => const jd.JobDetailPage()),
       GoRoute(path: AppRoutes.chatList,
@@ -495,6 +495,15 @@ GoRouter appRouter(AppRouterRef ref) {
           builder: (c, s) => const CoinRewardsScreen()),
       GoRoute(path: AppRoutes.rewardsHistory,
           builder: (c, s) => const RewardsHistoryScreen()),
+      GoRoute(path: AppRoutes.opportunities,
+          builder: (c, s) => const AvailableJobsScreen()),
+      GoRoute(
+        path: AppRoutes.fieldDetail,
+        builder: (c, s) {
+          final fieldName = s.extra as String? ?? '';
+          return OpportunitiesScreen(fieldName: fieldName);
+        },
+      ),
 
 
       // INTERN SHELL

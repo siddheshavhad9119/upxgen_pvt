@@ -1,19 +1,23 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:upxgen/core/base_url/base_url_repository.dart';
 import '../core/constants/assets.dart';
 import '../features/authentication/login/presentation/screen/login_screen.dart';
 import 'dotmatrix.dart';
 import 'package:go_router/go_router.dart';
 import '../core/routing/app_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upxgen/core/network/dio_client.dart';
 
-class SplashScreen extends StatefulWidget {
+
+class SplashScreen extends ConsumerStatefulWidget  {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with TickerProviderStateMixin {
   late AnimationController _logoController;
   late Animation<double> _logoScale;
@@ -56,6 +60,21 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _startSplashSequence() async {
+    // ── Fetch base URL while animation plays ──────────────
+    try {
+      final config = await ref
+          .read(baseUrlRepositoryProvider)
+          .getBaseUrl();
+
+      // Apply fetched URL to Dio
+      final dio = ref.read(dioClientProvider);
+      dio.options.baseUrl = config.baseUrl;
+
+      debugPrint('Base URL set to: ${config.baseUrl}');
+    } catch (e) {
+      debugPrint('Base URL fetch failed, using default: $e');
+      // Continues with hardcoded prod URL as fallback
+    }
     await Future.delayed(const Duration(milliseconds: 3000));
     setState(() => _showDots = true);
 

@@ -8,7 +8,8 @@ part 'dio_client.g.dart';
 Dio dioClient(DioClientRef ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://upxgen.com/', // Change this to your API base URL
+      //baseUrl: 'https://upxgen.com/', // Change this to your API base URL
+      baseUrl: 'https://upxgen.com/',
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
       contentType: 'application/json',

@@ -509,9 +509,9 @@ class InternHomeScreen extends StatelessWidget {
       case 'Competitions':
         context.push(AppRoutes.competitions);
         break;
-    // case 'Available Opportunities':
-    //   context.push(AppRoutes.opportunities);
-    //   break;
+    case 'Available Opportunities':
+      context.push(AppRoutes.opportunities);
+      break;
       case 'Community':
         context.push(AppRoutes.communityList);
         break;
@@ -541,10 +541,61 @@ class InternHomeScreen extends StatelessWidget {
   // ── FIELDS GRID ───────────────────────────────────────────────────────────
   // 2 rows × 3 columns, scrolls horizontally
 
+  // Widget _fieldsGrid(BuildContext context) {
+  //   final rows = [_fields.sublist(0, 3), _fields.sublist(3)];
+  //   return SizedBox(
+  //     height: 272, // 2 × 125 + 10 gap + 12 padding
+  //     child: SingleChildScrollView(
+  //       scrollDirection: Axis.horizontal,
+  //       padding: const EdgeInsets.symmetric(horizontal: 16),
+  //       physics: const BouncingScrollPhysics(),
+  //       child: Column(
+  //         children: rows.map((row) {
+  //           return Padding(
+  //             padding: const EdgeInsets.only(bottom: 10),
+  //             child: Row(
+  //               children: row.map((f) {
+  //                 return Container(
+  //                   width: 110, height: 120,
+  //                   margin: const EdgeInsets.only(right: 12),
+  //                   decoration: BoxDecoration(
+  //                     color: f.bg,
+  //                     borderRadius: BorderRadius.circular(16),
+  //                     boxShadow: [
+  //                       BoxShadow(
+  //                           color: Colors.black.withOpacity(0.06),
+  //                           blurRadius: 6,
+  //                           offset: const Offset(0, 2)),
+  //                     ],
+  //                   ),
+  //                   child: Column(
+  //                     mainAxisAlignment: MainAxisAlignment.center,
+  //                     children: [
+  //                       Text(f.emoji, style: const TextStyle(fontSize: 34)),
+  //                       const SizedBox(height: 8),
+  //                       Text(f.title,
+  //                           textAlign: TextAlign.center,
+  //                           style: const TextStyle(
+  //                               fontSize: 11,
+  //                               fontWeight: FontWeight.w600,
+  //                               color: Colors.black87)),
+  //                     ],
+  //                   ),
+  //                 );
+  //               }).toList(),
+  //             ),
+  //           );
+  //         }).toList(),
+  //       ),
+  //     ),
+  //   );
+  // }
+
+
   Widget _fieldsGrid(BuildContext context) {
     final rows = [_fields.sublist(0, 3), _fields.sublist(3)];
     return SizedBox(
-      height: 272, // 2 × 125 + 10 gap + 12 padding
+      height: 272,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -555,31 +606,38 @@ class InternHomeScreen extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: Row(
                 children: row.map((f) {
-                  return Container(
-                    width: 110, height: 120,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      color: f.bg,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                            color: Colors.black.withOpacity(0.06),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2)),
-                      ],
+                  return GestureDetector(
+                    onTap: () => context.push(
+                      AppRoutes.fieldDetail,
+                      extra: f.title,   // passes field name e.g. 'Engineering'
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(f.emoji, style: const TextStyle(fontSize: 34)),
-                        const SizedBox(height: 8),
-                        Text(f.title,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black87)),
-                      ],
+                    child: Container(
+                      width: 110, height: 120,
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        color: f.bg,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                              color: Colors.black.withOpacity(0.06),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2)),
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(f.emoji,
+                              style: const TextStyle(fontSize: 34)),
+                          const SizedBox(height: 8),
+                          Text(f.title,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87)),
+                        ],
+                      ),
                     ),
                   );
                 }).toList(),
