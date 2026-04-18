@@ -1,63 +1,65 @@
-// lib/features/home/presentation/screens/employer_home_screen.dart
+// lib/features/home/employer_home/employer_home_screen.dart
 //
-// Employer Home — same sections as Intern EXCEPT:
-//  • Search bar below AppBar
-//  • "Available Candidate" instead of "Available Opportunities"
-//  • Floating Network + Chat speed-dial buttons (right side)
-// No Scaffold — AppShell owns it.
+// Employer Home — same enhanced quality as InternHomeScreen.
+// Only difference: "Available Candidate" section instead of "Available Opportunities".
+// No Scaffold — AppShell (ShellRoute) owns it.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
-// ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
 // LOCAL DATA MODELS
-// ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
 
 class _Field {
-  final String title, imagePath;
-  final Color  bg;
-  const _Field(this.title, this.imagePath, this.bg);
+  final String title, emoji;
+  final Color bg;
+  const _Field(this.title, this.emoji, this.bg);
 }
 
 class _Candidate {
-  final String name, qualification, skills, imagePath;
-  const _Candidate(this.name, this.qualification, this.skills, this.imagePath);
+  final String name, qualification, skills;
+  const _Candidate(this.name, this.qualification, this.skills);
 }
 
 class _Competition {
-  final String title, imagePath;
-  final Color  bg;
-  const _Competition(this.title, this.imagePath, this.bg);
+  final String title, icon;
+  final Color bg;
+  const _Competition(this.title, this.icon, this.bg);
 }
 
 class _Community {
-  final String name, desc, imagePath;
-  final int    members;
-  const _Community(this.name, this.desc, this.imagePath, this.members);
+  final String name, desc;
+  final int members;
+  final Color color;
+  const _Community(this.name, this.desc, this.members, this.color);
 }
 
 class _Short {
-  final String title, sub, imagePath;
-  const _Short(this.title, this.sub, this.imagePath);
+  final String title, sub;
+  const _Short(this.title, this.sub);
 }
 
 class _Challenge {
   final String title, desc;
-  final Color  iconBg;
-  const _Challenge(this.title, this.desc, this.iconBg);
+  final Color color;
+  const _Challenge(this.title, this.desc, this.color);
 }
 
 class _Mentor {
   final String name, field, edu;
   final double rating;
-  final int    exp, mentees;
+  final int exp, mentees;
   const _Mentor(this.name, this.rating, this.field, this.exp, this.edu, this.mentees);
 }
 
 class _Quiz {
   final String title;
-  final Color  bg;
+  final Color bg;
   const _Quiz(this.title, this.bg);
 }
 
@@ -66,9 +68,9 @@ class _Testimonial {
   const _Testimonial(this.name, this.text, this.initial);
 }
 
-// ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
 // EMPLOYER HOME SCREEN
-// ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
 
 class EmployerHomeScreen extends StatefulWidget {
   const EmployerHomeScreen({super.key});
@@ -79,58 +81,58 @@ class EmployerHomeScreen extends StatefulWidget {
 
 class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     with SingleTickerProviderStateMixin {
-
   bool _speedDialOpen = false;
   late final AnimationController _dialCtrl;
-  late final Animation<double>   _dialAnim;
+  late final Animation<double> _dialAnim;
 
-  // ── static data ──────────────────────────────────────────────────────────
+  // ── Static data ─────────────────────────────────────────────────────────────
 
   static const _fields = [
-    _Field('Engineering',   '', Color(0xFFFFF3E0)),
-    _Field('AI/ML',         '', Color(0xFFEDE7F6)),
-    _Field('Management',    '', Color(0xFFFFF8E1)),
-    _Field('Computer / IT', '', Color(0xFFE8EAF6)),
-    _Field('Science',       '', Color(0xFFE8F5E9)),
-    _Field('Finance',       '', Color(0xFFFFF9C4)),
+    _Field('Engineering',   '⚙️', Color(0xFFFFF3E0)),
+    _Field('AI/ML',         '🧠', Color(0xFFEDE7F6)),
+    _Field('Management',    '💼', Color(0xFFFFF8E1)),
+    _Field('Computer / IT', '💻', Color(0xFFE8EAF6)),
+    _Field('Science',       '⚛️', Color(0xFFE8F5E9)),
+    _Field('Finance',       '💰', Color(0xFFFFF9C4)),
   ];
-
-  static const _fieldEmojis = ['⚙️', '🧠', '💼', '💻', '⚛️', '💰'];
 
   static const _candidates = [
     _Candidate(
       'MBA in Human Resource Management HRM',
       'Amruta Vilas Kajale',
       'Communication skill, problem solving',
-      '',
     ),
     _Candidate(
       'AUTO Creative Designer',
       'Rahul Sharma',
       'Creativity, Figma, Adobe XD',
-      '',
+    ),
+    _Candidate(
+      'B.Tech Computer Science',
+      'Priya Verma',
+      'Flutter, Dart, Firebase',
     ),
   ];
 
   static const _competitions = [
-    _Competition('HackaThon',     '', Color(0xFF1565C0)),
-    _Competition('CAD WAR',       '', Color(0xFF6A1B9A)),
-    _Competition('Design Battle', '', Color(0xFF2E7D32)),
+    _Competition('HackaThon',     '🏆', Color(0xFF1565C0)),
+    _Competition('CAD WAR',       '🖥️', Color(0xFF6A1B9A)),
+    _Competition('Design Battle', '🎨', Color(0xFF2E7D32)),
   ];
 
   static const _communities = [
     _Community('Engineering Community',
-        'A space for all engineers: share concepts, clear doubts...', '', 8),
+        'A space for all engineers: share concepts, clear doubts...', 9,  Color(0xFF1565C0)),
     _Community('CS Community',
-        'Connect with CS students and professionals worldwide...',    '', 3),
+        'Connect with CS students and professionals worldwide...',    3,  Color(0xFF6A1B9A)),
     _Community('AI/ML Hub',
-        'Explore, learn, and grow in artificial intelligence...',     '', 12),
+        'Explore, learn, and grow in artificial intelligence...',     12, Color(0xFF00695C)),
   ];
 
   static const _shorts = [
-    _Short('Machine Vision',    'Leveraging Industry 4.0 Applications', ''),
-    _Short('Assembly Language', 'Leveraging Industry 4.0 (IOT & ML)',   ''),
-    _Short('Deep Learning 101', 'A beginner guide to neural networks',   ''),
+    _Short('Machine Vision',    'Leveraging Industry 4.0 Applications'),
+    _Short('Assembly Language', 'Leveraging Industry 4.0 (IOT & ML)'),
+    _Short('Deep Learning 101', 'A beginner guide to neural networks'),
   ];
 
   static const _challenges = [
@@ -147,9 +149,9 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
   ];
 
   static const _mentors = [
-    _Mentor('Pradipkumar Rane', 5.0, 'Closures',    23, 'Design and Develop...', 27),
-    _Mentor('Rahul Sharma',     4.5, 'Engineering', 22, 'M.Tech',                18),
-    _Mentor('Priya Verma',      4.8, 'AI/ML',       10, 'PhD',                   32),
+    _Mentor('Pradipkumar Rane', 5.0, 'Closures',    23, 'B.E. Mechanical', 27),
+    _Mentor('Rahul Sharma',     4.5, 'Engineering', 22, 'M.Tech',          18),
+    _Mentor('Priya Verma',      4.8, 'AI/ML',       10, 'PhD',             32),
   ];
 
   static const _quizzes = [
@@ -168,7 +170,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
             "the perfect platform with mentors and real opportunities!", 'A'),
   ];
 
-  // ── lifecycle ─────────────────────────────────────────────────────────────
+  // ── Lifecycle ────────────────────────────────────────────────────────────────
 
   @override
   void initState() {
@@ -191,13 +193,46 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     _speedDialOpen ? _dialCtrl.forward() : _dialCtrl.reverse();
   }
 
-  // ── BUILD ─────────────────────────────────────────────────────────────────
+  // ── View All routing ─────────────────────────────────────────────────────────
+
+  void _onViewAll(BuildContext context, String section) {
+    switch (section) {
+      case 'Competitions':
+        context.push(AppRoutes.competitions);
+        break;
+      case 'Available Candidate':
+        context.push(AppRoutes.opportunities);
+        break;
+      case 'Community':
+        context.push(AppRoutes.communityList);
+        break;
+      case 'Challenge':
+        context.push(AppRoutes.challengeTypeList);
+        break;
+      case 'Available Mentor':
+        context.push(AppRoutes.mentorList);
+        break;
+      case 'Quiz':
+        context.push(AppRoutes.quizList);
+        break;
+      case 'E Learn Era Shorts':
+        context.push(AppRoutes.videoList);
+        break;
+      case 'Testimonial':
+        context.push(AppRoutes.testimonialList);
+        break;
+      default:
+        break;
+    }
+  }
+
+  // ── BUILD ────────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // ── Main scrollable content ──────────────────────────────────────────
+        // ── Main content ────────────────────────────────────────────────────────
         Column(
           children: [
             _buildAppBar(context),
@@ -255,14 +290,14 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
           ],
         ),
 
-        // ── Speed dial overlay (tap anywhere to close) ───────────────────────
+        // ── Tap-away to close speed dial ─────────────────────────────────────────
         if (_speedDialOpen)
           GestureDetector(
             onTap: _toggleDial,
             child: Container(color: Colors.transparent),
           ),
 
-        // ── Speed dial buttons (right side, above bottom nav) ────────────────
+        // ── Speed dial (Network + Chat) — right side above bottom nav ────────────
         Positioned(
           right: 12,
           bottom: 80,
@@ -281,7 +316,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
                     label: 'Network',
                     onTap: () {
                       _toggleDial();
-                      // context.go(AppRoutes.internNetwork);
+                      context.go(AppRoutes.internNetwork);
                     },
                   ),
                   const SizedBox(height: 12),
@@ -291,7 +326,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
                     label: 'Chat',
                     onTap: () {
                       _toggleDial();
-                      // context.go(AppRoutes.chatList);
+                      context.push(AppRoutes.chatList);
                     },
                   ),
                 ],
@@ -303,7 +338,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── APP BAR ───────────────────────────────────────────────────────────────
+  // ── APP BAR ──────────────────────────────────────────────────────────────────
 
   Widget _buildAppBar(BuildContext context) {
     final scheme = context.colorScheme;
@@ -311,7 +346,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
       decoration: BoxDecoration(
         color: scheme.primary,
         borderRadius: const BorderRadius.only(
-          bottomLeft:  Radius.circular(24),
+          bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
         ),
         boxShadow: const [
@@ -319,13 +354,14 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         ],
       ),
       padding: EdgeInsets.only(
-        top:    MediaQuery.of(context).padding.top + 12,
+        top: MediaQuery.of(context).padding.top + 12,
         bottom: 16,
-        left:   16,
-        right:  16,
+        left: 16,
+        right: 16,
       ),
       child: Row(
         children: [
+          // Hamburger
           GestureDetector(
             onTap: AppShell.openDrawer,
             child: Icon(Icons.menu, color: scheme.onPrimary, size: 26),
@@ -335,120 +371,129 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
               style: context.textTheme.titleLarge
                   ?.copyWith(color: scheme.onPrimary)),
           const Spacer(),
-          // Flame with streak badge
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              const Text('🔥', style: TextStyle(fontSize: 22)),
-              Positioned(
-                top: -6, right: -8,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: Colors.amber.shade600,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text('2',
-                      style: TextStyle(
-                          color: scheme.onPrimary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10)),
-                ),
-              ),
-            ],
+
+          // 🔥 Fire / streak
+          GestureDetector(
+            onTap: () => context.push(AppRoutes.streakSummary),
+            child: _badgeIcon(asset: AppAssets.fire, count: 2),
           ),
-          const SizedBox(width: 16),
-          // Coin badge
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.amber.shade600,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+          const SizedBox(width: 14),
+
+          // 🪙 Coin
+          GestureDetector(
+            onTap: () => context.push(AppRoutes.coinRewards),
+            child: _badgeIcon(asset: AppAssets.coin, count: 110),
+          ),
+          const SizedBox(width: 14),
+
+          // 🔔 Notifications
+          GestureDetector(
+            onTap: () => context.push(AppRoutes.notifications),
+            child: Stack(
+              clipBehavior: Clip.none,
               children: [
-                const Text('🪙', style: TextStyle(fontSize: 14)),
-                const SizedBox(width: 4),
-                Text('80',
-                    style: TextStyle(
-                        color: scheme.onPrimary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13)),
+                Icon(Icons.notifications_none_outlined,
+                    color: scheme.onPrimary, size: 26),
+                Positioned(
+                  top: -6, right: -8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 5, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.orange,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text('3',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold)),
+                  ),
+                ),
               ],
             ),
-          ),
-          const SizedBox(width: 12),
-          // Bell
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Icon(Icons.notifications_outlined,
-                  color: scheme.onPrimary, size: 26),
-              Positioned(
-                top: -2, right: -2,
-                child: Container(
-                  width: 8, height: 8,
-                  decoration: const BoxDecoration(
-                      color: Colors.red, shape: BoxShape.circle),
-                ),
-              ),
-            ],
           ),
         ],
       ),
     );
   }
 
-  // ── SEARCH BAR ────────────────────────────────────────────────────────────
+  // Asset icon with orange badge
+  Widget _badgeIcon({required String asset, required int count}) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Image.asset(asset, width: 28, height: 28),
+        Positioned(
+          top: -6, right: -8,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+            decoration: BoxDecoration(
+              color: Colors.orange,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text('$count',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ── SEARCH BAR ───────────────────────────────────────────────────────────────
 
   Widget _buildSearchBar(BuildContext context) {
-    return Container(
+    return ColoredBox(
       color: context.colorScheme.background,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-      child: Container(
-        height: 48,
-        decoration: BoxDecoration(
-          color: context.colorScheme.surface,
-          borderRadius: BorderRadius.circular(28),
-          boxShadow: [
-            BoxShadow(
-                color: Colors.black.withOpacity(0.07),
-                blurRadius: 8,
-                offset: const Offset(0, 2)),
-          ],
-        ),
-        child: Row(
-          children: [
-            const SizedBox(width: 14),
-            Icon(Icons.search,
-                color: context.colorScheme.primary, size: 22),
-            const SizedBox(width: 10),
-            Expanded(
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: 'Search',
-                  hintStyle: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onBackground
-                          .withOpacity(0.4)),
-                  border: InputBorder.none,
-                  isDense: true,
-                  contentPadding: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+        child: Container(
+          height: 48,
+          decoration: BoxDecoration(
+            color: context.colorScheme.surface,
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black.withOpacity(0.07),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2)),
+            ],
+          ),
+          child: Row(
+            children: [
+              const SizedBox(width: 14),
+              Icon(Icons.search,
+                  color: context.colorScheme.primary, size: 22),
+              const SizedBox(width: 10),
+              Expanded(
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: 'Search candidates, roles...',
+                    hintStyle: context.textTheme.bodyMedium?.copyWith(
+                        color: context.colorScheme.onBackground
+                            .withOpacity(0.4)),
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  style: context.textTheme.bodyMedium,
                 ),
-                style: context.textTheme.bodyMedium,
               ),
-            ),
-            Icon(Icons.mic_none_outlined,
-                color: context.colorScheme.onBackground.withOpacity(0.5),
-                size: 22),
-            const SizedBox(width: 14),
-          ],
+              Icon(Icons.mic_none_outlined,
+                  color: context.colorScheme.onBackground.withOpacity(0.5),
+                  size: 22),
+              const SizedBox(width: 14),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  // ── SECTION HEADER ────────────────────────────────────────────────────────
+  // ── SECTION HEADER ───────────────────────────────────────────────────────────
 
   Widget _header(BuildContext context, String title, String? action) {
     return Padding(
@@ -467,7 +512,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
           const Spacer(),
           if (action != null)
             GestureDetector(
-              onTap: () {},
+              onTap: () => _onViewAll(context, title),
               child: Text(action,
                   style: context.textTheme.labelLarge
                       ?.copyWith(color: context.colorScheme.primary)),
@@ -477,13 +522,10 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── FIELDS GRID ───────────────────────────────────────────────────────────
+  // ── FIELDS GRID (2 rows × 3, horizontal scroll, tappable) ───────────────────
 
   Widget _fieldsGrid(BuildContext context) {
-    final rows = [
-      List.generate(3, (i) => i),
-      List.generate(3, (i) => i + 3),
-    ];
+    final rows = [_fields.sublist(0, 3), _fields.sublist(3)];
     return SizedBox(
       height: 272,
       child: SingleChildScrollView(
@@ -491,38 +533,43 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         padding: const EdgeInsets.symmetric(horizontal: 16),
         physics: const BouncingScrollPhysics(),
         child: Column(
-          children: rows.map((rowIdxs) {
+          children: rows.map((row) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Row(
-                children: rowIdxs.map((i) {
-                  final f = _fields[i];
-                  return Container(
-                    width: 110, height: 120,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      color: f.bg,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                            color: Colors.black.withOpacity(0.06),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2)),
-                      ],
+                children: row.map((f) {
+                  return GestureDetector(
+                    onTap: () => context.push(
+                      AppRoutes.fieldDetail,
+                      extra: f.title,
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(_fieldEmojis[i],
-                            style: const TextStyle(fontSize: 34)),
-                        const SizedBox(height: 8),
-                        Text(f.title,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black87)),
-                      ],
+                    child: Container(
+                      width: 110, height: 120,
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        color: f.bg,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                              color: Colors.black.withOpacity(0.06),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2)),
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(f.emoji,
+                              style: const TextStyle(fontSize: 34)),
+                          const SizedBox(height: 8),
+                          Text(f.title,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87)),
+                        ],
+                      ),
                     ),
                   );
                 }).toList(),
@@ -534,7 +581,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── AVAILABLE CANDIDATE ───────────────────────────────────────────────────
+  // ── AVAILABLE CANDIDATE ──────────────────────────────────────────────────────
 
   Widget _candidateList(BuildContext context) {
     return SizedBox(
@@ -546,71 +593,78 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _candidates.length,
         itemBuilder: (_, i) {
           final c = _candidates[i];
-          return Container(
-            width: 280,
-            margin: const EdgeInsets.only(right: 14),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: context.colorScheme.surface,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3)),
-              ],
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Avatar
-                Container(
-                  width: 52, height: 52,
-                  decoration: BoxDecoration(
-                    color: context.colorScheme.surfaceVariant,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(c.name[0],
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.opportunities),
+            child: Container(
+              width: 280,
+              margin: const EdgeInsets.only(right: 14),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: context.colorScheme.surface,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.07),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3)),
+                ],
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Avatar initials
+                  Container(
+                    width: 52, height: 52,
+                    decoration: BoxDecoration(
+                      color: context.colorScheme.primary.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      c.qualification.isNotEmpty
+                          ? c.qualification[0].toUpperCase()
+                          : 'C',
                       style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: context.colorScheme.primary)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(c.name,
-                          style: context.textTheme.labelLarge,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 4),
-                      Text(c.qualification,
-                          style: context.textTheme.bodySmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(Icons.lightbulb_outline,
-                              size: 12,
-                              color: context.colorScheme.onBackground
-                                  .withOpacity(0.5)),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(c.skills,
-                                style: context.textTheme.bodySmall,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis),
-                          ),
-                        ],
-                      ),
-                    ],
+                          color: context.colorScheme.primary),
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(c.qualification,
+                            style: context.textTheme.labelLarge,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis),
+                        const SizedBox(height: 4),
+                        Text(c.name,
+                            style: context.textTheme.bodySmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Icon(Icons.lightbulb_outline,
+                                size: 12,
+                                color: context.colorScheme.onBackground
+                                    .withOpacity(0.5)),
+                            const SizedBox(width: 4),
+                            Expanded(
+                              child: Text(c.skills,
+                                  style: context.textTheme.bodySmall,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -618,10 +672,9 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── COMPETITIONS ──────────────────────────────────────────────────────────
+  // ── COMPETITIONS ─────────────────────────────────────────────────────────────
 
   Widget _competitionsList(BuildContext context) {
-    const competitionEmojis = ['🏆', '🖥️', '🎨'];
     return SizedBox(
       height: 160,
       child: ListView.builder(
@@ -631,43 +684,46 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _competitions.length,
         itemBuilder: (_, i) {
           final c = _competitions[i];
-          return Container(
-            width: 220,
-            margin: const EdgeInsets.only(right: 14),
-            decoration: BoxDecoration(
-              color: c.bg,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3)),
-              ],
-            ),
-            child: Stack(
-              children: [
-                Center(
-                    child: Text(competitionEmojis[i],
-                        style: const TextStyle(fontSize: 52))),
-                Positioned(
-                  bottom: 0, left: 0, right: 0,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.35),
-                      borderRadius: const BorderRadius.only(
-                          bottomLeft:  Radius.circular(16),
-                          bottomRight: Radius.circular(16)),
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.competitions),
+            child: Container(
+              width: 220,
+              margin: const EdgeInsets.only(right: 14),
+              decoration: BoxDecoration(
+                color: c.bg,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3)),
+                ],
+              ),
+              child: Stack(
+                children: [
+                  Center(
+                      child: Text(c.icon,
+                          style: const TextStyle(fontSize: 52))),
+                  Positioned(
+                    bottom: 0, left: 0, right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.35),
+                        borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(16)),
+                      ),
+                      child: Text(c.title,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14)),
                     ),
-                    child: Text(c.title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14)),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -675,10 +731,9 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── COMMUNITY ─────────────────────────────────────────────────────────────
+  // ── COMMUNITY ────────────────────────────────────────────────────────────────
 
   Widget _communityList(BuildContext context) {
-    const colors = [Color(0xFF1565C0), Color(0xFF6A1B9A), Color(0xFF00695C)];
     return SizedBox(
       height: 140,
       child: ListView.builder(
@@ -688,62 +743,65 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _communities.length,
         itemBuilder: (_, i) {
           final c = _communities[i];
-          return Container(
-            width: 270,
-            margin: const EdgeInsets.only(right: 14),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: context.colorScheme.surface,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2)),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor: colors[i].withOpacity(0.15),
-                      child: Text(c.name[0],
-                          style: TextStyle(
-                              color: colors[i],
-                              fontWeight: FontWeight.bold)),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(c.name,
-                          style: context.textTheme.labelLarge,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Text(c.desc,
-                    style: context.textTheme.bodySmall,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis),
-                const Spacer(),
-                Row(
-                  children: [
-                    Icon(Icons.person_outline,
-                        size: 13,
-                        color: context.colorScheme.onBackground
-                            .withOpacity(0.5)),
-                    const SizedBox(width: 4),
-                    Text('${c.members} Members',
-                        style: context.textTheme.bodySmall),
-                    const Spacer(),
-                    _outlineBtn(context, 'Follow', () {}),
-                  ],
-                ),
-              ],
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.communityList),
+            child: Container(
+              width: 270,
+              margin: const EdgeInsets.only(right: 14),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: context.colorScheme.surface,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.07),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2)),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 20,
+                        backgroundColor: c.color.withOpacity(0.15),
+                        child: Text(c.name[0],
+                            style: TextStyle(
+                                color: c.color,
+                                fontWeight: FontWeight.bold)),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(c.name,
+                            style: context.textTheme.labelLarge,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(c.desc,
+                      style: context.textTheme.bodySmall,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis),
+                  const Spacer(),
+                  Row(
+                    children: [
+                      Icon(Icons.person_outline,
+                          size: 13,
+                          color: context.colorScheme.onBackground
+                              .withOpacity(0.5)),
+                      const SizedBox(width: 4),
+                      Text('${c.members} Members',
+                          style: context.textTheme.bodySmall),
+                      const Spacer(),
+                      _outlineBtn(context, 'Follow', () {}),
+                    ],
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -751,7 +809,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── E LEARN SHORTS ────────────────────────────────────────────────────────
+  // ── E LEARN SHORTS ───────────────────────────────────────────────────────────
 
   Widget _shortsList(BuildContext context) {
     return SizedBox(
@@ -763,53 +821,56 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _shorts.length,
         itemBuilder: (_, i) {
           final s = _shorts[i];
-          return Container(
-            width: 220,
-            margin: const EdgeInsets.only(right: 14),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade900,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.15),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3)),
-              ],
-            ),
-            child: Stack(
-              children: [
-                Center(
-                    child: Icon(Icons.play_circle_fill,
-                        size: 52, color: Colors.red.shade600)),
-                Positioned(
-                  bottom: 0, left: 0, right: 0,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
-                      borderRadius: const BorderRadius.only(
-                          bottomLeft:  Radius.circular(16),
-                          bottomRight: Radius.circular(16)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(s.title,
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13)),
-                        Text(s.sub,
-                            style: TextStyle(
-                                color: Colors.grey.shade400, fontSize: 10),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis),
-                      ],
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.videoList),
+            child: Container(
+              width: 220,
+              margin: const EdgeInsets.only(right: 14),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade900,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.15),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3)),
+                ],
+              ),
+              child: Stack(
+                children: [
+                  Center(
+                      child: Icon(Icons.play_circle_fill,
+                          size: 52, color: Colors.red.shade600)),
+                  Positioned(
+                    bottom: 0, left: 0, right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.5),
+                        borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(16)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s.title,
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13)),
+                          Text(s.sub,
+                              style: TextStyle(
+                                  color: Colors.grey.shade400, fontSize: 10),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -817,7 +878,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── CHALLENGES ────────────────────────────────────────────────────────────
+  // ── CHALLENGES ───────────────────────────────────────────────────────────────
 
   Widget _challengesList(BuildContext context) {
     return SizedBox(
@@ -829,46 +890,49 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _challenges.length,
         itemBuilder: (_, i) {
           final c = _challenges[i];
-          return Container(
-            width: 270,
-            margin: const EdgeInsets.only(right: 14),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: context.colorScheme.surface,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2)),
-              ],
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 52, height: 52,
-                  decoration: BoxDecoration(
-                    color: c.iconBg.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(12),
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.challengeTypeList),
+            child: Container(
+              width: 270,
+              margin: const EdgeInsets.only(right: 14),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: context.colorScheme.surface,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.07),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2)),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 52, height: 52,
+                    decoration: BoxDecoration(
+                      color: c.color.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(Icons.code, color: c.color, size: 26),
                   ),
-                  child: Icon(Icons.code, color: c.iconBg, size: 26),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(c.title, style: context.textTheme.labelLarge),
-                      const SizedBox(height: 6),
-                      Text(c.desc,
-                          style: context.textTheme.bodySmall,
-                          maxLines: 4,
-                          overflow: TextOverflow.ellipsis),
-                    ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(c.title, style: context.textTheme.labelLarge),
+                        const SizedBox(height: 6),
+                        Text(c.desc,
+                            style: context.textTheme.bodySmall,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -876,7 +940,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── MENTORS ───────────────────────────────────────────────────────────────
+  // ── MENTORS ──────────────────────────────────────────────────────────────────
 
   Widget _mentorsList(BuildContext context) {
     return SizedBox(
@@ -888,92 +952,105 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _mentors.length,
         itemBuilder: (_, i) {
           final m = _mentors[i];
-          return Container(
-            width: 270,
-            margin: const EdgeInsets.only(right: 14),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: context.colorScheme.surface,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3)),
-              ],
+          return GestureDetector(
+            onTap: () => context.push(
+              Uri(path: AppRoutes.mentorDetail,
+                  queryParameters: {'name': m.name}).toString(),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 26,
-                      backgroundColor: context.colorScheme.surfaceVariant,
-                      child: Text(m.name[0],
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: context.colorScheme.onBackground
-                                  .withOpacity(0.5))),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(m.name,
-                              style: context.textTheme.labelLarge,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis),
-                          Row(children: [
-                            const Icon(Icons.star,
-                                color: Colors.amber, size: 14),
-                            Text(' ${m.rating}',
-                                style: context.textTheme.labelMedium),
-                          ]),
-                          Text(m.field,
-                              style: context.textTheme.bodySmall),
-                        ],
+            child: Container(
+              width: 270,
+              margin: const EdgeInsets.only(right: 14),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: context.colorScheme.surface,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.07),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3)),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 26,
+                        backgroundColor: context.colorScheme.surfaceVariant,
+                        child: Text(m.name[0],
+                            style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: context.colorScheme.onBackground
+                                    .withOpacity(0.5))),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Icon(Icons.work_outline,
-                        size: 13,
-                        color: context.colorScheme.onBackground
-                            .withOpacity(0.5)),
-                    Text('  ${m.exp} year',
-                        style: context.textTheme.bodySmall),
-                    const SizedBox(width: 8),
-                    Icon(Icons.design_services_outlined,
-                        size: 13,
-                        color: context.colorScheme.onBackground
-                            .withOpacity(0.5)),
-                    Expanded(
-                      child: Text('  ${m.edu}',
-                          style: context.textTheme.bodySmall,
-                          overflow: TextOverflow.ellipsis),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Row(
-                  children: [
-                    Icon(Icons.people_outline,
-                        size: 13,
-                        color: context.colorScheme.onBackground
-                            .withOpacity(0.5)),
-                    Text('  ${m.mentees} Mentees',
-                        style: context.textTheme.bodySmall),
-                    const Spacer(),
-                    _filledBtn(context, 'View Profile', () {}),
-                  ],
-                ),
-              ],
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(m.name,
+                                style: context.textTheme.labelLarge,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis),
+                            Row(
+                              children: [
+                                const Icon(Icons.star,
+                                    color: Colors.amber, size: 14),
+                                Text(' ${m.rating}',
+                                    style: context.textTheme.labelMedium),
+                              ],
+                            ),
+                            Text(m.field,
+                                style: context.textTheme.bodySmall),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Icon(Icons.work_outline,
+                          size: 13,
+                          color: context.colorScheme.onBackground
+                              .withOpacity(0.5)),
+                      Text('  ${m.exp} year',
+                          style: context.textTheme.bodySmall),
+                      const SizedBox(width: 10),
+                      Icon(Icons.school_outlined,
+                          size: 13,
+                          color: context.colorScheme.onBackground
+                              .withOpacity(0.5)),
+                      Expanded(
+                        child: Text('  ${m.edu}',
+                            style: context.textTheme.bodySmall,
+                            overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Row(
+                    children: [
+                      Icon(Icons.people_outline,
+                          size: 13,
+                          color: context.colorScheme.onBackground
+                              .withOpacity(0.5)),
+                      Text('  ${m.mentees} Mentees',
+                          style: context.textTheme.bodySmall),
+                      const Spacer(),
+                      _filledBtn(context, 'View Profile', () {
+                        context.push(
+                          Uri(path: AppRoutes.mentorDetail,
+                              queryParameters: {'name': m.name}).toString(),
+                        );
+                      }),
+                    ],
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -981,7 +1058,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── QUIZ ──────────────────────────────────────────────────────────────────
+  // ── QUIZ ─────────────────────────────────────────────────────────────────────
 
   Widget _quizList(BuildContext context) {
     return SizedBox(
@@ -993,44 +1070,47 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _quizzes.length,
         itemBuilder: (_, i) {
           final q = _quizzes[i];
-          return Container(
-            width: 200,
-            margin: const EdgeInsets.only(right: 14),
-            decoration: BoxDecoration(
-              color: q.bg,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2)),
-              ],
-            ),
-            child: Stack(
-              children: [
-                Center(
-                    child: Icon(Icons.quiz,
-                        size: 52,
-                        color: Colors.white.withOpacity(0.15))),
-                Positioned(
-                  bottom: 0, left: 0, right: 0,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.3),
-                      borderRadius: const BorderRadius.only(
-                          bottomLeft:  Radius.circular(16),
-                          bottomRight: Radius.circular(16)),
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.quizList),
+            child: Container(
+              width: 200,
+              margin: const EdgeInsets.only(right: 14),
+              decoration: BoxDecoration(
+                color: q.bg,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2)),
+                ],
+              ),
+              child: Stack(
+                children: [
+                  Center(
+                      child: Icon(Icons.quiz,
+                          size: 52,
+                          color: Colors.white.withOpacity(0.15))),
+                  Positioned(
+                    bottom: 0, left: 0, right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.3),
+                        borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(16)),
+                      ),
+                      child: Text(q.title,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13)),
                     ),
-                    child: Text(q.title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13)),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -1038,7 +1118,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── TESTIMONIALS ──────────────────────────────────────────────────────────
+  // ── TESTIMONIALS ─────────────────────────────────────────────────────────────
 
   Widget _testimonialList(BuildContext context) {
     return SizedBox(
@@ -1050,50 +1130,53 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
         itemCount: _testimonials.length,
         itemBuilder: (_, i) {
           final t = _testimonials[i];
-          return Container(
-            width: 280,
-            margin: const EdgeInsets.only(right: 14),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: context.colorScheme.surface,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2)),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor:
-                      context.colorScheme.primary.withOpacity(0.15),
-                      child: Text(t.initial,
-                          style: TextStyle(
-                              color: context.colorScheme.primary,
-                              fontWeight: FontWeight.bold)),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                        child: Text(t.name,
-                            style: context.textTheme.labelLarge)),
-                    const Icon(Icons.format_quote,
-                        color: Colors.amber, size: 20),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: Text(t.text,
-                      style: context.textTheme.bodySmall,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis),
-                ),
-              ],
+          return GestureDetector(
+            onTap: () => context.push(AppRoutes.testimonialList),
+            child: Container(
+              width: 280,
+              margin: const EdgeInsets.only(right: 14),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: context.colorScheme.surface,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.07),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2)),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 20,
+                        backgroundColor:
+                        context.colorScheme.primary.withOpacity(0.15),
+                        child: Text(t.initial,
+                            style: TextStyle(
+                                color: context.colorScheme.primary,
+                                fontWeight: FontWeight.bold)),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                          child: Text(t.name,
+                              style: context.textTheme.labelLarge)),
+                      const Icon(Icons.format_quote,
+                          color: Colors.amber, size: 20),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: Text(t.text,
+                        style: context.textTheme.bodySmall,
+                        maxLines: 4,
+                        overflow: TextOverflow.ellipsis),
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -1101,18 +1184,17 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── SPEED DIAL ITEM ───────────────────────────────────────────────────────
+  // ── SPEED DIAL ITEM ──────────────────────────────────────────────────────────
 
-  Widget _speedDialItem(
-      BuildContext context, {
-        required IconData icon,
+  Widget _speedDialItem(BuildContext context,
+      {required IconData icon,
         required String label,
-        required VoidCallback onTap,
-      }) {
+        required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding:
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: context.colorScheme.surface,
           borderRadius: BorderRadius.circular(28),
@@ -1135,7 +1217,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen>
     );
   }
 
-  // ── HELPERS ───────────────────────────────────────────────────────────────
+  // ── HELPERS ──────────────────────────────────────────────────────────────────
 
   Widget _outlineBtn(BuildContext context, String label, VoidCallback onTap) {
     return GestureDetector(

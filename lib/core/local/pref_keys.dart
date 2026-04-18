@@ -19,7 +19,7 @@ class PrefKeys {
   static const String APP_ROLE             = 'app_role';
   static const String DESIGNATION          = 'designationName';
   static const String COMPANY_NAME         = 'companyName';
-  static const String USER_ID              = 'user_id';          // Kotlin: UER_ID (typo kept)
+  static const String USER_ID              = 'user_id';          // Kotlin: USER_ID (typo kept)
   static const String ENCRYPT_KEY          = 'encryption_key';
   static const String ENCRYPT_IV           = 'encryption_iv';
   static const String USER_OTP             = 'user_otp';
