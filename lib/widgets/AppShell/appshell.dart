@@ -1,39 +1,16 @@
-// lib/widgets/AppShell/appshell.dart
-//
-// Role-aware AppShell.
-//
-// Intern/Mentor bottom nav  → 5 equal icon tabs
-// Employer bottom nav       → 4 tabs + raised FAB in centre
-//
-// Drawer Challenges sub-items differ per role:
-//   Intern/Mentor → Active Challenges, Past Challenges
-//   Employer      → Posted, Applied, Ongoing, Completed Challenges
-
-///new2
 // import 'package:flutter/material.dart';
 // import 'package:go_router/go_router.dart';
+// import 'package:upxgen/core/local/app_prefs.dart';
 // import 'package:upxgen/core/routing/app_router.dart';
 // import 'package:upxgen/core/theme/app_theme.dart';
 //
-// // ─────────────────────────────────────────────────────────────────────────────
-// // ROLE ENUM
-// // ─────────────────────────────────────────────────────────────────────────────
-//
 // enum UserRole { intern, employer, mentor }
 //
-// // ─────────────────────────────────────────────────────────────────────────────
-// // APP SHELL
-// // ─────────────────────────────────────────────────────────────────────────────
-//
 // class AppShell extends StatefulWidget {
-//   final Widget   child;
-//   final UserRole role;
+//   final Widget    child;
+//   final UserRole? role;
 //
-//   const AppShell({
-//     super.key,
-//     required this.child,
-//     this.role = UserRole.intern,
-//   });
+//   const AppShell({super.key, required this.child, this.role});
 //
 //   static void openDrawer() => _AppShellState._openDrawer();
 //
@@ -45,50 +22,65 @@
 //   static final _scaffoldKey = GlobalKey<ScaffoldState>();
 //   static void _openDrawer() => _scaffoldKey.currentState?.openDrawer();
 //
-//   static const _userName   = 'Aditi Govardhane';
-//   static const _userPhone  = '7887332832';
-//   static const _userAvatar = '';
-//   static const _profilePct = 100;
+//   AppPrefs get _p => AppPrefs.instance;
 //
+//   String get _userName   => _p.userName.isNotEmpty ? _p.userName : 'User';
+//   String get _userPhone  => _p.mobileNo.isNotEmpty ? _p.mobileNo : '';
+//   String get _userAvatar => _p.userProfile;
+//   int    get _profilePct => 100;
 //
-//   // ── Intern / Mentor – 5 equal tabs ───────────────────────────────────────
+//   UserRole get _role {
+//     if (widget.role != null) return widget.role!;
+//     switch (_p.appRole.toLowerCase()) {
+//       case 'employer': return UserRole.employer;
+//       case 'mentor':   return UserRole.mentor;
+//       default:         return UserRole.intern;
+//     }
+//   }
+//
+//   bool get _isEmployer => _role == UserRole.employer;
+//
+//   // ── Tab configs ───────────────────────────────────────────────────────────
 //   static const _internTabs = [
-//     _Tab(AppRoutes.intern,         Icons.home_outlined,   Icons.home_rounded,  'Home'),
-//     _Tab(AppRoutes.internPost,     Icons.edit_note,       Icons.edit_note,     'Post'),
-//     _Tab(AppRoutes.internNetwork,  Icons.people_outline,  Icons.people,        'Network'),
-//     _Tab(AppRoutes.internWorklist, Icons.work_outline,    Icons.work,          'Jobs'),
-//     _Tab(AppRoutes.profilePage,    Icons.person_outline,  Icons.person,        'Profile'),
+//     _Tab(AppRoutes.intern,         Icons.home_outlined,  Icons.home_rounded, 'Home'),
+//     _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,    'Post'),
+//     _Tab(AppRoutes.internNetwork,  Icons.people_outline, Icons.people,       'Network'),
+//     _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,         'Jobs'),
+//     _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,       'Profile'),
 //   ];
 //
-//   // ── Employer – 4 tabs + FAB (null path = FAB slot) ───────────────────────
 //   static const _employerTabs = [
-//     _Tab(AppRoutes.employer,       Icons.home_outlined,   Icons.home_rounded,  'Home'),
-//     _Tab(AppRoutes.internPost,     Icons.edit_note,       Icons.edit_note,     'Post'),
-//     _Tab(null,                     Icons.add,             Icons.add,           'Add'),
-//     _Tab(AppRoutes.internWorklist, Icons.work_outline,    Icons.work,          'Jobs'),
-//     _Tab(AppRoutes.profilePage,    Icons.person_outline,  Icons.person,        'Profile'),
+//     _Tab(AppRoutes.employer,       Icons.home_outlined,  Icons.home_rounded, 'Home'),
+//     _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,    'Post'),
+//     _Tab(null,                     Icons.add,            Icons.add,          'Add'),  // FAB
+//     _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,         'Jobs'),
+//     _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,       'Profile'),
 //   ];
 //
-//   List<_Tab> get _tabs =>
-//       widget.role == UserRole.employer ? _employerTabs : _internTabs;
+//   List<_Tab> get _tabs => _isEmployer ? _employerTabs : _internTabs;
 //
-//   bool get _isEmployer => widget.role == UserRole.employer;
-//
+//   // ── FIXED: exact match so /intern doesn't match /intern-post ─────────────
 //   int _currentIndex(BuildContext context) {
-//     final loc = GoRouterState.of(context).uri.toString();
+//     final loc = GoRouterState.of(context).uri.path; // use .path not .toString()
+//     // Try exact match first
+//     for (int i = 0; i < _tabs.length; i++) {
+//       if (_tabs[i].path == loc) return i;
+//     }
+//     // Fallback: prefix match but only if path ends with / or is followed by /
+//     // e.g. /intern-post matches tab /intern-post but NOT /intern
 //     for (int i = 0; i < _tabs.length; i++) {
 //       final p = _tabs[i].path;
-//       if (p != null && loc.startsWith(p)) return i;
+//       if (p != null && loc.startsWith('$p/')) return i;
 //     }
 //     return 0;
 //   }
 //
 //   void _onTabTapped(BuildContext context, int i) {
 //     final p = _tabs[i].path;
-//     if (p == null) return;
-//     context.go(p);
+//     if (p != null) context.go(p);
 //   }
 //
+//   // ── BUILD ─────────────────────────────────────────────────────────────────
 //   @override
 //   Widget build(BuildContext context) {
 //     final sel = _currentIndex(context);
@@ -102,11 +94,43 @@
 //     );
 //   }
 //
+//   // ── BOTTOM NAV ITEM BUILDER ───────────────────────────────────────────────
+//   Widget _navItem(BuildContext context, int i, int sel, _Tab tab) {
+//     final onPrimary = context.colorScheme.onPrimary;
+//     final selected  = sel == i;
+//     return GestureDetector(
+//       onTap: () => _onTabTapped(context, i),
+//       behavior: HitTestBehavior.opaque,
+//       child: SizedBox(
+//         width: 60,
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           children: [
+//             Icon(
+//               selected ? tab.activeIcon : tab.icon,
+//               // ── WHITE when selected, dimmed white when not ────────────────
+//               color: selected ? Colors.white : onPrimary.withOpacity(0.50),
+//               size: 26,
+//             ),
+//             const SizedBox(height: 3),
+//             Text(
+//               tab.label,
+//               style: TextStyle(
+//                 // ── WHITE when selected, dimmed white when not ────────────
+//                 color: selected ? Colors.white : onPrimary.withOpacity(0.50),
+//                 fontSize: 10,
+//                 fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+//
 //   // ── Intern / Mentor bottom nav ────────────────────────────────────────────
 //   Widget _internNav(BuildContext context, int sel) {
-//     final primary   = context.colorScheme.primary;
-//     final onPrimary = context.colorScheme.onPrimary;
-//
+//     final primary = context.colorScheme.primary;
 //     return Container(
 //       decoration: BoxDecoration(
 //         color: primary,
@@ -123,34 +147,10 @@
 //           height: 62,
 //           child: Row(
 //             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//             children: List.generate(_tabs.length, (i) {
-//               final tab = _tabs[i];
-//               final selected = sel == i;
-//               return GestureDetector(
-//                 onTap: () => _onTabTapped(context, i),
-//                 behavior: HitTestBehavior.opaque,
-//                 child: SizedBox(
-//                   width: 60,
-//                   child: Column(
-//                     mainAxisAlignment: MainAxisAlignment.center,
-//                     children: [
-//                       Icon(
-//                         selected ? tab.activeIcon : tab.icon,
-//                         color: selected ? onPrimary : onPrimary.withOpacity(0.55),
-//                         size: 26,
-//                       ),
-//                       const SizedBox(height: 3),
-//                       Text(tab.label,
-//                           style: TextStyle(
-//                             color: selected ? onPrimary : onPrimary.withOpacity(0.55),
-//                             fontSize: 10,
-//                             fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-//                           )),
-//                     ],
-//                   ),
-//                 ),
-//               );
-//             }),
+//             children: List.generate(
+//               _tabs.length,
+//                   (i) => _navItem(context, i, sel, _tabs[i]),
+//             ),
 //           ),
 //         ),
 //       ),
@@ -161,7 +161,6 @@
 //   Widget _employerNav(BuildContext context, int sel) {
 //     final primary   = context.colorScheme.primary;
 //     final onPrimary = context.colorScheme.onPrimary;
-//
 //     return Container(
 //       decoration: BoxDecoration(
 //         color: primary,
@@ -181,7 +180,7 @@
 //             children: List.generate(_tabs.length, (i) {
 //               final tab = _tabs[i];
 //
-//               // FAB slot
+//               // ── FAB slot (centre +) ──────────────────────────────────────
 //               if (tab.path == null) {
 //                 return GestureDetector(
 //                   onTap: () => context.go(AppRoutes.addPost),
@@ -189,13 +188,14 @@
 //                     width: 50, height: 50,
 //                     margin: const EdgeInsets.only(bottom: 8),
 //                     decoration: BoxDecoration(
-//                       color: onPrimary,
+//                       color: onPrimary,          // white circle
 //                       shape: BoxShape.circle,
 //                       boxShadow: [
 //                         BoxShadow(
-//                             color: Colors.black.withOpacity(0.25),
-//                             blurRadius: 8,
-//                             offset: const Offset(0, 3)),
+//                           color: Colors.black.withOpacity(0.25),
+//                           blurRadius: 8,
+//                           offset: const Offset(0, 3),
+//                         ),
 //                       ],
 //                     ),
 //                     child: Icon(Icons.add, color: primary, size: 28),
@@ -203,32 +203,8 @@
 //                 );
 //               }
 //
-//               // Regular tab
-//               final selected = sel == i;
-//               return GestureDetector(
-//                 onTap: () => _onTabTapped(context, i),
-//                 behavior: HitTestBehavior.opaque,
-//                 child: SizedBox(
-//                   width: 60,
-//                   child: Column(
-//                     mainAxisAlignment: MainAxisAlignment.center,
-//                     children: [
-//                       Icon(
-//                         selected ? tab.activeIcon : tab.icon,
-//                         color: selected ? onPrimary : onPrimary.withOpacity(0.55),
-//                         size: 26,
-//                       ),
-//                       const SizedBox(height: 3),
-//                       Text(tab.label,
-//                           style: TextStyle(
-//                             color: selected ? onPrimary : onPrimary.withOpacity(0.55),
-//                             fontSize: 10,
-//                             fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-//                           )),
-//                     ],
-//                   ),
-//                 ),
-//               );
+//               // ── Regular tab ──────────────────────────────────────────────
+//               return _navItem(context, i, sel, tab);
 //             }),
 //           ),
 //         ),
@@ -244,7 +220,6 @@
 //       child: SafeArea(
 //         child: Column(
 //           children: [
-//             // Profile header
 //             Container(
 //               width: double.infinity,
 //               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
@@ -264,9 +239,11 @@
 //                           radius: 44,
 //                           backgroundColor: scheme.surfaceVariant,
 //                           backgroundImage: _userAvatar.isNotEmpty
-//                               ? NetworkImage(_userAvatar) : null,
+//                               ? NetworkImage(_userAvatar)
+//                               : null,
 //                           child: _userAvatar.isEmpty
-//                               ? Text(_userName[0],
+//                               ? Text(
+//                               _userName.isNotEmpty ? _userName[0] : 'U',
 //                               style: TextStyle(
 //                                 fontSize: 28,
 //                                 fontWeight: FontWeight.bold,
@@ -285,8 +262,9 @@
 //                             borderRadius: BorderRadius.circular(12),
 //                             boxShadow: [
 //                               BoxShadow(
-//                                   color: Colors.black.withOpacity(0.12),
-//                                   blurRadius: 4),
+//                                 color: Colors.black.withOpacity(0.12),
+//                                 blurRadius: 4,
+//                               ),
 //                             ],
 //                           ),
 //                           child: Text('$_profilePct%',
@@ -316,46 +294,61 @@
 //                       onTap: () {
 //                         Navigator.pop(context);
 //                         context.go(_isEmployer
-//                             ? AppRoutes.employer : AppRoutes.intern);
+//                             ? AppRoutes.employer
+//                             : AppRoutes.intern);
 //                       }),
-//
-//                   // Challenges expansion – 2 sub-items for intern, 4 for employer
-//                   _dExpansion(context, Icons.emoji_events_outlined, 'Challenges',
-//                       children: _isEmployer
-//                           ? [
-//                         _dSub(context, 'Posted Challenges',    () {}),
-//                         _dSub(context, 'Applied Challenges',   () {}),
-//                         _dSub(context, 'Ongoing Challenges',   () {}),
-//                         _dSub(context, 'Completed Challenges', () {}),
-//                       ]
-//                           : [
-//                         _dSub(context, 'Active Challenges', () {}),
-//                         _dSub(context, 'Past Challenges',   () {}),
-//                       ]),
-//
+//                   _dExpansion(
+//                     context,
+//                     Icons.emoji_events_outlined,
+//                     'Challenges',
+//                     children: _isEmployer
+//                         ? [
+//                       _dSub(context, 'Posted Challenges',    () {}),
+//                       _dSub(context, 'Applied Challenges',   () {}),
+//                       _dSub(context, 'Ongoing Challenges',   () {}),
+//                       _dSub(context, 'Completed Challenges', () {}),
+//                     ]
+//                         : [
+//                       _dSub(context, 'Active Challenges', () {}),
+//                       _dSub(context, 'Past Challenges',   () {}),
+//                     ],
+//                   ),
 //                   _dItem(context, Icons.person_outline,         'My Mentor',
 //                       onTap: () { Navigator.pop(context); }),
 //                   _dItem(context, Icons.article_outlined,       'Post',
-//                       onTap: () { Navigator.pop(context); context.go(AppRoutes.internPost); }),
+//                       onTap: () {
+//                         Navigator.pop(context);
+//                         context.go(AppRoutes.internPost);
+//                       }),
 //                   _dItem(context, Icons.people_outline,         'Network',
-//                       onTap: () { Navigator.pop(context); context.go(AppRoutes.internNetwork); }),
+//                       onTap: () {
+//                         Navigator.pop(context);
+//                         context.go(AppRoutes.internNetwork);
+//                       }),
 //                   _dItem(context, Icons.work_outline,           'Work List',
-//                       onTap: () { Navigator.pop(context); context.go(AppRoutes.internWorklist); }),
+//                       onTap: () {
+//                         Navigator.pop(context);
+//                         context.go(AppRoutes.internWorklist);
+//                       }),
 //                   _dItem(context, Icons.privacy_tip_outlined,   'Privacy Policy',
 //                       onTap: () { Navigator.pop(context); }),
 //                   _dItem(context, Icons.help_outline,           'How It Works?',
 //                       onTap: () { Navigator.pop(context); }),
-//                   _dItem(context, Icons.settings_outlined,      'App Version 25',   onTap: () {}),
-//                   _dItem(context, Icons.phone_android_outlined, 'Android Version 16', onTap: () {}),
+//                   _dItem(context, Icons.settings_outlined,      'App Version 25',
+//                       onTap: () {}),
+//                   _dItem(context, Icons.phone_android_outlined, 'Android Version 16',
+//                       onTap: () {}),
 //                   _dItem(context, Icons.support_agent_outlined, 'Support',
 //                       onTap: () { Navigator.pop(context); }),
-//
 //                   Divider(color: scheme.outlineVariant),
-//
 //                   _dItem(context, Icons.logout, 'Logout',
 //                       iconColor: scheme.error,
 //                       textColor: scheme.error,
-//                       onTap: () { Navigator.pop(context); context.go(AppRoutes.login); }),
+//                       onTap: () async {
+//                         Navigator.pop(context);
+//                         await _p.logout();
+//                         if (context.mounted) context.go(AppRoutes.login);
+//                       }),
 //                 ],
 //               ),
 //             ),
@@ -364,6 +357,8 @@
 //       ),
 //     );
 //   }
+//
+//   // ── Drawer helpers ────────────────────────────────────────────────────────
 //
 //   Widget _dItem(BuildContext context, IconData icon, String label,
 //       {required VoidCallback onTap, Color? iconColor, Color? textColor}) {
@@ -399,7 +394,7 @@
 //   }
 // }
 //
-// // Tab model – path == null means FAB slot
+// // Tab model — path == null means FAB slot
 // class _Tab {
 //   final String?  path;
 //   final IconData icon;
@@ -408,17 +403,27 @@
 //   const _Tab(this.path, this.icon, this.activeIcon, this.label);
 // }
 
-///new 3
-
+///new
+///
 // lib/widgets/AppShell/appshell.dart
-
-// lib/widgets/AppShell/appshell.dart
+//
+// ── Role-aware shell ──────────────────────────────────────────────────────────
+//  Intern  → 5 tabs: Home | Post | Network | Jobs | Profile
+//  Mentor  → 5 tabs: Home | Post | Network | Jobs | Profile  (same as intern)
+//  Employer→ 5 tabs: Home | Post | [+FAB]  | Jobs | Profile
+//
+//  _role getter uses RoleUtils.fromString() so it correctly maps:
+//    "Find Job"        → intern
+//    "Hire Top Talent" → employer
+//    "Mentor"          → mentor
+// ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/core/utils/role_utils.dart';
 
 enum UserRole { intern, employer, mentor }
 
@@ -445,45 +450,68 @@ class _AppShellState extends State<AppShell> {
   String get _userAvatar => _p.userProfile;
   int    get _profilePct => 100;
 
+  // ── Role resolution ────────────────────────────────────────────────────────
+  // Priority: widget.role (set by ShellRoute) → AppPrefs.appRole
+  // Uses RoleUtils so Kotlin raw strings are handled correctly.
   UserRole get _role {
     if (widget.role != null) return widget.role!;
-    switch (_p.appRole.toLowerCase()) {
-      case 'employer': return UserRole.employer;
-      case 'mentor':   return UserRole.mentor;
-      default:         return UserRole.intern;
+    switch (RoleUtils.fromString(_p.appRole)) {
+      case AppUserRole.employer: return UserRole.employer;
+      case AppUserRole.mentor:   return UserRole.mentor;
+      case AppUserRole.intern:   return UserRole.intern;
     }
   }
 
   bool get _isEmployer => _role == UserRole.employer;
+  bool get _isMentor   => _role == UserRole.mentor;
+  // intern + mentor share the same bottom nav
+  bool get _isInternOrMentor => !_isEmployer;
 
-  // ── Tab configs ───────────────────────────────────────────────────────────
+  // ── Tab configs ────────────────────────────────────────────────────────────
+
+  // Intern: Home | Post | Network | Jobs | Profile
   static const _internTabs = [
-    _Tab(AppRoutes.intern,         Icons.home_outlined,  Icons.home_rounded, 'Home'),
-    _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,    'Post'),
-    _Tab(AppRoutes.internNetwork,  Icons.people_outline, Icons.people,       'Network'),
-    _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,         'Jobs'),
-    _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,       'Profile'),
+    _Tab(AppRoutes.intern,         Icons.home_outlined,  Icons.home_rounded,   'Home'),
+    _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,      'Post'),
+    _Tab(AppRoutes.internNetwork,  Icons.people_outline, Icons.people,         'Network'),
+    _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,           'Jobs'),
+    _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,         'Profile'),
   ];
 
+  // Mentor: same tabs as intern but home path = /intern (same screen, role-aware)
+  static const _mentorTabs = [
+    _Tab(AppRoutes.intern,         Icons.home_outlined,  Icons.home_rounded,   'Home'),
+    _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,      'Post'),
+    _Tab(AppRoutes.internNetwork,  Icons.people_outline, Icons.people,         'Network'),
+    _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,           'Jobs'),
+    _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,         'Profile'),
+  ];
+
+  // Employer: Home | Post | [+FAB] | Jobs | Profile
   static const _employerTabs = [
-    _Tab(AppRoutes.employer,       Icons.home_outlined,  Icons.home_rounded, 'Home'),
-    _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,    'Post'),
-    _Tab(null,                     Icons.add,            Icons.add,          'Add'),  // FAB
-    _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,         'Jobs'),
-    _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,       'Profile'),
+    _Tab(AppRoutes.employer,       Icons.home_outlined,  Icons.home_rounded,   'Home'),
+    _Tab(AppRoutes.internPost,     Icons.edit_note,      Icons.edit_note,      'Post'),
+    _Tab(null,                     Icons.add,            Icons.add,            'Add'),  // FAB
+    _Tab(AppRoutes.internWorklist, Icons.work_outline,   Icons.work,           'Jobs'),
+    _Tab(AppRoutes.profilePage,    Icons.person_outline, Icons.person,         'Profile'),
   ];
 
-  List<_Tab> get _tabs => _isEmployer ? _employerTabs : _internTabs;
+  List<_Tab> get _tabs {
+    switch (_role) {
+      case UserRole.employer: return _employerTabs;
+      case UserRole.mentor:   return _mentorTabs;
+      case UserRole.intern:   return _internTabs;
+    }
+  }
 
-  // ── FIXED: exact match so /intern doesn't match /intern-post ─────────────
+  // ── Active tab index ───────────────────────────────────────────────────────
   int _currentIndex(BuildContext context) {
-    final loc = GoRouterState.of(context).uri.path; // use .path not .toString()
-    // Try exact match first
+    final loc = GoRouterState.of(context).uri.path;
+    // Exact match first
     for (int i = 0; i < _tabs.length; i++) {
       if (_tabs[i].path == loc) return i;
     }
-    // Fallback: prefix match but only if path ends with / or is followed by /
-    // e.g. /intern-post matches tab /intern-post but NOT /intern
+    // Prefix match (e.g. /intern-post/detail)
     for (int i = 0; i < _tabs.length; i++) {
       final p = _tabs[i].path;
       if (p != null && loc.startsWith('$p/')) return i;
@@ -496,7 +524,7 @@ class _AppShellState extends State<AppShell> {
     if (p != null) context.go(p);
   }
 
-  // ── BUILD ─────────────────────────────────────────────────────────────────
+  // ── BUILD ──────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     final sel = _currentIndex(context);
@@ -505,12 +533,12 @@ class _AppShellState extends State<AppShell> {
       drawer: _buildDrawer(context),
       bottomNavigationBar: _isEmployer
           ? _employerNav(context, sel)
-          : _internNav(context, sel),
+          : _internNav(context, sel),   // intern & mentor use same nav
       body: widget.child,
     );
   }
 
-  // ── BOTTOM NAV ITEM BUILDER ───────────────────────────────────────────────
+  // ── SHARED NAV ITEM ────────────────────────────────────────────────────────
   Widget _navItem(BuildContext context, int i, int sel, _Tab tab) {
     final onPrimary = context.colorScheme.onPrimary;
     final selected  = sel == i;
@@ -524,7 +552,6 @@ class _AppShellState extends State<AppShell> {
           children: [
             Icon(
               selected ? tab.activeIcon : tab.icon,
-              // ── WHITE when selected, dimmed white when not ────────────────
               color: selected ? Colors.white : onPrimary.withOpacity(0.50),
               size: 26,
             ),
@@ -532,7 +559,6 @@ class _AppShellState extends State<AppShell> {
             Text(
               tab.label,
               style: TextStyle(
-                // ── WHITE when selected, dimmed white when not ────────────
                 color: selected ? Colors.white : onPrimary.withOpacity(0.50),
                 fontSize: 10,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
@@ -544,14 +570,15 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  // ── Intern / Mentor bottom nav ────────────────────────────────────────────
+  // ── INTERN / MENTOR BOTTOM NAV (identical) ─────────────────────────────────
   Widget _internNav(BuildContext context, int sel) {
     final primary = context.colorScheme.primary;
     return Container(
       decoration: BoxDecoration(
         color: primary,
         borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(24), topRight: Radius.circular(24),
+          topLeft:  Radius.circular(24),
+          topRight: Radius.circular(24),
         ),
         boxShadow: const [
           BoxShadow(color: Colors.black26, blurRadius: 12, offset: Offset(0, -4)),
@@ -573,7 +600,7 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  // ── Employer bottom nav with raised FAB centre ────────────────────────────
+  // ── EMPLOYER BOTTOM NAV (raised FAB centre) ────────────────────────────────
   Widget _employerNav(BuildContext context, int sel) {
     final primary   = context.colorScheme.primary;
     final onPrimary = context.colorScheme.onPrimary;
@@ -581,7 +608,8 @@ class _AppShellState extends State<AppShell> {
       decoration: BoxDecoration(
         color: primary,
         borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(24), topRight: Radius.circular(24),
+          topLeft:  Radius.circular(24),
+          topRight: Radius.circular(24),
         ),
         boxShadow: const [
           BoxShadow(color: Colors.black26, blurRadius: 12, offset: Offset(0, -4)),
@@ -596,7 +624,7 @@ class _AppShellState extends State<AppShell> {
             children: List.generate(_tabs.length, (i) {
               final tab = _tabs[i];
 
-              // ── FAB slot (centre +) ──────────────────────────────────────
+              // FAB slot (centre +)
               if (tab.path == null) {
                 return GestureDetector(
                   onTap: () => context.go(AppRoutes.addPost),
@@ -604,7 +632,7 @@ class _AppShellState extends State<AppShell> {
                     width: 50, height: 50,
                     margin: const EdgeInsets.only(bottom: 8),
                     decoration: BoxDecoration(
-                      color: onPrimary,          // white circle
+                      color: onPrimary,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -619,7 +647,6 @@ class _AppShellState extends State<AppShell> {
                 );
               }
 
-              // ── Regular tab ──────────────────────────────────────────────
               return _navItem(context, i, sel, tab);
             }),
           ),
@@ -628,7 +655,7 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  // ── Side drawer ───────────────────────────────────────────────────────────
+  // ── SIDE DRAWER ────────────────────────────────────────────────────────────
   Widget _buildDrawer(BuildContext context) {
     final scheme = context.colorScheme;
     return Drawer(
@@ -636,6 +663,7 @@ class _AppShellState extends State<AppShell> {
       child: SafeArea(
         child: Column(
           children: [
+            // ── Profile header ───────────────────────────────────────────────
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
@@ -695,6 +723,27 @@ class _AppShellState extends State<AppShell> {
                   const SizedBox(height: 20),
                   Text(_userName,  style: context.textTheme.titleMedium),
                   const SizedBox(height: 4),
+                  // Role badge
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      _role == UserRole.employer
+                          ? 'Employer'
+                          : _role == UserRole.mentor
+                          ? 'Mentor'
+                          : 'Intern',
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: scheme.primary),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
                   Text(_userPhone, style: context.textTheme.bodySmall),
                 ],
               ),
@@ -702,6 +751,7 @@ class _AppShellState extends State<AppShell> {
 
             Divider(height: 1, color: scheme.outlineVariant),
 
+            // ── Drawer items ─────────────────────────────────────────────────
             Expanded(
               child: ListView(
                 padding: EdgeInsets.zero,
@@ -713,6 +763,8 @@ class _AppShellState extends State<AppShell> {
                             ? AppRoutes.employer
                             : AppRoutes.intern);
                       }),
+
+                  // Challenges — employer sees posted/applied, others see active/past
                   _dExpansion(
                     context,
                     Icons.emoji_events_outlined,
@@ -729,34 +781,65 @@ class _AppShellState extends State<AppShell> {
                       _dSub(context, 'Past Challenges',   () {}),
                     ],
                   ),
-                  _dItem(context, Icons.person_outline,         'My Mentor',
-                      onTap: () { Navigator.pop(context); }),
-                  _dItem(context, Icons.article_outlined,       'Post',
+
+                  // Mentor item — shown for intern only
+                  if (!_isEmployer && !_isMentor)
+                    _dItem(context, Icons.person_outline, 'My Mentor',
+                        onTap: () {
+                          Navigator.pop(context);
+                          context.push(AppRoutes.mentorList);
+                        }),
+
+                  // My Mentees — shown for mentor only
+                  if (_isMentor)
+                    _dItem(context, Icons.people_outline, 'My Mentees',
+                        onTap: () { Navigator.pop(context); }),
+
+                  _dItem(context, Icons.article_outlined, 'Post',
                       onTap: () {
                         Navigator.pop(context);
                         context.go(AppRoutes.internPost);
                       }),
-                  _dItem(context, Icons.people_outline,         'Network',
+                  _dItem(context, Icons.people_outline, 'Network',
                       onTap: () {
                         Navigator.pop(context);
                         context.go(AppRoutes.internNetwork);
                       }),
-                  _dItem(context, Icons.work_outline,           'Work List',
+                  _dItem(context, Icons.work_outline, 'Work List',
                       onTap: () {
                         Navigator.pop(context);
                         context.go(AppRoutes.internWorklist);
                       }),
-                  _dItem(context, Icons.privacy_tip_outlined,   'Privacy Policy',
+
+                  // Opportunities — intern + mentor
+                  if (!_isEmployer)
+                    _dItem(context, Icons.search, 'Available Opportunities',
+                        onTap: () {
+                          Navigator.pop(context);
+                          context.push(AppRoutes.opportunities);
+                        }),
+
+                  // Candidates — employer only
+                  if (_isEmployer)
+                    _dItem(context, Icons.groups_outlined, 'Available Candidates',
+                        onTap: () {
+                          Navigator.pop(context);
+                          context.push(AppRoutes.opportunities);
+                        }),
+
+                  _dItem(context, Icons.privacy_tip_outlined, 'Privacy Policy',
                       onTap: () { Navigator.pop(context); }),
-                  _dItem(context, Icons.help_outline,           'How It Works?',
+                  _dItem(context, Icons.help_outline, 'How It Works?',
                       onTap: () { Navigator.pop(context); }),
-                  _dItem(context, Icons.settings_outlined,      'App Version 25',
+                  _dItem(context, Icons.settings_outlined, 'App Version 25',
                       onTap: () {}),
                   _dItem(context, Icons.phone_android_outlined, 'Android Version 16',
                       onTap: () {}),
                   _dItem(context, Icons.support_agent_outlined, 'Support',
                       onTap: () { Navigator.pop(context); }),
+
                   Divider(color: scheme.outlineVariant),
+
                   _dItem(context, Icons.logout, 'Logout',
                       iconColor: scheme.error,
                       textColor: scheme.error,
@@ -774,7 +857,7 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  // ── Drawer helpers ────────────────────────────────────────────────────────
+  // ── Drawer helpers ─────────────────────────────────────────────────────────
 
   Widget _dItem(BuildContext context, IconData icon, String label,
       {required VoidCallback onTap, Color? iconColor, Color? textColor}) {

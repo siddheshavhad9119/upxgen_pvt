@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:upxgen/core/base_url/base_url_repository.dart';
+import 'package:upxgen/core/utils/role_utils.dart';
 import '../core/constants/assets.dart';
+import '../core/local/app_prefs.dart';
 import '../features/authentication/login/presentation/screen/login_screen.dart';
 import 'dotmatrix.dart';
 import 'package:go_router/go_router.dart';
@@ -97,7 +99,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     }
 
     if (!mounted) return;
-    context.go(AppRoutes.onboarding);
+    // BEFORE (original):
+    //context.go(AppRoutes.onboarding);
+
+    // AFTER (patched):
+    final prefs = AppPrefs.instance;
+    if (!prefs.isLoggedIn) {
+      context.go(AppRoutes.onboarding);   // same as before for new users
+      return;
+    }
+    final role = RoleUtils.fromString(prefs.appRole);
+    context.go(RoleUtils.homeRouteFor(role));  // logged-in → correct shell
 
     // Navigator.of(context).pushReplacement(
     //   PageRouteBuilder(
