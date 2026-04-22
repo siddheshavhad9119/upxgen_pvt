@@ -391,29 +391,17 @@ part 'app_router.g.dart';
 // ═══════════════════════════════════════════════════════════════════════════════
 
 class AppRoutes {
-  // ── INTERN shell tabs ──────────────────────────────────────────────────────
-  static const intern          = '/intern';
-  static const internPost      = '/intern-post';
-  static const internNetwork   = '/intern-network';
-  static const internWorklist  = '/intern-worklist';
-  static const internProfile   = '/intern-profile';
+  // ── Shell (tabbed) routes ──────────────────────────────────────────────────
+  static const intern         = '/intern';
+  static const employer       = '/employer';
+  static const mentor         = '/mentor';          // mentor shell home
+  static const internPost     = '/intern-post';
+  static const addPost        = '/add-post';
+  static const internNetwork  = '/intern-network';
+  static const internWorklist = '/intern-worklist';
+  static const profilePage    = '/profile-screen';
 
-  // ── MENTOR shell tabs ──────────────────────────────────────────────────────
-  static const mentor          = '/mentor';
-  static const mentorPost      = '/mentor-post';
-  static const mentorNetwork   = '/mentor-network';
-  static const mentorWorklist  = '/mentor-worklist';
-  static const mentorProfile   = '/mentor-profile';
-
-  // ── EMPLOYER shell tabs ────────────────────────────────────────────────────
-  static const employer        = '/employer';
-  static const employerPost    = '/employer-post';
-  static const addPost         = '/add-post';          // centre + FAB target
-  static const employerNetwork = '/employer-network';
-  static const employerWorklist = '/employer-worklist';
-  static const employerProfile  = '/employer-profile';
-
-  // ── Standalone screens (no shell) ─────────────────────────────────────────
+  // ── Standalone (no shell) ─────────────────────────────────────────────────
   static const splash          = '/splash';
   static const onboarding      = '/onboarding';
   static const selectRole      = '/select-role';
@@ -421,25 +409,25 @@ class AppRoutes {
   static const otp             = '/otp';
   static const fieldDetail     = '/field_detail';
   static const jobDetail       = '/job-detail';
+  static const communityDetail = '/community-detail';
   static const chatList        = '/chat-list';
   static const chat            = '/chat';
-  static const competitions    = '/competitions';
-  static const communityList   = '/community-list';
-  static const communityDetail = '/community-detail';
-  static const questionList    = '/question-list';
-  static const videoList       = '/video-list';
-  static const challengeTypeList  = '/challenge-type-list';
-  static const challengeList      = '/challenge-list';
-  static const challengeDetail    = '/challenge-detail';
-  static const mentorList         = '/mentor-list';
-  static const mentorDetail       = '/mentor-detail';
-  static const quizList           = '/quiz-list';
-  static const testimonialList    = '/testimonial-list';
-  static const notifications      = '/notifications';
-  static const streakSummary      = '/streak-summary';
-  static const coinRewards        = '/coin-rewards';
-  static const rewardsHistory     = '/rewards-history';
-  static const opportunities      = '/opportunities';
+  static const competitions        = '/competitions';
+  static const communityList       = '/community-list';
+  static const questionList        = '/question-list';
+  static const videoList           = '/video-list';
+  static const challengeTypeList   = '/challenge-type-list';
+  static const challengeList       = '/challenge-list';
+  static const challengeDetail     = '/challenge-detail';
+  static const mentorList          = '/mentor-list';
+  static const mentorDetail        = '/mentor-detail';
+  static const quizList            = '/quiz-list';
+  static const testimonialList     = '/testimonial-list';
+  static const notifications       = '/notifications';
+  static const streakSummary       = '/streak-summary';
+  static const coinRewards         = '/coin-rewards';
+  static const rewardsHistory      = '/rewards-history';
+  static const opportunities       = '/opportunities';
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -449,162 +437,253 @@ class AppRoutes {
 @riverpod
 GoRouter appRouter(AppRouterRef ref) {
   return GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.employer,
+
     routes: [
 
-      // ── Pre-login ──────────────────────────────────────────────────────────
-      GoRoute(path: AppRoutes.splash,
-          builder: (c, s) => const SplashScreen()),
-      GoRoute(path: AppRoutes.onboarding,
-          builder: (c, s) => const OnboardingScreen()),
-      GoRoute(path: AppRoutes.selectRole,
-          builder: (c, s) => const SelectRoleScreen()),
-      GoRoute(path: AppRoutes.login,
-          builder: (c, s) => const LoginScreen()),
-      GoRoute(path: AppRoutes.otp, builder: (c, s) {
-        final mob = s.uri.queryParameters['mobileNumber'] ?? '';
-        return OtpVerificationScreen(mobileNumber: mob);
-      }),
+      // ── Pre-login standalone ───────────────────────────────────────────────
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (c, s) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (c, s) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.selectRole,
+        builder: (c, s) => const SelectRoleScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (c, s) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.otp,
+        builder: (c, s) {
+          final mob = s.uri.queryParameters['mobileNumber'] ?? '';
+          return OtpVerificationScreen(mobileNumber: mob);
+        },
+      ),
 
-      // ── Standalone detail screens ──────────────────────────────────────────
-      GoRoute(path: AppRoutes.jobDetail,
-          builder: (c, s) => const jd.JobDetailPage()),
-      GoRoute(path: AppRoutes.fieldDetail, builder: (c, s) {
-        return OpportunitiesScreen(fieldName: s.extra as String? ?? '');
-      }),
-      GoRoute(path: AppRoutes.opportunities,
-          builder: (c, s) => const AvailableJobsScreen()),
-      GoRoute(path: AppRoutes.chatList,
-          builder: (c, s) => const ChatListScreen()),
-      GoRoute(path: AppRoutes.chat, builder: (c, s) {
-        final extra = s.extra as Map<String, String>;
-        return ChatScreen(
-          receiverId:    extra['receiverId']!,
-          receiverName:  extra['receiverName']!,
-          receiverImage: extra['receiverImage'] ?? '',
-          currentUserId: extra['currentUserId']!,
-        );
-      }),
-      GoRoute(path: AppRoutes.competitions,
-          builder: (c, s) => const CompetitionsScreen()),
-      GoRoute(path: AppRoutes.communityList,
-          builder: (c, s) => const CommunityListPage()),
-      GoRoute(path: AppRoutes.communityDetail,
-          builder: (c, s) => const SubCommunityListPage()),
-      GoRoute(path: AppRoutes.questionList, builder: (c, s) {
-        return QuestionListPage(
-            communityName: s.uri.queryParameters['name'] ?? '');
-      }),
-      GoRoute(path: AppRoutes.videoList,
-          builder: (c, s) => const VideoListScreen()),
-      GoRoute(path: AppRoutes.challengeTypeList,
-          builder: (c, s) => const ChallengeTypeListScreen()),
-      GoRoute(path: AppRoutes.challengeList, builder: (c, s) {
-        return ChallengeListScreen(
-            challengeType: s.uri.queryParameters['type'] ?? '');
-      }),
-      GoRoute(path: AppRoutes.challengeDetail, builder: (c, s) {
-        return ChallengeDetailScreen(
-            challengeTitle: s.uri.queryParameters['title'] ?? '');
-      }),
-      GoRoute(path: AppRoutes.mentorList,
-          builder: (c, s) => const MentorListScreen()),
-      GoRoute(path: AppRoutes.mentorDetail, builder: (c, s) {
-        return MentorDetailScreen(
-            mentorName: s.uri.queryParameters['name'] ?? '');
-      }),
-      GoRoute(path: AppRoutes.quizList,
-          builder: (c, s) => const QuizListScreen()),
-      GoRoute(path: AppRoutes.testimonialList,
-          builder: (c, s) => const TestimonialListScreen()),
-      GoRoute(path: AppRoutes.notifications,
-          builder: (c, s) => const NotificationScreen()),
-      GoRoute(path: AppRoutes.streakSummary,
-          builder: (c, s) => const StreakScreen()),
-      GoRoute(path: AppRoutes.coinRewards,
-          builder: (c, s) => const CoinRewardsScreen()),
-      GoRoute(path: AppRoutes.rewardsHistory,
-          builder: (c, s) => const RewardsHistoryScreen()),
+      // ── Detail / overlay screens (no shell) ───────────────────────────────
+      GoRoute(
+        path: AppRoutes.jobDetail,
+        builder: (c, s) => const jd.JobDetailPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.fieldDetail,
+        builder: (c, s) {
+          final fieldName = s.extra as String? ?? '';
+          return OpportunitiesScreen(fieldName: fieldName);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.opportunities,
+        builder: (c, s) => const AvailableJobsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chatList,
+        builder: (c, s) => const ChatListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chat,
+        builder: (c, s) {
+          final extra = s.extra as Map<String, String>;
+          return ChatScreen(
+            receiverId:    extra['receiverId']!,
+            receiverName:  extra['receiverName']!,
+            receiverImage: extra['receiverImage'] ?? '',
+            currentUserId: extra['currentUserId']!,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.competitions,
+        builder: (c, s) => const CompetitionsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.communityList,
+        builder: (c, s) => const CommunityListPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.communityDetail,
+        builder: (c, s) => const SubCommunityListPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.questionList,
+        builder: (c, s) {
+          final name = s.uri.queryParameters['name'] ?? '';
+          return QuestionListPage(communityName: name);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.videoList,
+        builder: (c, s) => const VideoListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.challengeTypeList,
+        builder: (c, s) => const ChallengeTypeListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.challengeList,
+        builder: (c, s) {
+          final type = s.uri.queryParameters['type'] ?? '';
+          return ChallengeListScreen(challengeType: type);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.challengeDetail,
+        builder: (c, s) {
+          final title = s.uri.queryParameters['title'] ?? '';
+          return ChallengeDetailScreen(challengeTitle: title);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.mentorList,
+        builder: (c, s) => const MentorListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.mentorDetail,
+        builder: (c, s) {
+          final name = s.uri.queryParameters['name'] ?? '';
+          return MentorDetailScreen(mentorName: name);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.quizList,
+        builder: (c, s) => const QuizListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.testimonialList,
+        builder: (c, s) => const TestimonialListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (c, s) => const NotificationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.streakSummary,
+        builder: (c, s) => const StreakScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.coinRewards,
+        builder: (c, s) => const CoinRewardsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.rewardsHistory,
+        builder: (c, s) => const RewardsHistoryScreen(),
+      ),
 
-      // ══════════════════════════════════════════════════════════════════════
-      // INTERN SHELL  —  Home | Post | Network | Jobs | Profile
-      // ══════════════════════════════════════════════════════════════════════
+      // ── INTERN SHELL ──────────────────────────────────────────────────────
+      // Home | Post | Network | Jobs | Profile
       ShellRoute(
         builder: (c, s, child) =>
             AppShell(child: child, role: UserRole.intern),
         routes: [
-          GoRoute(path: AppRoutes.intern,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: InternHomeScreen())),
-          GoRoute(path: AppRoutes.internPost,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: PostPage())),
-          GoRoute(path: AppRoutes.internNetwork,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: NetworkPage())),
-          GoRoute(path: AppRoutes.internWorklist,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: WorkListPage())),
-          GoRoute(path: AppRoutes.internProfile,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: ProfileScreen())),
+          GoRoute(
+            path: AppRoutes.intern,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: InternHomeScreen()),
+          ),
+          GoRoute(
+            path: AppRoutes.internPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internNetwork,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: NetworkPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internWorklist,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: WorkListPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.profilePage,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: ProfileScreen()),
+          ),
         ],
       ),
 
-      // ══════════════════════════════════════════════════════════════════════
-      // MENTOR SHELL  —  Home | Post | Network | Jobs | Profile
-      // ══════════════════════════════════════════════════════════════════════
+      // ── MENTOR SHELL ──────────────────────────────────────────────────────
+      // Same tabs as intern. InternHomeScreen shows mentor-specific
+      // sections because it reads AppPrefs.appRole via RoleUtils.
       ShellRoute(
         builder: (c, s, child) =>
             AppShell(child: child, role: UserRole.mentor),
         routes: [
-          GoRoute(path: AppRoutes.mentor,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: InternHomeScreen())),
-          GoRoute(path: AppRoutes.mentorPost,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: PostPage())),
-          GoRoute(path: AppRoutes.mentorNetwork,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: NetworkPage())),
-          GoRoute(path: AppRoutes.mentorWorklist,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: WorkListPage())),
-          GoRoute(path: AppRoutes.mentorProfile,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: ProfileScreen())),
+          GoRoute(
+            path: AppRoutes.mentor,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: InternHomeScreen()),
+          ),
+          GoRoute(
+            path: AppRoutes.internPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internNetwork,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: NetworkPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internWorklist,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: WorkListPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.profilePage,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: ProfileScreen()),
+          ),
         ],
       ),
 
-      // ══════════════════════════════════════════════════════════════════════
-      // EMPLOYER SHELL  —  Home | Post | +Add | Jobs | Profile
-      // ══════════════════════════════════════════════════════════════════════
+      // ── EMPLOYER SHELL ────────────────────────────────────────────────────
+      // Home | Post | [+FAB] | Jobs | Profile
       ShellRoute(
         builder: (c, s, child) =>
             AppShell(child: child, role: UserRole.employer),
         routes: [
-          GoRoute(path: AppRoutes.employer,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: InternHomeScreen())),
-          GoRoute(path: AppRoutes.employerPost,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: PostPage())),
-          GoRoute(path: AppRoutes.addPost,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: PostPage())),
-          GoRoute(path: AppRoutes.employerNetwork,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: NetworkPage())),
-          GoRoute(path: AppRoutes.employerWorklist,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: WorkListPage())),
-          GoRoute(path: AppRoutes.employerProfile,
-              pageBuilder: (c, s) =>
-              const NoTransitionPage(child: ProfileScreen())),
+          GoRoute(
+            path: AppRoutes.employer,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: InternHomeScreen()),
+          ),
+          GoRoute(
+            path: AppRoutes.internPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.addPost,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: PostPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internNetwork,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: NetworkPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.internWorklist,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: WorkListPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.profilePage,
+            pageBuilder: (c, s) =>
+            const NoTransitionPage(child: ProfileScreen()),
+          ),
         ],
       ),
-
     ],
+
     errorBuilder: (c, s) =>
         Scaffold(body: Center(child: Text('Error: ${s.error}'))),
   );

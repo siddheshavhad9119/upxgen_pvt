@@ -1619,11 +1619,6 @@
 // Logic, role-checks, routing, and data models are 100% preserved.
 // Only widget-level styling / layout is improved.
 
-// lib/features/home/presentation/screens/home_screen.dart
-//
-// ENHANCED VERSION — UI improvements to match desired output screenshots.
-// Logic, role-checks, routing, and data models are 100% preserved.
-// Only widget-level styling / layout is improved.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -1636,7 +1631,7 @@ import 'package:upxgen/features/home/presentation/screens/role_confirm_dialog.da
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// LOCAL DATA MODELS  (unchanged)
+// LOCAL DATA MODELS
 // ═══════════════════════════════════════════════════════════════════════════════
 
 class _Field {
@@ -1657,6 +1652,7 @@ class _Candidate {
   const _Candidate(this.name, this.qualification, this.skills);
 }
 
+// Got Jobs section (intern + mentor)
 class _GotJob {
   final String name, qualification, salary, photoAsset;
   const _GotJob(this.name, this.qualification, this.salary, this.photoAsset);
@@ -1718,16 +1714,17 @@ class InternHomeScreen extends StatefulWidget {
 
 class _InternHomeScreenState extends State<InternHomeScreen>
     with SingleTickerProviderStateMixin {
-  // Employer speed-dial FAB state
-  bool _fabOpen = false;
+  // Speed dial (employer only)
+  bool _speedDialOpen = false;
   late final AnimationController _dialCtrl;
   late final Animation<double> _dialAnim;
 
-  // ── Role (unchanged) ──────────────────────────────────────────────────────
-  AppUserRole get _role => RoleUtils.fromString(AppPrefs.instance.appRole);
-  bool get _isEmployer  => _role == AppUserRole.employer;
+  // ── Role resolved once per build ──────────────────────────────────────────
+  // Mentor == Intern. Only employer is different.
+  AppUserRole get _role    => RoleUtils.fromString(AppPrefs.instance.appRole);
+  bool get _isEmployer     => _role == AppUserRole.employer;
 
-  // ── Static data (unchanged) ───────────────────────────────────────────────
+  // ── Static data shared across all roles ───────────────────────────────────
 
   static const _fields = [
     _Field('Engineering',   '⚙️', 'assets/engineering_3d.png',  Color(0xFFFFF3E0)),
@@ -1738,6 +1735,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     _Field('Finance',       '💰', 'assets/finance_3d.png',      Color(0xFFFFF9C4)),
   ];
 
+  // Intern + Mentor section
   static const _opportunities = [
     _Opportunity('Sidhman', 'Frontend Developer – Ang...',
         "We are looking for UI experts to create 'Gov-template free' m...",
@@ -1750,6 +1748,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
         'Full Time', 'Remote', '15-03-2026', Color(0xFFE65100)),
   ];
 
+  // Employer section
   static const _candidates = [
     _Candidate('Amruta Vilas Kajale',
         'MBA in Human Resource Management HRM',
@@ -1762,16 +1761,20 @@ class _InternHomeScreenState extends State<InternHomeScreen>
         'Flutter, Dart, Firebase'),
   ];
 
+  // Got Jobs section (intern + mentor) — people who found jobs via upXgen
   static const _gotJobs = [
     _GotJob('Bhavesh Bhavsar',
         'MBA in Information Technology IT (Management specialization)',
-        '₹8,000 – 12,000 / month', ''),
+        '₹8,000 – 12,000 / month',
+        ''),
     _GotJob('Rahul Patil',
         'B.Tech Computer Science Engineering',
-        '₹8,000 – 12,000 / month', ''),
+        '₹8,000 – 12,000 / month',
+        ''),
     _GotJob('Aditi Govardhane',
         'BCA in Information Technology IT',
-        '₹10,000 – 15,000 / month', ''),
+        '₹10,000 – 15,000 / month',
+        ''),
   ];
 
   static const _competitions = [
@@ -1833,7 +1836,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
             "the perfect platform with mentors and real opportunities!", 'A'),
   ];
 
-  // ── Lifecycle (unchanged) ─────────────────────────────────────────────────
+  // ── Lifecycle ────────────────────────────────────────────────────────────────
 
   @override
   void initState() {
@@ -1843,6 +1846,8 @@ class _InternHomeScreenState extends State<InternHomeScreen>
       duration: const Duration(milliseconds: 220),
     );
     _dialAnim = CurvedAnimation(parent: _dialCtrl, curve: Curves.easeOut);
+
+    // First-login role-confirm dialog (mirrors Kotlin generate_profile_check)
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkFirstLogin());
   }
 
@@ -1853,11 +1858,11 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   void _toggleDial() {
-    setState(() => _fabOpen = !_fabOpen);
-    _fabOpen ? _dialCtrl.forward() : _dialCtrl.reverse();
+    setState(() => _speedDialOpen = !_speedDialOpen);
+    _speedDialOpen ? _dialCtrl.forward() : _dialCtrl.reverse();
   }
 
-  // ── First-login check (unchanged) ─────────────────────────────────────────
+  // ── First-login check ────────────────────────────────────────────────────────
 
   void _checkFirstLogin() {
     final prefs = AppPrefs.instance;
@@ -1868,12 +1873,14 @@ class _InternHomeScreenState extends State<InternHomeScreen>
         builder: (_) => RoleConfirmDialog(
           currentRole: _role,
           onConfirmed: (confirmedRole) {
+            // Save confirmed role string (exact Kotlin values)
             AppPrefs.instance.appRole = confirmedRole == AppUserRole.employer
                 ? RoleUtils.ROLE_EMPLOYER
                 : confirmedRole == AppUserRole.mentor
                 ? RoleUtils.ROLE_MENTOR
                 : RoleUtils.ROLE_INTERN;
             AppPrefs.instance.generateProfileCheck = 'done';
+            // Navigate to correct shell
             context.go(RoleUtils.homeRouteFor(confirmedRole));
           },
         ),
@@ -1881,7 +1888,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     }
   }
 
-  // ── View All routing (unchanged) ──────────────────────────────────────────
+  // ── View All routing ─────────────────────────────────────────────────────────
 
   void _onViewAll(BuildContext context, String section) {
     switch (section) {
@@ -1898,9 +1905,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     }
   }
 
-  // ═══════════════════════════════════════════════════════════════════════════
-  // BUILD
-  // ═══════════════════════════════════════════════════════════════════════════
+  // ── BUILD ────────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -1910,8 +1915,8 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           children: [
             _buildAppBar(context),
 
-            // Search bar — shown for all roles (matches screenshot)
-            _buildSearchBar(context),
+            // Search bar — employer only
+            if (_isEmployer) _buildSearchBar(context),
 
             Expanded(
               child: ColoredBox(
@@ -1923,13 +1928,13 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                     children: [
                       const SizedBox(height: 20),
 
-                      // ── Choose Your Field (all roles) ────────────────────
+                      // ── Choose Your Field (all roles) ──────────────────────
                       _header(context, 'Choose Your Field', null),
                       const SizedBox(height: 12),
                       _fieldsGrid(context),
                       const SizedBox(height: 24),
 
-                      // ── Available Opportunities (intern + mentor) ─────────
+                      // ── Available Opportunities (intern + mentor) ──────────
                       if (!_isEmployer) ...[
                         _header(context, 'Available Opportunities', 'View All'),
                         const SizedBox(height: 12),
@@ -1937,7 +1942,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                         const SizedBox(height: 24),
                       ],
 
-                      // ── Available Candidate (employer only) ───────────────
+                      // ── Available Candidate (employer only) ────────────────
                       if (_isEmployer) ...[
                         _header(context, 'Available Candidate', 'View All'),
                         const SizedBox(height: 12),
@@ -1945,15 +1950,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                         const SizedBox(height: 24),
                       ],
 
-                      // ── Job Post (employer only) ──────────────────────────
-                      if (_isEmployer) ...[
-                        _header(context, 'Job Post', 'View All'),
-                        const SizedBox(height: 12),
-                        _jobPostList(context),
-                        const SizedBox(height: 24),
-                      ],
-
-                      // ── Got Jobs (intern + mentor only) ──────────────────
+                      // ── Got Jobs (intern + mentor only) ───────────────────
                       if (!_isEmployer) ...[
                         _header(context, 'Got Jobs', 'View All'),
                         const SizedBox(height: 12),
@@ -1961,13 +1958,13 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                         const SizedBox(height: 24),
                       ],
 
-                      // ── Competitions (all roles) ──────────────────────────
+                      // ── Competitions (all roles) ───────────────────────────
                       _header(context, 'Competitions', 'View All'),
                       const SizedBox(height: 12),
                       _competitionsList(context),
                       const SizedBox(height: 24),
 
-                      // ── Community (all roles) ─────────────────────────────
+                      // ── Community (all roles) ──────────────────────────────
                       _header(context, 'Community', 'View All'),
                       const SizedBox(height: 12),
                       _communityList(context),
@@ -1985,7 +1982,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                       _challengesList(context),
                       const SizedBox(height: 24),
 
-                      // ── Available Mentor (all roles) ──────────────────────
+                      // ── Available Mentor (all roles) ─────────────────────
                       _header(context, 'Available Mentor', 'View All'),
                       const SizedBox(height: 12),
                       _mentorsList(context),
@@ -2010,139 +2007,45 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           ],
         ),
 
-        // ── Employer speed-dial: tap-away dismiss ───────────────────────
-        if (_isEmployer && _fabOpen)
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: _toggleDial,
-              child: Container(color: Colors.transparent),
-            ),
+        // ── Speed dial tap-away (employer only) ──────────────────────────────
+        if (_isEmployer && _speedDialOpen)
+          GestureDetector(
+            onTap: _toggleDial,
+            child: Container(color: Colors.transparent),
           ),
 
-        // ── Employer speed-dial FAB (bottom-right) ──────────────────────
+        // ── Speed dial buttons (employer only) ───────────────────────────────
         if (_isEmployer)
           Positioned(
-            right: 16,
-            bottom: 90,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // ── Network pill ──────────────────────────────────────
-                FadeTransition(
-                  opacity: _dialAnim,
-                  child: ScaleTransition(
-                    scale: _dialAnim,
-                    alignment: Alignment.bottomRight,
-                    child: GestureDetector(
-                      onTap: () {
-                        _toggleDial();
-                        context.go(AppRoutes.employerNetwork);
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 13),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.92),
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Colors.black.withOpacity(0.18),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4)),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.people,
-                                color: context.colorScheme.primary, size: 22),
-                            const SizedBox(width: 10),
-                            Text('Network',
-                                style: TextStyle(
-                                    color: context.colorScheme.primary,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14)),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+            right: 12,
+            bottom: 80,
+            child: FadeTransition(
+              opacity: _dialAnim,
+              child: ScaleTransition(
+                scale: _dialAnim,
+                alignment: Alignment.bottomRight,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _speedDialItem(context,
+                        icon: Icons.people,
+                        label: 'Network',
+                        onTap: () {
+                          _toggleDial();
+                          context.go(AppRoutes.internNetwork);
+                        }),
+                    const SizedBox(height: 12),
+                    _speedDialItem(context,
+                        icon: Icons.chat_bubble_outline,
+                        label: 'Chat',
+                        onTap: () {
+                          _toggleDial();
+                          context.push(AppRoutes.chatList);
+                        }),
+                  ],
                 ),
-
-                // ── Chat pill ─────────────────────────────────────────
-                FadeTransition(
-                  opacity: _dialAnim,
-                  child: ScaleTransition(
-                    scale: _dialAnim,
-                    alignment: Alignment.bottomRight,
-                    child: GestureDetector(
-                      onTap: () {
-                        _toggleDial();
-                        context.push(AppRoutes.chatList);
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 14),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 13),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.92),
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Colors.black.withOpacity(0.18),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4)),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.chat_bubble_outline,
-                                color: context.colorScheme.primary, size: 22),
-                            const SizedBox(width: 10),
-                            Text('Chat',
-                                style: TextStyle(
-                                    color: context.colorScheme.primary,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14)),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-                // ── Main circular FAB (people icon) ───────────────────
-                GestureDetector(
-                  onTap: _toggleDial,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    width: 58, height: 58,
-                    decoration: BoxDecoration(
-                      color: context.colorScheme.primary,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                            color: context.colorScheme.primary
-                                .withOpacity(0.45),
-                            blurRadius: 14,
-                            offset: const Offset(0, 5)),
-                      ],
-                    ),
-                    child: AnimatedRotation(
-                      turns: _fabOpen ? 0.125 : 0,
-                      duration: const Duration(milliseconds: 220),
-                      child: Icon(
-                        _fabOpen ? Icons.close : Icons.people,
-                        color: Colors.white,
-                        size: 26,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
       ],
@@ -2150,7 +2053,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // APP BAR  — ENHANCED: added search icon hint, kept badge icons
+  // APP BAR
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _buildAppBar(BuildContext context) {
@@ -2159,16 +2062,16 @@ class _InternHomeScreenState extends State<InternHomeScreen>
       decoration: BoxDecoration(
         color: scheme.primary,
         borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(0),
-          bottomRight: Radius.circular(0),
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
         ),
         boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 2)),
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
         ],
       ),
       padding: EdgeInsets.only(
-        top: MediaQuery.of(context).padding.top + 10,
-        bottom: 14,
+        top: MediaQuery.of(context).padding.top + 12,
+        bottom: 16,
         left: 16,
         right: 16,
       ),
@@ -2181,25 +2084,24 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           const SizedBox(width: 16),
           Text('Home',
               style: context.textTheme.titleLarge
-                  ?.copyWith(color: scheme.onPrimary, fontWeight: FontWeight.bold)),
+                  ?.copyWith(color: scheme.onPrimary)),
           const Spacer(),
 
           // 🔥 Streak
           GestureDetector(
             onTap: () => context.push(AppRoutes.streakSummary),
-            child: const Icon(Icons.local_fire_department,
-                color: Colors.orange, size: 26),
+            child: _badgeIcon(asset: AppAssets.fire, count: 1),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
 
-          // 🪙 Coin badge
+          // 🪙 Coin
           GestureDetector(
             onTap: () => context.push(AppRoutes.coinRewards),
             child: _badgeIcon(asset: AppAssets.coin, count: 110),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
 
-          // 🔔 Notifications badge
+          // 🔔 Notifications
           GestureDetector(
             onTap: () => context.push(AppRoutes.notifications),
             child: Stack(
@@ -2234,11 +2136,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Image.asset(asset, width: 26, height: 26),
+        Image.asset(asset, width: 28, height: 28),
         Positioned(
           top: -6, right: -8,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+            padding:
+            const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
             decoration: BoxDecoration(
                 color: Colors.orange,
                 borderRadius: BorderRadius.circular(10)),
@@ -2254,7 +2157,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SEARCH BAR  — ENHANCED: shown for all roles, mic icon on right
+  // SEARCH BAR (employer only)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _buildSearchBar(BuildContext context) {
@@ -2263,22 +2166,20 @@ class _InternHomeScreenState extends State<InternHomeScreen>
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
         child: Container(
-          height: 50,
+          height: 48,
           decoration: BoxDecoration(
             color: context.colorScheme.surface,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(
-                color: context.colorScheme.outlineVariant, width: 1),
+            borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 6,
+                  color: Colors.black.withOpacity(0.07),
+                  blurRadius: 8,
                   offset: const Offset(0, 2)),
             ],
           ),
           child: Row(
             children: [
-              const SizedBox(width: 16),
+              const SizedBox(width: 14),
               Icon(Icons.search,
                   color: context.colorScheme.primary, size: 22),
               const SizedBox(width: 10),
@@ -2301,7 +2202,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
               Icon(Icons.mic_none_outlined,
                   color: context.colorScheme.onBackground.withOpacity(0.5),
                   size: 22),
-              const SizedBox(width: 16),
+              const SizedBox(width: 14),
             ],
           ),
         ),
@@ -2310,7 +2211,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SECTION HEADER  — ENHANCED: blue left bar + bold title + blue "View All"
+  // SECTION HEADER
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _header(BuildContext context, String title, String? action) {
@@ -2326,17 +2227,14 @@ class _InternHomeScreenState extends State<InternHomeScreen>
             ),
           ),
           const SizedBox(width: 10),
-          Text(title,
-              style: context.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(title, style: context.textTheme.titleMedium),
           const Spacer(),
           if (action != null)
             GestureDetector(
               onTap: () => _onViewAll(context, title),
               child: Text(action,
-                  style: context.textTheme.labelLarge?.copyWith(
-                      color: context.colorScheme.primary,
-                      fontWeight: FontWeight.w600)),
+                  style: context.textTheme.labelLarge
+                      ?.copyWith(color: context.colorScheme.primary)),
             ),
         ],
       ),
@@ -2344,13 +2242,13 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // FIELDS GRID  — ENHANCED: larger cards with clear image + label layout
+  // FIELDS GRID (all roles, tappable → OpportunitiesScreen)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _fieldsGrid(BuildContext context) {
     final rows = [_fields.sublist(0, 3), _fields.sublist(3)];
     return SizedBox(
-      height: 280,
+      height: 272,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2362,43 +2260,44 @@ class _InternHomeScreenState extends State<InternHomeScreen>
               child: Row(
                 children: row.map((f) {
                   return GestureDetector(
-                    onTap: () =>
-                        context.push(AppRoutes.fieldDetail, extra: f.title),
+                    onTap: () => context.push(
+                      AppRoutes.fieldDetail,
+                      extra: f.title,
+                    ),
                     child: Container(
-                      width: 128, height: 130,
+                      width: 120, height: 125,
                       margin: const EdgeInsets.only(right: 12),
                       decoration: BoxDecoration(
                         color: f.bg,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(18),
                         boxShadow: [
                           BoxShadow(
-                              color: Colors.black.withOpacity(0.07),
+                              color: Colors.black.withOpacity(0.06),
                               blurRadius: 6,
-                              offset: const Offset(0, 3)),
+                              offset: const Offset(0, 2)),
                         ],
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
+                          // 3D image with emoji fallback
                           Image.asset(
                             f.asset,
-                            width: 72, height: 72,
+                            width: 70,
+                            height: 70,
                             fit: BoxFit.contain,
                             errorBuilder: (_, __, ___) => Text(
                               f.emoji,
-                              style: const TextStyle(fontSize: 44),
+                              style: const TextStyle(fontSize: 40),
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            child: Text(f.title,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black87)),
-                          ),
+                          Text(f.title,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87)),
                         ],
                       ),
                     ),
@@ -2413,12 +2312,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // AVAILABLE OPPORTUNITIES (intern + mentor)  — ENHANCED card styling
+  // AVAILABLE OPPORTUNITIES (intern + mentor)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _opportunitiesList(BuildContext context) {
     return SizedBox(
-      height: 210,
+      height: 200,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2429,12 +2328,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.opportunities),
             child: Container(
-              width: 280,
+              width: 270,
               margin: const EdgeInsets.only(right: 14),
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.08),
@@ -2445,21 +2344,23 @@ class _InternHomeScreenState extends State<InternHomeScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // ── Header: logo + title + bookmark ─────────────────────
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Company logo
                       Container(
-                        width: 44, height: 44,
+                        width: 42, height: 42,
                         decoration: BoxDecoration(
                           color: o.color.withOpacity(0.12),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         alignment: Alignment.center,
                         child: Text(o.company[0],
                             style: TextStyle(
                                 color: o.color,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 18)),
+                                fontSize: 16)),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -2477,17 +2378,23 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                           ],
                         ),
                       ),
-                      Icon(Icons.bookmark_border,
-                          size: 20,
-                          color: Colors.grey.shade400),
+                      Image.asset(AppAssets.bookmark,
+                          width: 18, height: 18,
+                          color: Colors.grey.shade400,
+                          errorBuilder: (_, __, ___) => Icon(
+                              Icons.bookmark_border,
+                              size: 18,
+                              color: Colors.grey.shade400)),
                     ],
                   ),
                   const SizedBox(height: 8),
+                  // ── Description ──────────────────────────────────────────
                   Text(o.desc,
                       style: context.textTheme.bodySmall,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis),
                   const Spacer(),
+                  // ── Mode chip + type pill + date ─────────────────────────
                   Row(
                     children: [
                       _chip(context, o.mode,
@@ -2496,10 +2403,13 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                       const SizedBox(width: 6),
                       _typeChip(o.type),
                       const Spacer(),
-                      Icon(Icons.calendar_today_outlined,
-                          size: 12,
-                          color: context.colorScheme.onBackground
-                              .withOpacity(0.5)),
+                      Image.asset(AppAssets.history,
+                          width: 12, height: 12,
+                          color: context.colorScheme.onBackground.withOpacity(0.5),
+                          errorBuilder: (_, __, ___) => Icon(
+                              Icons.calendar_today_outlined,
+                              size: 11,
+                              color: context.colorScheme.onBackground.withOpacity(0.5))),
                       const SizedBox(width: 3),
                       Text(o.date, style: context.textTheme.bodySmall),
                     ],
@@ -2514,7 +2424,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // GOT JOBS (intern + mentor) — ENHANCED with green accent bar
+  // GOT JOBS (intern + mentor) — people who found jobs via upXgen
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _gotJobsList(BuildContext context) {
@@ -2535,7 +2445,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -2546,6 +2456,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Person photo / avatar
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10),
                     child: g.photoAsset.isNotEmpty
@@ -2554,15 +2465,15 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                         : Container(
                       width: 56, height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1565C0).withOpacity(0.12),
+                        color: context.colorScheme.primary.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Center(
                         child: Text(g.name[0],
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF1565C0))),
+                                color: context.colorScheme.primary)),
                       ),
                     ),
                   ),
@@ -2570,7 +2481,6 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(g.name,
                             style: context.textTheme.labelLarge,
@@ -2581,11 +2491,21 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                             style: context.textTheme.bodySmall,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis),
-                        const SizedBox(height: 4),
-                        Text(g.salary,
-                            style: context.textTheme.bodySmall?.copyWith(
-                                color: const Color(0xFF2E7D32),
-                                fontWeight: FontWeight.w600)),
+                        const Spacer(),
+                        // Salary pill
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                                color: context.colorScheme.outline
+                                    .withOpacity(0.4)),
+                          ),
+                          child: Text(g.salary,
+                              style: context.textTheme.bodySmall
+                                  ?.copyWith(fontSize: 11)),
+                        ),
                       ],
                     ),
                   ),
@@ -2598,100 +2518,44 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     );
   }
 
-  // ═══════════════════════════════════════════════════════════════════════════
-  // JOB POST (employer only) — NEW section matching screenshot
-  // ═══════════════════════════════════════════════════════════════════════════
-
-  Widget _jobPostList(BuildContext context) {
-    // Reuses _opportunities data as job posts for employer view
-    return SizedBox(
-      height: 160,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        physics: const BouncingScrollPhysics(),
-        itemCount: _opportunities.length,
-        itemBuilder: (_, i) {
-          final o = _opportunities[i];
-          return GestureDetector(
-            onTap: () => context.push(AppRoutes.opportunities),
-            child: Container(
-              width: 240,
-              margin: const EdgeInsets.only(right: 14),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: [
-                  BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3)),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(children: [
-                    Container(
-                      width: 38, height: 38,
-                      decoration: BoxDecoration(
-                        color: o.color.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(o.company[0],
-                          style: TextStyle(
-                              color: o.color,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16)),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(o.role,
-                          style: context.textTheme.labelLarge,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis),
-                    ),
-                  ]),
-                  const SizedBox(height: 8),
-                  Text('₹8,000 – ₹12,000 / month',
-                      style: context.textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF2E7D32))),
-                  const SizedBox(height: 6),
-                  Row(children: [
-                    Icon(Icons.location_on_outlined,
-                        size: 12,
-                        color: context.colorScheme.onBackground
-                            .withOpacity(0.5)),
-                    const SizedBox(width: 2),
-                    Expanded(
-                        child: Text('2nd floor, Adgaonkar plaza',
-                            style: context.textTheme.bodySmall,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis)),
-                  ]),
-                  const Spacer(),
-                  _chip(context, o.mode,
-                      context.colorScheme.surfaceVariant,
-                      context.colorScheme.onBackground),
-                ],
-              ),
-            ),
-          );
-        },
+  // ── Type pill (Intern = blue gradient, Fresher = green) ──────────────────
+  Widget _typeChip(String type) {
+    Color start;
+    Color end;
+    switch (type.toLowerCase()) {
+      case 'fresher':
+        start = const Color(0xFF2ECC71);
+        end   = const Color(0xFF26D0CE);
+        break;
+      case 'full time':
+        start = const Color(0xFFE65100);
+        end   = const Color(0xFFFF8F00);
+        break;
+      default: // intern
+        start = const Color(0xFF1565C0);
+        end   = const Color(0xFF42A5F5);
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [start, end]),
+        borderRadius: BorderRadius.circular(20),
       ),
+      child: Text(type,
+          style: const TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w600)),
     );
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // AVAILABLE CANDIDATE (employer) — ENHANCED card with avatar
+  // AVAILABLE CANDIDATE (employer only)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _candidateList(BuildContext context) {
     return SizedBox(
-      height: 140,
+      height: 130,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2702,12 +2566,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.opportunities),
             child: Container(
-              width: 260,
+              width: 280,
               margin: const EdgeInsets.only(right: 14),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -2719,18 +2583,17 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 46, height: 46,
+                    width: 52, height: 52,
                     decoration: BoxDecoration(
                       color: context.colorScheme.primary.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Center(
-                      child: Text(c.name[0],
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: context.colorScheme.primary)),
-                    ),
+                    alignment: Alignment.center,
+                    child: Text(c.name[0],
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: context.colorScheme.primary)),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -2771,12 +2634,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // COMPETITIONS — ENHANCED: image fills card with gradient overlay
+  // COMPETITIONS (all roles)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _competitionsList(BuildContext context) {
     return SizedBox(
-      height: 170,
+      height: 160,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2787,45 +2650,33 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.competitions),
             child: Container(
-              width: 230,
+              width: 220,
               margin: const EdgeInsets.only(right: 14),
               decoration: BoxDecoration(
                 color: c.bg,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withOpacity(0.12),
+                      color: Colors.black.withOpacity(0.1),
                       blurRadius: 8,
                       offset: const Offset(0, 3)),
                 ],
               ),
               child: Stack(
                 children: [
-                  // Background emoji / icon large
-                  Positioned.fill(
-                    child: Center(
+                  Center(
                       child: Text(c.icon,
-                          style: const TextStyle(fontSize: 64)),
-                    ),
-                  ),
-                  // Gradient overlay at bottom
+                          style: const TextStyle(fontSize: 52))),
                   Positioned(
                     bottom: 0, left: 0, right: 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 12),
+                          horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: [
-                            Colors.black.withOpacity(0.65),
-                            Colors.transparent,
-                          ],
-                        ),
+                        color: Colors.black.withOpacity(0.35),
                         borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(18),
-                            bottomRight: Radius.circular(18)),
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(16)),
                       ),
                       child: Text(c.title,
                           style: const TextStyle(
@@ -2844,12 +2695,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // COMMUNITY — ENHANCED: colored avatar + Follow/Unfollow button
+  // COMMUNITY (all roles)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _communityList(BuildContext context) {
     return SizedBox(
-      height: 148,
+      height: 140,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2860,12 +2711,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.communityList),
             child: Container(
-              width: 280,
+              width: 270,
               margin: const EdgeInsets.only(right: 14),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -2877,20 +2728,13 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(children: [
-                    // Colored community avatar with image placeholder
-                    Container(
-                      width: 42, height: 42,
-                      decoration: BoxDecoration(
-                        color: c.color.withOpacity(0.15),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Center(
-                        child: Text(c.name[0],
-                            style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: c.color)),
-                      ),
+                    CircleAvatar(
+                      radius: 20,
+                      backgroundColor: c.color.withOpacity(0.15),
+                      child: Text(c.name[0],
+                          style: TextStyle(
+                              color: c.color,
+                              fontWeight: FontWeight.bold)),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -2915,10 +2759,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                     Text('${c.members} Members',
                         style: context.textTheme.bodySmall),
                     const Spacer(),
-                    // Alternate follow/unfollow per card for demo
-                    i % 2 == 0
-                        ? _outlineBtn(context, 'Unfollow', () {})
-                        : _outlineBtn(context, 'Follow', () {}),
+                    _outlineBtn(context, 'Follow', () {}),
                   ]),
                 ],
               ),
@@ -2930,12 +2771,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // E LEARN SHORTS — ENHANCED: darker video card with red play button
+  // E LEARN SHORTS (all roles)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _shortsList(BuildContext context) {
     return SizedBox(
-      height: 190,
+      height: 180,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2946,50 +2787,33 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.videoList),
             child: Container(
-              width: 230,
+              width: 220,
               margin: const EdgeInsets.only(right: 14),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A2E),
-                borderRadius: BorderRadius.circular(18),
+                color: Colors.grey.shade900,
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withOpacity(0.18),
+                      color: Colors.black.withOpacity(0.15),
                       blurRadius: 8,
                       offset: const Offset(0, 3)),
                 ],
               ),
               child: Stack(
                 children: [
-                  // Play button centered
                   Center(
-                    child: Container(
-                      width: 50, height: 50,
-                      decoration: BoxDecoration(
-                        color: Colors.red.shade700,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.play_arrow,
-                          color: Colors.white, size: 30),
-                    ),
-                  ),
-                  // Bottom info
+                      child: Icon(Icons.play_circle_fill,
+                          size: 52, color: Colors.red.shade600)),
                   Positioned(
                     bottom: 0, left: 0, right: 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 10),
+                          horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: [
-                            Colors.black.withOpacity(0.75),
-                            Colors.transparent,
-                          ],
-                        ),
+                        color: Colors.black.withOpacity(0.5),
                         borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(18),
-                            bottomRight: Radius.circular(18)),
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(16)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2999,10 +2823,9 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13)),
-                          const SizedBox(height: 2),
                           Text(s.sub,
                               style: TextStyle(
-                                  color: Colors.grey.shade300,
+                                  color: Colors.grey.shade400,
                                   fontSize: 10),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
@@ -3020,7 +2843,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // CHALLENGES — ENHANCED: left-accent icon + subtle card
+  // CHALLENGES (all roles)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _challengesList(BuildContext context) {
@@ -3036,12 +2859,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.challengeTypeList),
             child: Container(
-              width: 280,
+              width: 270,
               margin: const EdgeInsets.only(right: 14),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -3052,12 +2875,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
               child: Row(
                 children: [
                   Container(
-                    width: 54, height: 54,
+                    width: 52, height: 52,
                     decoration: BoxDecoration(
                       color: c.color.withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(Icons.code, color: c.color, size: 28),
+                    child: Icon(Icons.code, color: c.color, size: 26),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -3085,12 +2908,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // MENTORS — ENHANCED: avatar + star + View Profile button
+  // AVAILABLE MENTOR (intern + employer)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _mentorsList(BuildContext context) {
     return SizedBox(
-      height: 210,
+      height: 200,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -3104,12 +2927,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                   queryParameters: {'name': m.name}).toString(),
             ),
             child: Container(
-              width: 280,
+              width: 270,
               margin: const EdgeInsets.only(right: 14),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -3122,14 +2945,15 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                 children: [
                   Row(children: [
                     CircleAvatar(
-                      radius: 28,
+                      radius: 26,
                       backgroundColor:
-                      context.colorScheme.primary.withOpacity(0.12),
+                      context.colorScheme.surfaceVariant,
                       child: Text(m.name[0],
                           style: TextStyle(
-                              fontSize: 22,
+                              fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: context.colorScheme.primary)),
+                              color: context.colorScheme.onBackground
+                                  .withOpacity(0.5))),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -3152,7 +2976,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                       ),
                     ),
                   ]),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Row(children: [
                     Icon(Icons.work_outline,
                         size: 13,
@@ -3197,12 +3021,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // QUIZ — ENHANCED: larger quiz icon + title overlay
+  // QUIZ (all roles)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _quizList(BuildContext context) {
     return SizedBox(
-      height: 160,
+      height: 150,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -3213,60 +3037,34 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.quizList),
             child: Container(
-              width: 210,
+              width: 200,
               margin: const EdgeInsets.only(right: 14),
               decoration: BoxDecoration(
                 color: q.bg,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withOpacity(0.12),
+                      color: Colors.black.withOpacity(0.1),
                       blurRadius: 8,
                       offset: const Offset(0, 2)),
                 ],
               ),
               child: Stack(
                 children: [
-                  // Q U I Z letter tiles — decorative
                   Center(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: ['Q', 'U', 'I', 'Z'].asMap().entries.map((e) {
-                        final colors = [
-                          Colors.red.shade400,
-                          Colors.blue.shade400,
-                          Colors.green.shade400,
-                          Colors.orange.shade400,
-                        ];
-                        return Container(
-                          width: 34, height: 34,
-                          margin: const EdgeInsets.symmetric(horizontal: 2),
-                          decoration: BoxDecoration(
-                            color: colors[e.key],
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Center(
-                            child: Text(e.value,
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16)),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                  // Bottom label
+                      child: Icon(Icons.quiz,
+                          size: 52,
+                          color: Colors.white.withOpacity(0.15))),
                   Positioned(
                     bottom: 0, left: 0, right: 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.35),
+                        color: Colors.black.withOpacity(0.3),
                         borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(18),
-                            bottomRight: Radius.circular(18)),
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(16)),
                       ),
                       child: Text(q.title,
                           style: const TextStyle(
@@ -3285,12 +3083,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TESTIMONIALS — ENHANCED: quote icon + avatar initial
+  // TESTIMONIALS (all roles)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _testimonialList(BuildContext context) {
     return SizedBox(
-      height: 165,
+      height: 160,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -3301,12 +3099,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
           return GestureDetector(
             onTap: () => context.push(AppRoutes.testimonialList),
             child: Container(
-              width: 290,
+              width: 280,
               margin: const EdgeInsets.only(right: 14),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -3320,9 +3118,6 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                   Row(children: [
                     CircleAvatar(
                       radius: 20,
-                      backgroundImage: NetworkImage(
-                          'https://i.pravatar.cc/80?u=${t.name}'),
-                      onBackgroundImageError: (_, __) {},
                       backgroundColor:
                       context.colorScheme.primary.withOpacity(0.15),
                       child: Text(t.initial,
@@ -3335,7 +3130,7 @@ class _InternHomeScreenState extends State<InternHomeScreen>
                         child: Text(t.name,
                             style: context.textTheme.labelLarge)),
                     const Icon(Icons.format_quote,
-                        color: Colors.amber, size: 22),
+                        color: Colors.amber, size: 20),
                   ]),
                   const SizedBox(height: 8),
                   Expanded(
@@ -3353,10 +3148,42 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     );
   }
 
-  // Speed dial removed — employer FABs handled via speed-dial Stack overlay in build().
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SPEED DIAL (employer only)
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  Widget _speedDialItem(BuildContext context,
+      {required IconData icon,
+        required String label,
+        required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: context.colorScheme.surface,
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 10,
+                offset: const Offset(0, 4)),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: context.colorScheme.primary, size: 22),
+            const SizedBox(width: 10),
+            Text(label, style: context.textTheme.labelLarge),
+          ],
+        ),
+      ),
+    );
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // HELPERS — unchanged
+  // HELPERS
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _chip(BuildContext context, String label, Color bg, Color fg) {
@@ -3370,33 +3197,8 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     );
   }
 
-  /// Type chip — colored based on type string
-  Widget _typeChip(String type) {
-    Color bg;
-    Color fg;
-    switch (type.toLowerCase()) {
-      case 'intern':
-        bg = const Color(0xFFE8F5E9);
-        fg = const Color(0xFF2E7D32);
-        break;
-      case 'fresher':
-        bg = const Color(0xFFE3F2FD);
-        fg = const Color(0xFF1565C0);
-        break;
-      default:
-        bg = const Color(0xFFFFF3E0);
-        fg = const Color(0xFFE65100);
-    }
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
-      child: Text(type,
-          style: TextStyle(
-              color: fg, fontSize: 10, fontWeight: FontWeight.w600)),
-    );
-  }
-
-  Widget _outlineBtn(BuildContext context, String label, VoidCallback onTap) {
+  Widget _outlineBtn(
+      BuildContext context, String label, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -3412,11 +3214,12 @@ class _InternHomeScreenState extends State<InternHomeScreen>
     );
   }
 
-  Widget _filledBtn(BuildContext context, String label, VoidCallback onTap) {
+  Widget _filledBtn(
+      BuildContext context, String label, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
         decoration: BoxDecoration(
           color: context.colorScheme.primary,
           borderRadius: BorderRadius.circular(20),
