@@ -104,12 +104,26 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
     // AFTER (patched):
     final prefs = AppPrefs.instance;
+
     if (!prefs.isLoggedIn) {
-      context.go(AppRoutes.onboarding);   // same as before for new users
+      context.go(AppRoutes.onboarding);
       return;
     }
-    final role = RoleUtils.fromString(prefs.appRole);
-    context.go(RoleUtils.homeRouteFor(role));  // logged-in → correct shell
+
+    // Logged in — resolve role same as Kotlin loadPreferences()
+    final role = RoleUtils.resolve(
+      isLoggedIn: prefs.isLoggedIn,
+      roleId:     prefs.roleId,
+      appRole:    prefs.appRole,
+    );
+    context.go(RoleUtils.homeRouteFor(role));
+    // final prefs = AppPrefs.instance;
+    // if (!prefs.isLoggedIn) {
+    //   context.go(AppRoutes.onboarding);   // same as before for new users
+    //   return;
+    // }
+    // final role = RoleUtils.fromString(prefs.appRole);
+    // context.go(RoleUtils.homeRouteFor(role));  // logged-in → correct shell
 
     // Navigator.of(context).pushReplacement(
     //   PageRouteBuilder(

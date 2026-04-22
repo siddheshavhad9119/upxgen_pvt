@@ -636,11 +636,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   // AFTER:
   void _skip() {
-    // Reads role saved in SelectRoleScreen → routes to correct home shell
-    // "Find Job"        → /intern
-    // "Hire Top Talent" → /employer
-    // "Mentor"          → /intern
-    final role = RoleUtils.fromString(AppPrefs.instance.appRole);
+    // Guest user — no roleId yet, use appRole string from SelectRoleScreen
+    final role = RoleUtils.resolve(
+      isLoggedIn: false,                       // not logged in
+      roleId:     '',                          // no roleId for guest
+      appRole:    AppPrefs.instance.appRole,   // set in SelectRoleScreen
+    );
     context.go(RoleUtils.homeRouteFor(role));
   }
 

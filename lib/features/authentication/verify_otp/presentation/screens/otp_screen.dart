@@ -423,13 +423,21 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
       // ── Read role that was saved by OtpRepository after successful verify ──
       final prefs = AppPrefs.instance;
-      final role  = RoleUtils.fromString(prefs.appRole);
-
-      // ── Navigate to correct shell ──────────────────────────────────────────
-      // homeRouteFor:
-      //   intern   → /intern
-      //   employer → /employer
-      //   mentor   → /intern (mentor reuses intern shell, reads role from prefs)
+      // final role  = RoleUtils.fromString(prefs.appRole);
+      //
+      // // ── Navigate to correct shell ──────────────────────────────────────────
+      // // homeRouteFor:
+      // //   intern   → /intern
+      // //   employer → /employer
+      // //   mentor   → /intern (mentor reuses intern shell, reads role from prefs)
+      // Mirrors Kotlin loadPreferences():
+      //   if (isuserlgin) → when (roleId) { "2"→employer "3"→intern "4"→mentor }
+      //   else            → LanguagePref.getAppRole() string
+      final role = RoleUtils.resolve(
+        isLoggedIn: prefs.isLoggedIn,  // true after saveLoginSession()
+        roleId:     prefs.roleId,      // "2"/"3"/"4" from API response
+        appRole:    prefs.appRole,     // fallback if roleId not set
+      );
       context.go(RoleUtils.homeRouteFor(role));
 
     } catch (e) {

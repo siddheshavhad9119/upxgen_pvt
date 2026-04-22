@@ -1,12 +1,20 @@
 // lib/core/utils/role_utils.dart
 //
-// Single source of truth for role resolution.
-// Translates Kotlin AppRole strings ↔ Flutter enum ↔ GoRouter path.
+// ── Kotlin roleId mapping (from MainActivity.loadPreferences()) ──────────────
+//   roleId "2" → "Hire Top Talent" → Employer
+//   roleId "3" → "Find Job"        → Intern / Job Seeker
+//   roleId "4" → "Mentor"          → Mentor
 //
-// Kotlin stores these exact strings in SharedPrefs (key: 'app_role'):
-//   "Find Job"        → intern
-//   "Hire Top Talent" → employer
-//   "Mentor"          → mentor
+// ── Kotlin AppRole strings (from RoleSelectedActivity.saveRole()) ────────────
+//   Intern/Fresher/Trainee → "Find Job"
+//   Employer               → "Hire Top Talent"
+//   Mentor                 → "Mentor"
+//   Volunteer              → "Find Job"  (same as intern)
+//
+// ── Kotlin showRolesDialog() roleIds ────────────────────────────────────────
+//   rdBJGiver (Employer/Job Giver)  → role_id = 2
+//   radioJobSeeker (Intern)         → role_id = 3
+//   (No Mentor in dialog — set only via normal login flow)
 
 // ignore_for_file: constant_identifier_names
 
@@ -15,21 +23,25 @@ enum AppUserRole { intern, employer, mentor }
 class RoleUtils {
   RoleUtils._();
 
-  // ── Exact Kotlin AppRole string values stored in SharedPrefs ──────────────
-  static const String ROLE_INTERN   = 'Find Job';
-  static const String ROLE_EMPLOYER = 'Hire Top Talent';
-  static const String ROLE_MENTOR   = 'Mentor';
+  // ── Exact Kotlin AppRole string values ────────────────────────────────────
+  static const String ROLE_INTERN   = 'Find Job';         // roleId "3"
+  static const String ROLE_EMPLOYER = 'Hire Top Talent';  // roleId "2"
+  static const String ROLE_MENTOR   = 'Mentor';           // roleId "4"
 
-  // ── Backend roleId values (matches RoleSelectedActivity.setupRoles()) ─────
-  static const int ROLE_ID_INTERN    = 1;
-  static const int ROLE_ID_EMPLOYER  = 2;
-  static const int ROLE_ID_MENTOR    = 3;
-  static const int ROLE_ID_VOLUNTEER = 4;
+  // ── Kotlin roleId string values (as stored in SharedPrefs) ───────────────
+  static const String ROLE_ID_EMPLOYER = '2';
+  static const String ROLE_ID_INTERN   = '3';
+  static const String ROLE_ID_MENTOR   = '4';
 
-  /// Converts ANY appRole string → AppUserRole enum.
-  /// Handles Kotlin raw values, lowercase Flutter values, API response values.
-  static AppUserRole fromString(String raw) {
-    switch (raw.trim().toLowerCase()) {
+  // ── Kotlin showRolesDialog() int roleIds ──────────────────────────────────
+  static const int DIALOG_ROLE_ID_EMPLOYER = 2;  // rdBJGiver
+  static const int DIALOG_ROLE_ID_INTERN   = 3;  // radioJobSeeker
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // fromAppRole — resolves from AppRole string (pre-login / SelectRoleScreen)
+  // ─────────────────────────────────────────────────────────────────────────
+  static AppUserRole fromAppRole(String appRole) {
+    switch (appRole.trim().toLowerCase()) {
       case 'hire top talent':
       case 'employer':
         return AppUserRole.employer;
@@ -38,31 +50,69 @@ class RoleUtils {
       case 'find job':
       case 'intern':
       case 'intern/fresher/trainee':
-      case 'volunteer':          // Volunteer → intern shell
+      case 'volunteer':
       default:
         return AppUserRole.intern;
     }
   }
 
-  /// Returns the GoRouter home path for a given role.
+  // ─────────────────────────────────────────────────────────────────────────
+  // fromRoleId — resolves from roleId string (post-login, from API)
+  // Matches Kotlin loadPreferences() exactly:
+  //   "2" → Employer, "3" → Intern, "4" → Mentor
+  // ─────────────────────────────────────────────────────────────────────────
+  static AppUserRole fromRoleId(String roleId) {
+    switch (roleId.trim()) {
+      case '2': return AppUserRole.employer;
+      case '4': return AppUserRole.mentor;
+      case '3':
+      default:  return AppUserRole.intern;
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // resolve — MASTER METHOD
+  // Mirrors Kotlin loadPreferences() logic exactly:
+  //   if (isLoggedIn) → use roleId from API  ← more reliable
+  //   else (skip)     → use appRole string   ← from SelectRoleScreen
+  // ─────────────────────────────────────────────────────────────────────────
+  static AppUserRole resolve({
+    required bool isLoggedIn,
+    required String roleId,
+    required String appRole,
+  }) {
+    if (isLoggedIn && roleId.isNotEmpty) {
+      return fromRoleId(roleId);  // API roleId wins when logged in
+    }
+    return fromAppRole(appRole);  // pre-login string for guest/skip
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // homeRouteFor — GoRouter path for each role
+  // ─────────────────────────────────────────────────────────────────────────
   static String homeRouteFor(AppUserRole role) {
     switch (role) {
       case AppUserRole.employer: return '/employer';
-      case AppUserRole.mentor:   return '/intern';   // mentor reuses intern shell
+      case AppUserRole.mentor:   return '/intern'; // mentor reuses intern shell
       case AppUserRole.intern:   return '/intern';
     }
   }
 
-  /// Human-readable role label.
-  static String label(AppUserRole role) {
+  // ─────────────────────────────────────────────────────────────────────────
+  // toAppRoleString — converts enum back to Kotlin prefs string
+  // ─────────────────────────────────────────────────────────────────────────
+  static String toAppRoleString(AppUserRole role) {
     switch (role) {
-      case AppUserRole.employer: return 'Employer';
-      case AppUserRole.mentor:   return 'Mentor';
-      case AppUserRole.intern:   return 'Intern';
+      case AppUserRole.employer: return ROLE_EMPLOYER;
+      case AppUserRole.mentor:   return ROLE_MENTOR;
+      case AppUserRole.intern:   return ROLE_INTERN;
     }
   }
 
-  static bool isEmployer(String raw) => fromString(raw) == AppUserRole.employer;
-  static bool isMentor(String raw)   => fromString(raw) == AppUserRole.mentor;
-  static bool isIntern(String raw)   => fromString(raw) == AppUserRole.intern;
+  /// Backward compat alias
+  static AppUserRole fromString(String raw) => fromAppRole(raw);
+
+  static bool isEmployer(String appRole) => fromAppRole(appRole) == AppUserRole.employer;
+  static bool isMentor(String appRole)   => fromAppRole(appRole) == AppUserRole.mentor;
+  static bool isIntern(String appRole)   => fromAppRole(appRole) == AppUserRole.intern;
 }
