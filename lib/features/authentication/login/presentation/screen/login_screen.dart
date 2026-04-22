@@ -555,8 +555,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
-
 import '../controller/login_controller.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
+import 'package:upxgen/core/utils/role_utils.dart';
+
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -628,8 +630,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
+  // void _skip() {
+  //   context.go(AppRoutes.employer);
+  // }
+
+  // AFTER:
   void _skip() {
-    context.go(AppRoutes.employer);
+    // Reads role saved in SelectRoleScreen → routes to correct home shell
+    // "Find Job"        → /intern
+    // "Hire Top Talent" → /employer
+    // "Mentor"          → /intern
+    final role = RoleUtils.fromString(AppPrefs.instance.appRole);
+    context.go(RoleUtils.homeRouteFor(role));
   }
 
   @override
