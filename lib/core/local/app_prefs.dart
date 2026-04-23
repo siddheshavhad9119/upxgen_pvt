@@ -1,35 +1,3 @@
-// lib/core/local/app_prefs.dart
-//
-// Flutter equivalent of all Kotlin SharedPreferences extension properties.
-//
-// ── Architecture ────────────────────────────────────────────────────────────
-//  • Uses shared_preferences package (add to pubspec.yaml):
-//      shared_preferences: ^2.2.3
-//
-//  • AppPrefs is a plain singleton service — call AppPrefs.instance anywhere.
-//  • A Riverpod provider (appPrefsProvider) is exposed so controllers can
-//    read/write reactively.
-//  • All getters/setters are synchronous after init() is called once at
-//    app startup (in main.dart).
-//
-// ── Usage ───────────────────────────────────────────────────────────────────
-//  // main.dart
-//  void main() async {
-//    WidgetsFlutterBinding.ensureInitialized();
-//    await AppPrefs.init();
-//    runApp(ProviderScope(child: MyApp()));
-//  }
-//
-//  // anywhere in code (non-Riverpod)
-//  AppPrefs.instance.userId          // getter
-//  AppPrefs.instance.userId = '123'  // setter
-//  AppPrefs.instance.isLoggedIn      // bool getter
-//
-//  // inside a Riverpod widget / controller
-//  final prefs = ref.read(appPrefsProvider);
-//  prefs.appRole = 'employer';
-// ────────────────────────────────────────────────────────────────────────────
-
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
