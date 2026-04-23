@@ -513,7 +513,28 @@ import 'package:upxgen/core/theme/app_theme.dart';
 enum UserRole { intern, employer, mentor }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// APPSHELL — single shell, Kotlin-matching bottom nav + drawer
+// APPSHELL
+//
+// Mirrors Kotlin MainActivity + bottom_navbar.xml exactly:
+//
+// bottom_navbar.xml has 6 items:
+//   home | post | fab(add) | network | worklist | profile
+//
+// Role-based visibility (matches Kotlin setupBottomNavVisibility()):
+//   roleId "3" Intern  → network VISIBLE,  fab HIDDEN  → 5 tabs shown
+//   roleId "4" Mentor  → network VISIBLE,  fab HIDDEN  → 5 tabs shown
+//   roleId "2" Employer→ network HIDDEN,   fab VISIBLE → 5 tabs shown
+//
+// Visual tab order (matches images):
+//   Intern/Mentor: Home | Post | Network | WorkList | Profile
+//   Employer:      Home | Post | +       | WorkList | Profile
+//
+// Label behavior (matches Kotlin BottomNavigationView default):
+//   ONLY the selected tab shows its label below the icon.
+//   Unselected tabs show icon only — no label.
+//
+// The centre + for employer is a PLAIN nav item (same height/size as others)
+// NOT a raised circle — the raised circle is the speed-dial FAB overlay.
 // ═══════════════════════════════════════════════════════════════════════════════
 
 class AppShell extends StatefulWidget {
@@ -534,26 +555,43 @@ class _AppShellState extends State<AppShell>
 
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  // Speed dial (employer home only)
+  // ── Speed dial (employer home only) ───────────────────────────────────────
   bool _speedDialOpen = false;
   late final AnimationController _dialCtrl;
   late final Animation<double>   _dialAnim;
 
   AppPrefs get _p => AppPrefs.instance;
 
-  // ── Role from roleId — matches Kotlin exactly ──────────────────────────────
-  // roleId "2" = Employer, "3" = Intern/Fresher, "4" = Mentor
+  // ── Role — matches Kotlin AppRole values exactly ──────────────────────────
+  // Kotlin RoleSelectedActivity.saveRole() saves:
+  //   Employer  → "Hire Top Talent"
+  //   Intern    → "Find Job"
+  //   Mentor    → "Mentor"
+  // Also check roleId as fallback (set after API login response)
+  //   roleId "2" = Employer, "3" = Intern, "4" = Mentor
   UserRole get _role {
+    // Primary: appRole string (set at role selection screen)
+    final appRole = _p.appRole;
+    if (appRole == 'Hire Top Talent') return UserRole.employer;
+    if (appRole == 'Mentor')          return UserRole.mentor;
+    if (appRole == 'Find Job')        return UserRole.intern;
+
+    // Fallback: roleId from API login response
     final roleId = _p.roleId;
     if (roleId == '2') return UserRole.employer;
     if (roleId == '4') return UserRole.mentor;
+
+    // Final fallback: appRole lowercase check
+    final lower = appRole.toLowerCase();
+    if (lower == 'employer')          return UserRole.employer;
+    if (lower == 'mentor')            return UserRole.mentor;
+
     return UserRole.intern;
   }
 
   bool get _isEmployer => _role == UserRole.employer;
   bool get _isMentor   => _role == UserRole.mentor;
 
-  // ── Home & worklist routes per role ───────────────────────────────────────
   String get _homeRoute {
     switch (_role) {
       case UserRole.employer: return AppRoutes.employer;
@@ -571,8 +609,7 @@ class _AppShellState extends State<AppShell>
   String get _userAvatar => _p.userProfile;
   int    get _profilePct => 100;
 
-  // ── Drawer colors — from Kotlin @color/drawer_bg ──────────────────────────
-  // drawer_bg is a light blue-grey. Rows alternate white / drawer_bg.
+  // ── Drawer colors ──────────────────────────────────────────────────────────
   static const Color _kDrawerBg    = Color(0xFFEEF2F7);
   static const Color _kDrawerWhite = Color(0xFFFFFFFF);
 
@@ -582,10 +619,9 @@ class _AppShellState extends State<AppShell>
     super.initState();
     AppShell._openDrawerNotifier.addListener(_onOpenDrawer);
     _dialCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 220),
-    );
-    _dialAnim = CurvedAnimation(parent: _dialCtrl, curve: Curves.easeOut);
+        vsync: this, duration: const Duration(milliseconds: 220));
+    _dialAnim =
+        CurvedAnimation(parent: _dialCtrl, curve: Curves.easeOut);
   }
 
   @override
@@ -607,13 +643,13 @@ class _AppShellState extends State<AppShell>
     final loc = GoRouterState.of(context).uri.path;
     if (loc == AppRoutes.home ||
         loc == AppRoutes.employer ||
-        loc == AppRoutes.mentor)               return 0;
-    if (loc == AppRoutes.post)                 return 1;
-    if (loc == AppRoutes.network)              return _isEmployer ? -1 : 2;
-    if (loc == AppRoutes.addPost)              return _isEmployer ?  2 : -1;
+        loc == AppRoutes.mentor)           return 0;
+    if (loc == AppRoutes.post)             return 1;
+    if (loc == AppRoutes.network)          return 2; // employer never goes here via tab
+    if (loc == AppRoutes.addPost)          return 2; // employer's slot 2
     if (loc == AppRoutes.worklist ||
-        loc == AppRoutes.worklistEmployer)     return 3;
-    if (loc == AppRoutes.profile)              return 4;
+        loc == AppRoutes.worklistEmployer) return 3;
+    if (loc == AppRoutes.profile)          return 4;
     return 0;
   }
 
@@ -625,10 +661,11 @@ class _AppShellState extends State<AppShell>
         GoRouterState.of(context).uri.path == AppRoutes.employer;
 
     return Scaffold(
-      key:                _scaffoldKey,
-      drawer:             _buildDrawer(context),
+      key:                 _scaffoldKey,
+      drawer:              _buildDrawer(context),
       bottomNavigationBar: _buildBottomNav(context, sel),
-      body:               widget.child,
+      body:                widget.child,
+      // Speed dial FAB — only on employer home
       floatingActionButton:
       onEmployerHome ? _buildSpeedDial(context) : null,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
@@ -636,13 +673,19 @@ class _AppShellState extends State<AppShell>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // BOTTOM NAV — matches Kotlin bottom_navbar.xml + MainActivity tab logic
-  // Intern/Mentor: Home | Post | Network | Jobs | Profile
-  // Employer:      Home | Post | [+FAB]  | Jobs | Profile
+  // BOTTOM NAV
+  //
+  // Key differences from previous version:
+  // 1. ONLY selected tab shows label — unselected shows icon only
+  //    (matches Kotlin BottomNavigationView default behavior)
+  // 2. Employer centre + is a PLAIN icon item (same size/weight as others)
+  //    NOT a raised white circle
+  // 3. Tab order matches bottom_navbar.xml:
+  //    Intern:   Home(0) | Post(1) | Network(2) | WorkList(3) | Profile(4)
+  //    Employer: Home(0) | Post(1) | +(2)       | WorkList(3) | Profile(4)
   // ═══════════════════════════════════════════════════════════════════════════
   Widget _buildBottomNav(BuildContext context, int sel) {
     final primary   = context.colorScheme.primary;
-    final onPrimary = context.colorScheme.onPrimary;
 
     return Container(
       decoration: BoxDecoration(
@@ -652,7 +695,8 @@ class _AppShellState extends State<AppShell>
           topRight: Radius.circular(24),
         ),
         boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 12, offset: Offset(0, -4)),
+          BoxShadow(
+              color: Colors.black26, blurRadius: 12, offset: Offset(0, -4)),
         ],
       ),
       child: SafeArea(
@@ -662,51 +706,56 @@ class _AppShellState extends State<AppShell>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              // Home
-              _navItem(context, sel, index: 0,
-                  icon: Icons.home_outlined, activeIcon: Icons.home_rounded,
-                  label: 'Home', onTap: () => context.go(_homeRoute)),
 
-              // Post
-              _navItem(context, sel, index: 1,
-                  icon: Icons.edit_note, activeIcon: Icons.edit_note,
-                  label: 'Post', onTap: () => context.go(AppRoutes.post)),
+              // ── 0: Home ───────────────────────────────────────────────────
+              _navItem(context, sel,
+                  index:      0,
+                  icon:       Icons.home_outlined,
+                  activeIcon: Icons.home_rounded,
+                  label:      'Home',
+                  onTap:      () => context.go(_homeRoute)),
 
-              // Network (intern/mentor) OR + FAB (employer)
+              // ── 1: Post ───────────────────────────────────────────────────
+              _navItem(context, sel,
+                  index:      1,
+                  icon:       Icons.edit_note,
+                  activeIcon: Icons.edit_note,
+                  label:      'Post',
+                  onTap:      () => context.go(AppRoutes.post)),
+
+              // ── 2: Network (intern/mentor) OR + Add (employer) ────────────
+              // Both are PLAIN items — same icon size, same alignment as others.
+              // No raised circle for + (that's the speed dial FAB overlay).
               if (_isEmployer)
-                GestureDetector(
-                  onTap: () => context.go(AppRoutes.addPost),
-                  child: Container(
-                    width:  50, height: 50,
-                    margin: const EdgeInsets.only(bottom: 8),
-                    decoration: BoxDecoration(
-                      color: onPrimary,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(color: Colors.black.withOpacity(0.25),
-                            blurRadius: 8, offset: const Offset(0, 3)),
-                      ],
-                    ),
-                    child: Icon(Icons.add, color: primary, size: 28),
-                  ),
-                )
+                _navItem(context, sel,
+                    index:      2,
+                    icon:       Icons.add,
+                    activeIcon: Icons.add,
+                    label:      'Add',
+                    onTap:      () => context.go(AppRoutes.addPost))
               else
-                _navItem(context, sel, index: 2,
-                    icon: Icons.people_outline, activeIcon: Icons.people,
-                    label: 'Network',
-                    onTap: () => context.go(AppRoutes.network)),
+                _navItem(context, sel,
+                    index:      2,
+                    icon:       Icons.people_outline,
+                    activeIcon: Icons.people,
+                    label:      'Network',
+                    onTap:      () => context.go(AppRoutes.network)),
 
-              // Jobs / WorkList
-              _navItem(context, sel, index: 3,
-                  icon: Icons.work_outline, activeIcon: Icons.work,
-                  label: 'Jobs',
-                  onTap: () => context.go(_worklistRoute)),
+              // ── 3: WorkList ───────────────────────────────────────────────
+              _navItem(context, sel,
+                  index:      3,
+                  icon:       Icons.work_outline,
+                  activeIcon: Icons.work,
+                  label:      'Jobs',
+                  onTap:      () => context.go(_worklistRoute)),
 
-              // Profile
-              _navItem(context, sel, index: 4,
-                  icon: Icons.person_outline, activeIcon: Icons.person,
-                  label: 'Profile',
-                  onTap: () => context.go(AppRoutes.profile)),
+              // ── 4: Profile ────────────────────────────────────────────────
+              _navItem(context, sel,
+                  index:      4,
+                  icon:       Icons.person_outline,
+                  activeIcon: Icons.person,
+                  label:      'Profile',
+                  onTap:      () => context.go(AppRoutes.profile)),
             ],
           ),
         ),
@@ -714,28 +763,46 @@ class _AppShellState extends State<AppShell>
     );
   }
 
+  // ── Single nav item ────────────────────────────────────────────────────────
+  // Label shown ONLY when selected — matches Kotlin BottomNavigationView
   Widget _navItem(BuildContext context, int sel, {
-    required int index, required IconData icon, required IconData activeIcon,
-    required String label, required VoidCallback onTap,
+    required int          index,
+    required IconData     icon,
+    required IconData     activeIcon,
+    required String       label,
+    required VoidCallback onTap,
   }) {
     final onPrimary = context.colorScheme.onPrimary;
     final selected  = sel == index;
+
     return GestureDetector(
-      onTap: onTap, behavior: HitTestBehavior.opaque,
+      onTap:    onTap,
+      behavior: HitTestBehavior.opaque,
       child: SizedBox(
         width: 60,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize:      MainAxisSize.min,
           children: [
-            Icon(selected ? activeIcon : icon,
-                color: selected ? Colors.white : onPrimary.withOpacity(0.5),
-                size: 26),
-            const SizedBox(height: 3),
-            Text(label,
+            Icon(
+              selected ? activeIcon : icon,
+              color: selected
+                  ? Colors.white
+                  : onPrimary.withOpacity(0.55),
+              size: 26,
+            ),
+            // ── Label: only when selected (matches Kotlin) ─────────────────
+            if (selected) ...[
+              const SizedBox(height: 3),
+              Text(
+                label,
                 style: TextStyle(
-                    color:      selected ? Colors.white : onPrimary.withOpacity(0.5),
-                    fontSize:   10,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w400)),
+                  color:      Colors.white,
+                  fontSize:   10,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -744,45 +811,65 @@ class _AppShellState extends State<AppShell>
 
   // ═══════════════════════════════════════════════════════════════════════════
   // SPEED DIAL FAB (employer home only)
-  // Matches Kotlin's fabMain + menuContainer (Network + Chat pills)
+  // This is the fabMain from Kotlin — blue circle with 👥 icon
+  // Opens Network + Chat pill buttons above it
   // ═══════════════════════════════════════════════════════════════════════════
   Widget _buildSpeedDial(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize:        MainAxisSize.min,
+      crossAxisAlignment:  CrossAxisAlignment.end,
       children: [
+        // Animated Network + Chat pills
         FadeTransition(
           opacity: _dialAnim,
           child: ScaleTransition(
-            scale: _dialAnim, alignment: Alignment.bottomRight,
+            scale:     _dialAnim,
+            alignment: Alignment.bottomRight,
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize:       MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                _dialPill(context, icon: Icons.people, label: 'Network',
-                    onTap: () { _toggleDial(); context.go(AppRoutes.network); }),
+                _dialPill(context,
+                    icon:  Icons.people,
+                    label: 'Network',
+                    onTap: () {
+                      _toggleDial();
+                      context.go(AppRoutes.network);
+                    }),
                 const SizedBox(height: 12),
-                _dialPill(context, icon: Icons.chat_bubble_outline, label: 'Chat',
-                    onTap: () { _toggleDial(); context.push(AppRoutes.chatList); }),
+                _dialPill(context,
+                    icon:  Icons.chat_bubble_outline,
+                    label: 'Chat',
+                    onTap: () {
+                      _toggleDial();
+                      context.push(AppRoutes.chatList);
+                    }),
                 const SizedBox(height: 16),
               ],
             ),
           ),
         ),
+        // Main FAB — blue circle, 👥 / ✕
         GestureDetector(
           onTap: _toggleDial,
           child: Container(
-            width: 56, height: 56,
+            width:  56,
+            height: 56,
             decoration: BoxDecoration(
               color: context.colorScheme.primary,
               shape: BoxShape.circle,
               boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(0.25),
-                    blurRadius: 10, offset: const Offset(0, 4)),
+                BoxShadow(
+                    color:      Colors.black.withOpacity(0.25),
+                    blurRadius: 10,
+                    offset:     const Offset(0, 4)),
               ],
             ),
-            child: Icon(_speedDialOpen ? Icons.close : Icons.people,
-                color: Colors.white, size: 26),
+            child: Icon(
+              _speedDialOpen ? Icons.close : Icons.people,
+              color: Colors.white,
+              size:  26,
+            ),
           ),
         ),
       ],
@@ -790,18 +877,22 @@ class _AppShellState extends State<AppShell>
   }
 
   Widget _dialPill(BuildContext context, {
-    required IconData icon, required String label, required VoidCallback onTap,
+    required IconData     icon,
+    required String       label,
+    required VoidCallback onTap,
   }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: context.colorScheme.surface,
+          color:        context.colorScheme.surface,
           borderRadius: BorderRadius.circular(28),
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.15),
-                blurRadius: 10, offset: const Offset(0, 4)),
+            BoxShadow(
+                color:      Colors.black.withOpacity(0.15),
+                blurRadius: 10,
+                offset:     const Offset(0, 4)),
           ],
         ),
         child: Row(
@@ -818,15 +909,13 @@ class _AppShellState extends State<AppShell>
 
   // ═══════════════════════════════════════════════════════════════════════════
   // SIDE DRAWER
-  //
-  // Matches Kotlin exactly:
-  //   • Background: @color/drawer_bg  = #EEF2F7 (light blue-grey)
-  //   • Header: centered profile image, green circular ring, name, phone
-  //     NO role badge chip (Kotlin nav_header_main.xml has no badge)
-  //   • Items: alternating WHITE / #EEF2F7 rows (even=white, odd=grey)
-  //   • Item layout (nav_list.xml): icon(24dp) + text(16sp, w500) + arrow only for expandable
-  //   • Challenges: expandable with indented sub-items, no sub-item icon
-  //   • Poppins font via app theme (labelLarge / bodyMedium)
+  // Matches Kotlin nav_header_main.xml + DrawerAdapter exactly:
+  //   • drawer_bg (#EEF2F7) background
+  //   • Centered profile image + green ring + % badge
+  //   • Name bold centered, phone below — NO role badge chip
+  //   • Items alternate WHITE / #EEF2F7 rows
+  //   • nav_list.xml: icon(24dp) + text(16sp, w500) + arrow only on expandable
+  //   • Challenges expandable, sub-items indented, no icon
   // ═══════════════════════════════════════════════════════════════════════════
   Widget _buildDrawer(BuildContext context) {
     return Drawer(
@@ -840,8 +929,6 @@ class _AppShellState extends State<AppShell>
     );
   }
 
-  // ── Header — nav_header_main.xml ──────────────────────────────────────────
-  // Centered: circular profile image with green ring + % badge + name + phone
   Widget _buildDrawerHeader(BuildContext context) {
     return SafeArea(
       bottom: false,
@@ -851,14 +938,13 @@ class _AppShellState extends State<AppShell>
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 20),
         child: Column(
           children: [
-            // Profile image + green ring + % badge
             SizedBox(
               width: 90, height: 96,
               child: Stack(
-                alignment: Alignment.center,
+                alignment:    Alignment.center,
                 clipBehavior: Clip.none,
                 children: [
-                  // Green circular ring
+                  // Green ring
                   Container(
                     width: 86, height: 86,
                     decoration: BoxDecoration(
@@ -877,11 +963,12 @@ class _AppShellState extends State<AppShell>
                         _userName.isNotEmpty
                             ? _userName[0].toUpperCase() : 'U',
                         style: const TextStyle(
-                            fontSize: 26, fontWeight: FontWeight.bold,
-                            color: Colors.white))
+                            fontSize:   26,
+                            fontWeight: FontWeight.bold,
+                            color:      Colors.white))
                         : null,
                   ),
-                  // % badge at bottom-center of ring
+                  // % badge
                   Positioned(
                     bottom: 0,
                     child: Container(
@@ -891,7 +978,8 @@ class _AppShellState extends State<AppShell>
                         color:        Colors.white,
                         borderRadius: BorderRadius.circular(10),
                         boxShadow: [
-                          BoxShadow(color: Colors.black.withOpacity(0.15),
+                          BoxShadow(
+                              color:      Colors.black.withOpacity(0.15),
                               blurRadius: 4),
                         ],
                       ),
@@ -906,13 +994,11 @@ class _AppShellState extends State<AppShell>
               ),
             ),
             const SizedBox(height: 14),
-            // Name — bold, centered (poppins_semibold in Kotlin = w600)
             Text(_userName,
                 textAlign: TextAlign.center,
                 style: context.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600, color: Colors.black87)),
             const SizedBox(height: 4),
-            // Phone — centered
             Text(_userPhone,
                 textAlign: TextAlign.center,
                 style: context.textTheme.bodySmall
@@ -923,18 +1009,14 @@ class _AppShellState extends State<AppShell>
     );
   }
 
-  // ── Drawer items list — alternating row colors ─────────────────────────────
   Widget _buildDrawerList(BuildContext context) {
-    // Each item gets an index for alternating: even=white, odd=_kDrawerBg
     int idx = 0;
     Color bg() => (idx++ % 2 == 0) ? _kDrawerWhite : _kDrawerBg;
 
     final items = <Widget>[
-      // Home
       _dRow(context, bg: bg(), icon: Icons.home_outlined, label: 'Home',
           onTap: () { Navigator.pop(context); context.go(_homeRoute); }),
 
-      // Challenges (expandable)
       _DrawerExpandable(
         rowBg:    bg(),
         childBg:  _kDrawerBg,
@@ -942,34 +1024,30 @@ class _AppShellState extends State<AppShell>
         label:    'Challenges',
         children: _isEmployer
             ? const ['Posted Challenges', 'Applied Challenges',
-          'Ongoing Challenges', 'Completed Challenges']
+          'Ongoing Challenges',  'Completed Challenges']
             : const ['Applied Challenges', 'Ongoing Challenges',
           'Completed Challenges'],
         onChildTap: (_) { Navigator.pop(context); },
       ),
 
-      // My Mentor (intern only) / My Mentees (mentor only)
       if (!_isEmployer && !_isMentor)
         _dRow(context, bg: bg(), icon: Icons.person_outline, label: 'My Mentor',
             onTap: () { Navigator.pop(context);
             context.push(AppRoutes.mentorList); }),
+
       if (_isMentor)
         _dRow(context, bg: bg(), icon: Icons.people_outline, label: 'My Mentees',
             onTap: () { Navigator.pop(context); }),
 
-      // Post
       _dRow(context, bg: bg(), icon: Icons.edit_note, label: 'Post',
           onTap: () { Navigator.pop(context); context.go(AppRoutes.post); }),
 
-      // Network
       _dRow(context, bg: bg(), icon: Icons.people_outline, label: 'Network',
           onTap: () { Navigator.pop(context); context.go(AppRoutes.network); }),
 
-      // Work List
       _dRow(context, bg: bg(), icon: Icons.work_outline, label: 'Work List',
           onTap: () { Navigator.pop(context); context.go(_worklistRoute); }),
 
-      // Opportunities / Candidates
       if (!_isEmployer)
         _dRow(context, bg: bg(), icon: Icons.search,
             label: 'Available Opportunities',
@@ -981,31 +1059,26 @@ class _AppShellState extends State<AppShell>
             onTap: () { Navigator.pop(context);
             context.push(AppRoutes.opportunities); }),
 
-      // Privacy Policy
       _dRow(context, bg: bg(), icon: Icons.privacy_tip_outlined,
           label: 'Privacy Policy',
           onTap: () { Navigator.pop(context); }),
 
-      // How It Works?
       _dRow(context, bg: bg(), icon: Icons.help_outline,
           label: 'How It Works?',
           onTap: () { Navigator.pop(context); }),
 
-      // App Version
       _dRow(context, bg: bg(), icon: Icons.settings_outlined,
           label: 'App Version 25', onTap: () {}),
 
-      // Android Version
       _dRow(context, bg: bg(), icon: Icons.phone_android_outlined,
           label: 'Android Version 16', onTap: () {}),
 
-      // Support
       _dRow(context, bg: bg(), icon: Icons.support_agent_outlined,
           label: 'Support',
           onTap: () { Navigator.pop(context); }),
 
-      // Logout
-      _dRow(context, bg: bg(), icon: Icons.logout, label: 'Logout',
+      _dRow(context, bg: bg(),
+          icon: Icons.logout, label: 'Logout',
           iconColor: Colors.red, textColor: Colors.red,
           onTap: () async {
             Navigator.pop(context);
@@ -1017,15 +1090,13 @@ class _AppShellState extends State<AppShell>
     return ListView(padding: EdgeInsets.zero, children: items);
   }
 
-  // ── Single row — matches nav_list.xml ─────────────────────────────────────
-  // icon(24dp) | text(16sp, w500, black) | [no arrow for regular items]
   Widget _dRow(BuildContext context, {
-    required Color       bg,
-    required IconData    icon,
-    required String      label,
+    required Color        bg,
+    required IconData     icon,
+    required String       label,
     required VoidCallback onTap,
-    Color?               iconColor,
-    Color?               textColor,
+    Color?                iconColor,
+    Color?                textColor,
   }) {
     return InkWell(
       onTap: onTap,
@@ -1034,16 +1105,14 @@ class _AppShellState extends State<AppShell>
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            Icon(icon, size: 24,
-                color: iconColor ?? Colors.black87),
+            Icon(icon, size: 24, color: iconColor ?? Colors.black87),
             const SizedBox(width: 14),
             Expanded(
               child: Text(label,
                   style: TextStyle(
                       fontSize:   16,
                       fontWeight: FontWeight.w500,
-                      color:      textColor ?? Colors.black87,
-                      fontFamily: 'sans-serif-medium')),
+                      color:      textColor ?? Colors.black87)),
             ),
           ],
         ),
@@ -1053,11 +1122,7 @@ class _AppShellState extends State<AppShell>
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// DRAWER EXPANDABLE — Challenges section with sub-items
-// Matches Kotlin ExpandableListView behaviour:
-//   • Parent row: icon + label + arrow (rotates on expand)
-//   • Child rows: indented text only, no icon
-//   • Alternates between closed and expanded state
+// DRAWER EXPANDABLE — Challenges
 // ═══════════════════════════════════════════════════════════════════════════════
 class _DrawerExpandable extends StatefulWidget {
   final Color        rowBg;
@@ -1091,8 +1156,8 @@ class _DrawerExpandableState extends State<_DrawerExpandable>
     super.initState();
     _ctrl  = AnimationController(vsync: this,
         duration: const Duration(milliseconds: 200));
-    _arrow = Tween<double>(begin: 0, end: 0.5).animate(
-        CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
+    _arrow = Tween<double>(begin: 0, end: 0.5)
+        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
   }
 
   @override
@@ -1108,7 +1173,6 @@ class _DrawerExpandableState extends State<_DrawerExpandable>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // ── Parent row ───────────────────────────────────────────────────────
         InkWell(
           onTap: _toggle,
           child: Container(
@@ -1125,7 +1189,6 @@ class _DrawerExpandableState extends State<_DrawerExpandable>
                           fontWeight: FontWeight.w500,
                           color:      Colors.black87)),
                 ),
-                // Arrow rotates when expanded — matches Kotlin arrow_drop_down
                 RotationTransition(
                   turns: _arrow,
                   child: const Icon(Icons.arrow_drop_down,
@@ -1135,10 +1198,8 @@ class _DrawerExpandableState extends State<_DrawerExpandable>
             ),
           ),
         ),
-
-        // ── Sub-items (animated expand/collapse) ─────────────────────────────
         AnimatedCrossFade(
-          duration:      const Duration(milliseconds: 200),
+          duration:       const Duration(milliseconds: 200),
           crossFadeState: _expanded
               ? CrossFadeState.showSecond
               : CrossFadeState.showFirst,
@@ -1149,15 +1210,14 @@ class _DrawerExpandableState extends State<_DrawerExpandable>
               return InkWell(
                 onTap: () => widget.onChildTap(child),
                 child: Container(
-                  color:   widget.childBg,
-                  width:   double.infinity,
-                  // Indented — matches Kotlin contentPadding left:56
+                  color: widget.childBg,
+                  width: double.infinity,
                   padding: const EdgeInsets.only(
                       left: 56, right: 16, top: 12, bottom: 12),
                   child: Text(child,
                       style: const TextStyle(
-                          fontSize: 14,
-                          color:    Colors.black87,
+                          fontSize:   14,
+                          color:      Colors.black87,
                           fontWeight: FontWeight.w400)),
                 ),
               );

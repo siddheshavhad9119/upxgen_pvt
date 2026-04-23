@@ -1719,14 +1719,25 @@ class InternHomeScreen extends StatefulWidget {
 
 class _InternHomeScreenState extends State<InternHomeScreen> {
 
-  // ── Role — from roleId exactly like Kotlin ─────────────────────────────────
-  // roleId "2" = Employer (Hire Top Talent)
-  // roleId "3" = Intern/Fresher (Find Job)
-  // roleId "4" = Mentor
+  // ── Role — matches Kotlin AppRole values + roleId fallback ────────────────
   String get _roleId    => AppPrefs.instance.roleId;
-  bool get _isEmployer  => _roleId == '2';
-  bool get _isMentor    => _roleId == '4';
-  bool get _isIntern    => !_isEmployer && !_isMentor;
+  String get _appRole   => AppPrefs.instance.appRole;
+
+  bool get _isEmployer {
+    if (_appRole == 'Hire Top Talent') return true;
+    if (_roleId  == '2')               return true;
+    if (_appRole.toLowerCase() == 'employer') return true;
+    return false;
+  }
+
+  bool get _isMentor {
+    if (_appRole == 'Mentor')          return true;
+    if (_roleId  == '4')               return true;
+    if (_appRole.toLowerCase() == 'mentor') return true;
+    return false;
+  }
+
+  bool get _isIntern => !_isEmployer && !_isMentor;
 
   // ── Static data ────────────────────────────────────────────────────────────
 
