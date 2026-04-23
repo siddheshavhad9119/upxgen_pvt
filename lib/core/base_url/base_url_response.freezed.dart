@@ -21,7 +21,6 @@ BaseUrlResponse _$BaseUrlResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BaseUrlResponse {
-  @JsonKey(name: 'base_url')
   String get baseUrl => throw _privateConstructorUsedError;
 
   /// Serializes this BaseUrlResponse to a JSON map.
@@ -41,7 +40,7 @@ abstract class $BaseUrlResponseCopyWith<$Res> {
     $Res Function(BaseUrlResponse) then,
   ) = _$BaseUrlResponseCopyWithImpl<$Res, BaseUrlResponse>;
   @useResult
-  $Res call({@JsonKey(name: 'base_url') String baseUrl});
+  $Res call({String baseUrl});
 }
 
 /// @nodoc
@@ -80,7 +79,7 @@ abstract class _$$BaseUrlResponseImplCopyWith<$Res>
   ) = __$$BaseUrlResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'base_url') String baseUrl});
+  $Res call({String baseUrl});
 }
 
 /// @nodoc
@@ -111,15 +110,12 @@ class __$$BaseUrlResponseImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BaseUrlResponseImpl implements _BaseUrlResponse {
-  const _$BaseUrlResponseImpl({
-    @JsonKey(name: 'base_url') required this.baseUrl,
-  });
+  const _$BaseUrlResponseImpl({required this.baseUrl});
 
   factory _$BaseUrlResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$BaseUrlResponseImplFromJson(json);
 
   @override
-  @JsonKey(name: 'base_url')
   final String baseUrl;
 
   @override
@@ -157,15 +153,13 @@ class _$BaseUrlResponseImpl implements _BaseUrlResponse {
 }
 
 abstract class _BaseUrlResponse implements BaseUrlResponse {
-  const factory _BaseUrlResponse({
-    @JsonKey(name: 'base_url') required final String baseUrl,
-  }) = _$BaseUrlResponseImpl;
+  const factory _BaseUrlResponse({required final String baseUrl}) =
+      _$BaseUrlResponseImpl;
 
   factory _BaseUrlResponse.fromJson(Map<String, dynamic> json) =
       _$BaseUrlResponseImpl.fromJson;
 
   @override
-  @JsonKey(name: 'base_url')
   String get baseUrl;
 
   /// Create a copy of BaseUrlResponse

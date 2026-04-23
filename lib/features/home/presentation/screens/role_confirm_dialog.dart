@@ -1,9 +1,3 @@
-// lib/features/home/presentation/widgets/role_confirm_dialog.dart
-//
-// First-login popup — mirrors Kotlin MainActivity showRoleDialog.
-// Shown when generateProfileCheck is empty after first OTP login.
-// User confirms/changes their role → saved to AppPrefs → navigate to correct shell.
-
 import 'package:flutter/material.dart';
 import 'package:upxgen/core/constants/assets.dart';
 import 'package:upxgen/core/utils/role_utils.dart';

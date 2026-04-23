@@ -8,8 +8,8 @@ part of 'base_url_response.dart';
 
 _$BaseUrlResponseImpl _$$BaseUrlResponseImplFromJson(
   Map<String, dynamic> json,
-) => _$BaseUrlResponseImpl(baseUrl: json['base_url'] as String);
+) => _$BaseUrlResponseImpl(baseUrl: json['baseUrl'] as String);
 
 Map<String, dynamic> _$$BaseUrlResponseImplToJson(
   _$BaseUrlResponseImpl instance,
-) => <String, dynamic>{'base_url': instance.baseUrl};
+) => <String, dynamic>{'baseUrl': instance.baseUrl};
