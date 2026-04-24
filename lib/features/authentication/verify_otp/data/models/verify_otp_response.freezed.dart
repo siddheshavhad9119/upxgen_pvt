@@ -23,12 +23,13 @@ VerifyOtpResponse _$VerifyOtpResponseFromJson(Map<String, dynamic> json) {
 mixin _$VerifyOtpResponse {
   String get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: intOrStringToString)
   String get otp => throw _privateConstructorUsedError;
-  @JsonKey(name: 'role_id')
+  @JsonKey(name: 'role_id', fromJson: intOrStringToString)
   String get roleId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: intOrStringToString)
   String get userId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'is_logged_in')
+  @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
   String get isLoggedIn => throw _privateConstructorUsedError;
   int get code => throw _privateConstructorUsedError;
   List<VerifyData> get data => throw _privateConstructorUsedError;
@@ -53,10 +54,11 @@ abstract class $VerifyOtpResponseCopyWith<$Res> {
   $Res call({
     String status,
     String message,
-    String otp,
-    @JsonKey(name: 'role_id') String roleId,
-    @JsonKey(name: 'user_id') String userId,
-    @JsonKey(name: 'is_logged_in') String isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) String otp,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString) String roleId,
+    @JsonKey(name: 'user_id', fromJson: intOrStringToString) String userId,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    String isLoggedIn,
     int code,
     List<VerifyData> data,
   });
@@ -138,10 +140,11 @@ abstract class _$$VerifyOtpResponseImplCopyWith<$Res>
   $Res call({
     String status,
     String message,
-    String otp,
-    @JsonKey(name: 'role_id') String roleId,
-    @JsonKey(name: 'user_id') String userId,
-    @JsonKey(name: 'is_logged_in') String isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) String otp,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString) String roleId,
+    @JsonKey(name: 'user_id', fromJson: intOrStringToString) String userId,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    String isLoggedIn,
     int code,
     List<VerifyData> data,
   });
@@ -215,10 +218,13 @@ class _$VerifyOtpResponseImpl implements _VerifyOtpResponse {
   const _$VerifyOtpResponseImpl({
     required this.status,
     required this.message,
-    required this.otp,
-    @JsonKey(name: 'role_id') required this.roleId,
-    @JsonKey(name: 'user_id') required this.userId,
-    @JsonKey(name: 'is_logged_in') required this.isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) required this.otp,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString)
+    required this.roleId,
+    @JsonKey(name: 'user_id', fromJson: intOrStringToString)
+    required this.userId,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    required this.isLoggedIn,
     required this.code,
     required final List<VerifyData> data,
   }) : _data = data;
@@ -231,15 +237,16 @@ class _$VerifyOtpResponseImpl implements _VerifyOtpResponse {
   @override
   final String message;
   @override
+  @JsonKey(fromJson: intOrStringToString)
   final String otp;
   @override
-  @JsonKey(name: 'role_id')
+  @JsonKey(name: 'role_id', fromJson: intOrStringToString)
   final String roleId;
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: intOrStringToString)
   final String userId;
   @override
-  @JsonKey(name: 'is_logged_in')
+  @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
   final String isLoggedIn;
   @override
   final int code;
@@ -307,10 +314,13 @@ abstract class _VerifyOtpResponse implements VerifyOtpResponse {
   const factory _VerifyOtpResponse({
     required final String status,
     required final String message,
-    required final String otp,
-    @JsonKey(name: 'role_id') required final String roleId,
-    @JsonKey(name: 'user_id') required final String userId,
-    @JsonKey(name: 'is_logged_in') required final String isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) required final String otp,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString)
+    required final String roleId,
+    @JsonKey(name: 'user_id', fromJson: intOrStringToString)
+    required final String userId,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    required final String isLoggedIn,
     required final int code,
     required final List<VerifyData> data,
   }) = _$VerifyOtpResponseImpl;
@@ -323,15 +333,16 @@ abstract class _VerifyOtpResponse implements VerifyOtpResponse {
   @override
   String get message;
   @override
+  @JsonKey(fromJson: intOrStringToString)
   String get otp;
   @override
-  @JsonKey(name: 'role_id')
+  @JsonKey(name: 'role_id', fromJson: intOrStringToString)
   String get roleId;
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: intOrStringToString)
   String get userId;
   @override
-  @JsonKey(name: 'is_logged_in')
+  @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
   String get isLoggedIn;
   @override
   int get code;
@@ -353,6 +364,7 @@ VerifyData _$VerifyDataFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$VerifyData {
   String get token => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: intOrStringToString)
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   @JsonKey(name: 'encryption_key')
@@ -361,22 +373,23 @@ mixin _$VerifyData {
   String get mobileNo => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   String get address => throw _privateConstructorUsedError;
-  @JsonKey(name: 'state_id')
+  @JsonKey(name: 'state_id', fromJson: intOrStringToString)
   String get stateId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'district_id')
+  @JsonKey(name: 'district_id', fromJson: intOrStringToString)
   String get districtId => throw _privateConstructorUsedError;
   @JsonKey(name: 'profile_image')
   String get profileImage => throw _privateConstructorUsedError;
   String get designation => throw _privateConstructorUsedError;
   @JsonKey(name: 'company_name')
   String get companyName => throw _privateConstructorUsedError;
-  @JsonKey(name: 'role_id')
+  @JsonKey(name: 'role_id', fromJson: intOrStringToString)
   String get roleId => throw _privateConstructorUsedError;
   String get role => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: intOrStringToString)
   String get otp => throw _privateConstructorUsedError;
-  @JsonKey(name: 'coin_count')
+  @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
   String get coinCount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'is_logged_in')
+  @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
   String get isLoggedIn => throw _privateConstructorUsedError;
 
   /// Serializes this VerifyData to a JSON map.
@@ -398,22 +411,25 @@ abstract class $VerifyDataCopyWith<$Res> {
   @useResult
   $Res call({
     String token,
-    String id,
+    @JsonKey(fromJson: intOrStringToString) String id,
     String name,
     @JsonKey(name: 'encryption_key') String encryptionKey,
     @JsonKey(name: 'mobile_no') String mobileNo,
     String email,
     String address,
-    @JsonKey(name: 'state_id') String stateId,
-    @JsonKey(name: 'district_id') String districtId,
+    @JsonKey(name: 'state_id', fromJson: intOrStringToString) String stateId,
+    @JsonKey(name: 'district_id', fromJson: intOrStringToString)
+    String districtId,
     @JsonKey(name: 'profile_image') String profileImage,
     String designation,
     @JsonKey(name: 'company_name') String companyName,
-    @JsonKey(name: 'role_id') String roleId,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString) String roleId,
     String role,
-    String otp,
-    @JsonKey(name: 'coin_count') String coinCount,
-    @JsonKey(name: 'is_logged_in') String isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) String otp,
+    @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
+    String coinCount,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    String isLoggedIn,
   });
 }
 
@@ -537,22 +553,25 @@ abstract class _$$VerifyDataImplCopyWith<$Res>
   @useResult
   $Res call({
     String token,
-    String id,
+    @JsonKey(fromJson: intOrStringToString) String id,
     String name,
     @JsonKey(name: 'encryption_key') String encryptionKey,
     @JsonKey(name: 'mobile_no') String mobileNo,
     String email,
     String address,
-    @JsonKey(name: 'state_id') String stateId,
-    @JsonKey(name: 'district_id') String districtId,
+    @JsonKey(name: 'state_id', fromJson: intOrStringToString) String stateId,
+    @JsonKey(name: 'district_id', fromJson: intOrStringToString)
+    String districtId,
     @JsonKey(name: 'profile_image') String profileImage,
     String designation,
     @JsonKey(name: 'company_name') String companyName,
-    @JsonKey(name: 'role_id') String roleId,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString) String roleId,
     String role,
-    String otp,
-    @JsonKey(name: 'coin_count') String coinCount,
-    @JsonKey(name: 'is_logged_in') String isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) String otp,
+    @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
+    String coinCount,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    String isLoggedIn,
   });
 }
 
@@ -668,22 +687,27 @@ class __$$VerifyDataImplCopyWithImpl<$Res>
 class _$VerifyDataImpl implements _VerifyData {
   const _$VerifyDataImpl({
     required this.token,
-    required this.id,
+    @JsonKey(fromJson: intOrStringToString) required this.id,
     required this.name,
     @JsonKey(name: 'encryption_key') required this.encryptionKey,
     @JsonKey(name: 'mobile_no') required this.mobileNo,
     required this.email,
     required this.address,
-    @JsonKey(name: 'state_id') required this.stateId,
-    @JsonKey(name: 'district_id') required this.districtId,
+    @JsonKey(name: 'state_id', fromJson: intOrStringToString)
+    required this.stateId,
+    @JsonKey(name: 'district_id', fromJson: intOrStringToString)
+    required this.districtId,
     @JsonKey(name: 'profile_image') required this.profileImage,
     required this.designation,
     @JsonKey(name: 'company_name') required this.companyName,
-    @JsonKey(name: 'role_id') required this.roleId,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString)
+    required this.roleId,
     required this.role,
-    required this.otp,
-    @JsonKey(name: 'coin_count') required this.coinCount,
-    @JsonKey(name: 'is_logged_in') required this.isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) required this.otp,
+    @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
+    required this.coinCount,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    required this.isLoggedIn,
   });
 
   factory _$VerifyDataImpl.fromJson(Map<String, dynamic> json) =>
@@ -692,6 +716,7 @@ class _$VerifyDataImpl implements _VerifyData {
   @override
   final String token;
   @override
+  @JsonKey(fromJson: intOrStringToString)
   final String id;
   @override
   final String name;
@@ -706,10 +731,10 @@ class _$VerifyDataImpl implements _VerifyData {
   @override
   final String address;
   @override
-  @JsonKey(name: 'state_id')
+  @JsonKey(name: 'state_id', fromJson: intOrStringToString)
   final String stateId;
   @override
-  @JsonKey(name: 'district_id')
+  @JsonKey(name: 'district_id', fromJson: intOrStringToString)
   final String districtId;
   @override
   @JsonKey(name: 'profile_image')
@@ -720,17 +745,18 @@ class _$VerifyDataImpl implements _VerifyData {
   @JsonKey(name: 'company_name')
   final String companyName;
   @override
-  @JsonKey(name: 'role_id')
+  @JsonKey(name: 'role_id', fromJson: intOrStringToString)
   final String roleId;
   @override
   final String role;
   @override
+  @JsonKey(fromJson: intOrStringToString)
   final String otp;
   @override
-  @JsonKey(name: 'coin_count')
+  @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
   final String coinCount;
   @override
-  @JsonKey(name: 'is_logged_in')
+  @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
   final String isLoggedIn;
 
   @override
@@ -810,22 +836,27 @@ class _$VerifyDataImpl implements _VerifyData {
 abstract class _VerifyData implements VerifyData {
   const factory _VerifyData({
     required final String token,
-    required final String id,
+    @JsonKey(fromJson: intOrStringToString) required final String id,
     required final String name,
     @JsonKey(name: 'encryption_key') required final String encryptionKey,
     @JsonKey(name: 'mobile_no') required final String mobileNo,
     required final String email,
     required final String address,
-    @JsonKey(name: 'state_id') required final String stateId,
-    @JsonKey(name: 'district_id') required final String districtId,
+    @JsonKey(name: 'state_id', fromJson: intOrStringToString)
+    required final String stateId,
+    @JsonKey(name: 'district_id', fromJson: intOrStringToString)
+    required final String districtId,
     @JsonKey(name: 'profile_image') required final String profileImage,
     required final String designation,
     @JsonKey(name: 'company_name') required final String companyName,
-    @JsonKey(name: 'role_id') required final String roleId,
+    @JsonKey(name: 'role_id', fromJson: intOrStringToString)
+    required final String roleId,
     required final String role,
-    required final String otp,
-    @JsonKey(name: 'coin_count') required final String coinCount,
-    @JsonKey(name: 'is_logged_in') required final String isLoggedIn,
+    @JsonKey(fromJson: intOrStringToString) required final String otp,
+    @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
+    required final String coinCount,
+    @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
+    required final String isLoggedIn,
   }) = _$VerifyDataImpl;
 
   factory _VerifyData.fromJson(Map<String, dynamic> json) =
@@ -834,6 +865,7 @@ abstract class _VerifyData implements VerifyData {
   @override
   String get token;
   @override
+  @JsonKey(fromJson: intOrStringToString)
   String get id;
   @override
   String get name;
@@ -848,10 +880,10 @@ abstract class _VerifyData implements VerifyData {
   @override
   String get address;
   @override
-  @JsonKey(name: 'state_id')
+  @JsonKey(name: 'state_id', fromJson: intOrStringToString)
   String get stateId;
   @override
-  @JsonKey(name: 'district_id')
+  @JsonKey(name: 'district_id', fromJson: intOrStringToString)
   String get districtId;
   @override
   @JsonKey(name: 'profile_image')
@@ -862,17 +894,18 @@ abstract class _VerifyData implements VerifyData {
   @JsonKey(name: 'company_name')
   String get companyName;
   @override
-  @JsonKey(name: 'role_id')
+  @JsonKey(name: 'role_id', fromJson: intOrStringToString)
   String get roleId;
   @override
   String get role;
   @override
+  @JsonKey(fromJson: intOrStringToString)
   String get otp;
   @override
-  @JsonKey(name: 'coin_count')
+  @JsonKey(name: 'coin_count', fromJson: intOrStringToString)
   String get coinCount;
   @override
-  @JsonKey(name: 'is_logged_in')
+  @JsonKey(name: 'is_logged_in', fromJson: intOrStringToString)
   String get isLoggedIn;
 
   /// Create a copy of VerifyData

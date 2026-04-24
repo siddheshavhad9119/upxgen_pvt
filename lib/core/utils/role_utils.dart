@@ -93,8 +93,8 @@ class RoleUtils {
   static String homeRouteFor(AppUserRole role) {
     switch (role) {
       case AppUserRole.employer: return '/employer';
-      case AppUserRole.mentor:   return '/intern'; // mentor reuses intern shell
-      case AppUserRole.intern:   return '/intern';
+      case AppUserRole.mentor:   return '/mentor'; // mentor reuses intern shell
+      case AppUserRole.intern:   return '/home';
     }
   }
 
