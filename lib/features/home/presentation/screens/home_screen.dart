@@ -1692,22 +1692,32 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   String get _appRole => AppPrefs.instance.appRole;
   String get _roleId  => AppPrefs.instance.roleId;
 
-  bool get _isEmployer {
-    if (_appRole == RoleUtils.ROLE_EMPLOYER)           return true;
-    if (_roleId  == RoleUtils.ROLE_ID_EMPLOYER)        return true;
-    if (_appRole.toLowerCase() == 'employer')          return true;
-    return false;
-  }
+  // bool get _isEmployer {
+  //   if (_appRole == RoleUtils.ROLE_EMPLOYER)           return true;
+  //   if (_roleId  == RoleUtils.ROLE_ID_EMPLOYER)        return true;
+  //   if (_appRole.toLowerCase() == 'employer')          return true;
+  //   return false;
+  // }
+  //
+  // bool get _isMentor {
+  //   if (_appRole == RoleUtils.ROLE_MENTOR)             return true;
+  //   if (_roleId  == RoleUtils.ROLE_ID_MENTOR)          return true;
+  //   if (_appRole.toLowerCase() == 'mentor')            return true;
+  //   return false;
+  // }
+  //
+  // bool get _isIntern => !_isEmployer && !_isMentor;
 
-  bool get _isMentor {
-    if (_appRole == RoleUtils.ROLE_MENTOR)             return true;
-    if (_roleId  == RoleUtils.ROLE_ID_MENTOR)          return true;
-    if (_appRole.toLowerCase() == 'mentor')            return true;
-    return false;
-  }
+  AppUserRole get currentRole =>
+      RoleUtils.resolve(
+        isLoggedIn: AppPrefs.instance.isLoggedIn,
+        roleId: AppPrefs.instance.roleId,
+        appRole: AppPrefs.instance.appRole,
+      );
 
-  bool get _isIntern => !_isEmployer && !_isMentor;
-
+  bool get _isEmployer => currentRole == AppUserRole.employer;
+  bool get _isMentor   => currentRole == AppUserRole.mentor;
+  bool get _isIntern   => currentRole == AppUserRole.intern;
   // ── Prefs shortcuts ────────────────────────────────────────────────────────
   String get _userId => AppPrefs.instance.userId;
   // Kotlin uses languageName stored as language code e.g. "en", "hi"
@@ -1728,7 +1738,9 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkFirstLogin();
-      _fetchAll();
+      if (mounted) {
+        _fetchAll();
+      }
     });
   }
 
@@ -1739,7 +1751,37 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   }
 
   // ── Fetch all data — mirrors Kotlin fetchInitialData() ─────────────────────
-  void _fetchAll() {
+  // void _fetchAll() {
+  //   // Debug — print what we have in prefs
+  //   debugPrint('═══ HOME FETCH DEBUG ═══');
+  //   debugPrint('userId     : ${AppPrefs.instance.userId}');
+  //   debugPrint('appRole    : ${AppPrefs.instance.appRole}');
+  //   debugPrint('roleId     : ${AppPrefs.instance.roleId}');
+  //   debugPrint('languageName: ${AppPrefs.instance.languageName}');
+  //   debugPrint('isLoggedIn : ${AppPrefs.instance.isLoggedIn}');
+  //   debugPrint('isEmployer : $_isEmployer');
+  //   debugPrint('isMentor   : $_isMentor');
+  //   debugPrint('isIntern   : $_isIntern');
+  //   debugPrint('═══════════════════════');
+  //
+  //   _fetchCategories();
+  //   _fetchDashboard();
+  // }
+
+  Future<void> _fetchAll() async {
+    await ref
+        .read(manageMainCategoryControllerProvider.notifier)
+        .fetchManageMainCategories(languageCode: _lang);
+
+    final cats =
+        ref.read(manageMainCategoryControllerProvider)
+            .valueOrNull
+            ?.data ?? [];
+
+    if (cats.isNotEmpty) {
+      _catId = cats.first.id.toString(); // Kotlin-like default category
+    }
+
     // Debug — print what we have in prefs
     debugPrint('═══ HOME FETCH DEBUG ═══');
     debugPrint('userId     : ${AppPrefs.instance.userId}');
@@ -1751,8 +1793,6 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     debugPrint('isMentor   : $_isMentor');
     debugPrint('isIntern   : $_isIntern');
     debugPrint('═══════════════════════');
-
-    _fetchCategories();
     _fetchDashboard();
   }
 
@@ -1867,9 +1907,21 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
         (emprState?.isLoading ?? false) || (mentorState?.isLoading ?? false);
 
     // Show error if API failed
-    final dashError = empState?.error ?? emprState?.error ?? mentorState?.error;
+    //final dashError = empState?.error ?? emprState?.error ?? mentorState?.error;
+    // if (dashError != null) {
+    //   debugPrint('HOME API ERROR: $dashError');
+    // }
+    debugPrint("empState error => ${empState?.error}");
+    debugPrint("emprState error => ${emprState?.error}");
+    debugPrint("mentorState error => ${mentorState?.error}");
+
+    final dashError =
+        empState?.error ??
+            emprState?.error ??
+            mentorState?.error;
+
     if (dashError != null) {
-      debugPrint('HOME API ERROR: $dashError');
+      debugPrint("HOME API ERROR: $dashError");
     }
 
     // Extract first data item from whichever response is active

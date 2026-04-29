@@ -3,6 +3,21 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'home_response.freezed.dart';
 part 'home_response.g.dart';
 
+String _toString(dynamic value) {
+  if (value == null) return '';
+  return value.toString();
+}
+
+class _StringConverter implements JsonConverter<String, dynamic> {
+  const _StringConverter();
+
+  @override
+  String fromJson(dynamic json) => _toString(json);
+
+  @override
+  dynamic toJson(String value) => value;
+}
+
 // =============================================================================
 // HomeResponse — root wrapper
 // =============================================================================
@@ -275,9 +290,15 @@ class JobTypes with _$JobTypes {
 @freezed
 class Categories with _$Categories {
   const factory Categories({
-    @Default(0) int category_ids,
+    //@Default(0) int category_ids,
+    @_StringConverter()
+    @Default('')
+    String category_ids,
     @Default('') String category_names,
-    @Default('') String vacancies, // String in Kotlin
+    //@Default('') String vacancies, // String in Kotlin
+    @_StringConverter()
+    @Default('')
+    String vacancies,
     @Default('') String name,
   }) = _Categories;
 
@@ -296,7 +317,10 @@ class Categories with _$Categories {
 @freezed
 class SubCategories with _$SubCategories {
   const factory SubCategories({
-    @Default(0) int sub_category_ids,
+    //@Default(0) int sub_category_ids,
+    @_StringConverter()
+    @Default('')
+    String sub_category_ids,
     @Default('') String sub_category_names,
     @Default('') String name,
   }) = _SubCategories;
@@ -402,9 +426,15 @@ class JobType with _$JobType {
 @freezed
 class Category with _$Category {
   const factory Category({
-    @Default(0) int category_ids,
+    //@Default(0) int category_ids,
+    @_StringConverter()
+    @Default('')
+    String category_ids,
     @Default('') String category_names,
-    @Default('') String vacancies, // String in Kotlin
+    //@Default('') String vacancies, // String in Kotlin
+    @_StringConverter()
+    @Default('')
+    String vacancies,
     @Default('') String name,
   }) = _Category;
 
@@ -423,7 +453,10 @@ class Category with _$Category {
 @freezed
 class SubCategory with _$SubCategory {
   const factory SubCategory({
-    @Default(0) int sub_category_ids,
+    //@Default(0) int sub_category_ids,
+    @_StringConverter()
+    @Default('')
+    String sub_category_ids,
     @Default('') String sub_category_names,
     @Default('') String name,
   }) = _SubCategory;
@@ -785,18 +818,38 @@ class ChallenegeTypeData with _$ChallenegeTypeData {
 @freezed
 class MentorData with _$MentorData {
   const factory MentorData({
-    @JsonKey(name: 'id') String? id,
+    //@JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id')
+    @_StringConverter()
+    @Default('')
+    String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    //@JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id')
+    @_StringConverter()
+    @Default('')
+    String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    //@JsonKey(name: 'state_id') String? stateId,
+    @JsonKey(name: 'state_id')
+    @_StringConverter()
+    @Default('')
+    String stateId,
+    //@JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'district_id')
+    @_StringConverter()
+    @Default('')
+    String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    //@JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode')
+    @_StringConverter()
+    @Default('')
+    String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -809,8 +862,16 @@ class MentorData with _$MentorData {
     @Default([])
     List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
-    @JsonKey(name: 'sub_category_id') String? subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    //@JsonKey(name: 'sub_category_id') String? subCategoryId,
+    @JsonKey(name: 'sub_category_id')
+    @_StringConverter()
+    @Default('')
+    String subCategoryId,
+    //@JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'gender_id')
+    @_StringConverter()
+    @Default('')
+    String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
   }) = _MentorData;

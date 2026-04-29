@@ -258,10 +258,13 @@ class OtpRepository {
     final dataList = rawData is List ? rawData : [];
 
     if (dataList.isNotEmpty) {
+      print("raw data => $rawData");
+      print("data length => ${dataList.length}");
       final d = dataList[0] as Map<String, dynamic>;
 
       // Safe field extraction — API mixes int and String freely
-      final userId   = _s(d['id']);
+      //final userId   = _s(d['id']);
+      final userId = _s(d['id'] ?? d['user_id']);
       final name     = _s(d['name']);
       final mobile   = _s(d['mobile_no']);
       final tok      = _s(d['token']);
@@ -312,6 +315,9 @@ class OtpRepository {
             '════════════════════════');
         return true;
       }());
+      print('userId saved in prefs: ${AppPrefs.instance.userId}');
+      print('roleId saved in prefs: ${AppPrefs.instance.roleId}');
+
     }
 
     // Still try to parse the Freezed model for the return value

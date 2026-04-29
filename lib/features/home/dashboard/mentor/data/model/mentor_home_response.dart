@@ -3,6 +3,22 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'mentor_home_response.freezed.dart';
 part 'mentor_home_response.g.dart';
 
+
+String _toString(dynamic value) {
+  if (value == null) return '';
+  return value.toString();
+}
+
+class _StringConverter implements JsonConverter<String, dynamic> {
+  const _StringConverter();
+
+  @override
+  String fromJson(dynamic json) => _toString(json);
+
+  @override
+  dynamic toJson(String value) => value;
+}
+
 // =============================================================================
 // MentorHomeResponse — root wrapper
 // =============================================================================
@@ -130,19 +146,44 @@ class MentorHomeMainData with _$MentorHomeMainData {
 class MenteesData with _$MenteesData {
   const factory MenteesData({
     @JsonKey(name: 'join_mentorship_id') String? joinMentorshipId,
-    @JsonKey(name: 'user_id') String? userId,
-    @JsonKey(name: 'id') String? id,
+    //@JsonKey(name: 'user_id') String? userId,
+    //@JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'user_id')
+    @_StringConverter()
+    @Default('')
+    String userId,
+
+    @JsonKey(name: 'id')
+    @_StringConverter()
+    @Default('')
+    String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    //@JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id')
+    @_StringConverter()
+    @Default('')
+    String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    //@JsonKey(name: 'state_id') String? stateId,
+    @JsonKey(name: 'state_id')
+    @_StringConverter()
+    @Default('')
+    String stateId,
+    //@JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'district_id')
+    @_StringConverter()
+    @Default('')
+    String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    //@JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode')
+    @_StringConverter()
+    @Default('')
+    String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -158,7 +199,11 @@ class MenteesData with _$MenteesData {
     @JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
     // ArrayList<String> in Kotlin (not String? like employer version)
     @JsonKey(name: 'sub_category_id') @Default([]) List<String> subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    //@JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'gender_id')
+    @_StringConverter()
+    @Default('')
+    String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
     // Extra field specific to MenteesData (not in MentorData):
@@ -218,18 +263,38 @@ class MenteesData with _$MenteesData {
 @freezed
 class MentorData with _$MentorData {
   const factory MentorData({
-    @JsonKey(name: 'id') String? id,
+    //@JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id')
+    @_StringConverter()
+    @Default('')
+    String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    //@JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id')
+    @_StringConverter()
+    @Default('')
+    String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    //@JsonKey(name: 'state_id') String? stateId,
+    @JsonKey(name: 'state_id')
+    @_StringConverter()
+    @Default('')
+    String stateId,
+    //@JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'district_id')
+    @_StringConverter()
+    @Default('')
+    String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    //@JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode')
+    @_StringConverter()
+    @Default('')
+    String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -248,7 +313,11 @@ class MentorData with _$MentorData {
     @JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
     // ArrayList<String> in Kotlin (not String? like employer version)
     @JsonKey(name: 'sub_category_id') @Default([]) List<String> subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    //@JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'gender_id')
+    @_StringConverter()
+    @Default('')
+    String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
     @JsonKey(name: 'is_join') int? isJoin,

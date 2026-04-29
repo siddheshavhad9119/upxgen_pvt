@@ -3,6 +3,22 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'employer_response.freezed.dart';
 part 'employer_response.g.dart';
 
+String _toString(dynamic value) {
+  if (value == null) return '';
+  return value.toString();
+}
+
+class _StringConverter implements JsonConverter<String, dynamic> {
+  const _StringConverter();
+
+  @override
+  String fromJson(dynamic json) => _toString(json);
+
+  @override
+  dynamic toJson(String value) => value;
+}
+
+
 // =============================================================================
 // EmployeerResponse — root wrapper (note: typo preserved from Kotlin)
 // =============================================================================
@@ -74,8 +90,14 @@ class EmployeerResponse with _$EmployeerResponse {
 @freezed
 class EmployeerData with _$EmployeerData {
   const factory EmployeerData({
-    @Default('') String id,
-    @Default('') String user_id,
+    //@Default('') String id,
+    @_StringConverter()
+    @Default('')
+    String id,
+    //@Default('') String user_id,
+    @_StringConverter()
+    @Default('')
+    String user_id,
     @Default('') String available_status,
     @Default('') String selected_status,
     @Default('') String already_applied,
@@ -98,8 +120,14 @@ class EmployeerData with _$EmployeerData {
     @Default('') String location,
     @Default('') String name,
     @Default('') String company_name,
-    @Default('') String salary_amount,
-    @Default('') String salary,
+    //@Default('') String salary_amount,
+    @_StringConverter()
+    @Default('')
+    String salary_amount,
+    //@Default('') String salary,
+    @_StringConverter()
+    @Default('')
+    String salary,
     @Default('') String salary_type,
     @Default('') String created_at,
     @Default([]) List<JobType> job_types,
@@ -141,14 +169,26 @@ class EmployeerData with _$EmployeerData {
 @freezed
 class EmpData with _$EmpData {
   const factory EmpData({
-    String? job_request_id,
-    String? job_id,
+    //String? job_request_id,
+    @_StringConverter()
+    @Default('')
+    String job_request_id,
+    //String? job_id,
+    @_StringConverter()
+    @Default('')
+    String job_id,
     String? job_request_status,
     String? job_request_date,
     String? status_date,
-    @Default('') String user_id,
+    //@Default('') String user_id,
+    @_StringConverter()
+    @Default('')
+    String user_id,
     @Default('') String user_name,
-    @Default('') String mobile_no,
+    //@Default('') String mobile_no,
+    @_StringConverter()
+    @Default('')
+    String mobile_no,
     @Default('') String email,
     String? select_status,
     String? apply_status,
@@ -201,9 +241,15 @@ class JobType with _$JobType {
 @freezed
 class Category with _$Category {
   const factory Category({
-    @Default(0) int category_ids,
+    //@Default(0) int category_ids,
+    @_StringConverter()
+    @Default('')
+    String category_ids,
     @Default('') String category_names,
-    @Default('') String vacancies, // String in Kotlin
+    //@Default('') String vacancies, // String in Kotlin
+    @_StringConverter()
+    @Default('')
+    String vacancies,
     @Default('') String name,
   }) = _Category;
 
@@ -228,9 +274,15 @@ class Category with _$Category {
 @freezed
 class SubCategory with _$SubCategory {
   const factory SubCategory({
-    @Default(0) int sub_category_ids,
+    //@Default(0) int sub_category_ids,
+    @_StringConverter()
+    @Default('')
+    String sub_category_ids,
     @Default('') String sub_category_names,
     @Default('') String name,
+    @_StringConverter()
+    @Default('')
+    String vacancies,
   }) = _SubCategory;
 
   factory SubCategory.fromJson(Map<String, dynamic> json) =>

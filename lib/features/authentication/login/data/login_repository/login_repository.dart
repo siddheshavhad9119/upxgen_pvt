@@ -1,7 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/authentication/login/data/model/otp_response.dart';
+
+import '../../../../../core/encryption/AES_util.dart';
 
 part 'login_repository.g.dart';
 
@@ -87,7 +90,28 @@ class LoginRepository {
       ),
     );
 
-    return OtpResponse.fromJson(response.data!);
+    //return OtpResponse.fromJson(response.data!);
+    final otpResponse = OtpResponse.fromJson(response.data!);
+
+    if (kDebugMode) {
+      try {
+        final encryptedOtp = otpResponse.data?.first.otp;
+
+        if (encryptedOtp != null) {
+          final decryptedOtp = AESUtil.decrypt(
+            base64Encrypted: encryptedOtp,
+            base64Key: key,
+            base64Iv: iv,
+          );
+
+          debugPrint("🔓 DECRYPTED OTP: $decryptedOtp");
+        }
+      } catch (e) {
+        debugPrint("OTP decrypt failed: $e");
+      }
+    }
+
+    return otpResponse;
   }
 }
 

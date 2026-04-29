@@ -2824,10 +2824,13 @@ Categories _$CategoriesFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Categories {
-  int get category_ids => throw _privateConstructorUsedError;
-  String get category_names => throw _privateConstructorUsedError;
-  String get vacancies =>
-      throw _privateConstructorUsedError; // String in Kotlin
+  //@Default(0) int category_ids,
+  @_StringConverter()
+  String get category_ids => throw _privateConstructorUsedError;
+  String get category_names =>
+      throw _privateConstructorUsedError; //@Default('') String vacancies, // String in Kotlin
+  @_StringConverter()
+  String get vacancies => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
   /// Serializes this Categories to a JSON map.
@@ -2848,9 +2851,9 @@ abstract class $CategoriesCopyWith<$Res> {
   ) = _$CategoriesCopyWithImpl<$Res, Categories>;
   @useResult
   $Res call({
-    int category_ids,
+    @_StringConverter() String category_ids,
     String category_names,
-    String vacancies,
+    @_StringConverter() String vacancies,
     String name,
   });
 }
@@ -2880,7 +2883,7 @@ class _$CategoriesCopyWithImpl<$Res, $Val extends Categories>
             category_ids: null == category_ids
                 ? _value.category_ids
                 : category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             category_names: null == category_names
                 ? _value.category_names
                 : category_names // ignore: cast_nullable_to_non_nullable
@@ -2909,9 +2912,9 @@ abstract class _$$CategoriesImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int category_ids,
+    @_StringConverter() String category_ids,
     String category_names,
-    String vacancies,
+    @_StringConverter() String vacancies,
     String name,
   });
 }
@@ -2940,7 +2943,7 @@ class __$$CategoriesImplCopyWithImpl<$Res>
         category_ids: null == category_ids
             ? _value.category_ids
             : category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         category_names: null == category_names
             ? _value.category_names
             : category_names // ignore: cast_nullable_to_non_nullable
@@ -2962,25 +2965,28 @@ class __$$CategoriesImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoriesImpl implements _Categories {
   const _$CategoriesImpl({
-    this.category_ids = 0,
+    @_StringConverter() this.category_ids = '',
     this.category_names = '',
-    this.vacancies = '',
+    @_StringConverter() this.vacancies = '',
     this.name = '',
   });
 
   factory _$CategoriesImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoriesImplFromJson(json);
 
+  //@Default(0) int category_ids,
   @override
   @JsonKey()
-  final int category_ids;
+  @_StringConverter()
+  final String category_ids;
   @override
   @JsonKey()
   final String category_names;
+  //@Default('') String vacancies, // String in Kotlin
   @override
   @JsonKey()
+  @_StringConverter()
   final String vacancies;
-  // String in Kotlin
   @override
   @JsonKey()
   final String name;
@@ -3025,21 +3031,24 @@ class _$CategoriesImpl implements _Categories {
 
 abstract class _Categories implements Categories {
   const factory _Categories({
-    final int category_ids,
+    @_StringConverter() final String category_ids,
     final String category_names,
-    final String vacancies,
+    @_StringConverter() final String vacancies,
     final String name,
   }) = _$CategoriesImpl;
 
   factory _Categories.fromJson(Map<String, dynamic> json) =
       _$CategoriesImpl.fromJson;
 
+  //@Default(0) int category_ids,
   @override
-  int get category_ids;
+  @_StringConverter()
+  String get category_ids;
   @override
-  String get category_names;
+  String get category_names; //@Default('') String vacancies, // String in Kotlin
   @override
-  String get vacancies; // String in Kotlin
+  @_StringConverter()
+  String get vacancies;
   @override
   String get name;
 
@@ -3057,7 +3066,9 @@ SubCategories _$SubCategoriesFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCategories {
-  int get sub_category_ids => throw _privateConstructorUsedError;
+  //@Default(0) int sub_category_ids,
+  @_StringConverter()
+  String get sub_category_ids => throw _privateConstructorUsedError;
   String get sub_category_names => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -3078,7 +3089,11 @@ abstract class $SubCategoriesCopyWith<$Res> {
     $Res Function(SubCategories) then,
   ) = _$SubCategoriesCopyWithImpl<$Res, SubCategories>;
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -3105,7 +3120,7 @@ class _$SubCategoriesCopyWithImpl<$Res, $Val extends SubCategories>
             sub_category_ids: null == sub_category_ids
                 ? _value.sub_category_ids
                 : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             sub_category_names: null == sub_category_names
                 ? _value.sub_category_names
                 : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -3129,7 +3144,11 @@ abstract class _$$SubCategoriesImplCopyWith<$Res>
   ) = __$$SubCategoriesImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -3155,7 +3174,7 @@ class __$$SubCategoriesImplCopyWithImpl<$Res>
         sub_category_ids: null == sub_category_ids
             ? _value.sub_category_ids
             : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         sub_category_names: null == sub_category_names
             ? _value.sub_category_names
             : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -3173,7 +3192,7 @@ class __$$SubCategoriesImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubCategoriesImpl implements _SubCategories {
   const _$SubCategoriesImpl({
-    this.sub_category_ids = 0,
+    @_StringConverter() this.sub_category_ids = '',
     this.sub_category_names = '',
     this.name = '',
   });
@@ -3181,9 +3200,11 @@ class _$SubCategoriesImpl implements _SubCategories {
   factory _$SubCategoriesImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCategoriesImplFromJson(json);
 
+  //@Default(0) int sub_category_ids,
   @override
   @JsonKey()
-  final int sub_category_ids;
+  @_StringConverter()
+  final String sub_category_ids;
   @override
   @JsonKey()
   final String sub_category_names;
@@ -3229,7 +3250,7 @@ class _$SubCategoriesImpl implements _SubCategories {
 
 abstract class _SubCategories implements SubCategories {
   const factory _SubCategories({
-    final int sub_category_ids,
+    @_StringConverter() final String sub_category_ids,
     final String sub_category_names,
     final String name,
   }) = _$SubCategoriesImpl;
@@ -3237,8 +3258,10 @@ abstract class _SubCategories implements SubCategories {
   factory _SubCategories.fromJson(Map<String, dynamic> json) =
       _$SubCategoriesImpl.fromJson;
 
+  //@Default(0) int sub_category_ids,
   @override
-  int get sub_category_ids;
+  @_StringConverter()
+  String get sub_category_ids;
   @override
   String get sub_category_names;
   @override
@@ -4299,10 +4322,13 @@ Category _$CategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Category {
-  int get category_ids => throw _privateConstructorUsedError;
-  String get category_names => throw _privateConstructorUsedError;
-  String get vacancies =>
-      throw _privateConstructorUsedError; // String in Kotlin
+  //@Default(0) int category_ids,
+  @_StringConverter()
+  String get category_ids => throw _privateConstructorUsedError;
+  String get category_names =>
+      throw _privateConstructorUsedError; //@Default('') String vacancies, // String in Kotlin
+  @_StringConverter()
+  String get vacancies => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
   /// Serializes this Category to a JSON map.
@@ -4321,9 +4347,9 @@ abstract class $CategoryCopyWith<$Res> {
       _$CategoryCopyWithImpl<$Res, Category>;
   @useResult
   $Res call({
-    int category_ids,
+    @_StringConverter() String category_ids,
     String category_names,
-    String vacancies,
+    @_StringConverter() String vacancies,
     String name,
   });
 }
@@ -4353,7 +4379,7 @@ class _$CategoryCopyWithImpl<$Res, $Val extends Category>
             category_ids: null == category_ids
                 ? _value.category_ids
                 : category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             category_names: null == category_names
                 ? _value.category_names
                 : category_names // ignore: cast_nullable_to_non_nullable
@@ -4382,9 +4408,9 @@ abstract class _$$CategoryImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int category_ids,
+    @_StringConverter() String category_ids,
     String category_names,
-    String vacancies,
+    @_StringConverter() String vacancies,
     String name,
   });
 }
@@ -4413,7 +4439,7 @@ class __$$CategoryImplCopyWithImpl<$Res>
         category_ids: null == category_ids
             ? _value.category_ids
             : category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         category_names: null == category_names
             ? _value.category_names
             : category_names // ignore: cast_nullable_to_non_nullable
@@ -4435,25 +4461,28 @@ class __$$CategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryImpl implements _Category {
   const _$CategoryImpl({
-    this.category_ids = 0,
+    @_StringConverter() this.category_ids = '',
     this.category_names = '',
-    this.vacancies = '',
+    @_StringConverter() this.vacancies = '',
     this.name = '',
   });
 
   factory _$CategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryImplFromJson(json);
 
+  //@Default(0) int category_ids,
   @override
   @JsonKey()
-  final int category_ids;
+  @_StringConverter()
+  final String category_ids;
   @override
   @JsonKey()
   final String category_names;
+  //@Default('') String vacancies, // String in Kotlin
   @override
   @JsonKey()
+  @_StringConverter()
   final String vacancies;
-  // String in Kotlin
   @override
   @JsonKey()
   final String name;
@@ -4498,21 +4527,24 @@ class _$CategoryImpl implements _Category {
 
 abstract class _Category implements Category {
   const factory _Category({
-    final int category_ids,
+    @_StringConverter() final String category_ids,
     final String category_names,
-    final String vacancies,
+    @_StringConverter() final String vacancies,
     final String name,
   }) = _$CategoryImpl;
 
   factory _Category.fromJson(Map<String, dynamic> json) =
       _$CategoryImpl.fromJson;
 
+  //@Default(0) int category_ids,
   @override
-  int get category_ids;
+  @_StringConverter()
+  String get category_ids;
   @override
-  String get category_names;
+  String get category_names; //@Default('') String vacancies, // String in Kotlin
   @override
-  String get vacancies; // String in Kotlin
+  @_StringConverter()
+  String get vacancies;
   @override
   String get name;
 
@@ -4530,7 +4562,9 @@ SubCategory _$SubCategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCategory {
-  int get sub_category_ids => throw _privateConstructorUsedError;
+  //@Default(0) int sub_category_ids,
+  @_StringConverter()
+  String get sub_category_ids => throw _privateConstructorUsedError;
   String get sub_category_names => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -4551,7 +4585,11 @@ abstract class $SubCategoryCopyWith<$Res> {
     $Res Function(SubCategory) then,
   ) = _$SubCategoryCopyWithImpl<$Res, SubCategory>;
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -4578,7 +4616,7 @@ class _$SubCategoryCopyWithImpl<$Res, $Val extends SubCategory>
             sub_category_ids: null == sub_category_ids
                 ? _value.sub_category_ids
                 : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             sub_category_names: null == sub_category_names
                 ? _value.sub_category_names
                 : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -4602,7 +4640,11 @@ abstract class _$$SubCategoryImplCopyWith<$Res>
   ) = __$$SubCategoryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -4628,7 +4670,7 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
         sub_category_ids: null == sub_category_ids
             ? _value.sub_category_ids
             : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         sub_category_names: null == sub_category_names
             ? _value.sub_category_names
             : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -4646,7 +4688,7 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubCategoryImpl implements _SubCategory {
   const _$SubCategoryImpl({
-    this.sub_category_ids = 0,
+    @_StringConverter() this.sub_category_ids = '',
     this.sub_category_names = '',
     this.name = '',
   });
@@ -4654,9 +4696,11 @@ class _$SubCategoryImpl implements _SubCategory {
   factory _$SubCategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCategoryImplFromJson(json);
 
+  //@Default(0) int sub_category_ids,
   @override
   @JsonKey()
-  final int sub_category_ids;
+  @_StringConverter()
+  final String sub_category_ids;
   @override
   @JsonKey()
   final String sub_category_names;
@@ -4702,7 +4746,7 @@ class _$SubCategoryImpl implements _SubCategory {
 
 abstract class _SubCategory implements SubCategory {
   const factory _SubCategory({
-    final int sub_category_ids,
+    @_StringConverter() final String sub_category_ids,
     final String sub_category_names,
     final String name,
   }) = _$SubCategoryImpl;
@@ -4710,8 +4754,10 @@ abstract class _SubCategory implements SubCategory {
   factory _SubCategory.fromJson(Map<String, dynamic> json) =
       _$SubCategoryImpl.fromJson;
 
+  //@Default(0) int sub_category_ids,
   @override
-  int get sub_category_ids;
+  @_StringConverter()
+  String get sub_category_ids;
   @override
   String get sub_category_names;
   @override
@@ -7771,8 +7817,10 @@ MentorData _$MentorDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MentorData {
+  //@JsonKey(name: 'id') String? id,
   @JsonKey(name: 'id')
-  String? get id => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'name')
   String? get name => throw _privateConstructorUsedError;
   @JsonKey(name: 'mobile_no')
@@ -7780,21 +7828,25 @@ mixin _$MentorData {
   @JsonKey(name: 'email')
   String? get email => throw _privateConstructorUsedError;
   @JsonKey(name: 'address')
-  String? get address => throw _privateConstructorUsedError;
+  String? get address => throw _privateConstructorUsedError; //@JsonKey(name: 'role_id') String? roleId,
   @JsonKey(name: 'role_id')
-  String? get roleId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get roleId => throw _privateConstructorUsedError;
   @JsonKey(name: 'role_name')
-  String? get roleName => throw _privateConstructorUsedError;
+  String? get roleName => throw _privateConstructorUsedError; //@JsonKey(name: 'state_id') String? stateId,
   @JsonKey(name: 'state_id')
-  String? get stateId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get stateId => throw _privateConstructorUsedError; //@JsonKey(name: 'district_id') String? districtId,
   @JsonKey(name: 'district_id')
-  String? get districtId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get districtId => throw _privateConstructorUsedError;
   @JsonKey(name: 'state_name')
   String? get stateName => throw _privateConstructorUsedError;
   @JsonKey(name: 'district_name')
-  String? get districtName => throw _privateConstructorUsedError;
+  String? get districtName => throw _privateConstructorUsedError; //@JsonKey(name: 'pincode') String? pincode,
   @JsonKey(name: 'pincode')
-  String? get pincode => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get pincode => throw _privateConstructorUsedError;
   @JsonKey(name: 'profile_image')
   String? get profileImage => throw _privateConstructorUsedError;
   @JsonKey(name: 'aadhar_image')
@@ -7815,11 +7867,13 @@ mixin _$MentorData {
   List<MentorMainCategory> get mentorMainCategory =>
       throw _privateConstructorUsedError;
   @JsonKey(name: 'category_id')
-  List<String> get categoryId => throw _privateConstructorUsedError;
+  List<String> get categoryId => throw _privateConstructorUsedError; //@JsonKey(name: 'sub_category_id') String? subCategoryId,
   @JsonKey(name: 'sub_category_id')
-  String? get subCategoryId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get subCategoryId => throw _privateConstructorUsedError; //@JsonKey(name: 'gender_id') String? genderId,
   @JsonKey(name: 'gender_id')
-  String? get genderId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get genderId => throw _privateConstructorUsedError;
   @JsonKey(name: 'created_at')
   String? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: 'updated_at')
@@ -7843,18 +7897,18 @@ abstract class $MentorDataCopyWith<$Res> {
   ) = _$MentorDataCopyWithImpl<$Res, MentorData>;
   @useResult
   $Res call({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -7866,8 +7920,8 @@ abstract class $MentorDataCopyWith<$Res> {
     @JsonKey(name: 'mentor_main_category')
     List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') List<String> categoryId,
-    @JsonKey(name: 'sub_category_id') String? subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'sub_category_id') @_StringConverter() String subCategoryId,
+    @JsonKey(name: 'gender_id') @_StringConverter() String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
   });
@@ -7888,18 +7942,18 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? name = freezed,
     Object? mobileNo = freezed,
     Object? email = freezed,
     Object? address = freezed,
-    Object? roleId = freezed,
+    Object? roleId = null,
     Object? roleName = freezed,
-    Object? stateId = freezed,
-    Object? districtId = freezed,
+    Object? stateId = null,
+    Object? districtId = null,
     Object? stateName = freezed,
     Object? districtName = freezed,
-    Object? pincode = freezed,
+    Object? pincode = null,
     Object? profileImage = freezed,
     Object? aadharImage = freezed,
     Object? designation = freezed,
@@ -7910,17 +7964,17 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
     Object? mentorDocument = freezed,
     Object? mentorMainCategory = null,
     Object? categoryId = null,
-    Object? subCategoryId = freezed,
-    Object? genderId = freezed,
+    Object? subCategoryId = null,
+    Object? genderId = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
-            id: freezed == id
+            id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             name: freezed == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -7937,22 +7991,22 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.address
                 : address // ignore: cast_nullable_to_non_nullable
                       as String?,
-            roleId: freezed == roleId
+            roleId: null == roleId
                 ? _value.roleId
                 : roleId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             roleName: freezed == roleName
                 ? _value.roleName
                 : roleName // ignore: cast_nullable_to_non_nullable
                       as String?,
-            stateId: freezed == stateId
+            stateId: null == stateId
                 ? _value.stateId
                 : stateId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            districtId: freezed == districtId
+                      as String,
+            districtId: null == districtId
                 ? _value.districtId
                 : districtId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             stateName: freezed == stateName
                 ? _value.stateName
                 : stateName // ignore: cast_nullable_to_non_nullable
@@ -7961,10 +8015,10 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.districtName
                 : districtName // ignore: cast_nullable_to_non_nullable
                       as String?,
-            pincode: freezed == pincode
+            pincode: null == pincode
                 ? _value.pincode
                 : pincode // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             profileImage: freezed == profileImage
                 ? _value.profileImage
                 : profileImage // ignore: cast_nullable_to_non_nullable
@@ -8005,14 +8059,14 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.categoryId
                 : categoryId // ignore: cast_nullable_to_non_nullable
                       as List<String>,
-            subCategoryId: freezed == subCategoryId
+            subCategoryId: null == subCategoryId
                 ? _value.subCategoryId
                 : subCategoryId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            genderId: freezed == genderId
+                      as String,
+            genderId: null == genderId
                 ? _value.genderId
                 : genderId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -8037,18 +8091,18 @@ abstract class _$$MentorDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -8060,8 +8114,8 @@ abstract class _$$MentorDataImplCopyWith<$Res>
     @JsonKey(name: 'mentor_main_category')
     List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') List<String> categoryId,
-    @JsonKey(name: 'sub_category_id') String? subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'sub_category_id') @_StringConverter() String subCategoryId,
+    @JsonKey(name: 'gender_id') @_StringConverter() String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
   });
@@ -8081,18 +8135,18 @@ class __$$MentorDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? name = freezed,
     Object? mobileNo = freezed,
     Object? email = freezed,
     Object? address = freezed,
-    Object? roleId = freezed,
+    Object? roleId = null,
     Object? roleName = freezed,
-    Object? stateId = freezed,
-    Object? districtId = freezed,
+    Object? stateId = null,
+    Object? districtId = null,
     Object? stateName = freezed,
     Object? districtName = freezed,
-    Object? pincode = freezed,
+    Object? pincode = null,
     Object? profileImage = freezed,
     Object? aadharImage = freezed,
     Object? designation = freezed,
@@ -8103,17 +8157,17 @@ class __$$MentorDataImplCopyWithImpl<$Res>
     Object? mentorDocument = freezed,
     Object? mentorMainCategory = null,
     Object? categoryId = null,
-    Object? subCategoryId = freezed,
-    Object? genderId = freezed,
+    Object? subCategoryId = null,
+    Object? genderId = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
     return _then(
       _$MentorDataImpl(
-        id: freezed == id
+        id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         name: freezed == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -8130,22 +8184,22 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.address
             : address // ignore: cast_nullable_to_non_nullable
                   as String?,
-        roleId: freezed == roleId
+        roleId: null == roleId
             ? _value.roleId
             : roleId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         roleName: freezed == roleName
             ? _value.roleName
             : roleName // ignore: cast_nullable_to_non_nullable
                   as String?,
-        stateId: freezed == stateId
+        stateId: null == stateId
             ? _value.stateId
             : stateId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        districtId: freezed == districtId
+                  as String,
+        districtId: null == districtId
             ? _value.districtId
             : districtId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         stateName: freezed == stateName
             ? _value.stateName
             : stateName // ignore: cast_nullable_to_non_nullable
@@ -8154,10 +8208,10 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.districtName
             : districtName // ignore: cast_nullable_to_non_nullable
                   as String?,
-        pincode: freezed == pincode
+        pincode: null == pincode
             ? _value.pincode
             : pincode // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         profileImage: freezed == profileImage
             ? _value.profileImage
             : profileImage // ignore: cast_nullable_to_non_nullable
@@ -8198,14 +8252,14 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value._categoryId
             : categoryId // ignore: cast_nullable_to_non_nullable
                   as List<String>,
-        subCategoryId: freezed == subCategoryId
+        subCategoryId: null == subCategoryId
             ? _value.subCategoryId
             : subCategoryId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        genderId: freezed == genderId
+                  as String,
+        genderId: null == genderId
             ? _value.genderId
             : genderId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -8223,18 +8277,18 @@ class __$$MentorDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MentorDataImpl implements _MentorData {
   const _$MentorDataImpl({
-    @JsonKey(name: 'id') this.id,
+    @JsonKey(name: 'id') @_StringConverter() this.id = '',
     @JsonKey(name: 'name') this.name,
     @JsonKey(name: 'mobile_no') this.mobileNo,
     @JsonKey(name: 'email') this.email,
     @JsonKey(name: 'address') this.address,
-    @JsonKey(name: 'role_id') this.roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() this.roleId = '',
     @JsonKey(name: 'role_name') this.roleName,
-    @JsonKey(name: 'state_id') this.stateId,
-    @JsonKey(name: 'district_id') this.districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() this.stateId = '',
+    @JsonKey(name: 'district_id') @_StringConverter() this.districtId = '',
     @JsonKey(name: 'state_name') this.stateName,
     @JsonKey(name: 'district_name') this.districtName,
-    @JsonKey(name: 'pincode') this.pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() this.pincode = '',
     @JsonKey(name: 'profile_image') this.profileImage,
     @JsonKey(name: 'aadhar_image') this.aadharImage,
     @JsonKey(name: 'designation') this.designation,
@@ -8246,8 +8300,10 @@ class _$MentorDataImpl implements _MentorData {
     @JsonKey(name: 'mentor_main_category')
     final List<MentorMainCategory> mentorMainCategory = const [],
     @JsonKey(name: 'category_id') final List<String> categoryId = const [],
-    @JsonKey(name: 'sub_category_id') this.subCategoryId,
-    @JsonKey(name: 'gender_id') this.genderId,
+    @JsonKey(name: 'sub_category_id')
+    @_StringConverter()
+    this.subCategoryId = '',
+    @JsonKey(name: 'gender_id') @_StringConverter() this.genderId = '',
     @JsonKey(name: 'created_at') this.createdAt,
     @JsonKey(name: 'updated_at') this.updatedAt,
   }) : _mentorMainCategory = mentorMainCategory,
@@ -8256,9 +8312,11 @@ class _$MentorDataImpl implements _MentorData {
   factory _$MentorDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$MentorDataImplFromJson(json);
 
+  //@JsonKey(name: 'id') String? id,
   @override
   @JsonKey(name: 'id')
-  final String? id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey(name: 'name')
   final String? name;
@@ -8271,27 +8329,35 @@ class _$MentorDataImpl implements _MentorData {
   @override
   @JsonKey(name: 'address')
   final String? address;
+  //@JsonKey(name: 'role_id') String? roleId,
   @override
   @JsonKey(name: 'role_id')
-  final String? roleId;
+  @_StringConverter()
+  final String roleId;
   @override
   @JsonKey(name: 'role_name')
   final String? roleName;
+  //@JsonKey(name: 'state_id') String? stateId,
   @override
   @JsonKey(name: 'state_id')
-  final String? stateId;
+  @_StringConverter()
+  final String stateId;
+  //@JsonKey(name: 'district_id') String? districtId,
   @override
   @JsonKey(name: 'district_id')
-  final String? districtId;
+  @_StringConverter()
+  final String districtId;
   @override
   @JsonKey(name: 'state_name')
   final String? stateName;
   @override
   @JsonKey(name: 'district_name')
   final String? districtName;
+  //@JsonKey(name: 'pincode') String? pincode,
   @override
   @JsonKey(name: 'pincode')
-  final String? pincode;
+  @_StringConverter()
+  final String pincode;
   @override
   @JsonKey(name: 'profile_image')
   final String? profileImage;
@@ -8335,12 +8401,16 @@ class _$MentorDataImpl implements _MentorData {
     return EqualUnmodifiableListView(_categoryId);
   }
 
+  //@JsonKey(name: 'sub_category_id') String? subCategoryId,
   @override
   @JsonKey(name: 'sub_category_id')
-  final String? subCategoryId;
+  @_StringConverter()
+  final String subCategoryId;
+  //@JsonKey(name: 'gender_id') String? genderId,
   @override
   @JsonKey(name: 'gender_id')
-  final String? genderId;
+  @_StringConverter()
+  final String genderId;
   @override
   @JsonKey(name: 'created_at')
   final String? createdAt;
@@ -8456,18 +8526,18 @@ class _$MentorDataImpl implements _MentorData {
 
 abstract class _MentorData implements MentorData {
   const factory _MentorData({
-    @JsonKey(name: 'id') final String? id,
+    @JsonKey(name: 'id') @_StringConverter() final String id,
     @JsonKey(name: 'name') final String? name,
     @JsonKey(name: 'mobile_no') final String? mobileNo,
     @JsonKey(name: 'email') final String? email,
     @JsonKey(name: 'address') final String? address,
-    @JsonKey(name: 'role_id') final String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() final String roleId,
     @JsonKey(name: 'role_name') final String? roleName,
-    @JsonKey(name: 'state_id') final String? stateId,
-    @JsonKey(name: 'district_id') final String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() final String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() final String districtId,
     @JsonKey(name: 'state_name') final String? stateName,
     @JsonKey(name: 'district_name') final String? districtName,
-    @JsonKey(name: 'pincode') final String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() final String pincode,
     @JsonKey(name: 'profile_image') final String? profileImage,
     @JsonKey(name: 'aadhar_image') final String? aadharImage,
     @JsonKey(name: 'designation') final String? designation,
@@ -8479,8 +8549,10 @@ abstract class _MentorData implements MentorData {
     @JsonKey(name: 'mentor_main_category')
     final List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') final List<String> categoryId,
-    @JsonKey(name: 'sub_category_id') final String? subCategoryId,
-    @JsonKey(name: 'gender_id') final String? genderId,
+    @JsonKey(name: 'sub_category_id')
+    @_StringConverter()
+    final String subCategoryId,
+    @JsonKey(name: 'gender_id') @_StringConverter() final String genderId,
     @JsonKey(name: 'created_at') final String? createdAt,
     @JsonKey(name: 'updated_at') final String? updatedAt,
   }) = _$MentorDataImpl;
@@ -8488,9 +8560,11 @@ abstract class _MentorData implements MentorData {
   factory _MentorData.fromJson(Map<String, dynamic> json) =
       _$MentorDataImpl.fromJson;
 
+  //@JsonKey(name: 'id') String? id,
   @override
   @JsonKey(name: 'id')
-  String? get id;
+  @_StringConverter()
+  String get id;
   @override
   @JsonKey(name: 'name')
   String? get name;
@@ -8502,28 +8576,32 @@ abstract class _MentorData implements MentorData {
   String? get email;
   @override
   @JsonKey(name: 'address')
-  String? get address;
+  String? get address; //@JsonKey(name: 'role_id') String? roleId,
   @override
   @JsonKey(name: 'role_id')
-  String? get roleId;
+  @_StringConverter()
+  String get roleId;
   @override
   @JsonKey(name: 'role_name')
-  String? get roleName;
+  String? get roleName; //@JsonKey(name: 'state_id') String? stateId,
   @override
   @JsonKey(name: 'state_id')
-  String? get stateId;
+  @_StringConverter()
+  String get stateId; //@JsonKey(name: 'district_id') String? districtId,
   @override
   @JsonKey(name: 'district_id')
-  String? get districtId;
+  @_StringConverter()
+  String get districtId;
   @override
   @JsonKey(name: 'state_name')
   String? get stateName;
   @override
   @JsonKey(name: 'district_name')
-  String? get districtName;
+  String? get districtName; //@JsonKey(name: 'pincode') String? pincode,
   @override
   @JsonKey(name: 'pincode')
-  String? get pincode;
+  @_StringConverter()
+  String get pincode;
   @override
   @JsonKey(name: 'profile_image')
   String? get profileImage;
@@ -8553,13 +8631,15 @@ abstract class _MentorData implements MentorData {
   List<MentorMainCategory> get mentorMainCategory;
   @override
   @JsonKey(name: 'category_id')
-  List<String> get categoryId;
+  List<String> get categoryId; //@JsonKey(name: 'sub_category_id') String? subCategoryId,
   @override
   @JsonKey(name: 'sub_category_id')
-  String? get subCategoryId;
+  @_StringConverter()
+  String get subCategoryId; //@JsonKey(name: 'gender_id') String? genderId,
   @override
   @JsonKey(name: 'gender_id')
-  String? get genderId;
+  @_StringConverter()
+  String get genderId;
   @override
   @JsonKey(name: 'created_at')
   String? get createdAt;
