@@ -150,11 +150,40 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       appBar: AppBar(
         // Skip button in AppBar: visible only on middle pages (not first, not last)
         // Kotlin: btnSkip → VISIBLE in else branch, GONE on page 0 and last page
+        // actions: btnState == _ButtonState.skipAndNext
+        //     ? [
+        //   TextButton(
+        //     //onPressed: () => _skip(items),
+        //     onPressed: () => _skip(items),
+        //     child: const Text("Skip"),
+        //   ),
+        // ]
+        //     : null,
         actions: btnState == _ButtonState.skipAndNext
             ? [
-          TextButton(
-            onPressed: () => _skip(items),
-            child: const Text("Skip"),
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: InkWell(
+              onTap: () => _skip(items),
+              borderRadius: BorderRadius.circular(30),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: context.colorScheme.primary, // Filled color
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  "Skip",
+                  style: TextStyle(
+                    color: context.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
           ),
         ]
             : null,
