@@ -48,9 +48,9 @@ class EmployerDashboardRepository {
     final response = await _dio.get<Map<String, dynamic>>(
       _employerDashboardEndpoint,
       queryParameters: {
-        'user_id': userId,                   // @Query("user_id")
-        'main_category_id': mainCategoryId,  // @Query("main_category_id")
-        'language_code': languageCode,       // @Query("language_code")
+        'user_id': userId, // @Query("user_id")
+        'main_category_id': mainCategoryId, // @Query("main_category_id")
+        'language_code': languageCode, // @Query("language_code")
       },
     );
     return HomeResponse.fromJson(response.data!);
@@ -59,7 +59,8 @@ class EmployerDashboardRepository {
 
 @riverpod
 EmployerDashboardRepository employerDashboardRepository(
-    EmployerDashboardRepositoryRef ref) {
+  EmployerDashboardRepositoryRef ref,
+) {
   final dio = ref.watch(dioClientProvider);
   return EmployerDashboardRepository(dio);
 }
