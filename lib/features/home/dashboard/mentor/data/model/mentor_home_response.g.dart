@@ -150,7 +150,9 @@ _$MenteesDataImpl _$$MenteesDataImplFromJson(
   mentorSkill: json['mentor_skill'] as String?,
   mentorExperience: json['mentor_experience'] as String?,
   aboutMe: json['about_me'] as String?,
-  averageRating: json['average_rating'] as String?,
+  averageRating: json['average_rating'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['average_rating']),
   mentorDocument: json['mentor_document'] as String?,
   mentorMainCategory:
       (json['mentor_main_category'] as List<dynamic>?)
@@ -199,7 +201,7 @@ Map<String, dynamic> _$$MenteesDataImplToJson(_$MenteesDataImpl instance) =>
       'mentor_skill': instance.mentorSkill,
       'mentor_experience': instance.mentorExperience,
       'about_me': instance.aboutMe,
-      'average_rating': instance.averageRating,
+      'average_rating': const _StringConverter().toJson(instance.averageRating),
       'mentor_document': instance.mentorDocument,
       'mentor_main_category': instance.mentorMainCategory,
       'category_id': instance.categoryId,
@@ -242,10 +244,14 @@ _$MentorDataImpl _$$MentorDataImplFromJson(
   mentorExperience: json['mentor_experience'] as String?,
   mentorEducation: json['mentor_education'] as String?,
   aboutMe: json['about_me'] as String?,
-  averageRating: json['average_rating'] as String?,
+  averageRating: json['average_rating'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['average_rating']),
+  totalMenteesCount: json['total_mentees_count'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['total_mentees_count']),
   mentorDocument: json['mentor_document'] as String?,
   mentorSpecialization: json['mentor_specialization'] as String?,
-  totalMenteesCount: json['total_mentees_count'] as String?,
   mentorMainCategory:
       (json['mentor_main_category'] as List<dynamic>?)
           ?.map((e) => MentorMainCategory.fromJson(e as Map<String, dynamic>))
@@ -291,10 +297,12 @@ Map<String, dynamic> _$$MentorDataImplToJson(_$MentorDataImpl instance) =>
       'mentor_experience': instance.mentorExperience,
       'mentor_education': instance.mentorEducation,
       'about_me': instance.aboutMe,
-      'average_rating': instance.averageRating,
+      'average_rating': const _StringConverter().toJson(instance.averageRating),
+      'total_mentees_count': const _StringConverter().toJson(
+        instance.totalMenteesCount,
+      ),
       'mentor_document': instance.mentorDocument,
       'mentor_specialization': instance.mentorSpecialization,
-      'total_mentees_count': instance.totalMenteesCount,
       'mentor_main_category': instance.mentorMainCategory,
       'category_id': instance.categoryId,
       'sub_category_id': instance.subCategoryId,
@@ -307,19 +315,28 @@ Map<String, dynamic> _$$MentorDataImplToJson(_$MentorDataImpl instance) =>
 _$MentorMainCategoryImpl _$$MentorMainCategoryImplFromJson(
   Map<String, dynamic> json,
 ) => _$MentorMainCategoryImpl(
-  id: json['id'] as String?,
+  id: json['id'] == null ? '' : const _StringConverter().fromJson(json['id']),
   name: json['name'] as String?,
 );
 
 Map<String, dynamic> _$$MentorMainCategoryImplToJson(
   _$MentorMainCategoryImpl instance,
-) => <String, dynamic>{'id': instance.id, 'name': instance.name};
+) => <String, dynamic>{
+  'id': const _StringConverter().toJson(instance.id),
+  'name': instance.name,
+};
 
 _$SectionDataImpl _$$SectionDataImplFromJson(Map<String, dynamic> json) =>
     _$SectionDataImpl(
-      id: json['id'] as String? ?? '',
-      section_id: json['section_id'] as String? ?? '',
-      main_category_id: json['main_category_id'] as String? ?? '',
+      id: json['id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['id']),
+      section_id: json['section_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['section_id']),
+      main_category_id: json['main_category_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['main_category_id']),
       section_name: json['section_name'] as String? ?? '',
       section_status: json['section_status'] as String? ?? '',
       main_category_name: json['main_category_name'] as String? ?? '',
@@ -332,9 +349,11 @@ _$SectionDataImpl _$$SectionDataImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$SectionDataImplToJson(_$SectionDataImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'section_id': instance.section_id,
-      'main_category_id': instance.main_category_id,
+      'id': const _StringConverter().toJson(instance.id),
+      'section_id': const _StringConverter().toJson(instance.section_id),
+      'main_category_id': const _StringConverter().toJson(
+        instance.main_category_id,
+      ),
       'section_name': instance.section_name,
       'section_status': instance.section_status,
       'main_category_name': instance.main_category_name,
@@ -343,30 +362,54 @@ Map<String, dynamic> _$$SectionDataImplToJson(_$SectionDataImpl instance) =>
 
 _$CategoryDatasImpl _$$CategoryDatasImplFromJson(Map<String, dynamic> json) =>
     _$CategoryDatasImpl(
-      main_category_id: json['main_category_id'] as String? ?? '',
-      category_id: json['category_id'] as String? ?? '',
+      main_category_id: json['main_category_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['main_category_id']),
+      category_id: json['category_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['category_id']),
       category_name: json['category_name'] as String? ?? '',
       image: json['image'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$CategoryDatasImplToJson(_$CategoryDatasImpl instance) =>
     <String, dynamic>{
-      'main_category_id': instance.main_category_id,
-      'category_id': instance.category_id,
+      'main_category_id': const _StringConverter().toJson(
+        instance.main_category_id,
+      ),
+      'category_id': const _StringConverter().toJson(instance.category_id),
       'category_name': instance.category_name,
       'image': instance.image,
     };
 
 _$JobListDataImpl _$$JobListDataImplFromJson(Map<String, dynamic> json) =>
     _$JobListDataImpl(
-      user_id: json['user_id'] as String? ?? '',
+      id: json['id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['id']),
+      user_id: json['user_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['user_id']),
+      main_category_id: json['main_category_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['main_category_id']),
+      salary_amount: json['salary_amount'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['salary_amount']),
+      salary: json['salary'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['salary']),
+      salary_type_id: json['salary_type_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['salary_type_id']),
+      salary_range_id: json['salary_range_id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['salary_range_id']),
       user_name: json['user_name'] as String? ?? '',
       designation: json['designation'] as String? ?? '',
       address: json['address'] as String? ?? '',
       profile_image: json['profile_image'] as String? ?? '',
-      main_category_id: json['main_category_id'] as String? ?? '',
       main_category_name: json['main_category_name'] as String? ?? '',
-      id: json['id'] as String? ?? '',
       available_status: json['available_status'] as String? ?? '',
       selected_status: json['selected_status'] as String? ?? '',
       mobile_no: json['mobile_no'] as String? ?? '',
@@ -383,11 +426,6 @@ _$JobListDataImpl _$$JobListDataImplFromJson(Map<String, dynamic> json) =>
       created_date: json['created_date'] as String? ?? '',
       name: json['name'] as String? ?? '',
       company_name: json['company_name'] as String? ?? '',
-      salary_amount: json['salary_amount'] as String? ?? '',
-      salary: json['salary'] as String? ?? '',
-      salary_type: json['salary_type'] as String? ?? '',
-      salary_type_id: json['salary_type_id'] as String? ?? '',
-      salary_range_id: json['salary_range_id'] as String? ?? '',
       created_at: json['created_at'] as String? ?? '',
       job_types:
           (json['job_types'] as List<dynamic>?)
@@ -411,86 +449,98 @@ _$JobListDataImpl _$$JobListDataImplFromJson(Map<String, dynamic> json) =>
       save_status: json['save_status'] as bool?,
     );
 
-Map<String, dynamic> _$$JobListDataImplToJson(_$JobListDataImpl instance) =>
-    <String, dynamic>{
-      'user_id': instance.user_id,
-      'user_name': instance.user_name,
-      'designation': instance.designation,
-      'address': instance.address,
-      'profile_image': instance.profile_image,
-      'main_category_id': instance.main_category_id,
-      'main_category_name': instance.main_category_name,
-      'id': instance.id,
-      'available_status': instance.available_status,
-      'selected_status': instance.selected_status,
-      'mobile_no': instance.mobile_no,
-      'email': instance.email,
-      'skill': instance.skill,
-      'job_role': instance.job_role,
-      'cin_no': instance.cin_no,
-      'image': instance.image,
-      'job_request_date': instance.job_request_date,
-      'job_request_id': instance.job_request_id,
-      'title': instance.title,
-      'description': instance.description,
-      'location': instance.location,
-      'created_date': instance.created_date,
-      'name': instance.name,
-      'company_name': instance.company_name,
-      'salary_amount': instance.salary_amount,
-      'salary': instance.salary,
-      'salary_type': instance.salary_type,
-      'salary_type_id': instance.salary_type_id,
-      'salary_range_id': instance.salary_range_id,
-      'created_at': instance.created_at,
-      'job_types': instance.job_types,
-      'categories': instance.categories,
-      'sub_categories': instance.sub_categories,
-      'job_title': instance.job_title,
-      'job_id': instance.job_id,
-      'apply_status': instance.apply_status,
-      'recently_added': instance.recently_added,
-      'save_status': instance.save_status,
-    };
+Map<String, dynamic> _$$JobListDataImplToJson(
+  _$JobListDataImpl instance,
+) => <String, dynamic>{
+  'id': const _StringConverter().toJson(instance.id),
+  'user_id': const _StringConverter().toJson(instance.user_id),
+  'main_category_id': const _StringConverter().toJson(
+    instance.main_category_id,
+  ),
+  'salary_amount': const _StringConverter().toJson(instance.salary_amount),
+  'salary': const _StringConverter().toJson(instance.salary),
+  'salary_type_id': const _StringConverter().toJson(instance.salary_type_id),
+  'salary_range_id': const _StringConverter().toJson(instance.salary_range_id),
+  'user_name': instance.user_name,
+  'designation': instance.designation,
+  'address': instance.address,
+  'profile_image': instance.profile_image,
+  'main_category_name': instance.main_category_name,
+  'available_status': instance.available_status,
+  'selected_status': instance.selected_status,
+  'mobile_no': instance.mobile_no,
+  'email': instance.email,
+  'skill': instance.skill,
+  'job_role': instance.job_role,
+  'cin_no': instance.cin_no,
+  'image': instance.image,
+  'job_request_date': instance.job_request_date,
+  'job_request_id': instance.job_request_id,
+  'title': instance.title,
+  'description': instance.description,
+  'location': instance.location,
+  'created_date': instance.created_date,
+  'name': instance.name,
+  'company_name': instance.company_name,
+  'created_at': instance.created_at,
+  'job_types': instance.job_types,
+  'categories': instance.categories,
+  'sub_categories': instance.sub_categories,
+  'job_title': instance.job_title,
+  'job_id': instance.job_id,
+  'apply_status': instance.apply_status,
+  'recently_added': instance.recently_added,
+  'save_status': instance.save_status,
+};
 
 _$JobTypesImpl _$$JobTypesImplFromJson(Map<String, dynamic> json) =>
     _$JobTypesImpl(
-      job_type_ids: (json['job_type_ids'] as num?)?.toInt() ?? 0,
+      job_type_ids: json['job_type_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['job_type_ids']),
       job_type_names: json['job_type_names'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$JobTypesImplToJson(_$JobTypesImpl instance) =>
     <String, dynamic>{
-      'job_type_ids': instance.job_type_ids,
+      'job_type_ids': const _StringConverter().toJson(instance.job_type_ids),
       'job_type_names': instance.job_type_names,
     };
 
 _$CategoriesImpl _$$CategoriesImplFromJson(Map<String, dynamic> json) =>
     _$CategoriesImpl(
-      category_ids: (json['category_ids'] as num?)?.toInt() ?? 0,
+      category_ids: json['category_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['category_ids']),
+      vacancies: json['vacancies'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['vacancies']),
       category_names: json['category_names'] as String? ?? '',
-      vacancies: json['vacancies'] as String? ?? '',
       name: json['name'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$CategoriesImplToJson(_$CategoriesImpl instance) =>
     <String, dynamic>{
-      'category_ids': instance.category_ids,
+      'category_ids': const _StringConverter().toJson(instance.category_ids),
+      'vacancies': const _StringConverter().toJson(instance.vacancies),
       'category_names': instance.category_names,
-      'vacancies': instance.vacancies,
       'name': instance.name,
     };
 
 _$SubCategoriesImpl _$$SubCategoriesImplFromJson(Map<String, dynamic> json) =>
     _$SubCategoriesImpl(
-      sub_category_ids: (json['sub_category_ids'] as num?)?.toInt() ?? 0,
+      sub_category_ids: json['sub_category_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['sub_category_ids']),
       sub_category_names: json['sub_category_names'] as String? ?? '',
       name: json['name'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$SubCategoriesImplToJson(_$SubCategoriesImpl instance) =>
     <String, dynamic>{
-      'sub_category_ids': instance.sub_category_ids,
+      'sub_category_ids': const _StringConverter().toJson(
+        instance.sub_category_ids,
+      ),
       'sub_category_names': instance.sub_category_names,
       'name': instance.name,
     };
@@ -535,42 +585,52 @@ Map<String, dynamic> _$$GotJobDataImplToJson(_$GotJobDataImpl instance) =>
 
 _$JobTypeImpl _$$JobTypeImplFromJson(Map<String, dynamic> json) =>
     _$JobTypeImpl(
-      job_type_ids: (json['job_type_ids'] as num?)?.toInt() ?? 0,
+      job_type_ids: json['job_type_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['job_type_ids']),
       job_type_names: json['job_type_names'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$JobTypeImplToJson(_$JobTypeImpl instance) =>
     <String, dynamic>{
-      'job_type_ids': instance.job_type_ids,
+      'job_type_ids': const _StringConverter().toJson(instance.job_type_ids),
       'job_type_names': instance.job_type_names,
     };
 
 _$CategoryImpl _$$CategoryImplFromJson(Map<String, dynamic> json) =>
     _$CategoryImpl(
-      category_ids: (json['category_ids'] as num?)?.toInt() ?? 0,
+      category_ids: json['category_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['category_ids']),
+      vacancies: json['vacancies'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['vacancies']),
       category_names: json['category_names'] as String? ?? '',
-      vacancies: json['vacancies'] as String? ?? '',
       name: json['name'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$CategoryImplToJson(_$CategoryImpl instance) =>
     <String, dynamic>{
-      'category_ids': instance.category_ids,
+      'category_ids': const _StringConverter().toJson(instance.category_ids),
+      'vacancies': const _StringConverter().toJson(instance.vacancies),
       'category_names': instance.category_names,
-      'vacancies': instance.vacancies,
       'name': instance.name,
     };
 
 _$SubCategoryImpl _$$SubCategoryImplFromJson(Map<String, dynamic> json) =>
     _$SubCategoryImpl(
-      sub_category_ids: (json['sub_category_ids'] as num?)?.toInt() ?? 0,
+      sub_category_ids: json['sub_category_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['sub_category_ids']),
       sub_category_names: json['sub_category_names'] as String? ?? '',
       name: json['name'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$SubCategoryImplToJson(_$SubCategoryImpl instance) =>
     <String, dynamic>{
-      'sub_category_ids': instance.sub_category_ids,
+      'sub_category_ids': const _StringConverter().toJson(
+        instance.sub_category_ids,
+      ),
       'sub_category_names': instance.sub_category_names,
       'name': instance.name,
     };
@@ -609,7 +669,9 @@ Map<String, dynamic> _$$EmpDataImplToJson(_$EmpDataImpl instance) =>
 
 _$SkillDataImpl _$$SkillDataImplFromJson(Map<String, dynamic> json) =>
     _$SkillDataImpl(
-      id: (json['id'] as num?)?.toInt() ?? 0,
+      id: json['id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['id']),
       training_partner_name: json['training_partner_name'] as String? ?? '',
       training_center_name: json['training_center_name'] as String? ?? '',
       training_center_address: json['training_center_address'] as String? ?? '',
@@ -622,7 +684,7 @@ _$SkillDataImpl _$$SkillDataImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$SkillDataImplToJson(_$SkillDataImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': const _StringConverter().toJson(instance.id),
       'training_partner_name': instance.training_partner_name,
       'training_center_name': instance.training_center_name,
       'training_center_address': instance.training_center_address,
@@ -635,7 +697,9 @@ Map<String, dynamic> _$$SkillDataImplToJson(_$SkillDataImpl instance) =>
 
 _$AdsDataImpl _$$AdsDataImplFromJson(Map<String, dynamic> json) =>
     _$AdsDataImpl(
-      id: (json['id'] as num?)?.toInt() ?? 0,
+      id: json['id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['id']),
       section_name: json['section_name'] as String? ?? '',
       name: json['name'] as String? ?? '',
       image: json['image'] as String? ?? '',
@@ -645,7 +709,7 @@ _$AdsDataImpl _$$AdsDataImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$AdsDataImplToJson(_$AdsDataImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': const _StringConverter().toJson(instance.id),
       'section_name': instance.section_name,
       'name': instance.name,
       'image': instance.image,
@@ -655,7 +719,9 @@ Map<String, dynamic> _$$AdsDataImplToJson(_$AdsDataImpl instance) =>
 
 _$ReelsDataImpl _$$ReelsDataImplFromJson(Map<String, dynamic> json) =>
     _$ReelsDataImpl(
-      id: (json['id'] as num?)?.toInt() ?? 0,
+      id: json['id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['id']),
       thumbnail: json['thumbnail'] as String? ?? '',
       title: json['title'] as String? ?? '',
       videoLow: json['videoLow'] as String? ?? '',
@@ -666,7 +732,7 @@ _$ReelsDataImpl _$$ReelsDataImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$ReelsDataImplToJson(_$ReelsDataImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': const _StringConverter().toJson(instance.id),
       'thumbnail': instance.thumbnail,
       'title': instance.title,
       'videoLow': instance.videoLow,
@@ -693,7 +759,9 @@ Map<String, dynamic> _$$QuizDataImplToJson(_$QuizDataImpl instance) =>
 
 _$ELearnDataImpl _$$ELearnDataImplFromJson(Map<String, dynamic> json) =>
     _$ELearnDataImpl(
-      id: (json['id'] as num?)?.toInt() ?? 0,
+      id: json['id'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['id']),
       e_learn_category_name: json['e_learn_category_name'] as String? ?? '',
       title: json['title'] as String? ?? '',
       video_url: json['video_url'] as String? ?? '',
@@ -702,7 +770,7 @@ _$ELearnDataImpl _$$ELearnDataImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$ELearnDataImplToJson(_$ELearnDataImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': const _StringConverter().toJson(instance.id),
       'e_learn_category_name': instance.e_learn_category_name,
       'title': instance.title,
       'video_url': instance.video_url,

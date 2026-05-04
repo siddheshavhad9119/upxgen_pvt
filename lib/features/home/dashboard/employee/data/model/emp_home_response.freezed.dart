@@ -833,8 +833,14 @@ SectionData _$SectionDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SectionData {
+  //@Default('') String id,
+  //@Default('') String section_id,
+  //@Default('') String main_category_id,
+  @_StringConverter()
   String get id => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get section_id => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get main_category_id => throw _privateConstructorUsedError;
   String get section_name => throw _privateConstructorUsedError;
   String get section_status => throw _privateConstructorUsedError;
@@ -859,9 +865,9 @@ abstract class $SectionDataCopyWith<$Res> {
   ) = _$SectionDataCopyWithImpl<$Res, SectionData>;
   @useResult
   $Res call({
-    String id,
-    String section_id,
-    String main_category_id,
+    @_StringConverter() String id,
+    @_StringConverter() String section_id,
+    @_StringConverter() String main_category_id,
     String section_name,
     String section_status,
     String main_category_name,
@@ -938,9 +944,9 @@ abstract class _$$SectionDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String section_id,
-    String main_category_id,
+    @_StringConverter() String id,
+    @_StringConverter() String section_id,
+    @_StringConverter() String main_category_id,
     String section_name,
     String section_status,
     String main_category_name,
@@ -1009,9 +1015,9 @@ class __$$SectionDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SectionDataImpl implements _SectionData {
   const _$SectionDataImpl({
-    this.id = '',
-    this.section_id = '',
-    this.main_category_id = '',
+    @_StringConverter() this.id = '',
+    @_StringConverter() this.section_id = '',
+    @_StringConverter() this.main_category_id = '',
     this.section_name = '',
     this.section_status = '',
     this.main_category_name = '',
@@ -1021,14 +1027,20 @@ class _$SectionDataImpl implements _SectionData {
   factory _$SectionDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$SectionDataImplFromJson(json);
 
+  //@Default('') String id,
+  //@Default('') String section_id,
+  //@Default('') String main_category_id,
   @override
   @JsonKey()
+  @_StringConverter()
   final String id;
   @override
   @JsonKey()
+  @_StringConverter()
   final String section_id;
   @override
   @JsonKey()
+  @_StringConverter()
   final String main_category_id;
   @override
   @JsonKey()
@@ -1104,9 +1116,9 @@ class _$SectionDataImpl implements _SectionData {
 
 abstract class _SectionData implements SectionData {
   const factory _SectionData({
-    final String id,
-    final String section_id,
-    final String main_category_id,
+    @_StringConverter() final String id,
+    @_StringConverter() final String section_id,
+    @_StringConverter() final String main_category_id,
     final String section_name,
     final String section_status,
     final String main_category_name,
@@ -1116,11 +1128,17 @@ abstract class _SectionData implements SectionData {
   factory _SectionData.fromJson(Map<String, dynamic> json) =
       _$SectionDataImpl.fromJson;
 
+  //@Default('') String id,
+  //@Default('') String section_id,
+  //@Default('') String main_category_id,
   @override
+  @_StringConverter()
   String get id;
   @override
+  @_StringConverter()
   String get section_id;
   @override
+  @_StringConverter()
   String get main_category_id;
   @override
   String get section_name;
@@ -1145,7 +1163,11 @@ CategoryData _$CategoryDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryData {
+  //@Default('') String main_category_id,
+  //@Default('') String category_id,
+  @_StringConverter()
   String get main_category_id => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get category_id => throw _privateConstructorUsedError;
   String get category_name => throw _privateConstructorUsedError;
   String get image => throw _privateConstructorUsedError;
@@ -1168,8 +1190,8 @@ abstract class $CategoryDataCopyWith<$Res> {
   ) = _$CategoryDataCopyWithImpl<$Res, CategoryData>;
   @useResult
   $Res call({
-    String main_category_id,
-    String category_id,
+    @_StringConverter() String main_category_id,
+    @_StringConverter() String category_id,
     String category_name,
     String image,
   });
@@ -1229,8 +1251,8 @@ abstract class _$$CategoryDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String main_category_id,
-    String category_id,
+    @_StringConverter() String main_category_id,
+    @_StringConverter() String category_id,
     String category_name,
     String image,
   });
@@ -1282,8 +1304,8 @@ class __$$CategoryDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryDataImpl implements _CategoryData {
   const _$CategoryDataImpl({
-    this.main_category_id = '',
-    this.category_id = '',
+    @_StringConverter() this.main_category_id = '',
+    @_StringConverter() this.category_id = '',
     this.category_name = '',
     this.image = '',
   });
@@ -1291,11 +1313,15 @@ class _$CategoryDataImpl implements _CategoryData {
   factory _$CategoryDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryDataImplFromJson(json);
 
+  //@Default('') String main_category_id,
+  //@Default('') String category_id,
   @override
   @JsonKey()
+  @_StringConverter()
   final String main_category_id;
   @override
   @JsonKey()
+  @_StringConverter()
   final String category_id;
   @override
   @JsonKey()
@@ -1349,8 +1375,8 @@ class _$CategoryDataImpl implements _CategoryData {
 
 abstract class _CategoryData implements CategoryData {
   const factory _CategoryData({
-    final String main_category_id,
-    final String category_id,
+    @_StringConverter() final String main_category_id,
+    @_StringConverter() final String category_id,
     final String category_name,
     final String image,
   }) = _$CategoryDataImpl;
@@ -1358,9 +1384,13 @@ abstract class _CategoryData implements CategoryData {
   factory _CategoryData.fromJson(Map<String, dynamic> json) =
       _$CategoryDataImpl.fromJson;
 
+  //@Default('') String main_category_id,
+  //@Default('') String category_id,
   @override
+  @_StringConverter()
   String get main_category_id;
   @override
+  @_StringConverter()
   String get category_id;
   @override
   String get category_name;
@@ -1381,14 +1411,27 @@ JobListData _$JobListDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$JobListData {
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
+  @_StringConverter()
   String get user_id => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get main_category_id => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get salary_amount => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get salary => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get salary_type_id => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get salary_range_id => throw _privateConstructorUsedError; //@Default('') String user_id,
   String get user_name => throw _privateConstructorUsedError;
   String get designation => throw _privateConstructorUsedError;
   String get address => throw _privateConstructorUsedError;
-  String get profile_image => throw _privateConstructorUsedError;
-  String get main_category_id => throw _privateConstructorUsedError;
-  String get main_category_name => throw _privateConstructorUsedError;
-  String get id => throw _privateConstructorUsedError;
+  String get profile_image =>
+      throw _privateConstructorUsedError; //@Default('') String main_category_id,
+  String get main_category_name =>
+      throw _privateConstructorUsedError; //@Default('') String id,
   String get available_status => throw _privateConstructorUsedError;
   String get selected_status => throw _privateConstructorUsedError;
   String get mobile_no => throw _privateConstructorUsedError;
@@ -1405,12 +1448,12 @@ mixin _$JobListData {
   String get location => throw _privateConstructorUsedError;
   String get created_date => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get company_name => throw _privateConstructorUsedError;
-  String get salary_amount => throw _privateConstructorUsedError;
-  String get salary => throw _privateConstructorUsedError;
-  String get salary_type => throw _privateConstructorUsedError;
-  String get salary_type_id => throw _privateConstructorUsedError;
-  String get salary_range_id => throw _privateConstructorUsedError;
+  String get company_name =>
+      throw _privateConstructorUsedError; //@Default('') String salary_amount,
+  //@Default('') String salary,
+  String get salary_type =>
+      throw _privateConstructorUsedError; // @Default('') String salary_type_id,
+  //@Default('') String salary_range_id,
   String get created_at => throw _privateConstructorUsedError;
   List<JobTypes> get job_types => throw _privateConstructorUsedError;
   List<Categories> get categories => throw _privateConstructorUsedError;
@@ -1439,14 +1482,18 @@ abstract class $JobListDataCopyWith<$Res> {
   ) = _$JobListDataCopyWithImpl<$Res, JobListData>;
   @useResult
   $Res call({
-    String user_id,
+    @_StringConverter() String id,
+    @_StringConverter() String user_id,
+    @_StringConverter() String main_category_id,
+    @_StringConverter() String salary_amount,
+    @_StringConverter() String salary,
+    @_StringConverter() String salary_type_id,
+    @_StringConverter() String salary_range_id,
     String user_name,
     String designation,
     String address,
     String profile_image,
-    String main_category_id,
     String main_category_name,
-    String id,
     String available_status,
     String selected_status,
     String mobile_no,
@@ -1463,11 +1510,7 @@ abstract class $JobListDataCopyWith<$Res> {
     String created_date,
     String name,
     String company_name,
-    String salary_amount,
-    String salary,
     String salary_type,
-    String salary_type_id,
-    String salary_range_id,
     String created_at,
     List<JobTypes> job_types,
     List<Categories> categories,
@@ -1495,14 +1538,18 @@ class _$JobListDataCopyWithImpl<$Res, $Val extends JobListData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
     Object? user_id = null,
+    Object? main_category_id = null,
+    Object? salary_amount = null,
+    Object? salary = null,
+    Object? salary_type_id = null,
+    Object? salary_range_id = null,
     Object? user_name = null,
     Object? designation = null,
     Object? address = null,
     Object? profile_image = null,
-    Object? main_category_id = null,
     Object? main_category_name = null,
-    Object? id = null,
     Object? available_status = null,
     Object? selected_status = null,
     Object? mobile_no = null,
@@ -1519,11 +1566,7 @@ class _$JobListDataCopyWithImpl<$Res, $Val extends JobListData>
     Object? created_date = null,
     Object? name = null,
     Object? company_name = null,
-    Object? salary_amount = null,
-    Object? salary = null,
     Object? salary_type = null,
-    Object? salary_type_id = null,
-    Object? salary_range_id = null,
     Object? created_at = null,
     Object? job_types = null,
     Object? categories = null,
@@ -1536,9 +1579,33 @@ class _$JobListDataCopyWithImpl<$Res, $Val extends JobListData>
   }) {
     return _then(
       _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
             user_id: null == user_id
                 ? _value.user_id
                 : user_id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            main_category_id: null == main_category_id
+                ? _value.main_category_id
+                : main_category_id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            salary_amount: null == salary_amount
+                ? _value.salary_amount
+                : salary_amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            salary: null == salary
+                ? _value.salary
+                : salary // ignore: cast_nullable_to_non_nullable
+                      as String,
+            salary_type_id: null == salary_type_id
+                ? _value.salary_type_id
+                : salary_type_id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            salary_range_id: null == salary_range_id
+                ? _value.salary_range_id
+                : salary_range_id // ignore: cast_nullable_to_non_nullable
                       as String,
             user_name: null == user_name
                 ? _value.user_name
@@ -1556,17 +1623,9 @@ class _$JobListDataCopyWithImpl<$Res, $Val extends JobListData>
                 ? _value.profile_image
                 : profile_image // ignore: cast_nullable_to_non_nullable
                       as String,
-            main_category_id: null == main_category_id
-                ? _value.main_category_id
-                : main_category_id // ignore: cast_nullable_to_non_nullable
-                      as String,
             main_category_name: null == main_category_name
                 ? _value.main_category_name
                 : main_category_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
                       as String,
             available_status: null == available_status
                 ? _value.available_status
@@ -1632,25 +1691,9 @@ class _$JobListDataCopyWithImpl<$Res, $Val extends JobListData>
                 ? _value.company_name
                 : company_name // ignore: cast_nullable_to_non_nullable
                       as String,
-            salary_amount: null == salary_amount
-                ? _value.salary_amount
-                : salary_amount // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary: null == salary
-                ? _value.salary
-                : salary // ignore: cast_nullable_to_non_nullable
-                      as String,
             salary_type: null == salary_type
                 ? _value.salary_type
                 : salary_type // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_type_id: null == salary_type_id
-                ? _value.salary_type_id
-                : salary_type_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_range_id: null == salary_range_id
-                ? _value.salary_range_id
-                : salary_range_id // ignore: cast_nullable_to_non_nullable
                       as String,
             created_at: null == created_at
                 ? _value.created_at
@@ -1704,14 +1747,18 @@ abstract class _$$JobListDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String user_id,
+    @_StringConverter() String id,
+    @_StringConverter() String user_id,
+    @_StringConverter() String main_category_id,
+    @_StringConverter() String salary_amount,
+    @_StringConverter() String salary,
+    @_StringConverter() String salary_type_id,
+    @_StringConverter() String salary_range_id,
     String user_name,
     String designation,
     String address,
     String profile_image,
-    String main_category_id,
     String main_category_name,
-    String id,
     String available_status,
     String selected_status,
     String mobile_no,
@@ -1728,11 +1775,7 @@ abstract class _$$JobListDataImplCopyWith<$Res>
     String created_date,
     String name,
     String company_name,
-    String salary_amount,
-    String salary,
     String salary_type,
-    String salary_type_id,
-    String salary_range_id,
     String created_at,
     List<JobTypes> job_types,
     List<Categories> categories,
@@ -1759,14 +1802,18 @@ class __$$JobListDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
     Object? user_id = null,
+    Object? main_category_id = null,
+    Object? salary_amount = null,
+    Object? salary = null,
+    Object? salary_type_id = null,
+    Object? salary_range_id = null,
     Object? user_name = null,
     Object? designation = null,
     Object? address = null,
     Object? profile_image = null,
-    Object? main_category_id = null,
     Object? main_category_name = null,
-    Object? id = null,
     Object? available_status = null,
     Object? selected_status = null,
     Object? mobile_no = null,
@@ -1783,11 +1830,7 @@ class __$$JobListDataImplCopyWithImpl<$Res>
     Object? created_date = null,
     Object? name = null,
     Object? company_name = null,
-    Object? salary_amount = null,
-    Object? salary = null,
     Object? salary_type = null,
-    Object? salary_type_id = null,
-    Object? salary_range_id = null,
     Object? created_at = null,
     Object? job_types = null,
     Object? categories = null,
@@ -1800,9 +1843,33 @@ class __$$JobListDataImplCopyWithImpl<$Res>
   }) {
     return _then(
       _$JobListDataImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
         user_id: null == user_id
             ? _value.user_id
             : user_id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        main_category_id: null == main_category_id
+            ? _value.main_category_id
+            : main_category_id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        salary_amount: null == salary_amount
+            ? _value.salary_amount
+            : salary_amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        salary: null == salary
+            ? _value.salary
+            : salary // ignore: cast_nullable_to_non_nullable
+                  as String,
+        salary_type_id: null == salary_type_id
+            ? _value.salary_type_id
+            : salary_type_id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        salary_range_id: null == salary_range_id
+            ? _value.salary_range_id
+            : salary_range_id // ignore: cast_nullable_to_non_nullable
                   as String,
         user_name: null == user_name
             ? _value.user_name
@@ -1820,17 +1887,9 @@ class __$$JobListDataImplCopyWithImpl<$Res>
             ? _value.profile_image
             : profile_image // ignore: cast_nullable_to_non_nullable
                   as String,
-        main_category_id: null == main_category_id
-            ? _value.main_category_id
-            : main_category_id // ignore: cast_nullable_to_non_nullable
-                  as String,
         main_category_name: null == main_category_name
             ? _value.main_category_name
             : main_category_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
                   as String,
         available_status: null == available_status
             ? _value.available_status
@@ -1896,25 +1955,9 @@ class __$$JobListDataImplCopyWithImpl<$Res>
             ? _value.company_name
             : company_name // ignore: cast_nullable_to_non_nullable
                   as String,
-        salary_amount: null == salary_amount
-            ? _value.salary_amount
-            : salary_amount // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary: null == salary
-            ? _value.salary
-            : salary // ignore: cast_nullable_to_non_nullable
-                  as String,
         salary_type: null == salary_type
             ? _value.salary_type
             : salary_type // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_type_id: null == salary_type_id
-            ? _value.salary_type_id
-            : salary_type_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_range_id: null == salary_range_id
-            ? _value.salary_range_id
-            : salary_range_id // ignore: cast_nullable_to_non_nullable
                   as String,
         created_at: null == created_at
             ? _value.created_at
@@ -1961,14 +2004,18 @@ class __$$JobListDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$JobListDataImpl implements _JobListData {
   const _$JobListDataImpl({
-    this.user_id = '',
+    @_StringConverter() this.id = '',
+    @_StringConverter() this.user_id = '',
+    @_StringConverter() this.main_category_id = '',
+    @_StringConverter() this.salary_amount = '',
+    @_StringConverter() this.salary = '',
+    @_StringConverter() this.salary_type_id = '',
+    @_StringConverter() this.salary_range_id = '',
     this.user_name = '',
     this.designation = '',
     this.address = '',
     this.profile_image = '',
-    this.main_category_id = '',
     this.main_category_name = '',
-    this.id = '',
     this.available_status = '',
     this.selected_status = '',
     this.mobile_no = '',
@@ -1985,11 +2032,7 @@ class _$JobListDataImpl implements _JobListData {
     this.created_date = '',
     this.name = '',
     this.company_name = '',
-    this.salary_amount = '',
-    this.salary = '',
     this.salary_type = '',
-    this.salary_type_id = '',
-    this.salary_range_id = '',
     this.created_at = '',
     final List<JobTypes> job_types = const [],
     final List<Categories> categories = const [],
@@ -2008,7 +2051,33 @@ class _$JobListDataImpl implements _JobListData {
 
   @override
   @JsonKey()
+  @_StringConverter()
+  final String id;
+  @override
+  @JsonKey()
+  @_StringConverter()
   final String user_id;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String main_category_id;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String salary_amount;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String salary;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String salary_type_id;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String salary_range_id;
+  //@Default('') String user_id,
   @override
   @JsonKey()
   final String user_name;
@@ -2021,15 +2090,11 @@ class _$JobListDataImpl implements _JobListData {
   @override
   @JsonKey()
   final String profile_image;
-  @override
-  @JsonKey()
-  final String main_category_id;
+  //@Default('') String main_category_id,
   @override
   @JsonKey()
   final String main_category_name;
-  @override
-  @JsonKey()
-  final String id;
+  //@Default('') String id,
   @override
   @JsonKey()
   final String available_status;
@@ -2079,21 +2144,13 @@ class _$JobListDataImpl implements _JobListData {
   @override
   @JsonKey()
   final String company_name;
-  @override
-  @JsonKey()
-  final String salary_amount;
-  @override
-  @JsonKey()
-  final String salary;
+  //@Default('') String salary_amount,
+  //@Default('') String salary,
   @override
   @JsonKey()
   final String salary_type;
-  @override
-  @JsonKey()
-  final String salary_type_id;
-  @override
-  @JsonKey()
-  final String salary_range_id;
+  // @Default('') String salary_type_id,
+  //@Default('') String salary_range_id,
   @override
   @JsonKey()
   final String created_at;
@@ -2141,7 +2198,7 @@ class _$JobListDataImpl implements _JobListData {
 
   @override
   String toString() {
-    return 'JobListData(user_id: $user_id, user_name: $user_name, designation: $designation, address: $address, profile_image: $profile_image, main_category_id: $main_category_id, main_category_name: $main_category_name, id: $id, available_status: $available_status, selected_status: $selected_status, mobile_no: $mobile_no, email: $email, skill: $skill, job_role: $job_role, cin_no: $cin_no, image: $image, job_request_date: $job_request_date, job_request_id: $job_request_id, title: $title, description: $description, location: $location, created_date: $created_date, name: $name, company_name: $company_name, salary_amount: $salary_amount, salary: $salary, salary_type: $salary_type, salary_type_id: $salary_type_id, salary_range_id: $salary_range_id, created_at: $created_at, job_types: $job_types, categories: $categories, sub_categories: $sub_categories, job_title: $job_title, job_id: $job_id, apply_status: $apply_status, recently_added: $recently_added, save_status: $save_status)';
+    return 'JobListData(id: $id, user_id: $user_id, main_category_id: $main_category_id, salary_amount: $salary_amount, salary: $salary, salary_type_id: $salary_type_id, salary_range_id: $salary_range_id, user_name: $user_name, designation: $designation, address: $address, profile_image: $profile_image, main_category_name: $main_category_name, available_status: $available_status, selected_status: $selected_status, mobile_no: $mobile_no, email: $email, skill: $skill, job_role: $job_role, cin_no: $cin_no, image: $image, job_request_date: $job_request_date, job_request_id: $job_request_id, title: $title, description: $description, location: $location, created_date: $created_date, name: $name, company_name: $company_name, salary_type: $salary_type, created_at: $created_at, job_types: $job_types, categories: $categories, sub_categories: $sub_categories, job_title: $job_title, job_id: $job_id, apply_status: $apply_status, recently_added: $recently_added, save_status: $save_status)';
   }
 
   @override
@@ -2149,7 +2206,17 @@ class _$JobListDataImpl implements _JobListData {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$JobListDataImpl &&
+            (identical(other.id, id) || other.id == id) &&
             (identical(other.user_id, user_id) || other.user_id == user_id) &&
+            (identical(other.main_category_id, main_category_id) ||
+                other.main_category_id == main_category_id) &&
+            (identical(other.salary_amount, salary_amount) ||
+                other.salary_amount == salary_amount) &&
+            (identical(other.salary, salary) || other.salary == salary) &&
+            (identical(other.salary_type_id, salary_type_id) ||
+                other.salary_type_id == salary_type_id) &&
+            (identical(other.salary_range_id, salary_range_id) ||
+                other.salary_range_id == salary_range_id) &&
             (identical(other.user_name, user_name) ||
                 other.user_name == user_name) &&
             (identical(other.designation, designation) ||
@@ -2157,11 +2224,8 @@ class _$JobListDataImpl implements _JobListData {
             (identical(other.address, address) || other.address == address) &&
             (identical(other.profile_image, profile_image) ||
                 other.profile_image == profile_image) &&
-            (identical(other.main_category_id, main_category_id) ||
-                other.main_category_id == main_category_id) &&
             (identical(other.main_category_name, main_category_name) ||
                 other.main_category_name == main_category_name) &&
-            (identical(other.id, id) || other.id == id) &&
             (identical(other.available_status, available_status) ||
                 other.available_status == available_status) &&
             (identical(other.selected_status, selected_status) ||
@@ -2188,15 +2252,8 @@ class _$JobListDataImpl implements _JobListData {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.company_name, company_name) ||
                 other.company_name == company_name) &&
-            (identical(other.salary_amount, salary_amount) ||
-                other.salary_amount == salary_amount) &&
-            (identical(other.salary, salary) || other.salary == salary) &&
             (identical(other.salary_type, salary_type) ||
                 other.salary_type == salary_type) &&
-            (identical(other.salary_type_id, salary_type_id) ||
-                other.salary_type_id == salary_type_id) &&
-            (identical(other.salary_range_id, salary_range_id) ||
-                other.salary_range_id == salary_range_id) &&
             (identical(other.created_at, created_at) ||
                 other.created_at == created_at) &&
             const DeepCollectionEquality().equals(
@@ -2226,14 +2283,18 @@ class _$JobListDataImpl implements _JobListData {
   @override
   int get hashCode => Object.hashAll([
     runtimeType,
+    id,
     user_id,
+    main_category_id,
+    salary_amount,
+    salary,
+    salary_type_id,
+    salary_range_id,
     user_name,
     designation,
     address,
     profile_image,
-    main_category_id,
     main_category_name,
-    id,
     available_status,
     selected_status,
     mobile_no,
@@ -2250,11 +2311,7 @@ class _$JobListDataImpl implements _JobListData {
     created_date,
     name,
     company_name,
-    salary_amount,
-    salary,
     salary_type,
-    salary_type_id,
-    salary_range_id,
     created_at,
     const DeepCollectionEquality().hash(_job_types),
     const DeepCollectionEquality().hash(_categories),
@@ -2282,14 +2339,18 @@ class _$JobListDataImpl implements _JobListData {
 
 abstract class _JobListData implements JobListData {
   const factory _JobListData({
-    final String user_id,
+    @_StringConverter() final String id,
+    @_StringConverter() final String user_id,
+    @_StringConverter() final String main_category_id,
+    @_StringConverter() final String salary_amount,
+    @_StringConverter() final String salary,
+    @_StringConverter() final String salary_type_id,
+    @_StringConverter() final String salary_range_id,
     final String user_name,
     final String designation,
     final String address,
     final String profile_image,
-    final String main_category_id,
     final String main_category_name,
-    final String id,
     final String available_status,
     final String selected_status,
     final String mobile_no,
@@ -2306,11 +2367,7 @@ abstract class _JobListData implements JobListData {
     final String created_date,
     final String name,
     final String company_name,
-    final String salary_amount,
-    final String salary,
     final String salary_type,
-    final String salary_type_id,
-    final String salary_range_id,
     final String created_at,
     final List<JobTypes> job_types,
     final List<Categories> categories,
@@ -2326,7 +2383,26 @@ abstract class _JobListData implements JobListData {
       _$JobListDataImpl.fromJson;
 
   @override
+  @_StringConverter()
+  String get id;
+  @override
+  @_StringConverter()
   String get user_id;
+  @override
+  @_StringConverter()
+  String get main_category_id;
+  @override
+  @_StringConverter()
+  String get salary_amount;
+  @override
+  @_StringConverter()
+  String get salary;
+  @override
+  @_StringConverter()
+  String get salary_type_id;
+  @override
+  @_StringConverter()
+  String get salary_range_id; //@Default('') String user_id,
   @override
   String get user_name;
   @override
@@ -2334,13 +2410,9 @@ abstract class _JobListData implements JobListData {
   @override
   String get address;
   @override
-  String get profile_image;
+  String get profile_image; //@Default('') String main_category_id,
   @override
-  String get main_category_id;
-  @override
-  String get main_category_name;
-  @override
-  String get id;
+  String get main_category_name; //@Default('') String id,
   @override
   String get available_status;
   @override
@@ -2372,17 +2444,11 @@ abstract class _JobListData implements JobListData {
   @override
   String get name;
   @override
-  String get company_name;
+  String get company_name; //@Default('') String salary_amount,
+  //@Default('') String salary,
   @override
-  String get salary_amount;
-  @override
-  String get salary;
-  @override
-  String get salary_type;
-  @override
-  String get salary_type_id;
-  @override
-  String get salary_range_id;
+  String get salary_type; // @Default('') String salary_type_id,
+  //@Default('') String salary_range_id,
   @override
   String get created_at;
   @override
@@ -2416,7 +2482,9 @@ JobTypes _$JobTypesFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$JobTypes {
-  int get job_type_ids => throw _privateConstructorUsedError;
+  //@Default(0) int job_type_ids,
+  @_StringConverter()
+  String get job_type_ids => throw _privateConstructorUsedError;
   String get job_type_names => throw _privateConstructorUsedError;
 
   /// Serializes this JobTypes to a JSON map.
@@ -2434,7 +2502,7 @@ abstract class $JobTypesCopyWith<$Res> {
   factory $JobTypesCopyWith(JobTypes value, $Res Function(JobTypes) then) =
       _$JobTypesCopyWithImpl<$Res, JobTypes>;
   @useResult
-  $Res call({int job_type_ids, String job_type_names});
+  $Res call({@_StringConverter() String job_type_ids, String job_type_names});
 }
 
 /// @nodoc
@@ -2457,7 +2525,7 @@ class _$JobTypesCopyWithImpl<$Res, $Val extends JobTypes>
             job_type_ids: null == job_type_ids
                 ? _value.job_type_ids
                 : job_type_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             job_type_names: null == job_type_names
                 ? _value.job_type_names
                 : job_type_names // ignore: cast_nullable_to_non_nullable
@@ -2477,7 +2545,7 @@ abstract class _$$JobTypesImplCopyWith<$Res>
   ) = __$$JobTypesImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int job_type_ids, String job_type_names});
+  $Res call({@_StringConverter() String job_type_ids, String job_type_names});
 }
 
 /// @nodoc
@@ -2499,7 +2567,7 @@ class __$$JobTypesImplCopyWithImpl<$Res>
         job_type_ids: null == job_type_ids
             ? _value.job_type_ids
             : job_type_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         job_type_names: null == job_type_names
             ? _value.job_type_names
             : job_type_names // ignore: cast_nullable_to_non_nullable
@@ -2512,14 +2580,19 @@ class __$$JobTypesImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$JobTypesImpl implements _JobTypes {
-  const _$JobTypesImpl({this.job_type_ids = 0, this.job_type_names = ''});
+  const _$JobTypesImpl({
+    @_StringConverter() this.job_type_ids = '',
+    this.job_type_names = '',
+  });
 
   factory _$JobTypesImpl.fromJson(Map<String, dynamic> json) =>
       _$$JobTypesImplFromJson(json);
 
+  //@Default(0) int job_type_ids,
   @override
   @JsonKey()
-  final int job_type_ids;
+  @_StringConverter()
+  final String job_type_ids;
   @override
   @JsonKey()
   final String job_type_names;
@@ -2560,15 +2633,17 @@ class _$JobTypesImpl implements _JobTypes {
 
 abstract class _JobTypes implements JobTypes {
   const factory _JobTypes({
-    final int job_type_ids,
+    @_StringConverter() final String job_type_ids,
     final String job_type_names,
   }) = _$JobTypesImpl;
 
   factory _JobTypes.fromJson(Map<String, dynamic> json) =
       _$JobTypesImpl.fromJson;
 
+  //@Default(0) int job_type_ids,
   @override
-  int get job_type_ids;
+  @_StringConverter()
+  String get job_type_ids;
   @override
   String get job_type_names;
 
@@ -2586,11 +2661,14 @@ Categories _$CategoriesFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Categories {
-  int get category_ids => throw _privateConstructorUsedError;
-  String get category_names => throw _privateConstructorUsedError;
-  String get vacancies =>
-      throw _privateConstructorUsedError; // String in Kotlin
+  //@Default(0) int category_ids,
+  String get category_names =>
+      throw _privateConstructorUsedError; //@Default('') String vacancies, // String in Kotlin
   String get name => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get category_ids => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get vacancies => throw _privateConstructorUsedError;
 
   /// Serializes this Categories to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2610,10 +2688,10 @@ abstract class $CategoriesCopyWith<$Res> {
   ) = _$CategoriesCopyWithImpl<$Res, Categories>;
   @useResult
   $Res call({
-    int category_ids,
     String category_names,
-    String vacancies,
     String name,
+    @_StringConverter() String category_ids,
+    @_StringConverter() String vacancies,
   });
 }
 
@@ -2632,28 +2710,28 @@ class _$CategoriesCopyWithImpl<$Res, $Val extends Categories>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? category_ids = null,
     Object? category_names = null,
-    Object? vacancies = null,
     Object? name = null,
+    Object? category_ids = null,
+    Object? vacancies = null,
   }) {
     return _then(
       _value.copyWith(
-            category_ids: null == category_ids
-                ? _value.category_ids
-                : category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
             category_names: null == category_names
                 ? _value.category_names
                 : category_names // ignore: cast_nullable_to_non_nullable
                       as String,
-            vacancies: null == vacancies
-                ? _value.vacancies
-                : vacancies // ignore: cast_nullable_to_non_nullable
-                      as String,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            category_ids: null == category_ids
+                ? _value.category_ids
+                : category_ids // ignore: cast_nullable_to_non_nullable
+                      as String,
+            vacancies: null == vacancies
+                ? _value.vacancies
+                : vacancies // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -2671,10 +2749,10 @@ abstract class _$$CategoriesImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int category_ids,
     String category_names,
-    String vacancies,
     String name,
+    @_StringConverter() String category_ids,
+    @_StringConverter() String vacancies,
   });
 }
 
@@ -2692,28 +2770,28 @@ class __$$CategoriesImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? category_ids = null,
     Object? category_names = null,
-    Object? vacancies = null,
     Object? name = null,
+    Object? category_ids = null,
+    Object? vacancies = null,
   }) {
     return _then(
       _$CategoriesImpl(
-        category_ids: null == category_ids
-            ? _value.category_ids
-            : category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
         category_names: null == category_names
             ? _value.category_names
             : category_names // ignore: cast_nullable_to_non_nullable
                   as String,
-        vacancies: null == vacancies
-            ? _value.vacancies
-            : vacancies // ignore: cast_nullable_to_non_nullable
-                  as String,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        category_ids: null == category_ids
+            ? _value.category_ids
+            : category_ids // ignore: cast_nullable_to_non_nullable
+                  as String,
+        vacancies: null == vacancies
+            ? _value.vacancies
+            : vacancies // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -2724,32 +2802,35 @@ class __$$CategoriesImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoriesImpl implements _Categories {
   const _$CategoriesImpl({
-    this.category_ids = 0,
     this.category_names = '',
-    this.vacancies = '',
     this.name = '',
+    @_StringConverter() this.category_ids = '',
+    @_StringConverter() this.vacancies = '',
   });
 
   factory _$CategoriesImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoriesImplFromJson(json);
 
-  @override
-  @JsonKey()
-  final int category_ids;
+  //@Default(0) int category_ids,
   @override
   @JsonKey()
   final String category_names;
-  @override
-  @JsonKey()
-  final String vacancies;
-  // String in Kotlin
+  //@Default('') String vacancies, // String in Kotlin
   @override
   @JsonKey()
   final String name;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String category_ids;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String vacancies;
 
   @override
   String toString() {
-    return 'Categories(category_ids: $category_ids, category_names: $category_names, vacancies: $vacancies, name: $name)';
+    return 'Categories(category_names: $category_names, name: $name, category_ids: $category_ids, vacancies: $vacancies)';
   }
 
   @override
@@ -2757,19 +2838,19 @@ class _$CategoriesImpl implements _Categories {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CategoriesImpl &&
-            (identical(other.category_ids, category_ids) ||
-                other.category_ids == category_ids) &&
             (identical(other.category_names, category_names) ||
                 other.category_names == category_names) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.category_ids, category_ids) ||
+                other.category_ids == category_ids) &&
             (identical(other.vacancies, vacancies) ||
-                other.vacancies == vacancies) &&
-            (identical(other.name, name) || other.name == name));
+                other.vacancies == vacancies));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, category_ids, category_names, vacancies, name);
+      Object.hash(runtimeType, category_names, name, category_ids, vacancies);
 
   /// Create a copy of Categories
   /// with the given fields replaced by the non-null parameter values.
@@ -2787,23 +2868,26 @@ class _$CategoriesImpl implements _Categories {
 
 abstract class _Categories implements Categories {
   const factory _Categories({
-    final int category_ids,
     final String category_names,
-    final String vacancies,
     final String name,
+    @_StringConverter() final String category_ids,
+    @_StringConverter() final String vacancies,
   }) = _$CategoriesImpl;
 
   factory _Categories.fromJson(Map<String, dynamic> json) =
       _$CategoriesImpl.fromJson;
 
+  //@Default(0) int category_ids,
   @override
-  int get category_ids;
-  @override
-  String get category_names;
-  @override
-  String get vacancies; // String in Kotlin
+  String get category_names; //@Default('') String vacancies, // String in Kotlin
   @override
   String get name;
+  @override
+  @_StringConverter()
+  String get category_ids;
+  @override
+  @_StringConverter()
+  String get vacancies;
 
   /// Create a copy of Categories
   /// with the given fields replaced by the non-null parameter values.
@@ -2819,7 +2903,9 @@ SubCategories _$SubCategoriesFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCategories {
-  int get sub_category_ids => throw _privateConstructorUsedError;
+  //@Default(0) int sub_category_ids,
+  @_StringConverter()
+  String get sub_category_ids => throw _privateConstructorUsedError;
   String get sub_category_names => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -2840,7 +2926,11 @@ abstract class $SubCategoriesCopyWith<$Res> {
     $Res Function(SubCategories) then,
   ) = _$SubCategoriesCopyWithImpl<$Res, SubCategories>;
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -2867,7 +2957,7 @@ class _$SubCategoriesCopyWithImpl<$Res, $Val extends SubCategories>
             sub_category_ids: null == sub_category_ids
                 ? _value.sub_category_ids
                 : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             sub_category_names: null == sub_category_names
                 ? _value.sub_category_names
                 : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -2891,7 +2981,11 @@ abstract class _$$SubCategoriesImplCopyWith<$Res>
   ) = __$$SubCategoriesImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -2917,7 +3011,7 @@ class __$$SubCategoriesImplCopyWithImpl<$Res>
         sub_category_ids: null == sub_category_ids
             ? _value.sub_category_ids
             : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         sub_category_names: null == sub_category_names
             ? _value.sub_category_names
             : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -2935,7 +3029,7 @@ class __$$SubCategoriesImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubCategoriesImpl implements _SubCategories {
   const _$SubCategoriesImpl({
-    this.sub_category_ids = 0,
+    @_StringConverter() this.sub_category_ids = '',
     this.sub_category_names = '',
     this.name = '',
   });
@@ -2943,9 +3037,11 @@ class _$SubCategoriesImpl implements _SubCategories {
   factory _$SubCategoriesImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCategoriesImplFromJson(json);
 
+  //@Default(0) int sub_category_ids,
   @override
   @JsonKey()
-  final int sub_category_ids;
+  @_StringConverter()
+  final String sub_category_ids;
   @override
   @JsonKey()
   final String sub_category_names;
@@ -2991,7 +3087,7 @@ class _$SubCategoriesImpl implements _SubCategories {
 
 abstract class _SubCategories implements SubCategories {
   const factory _SubCategories({
-    final int sub_category_ids,
+    @_StringConverter() final String sub_category_ids,
     final String sub_category_names,
     final String name,
   }) = _$SubCategoriesImpl;
@@ -2999,8 +3095,10 @@ abstract class _SubCategories implements SubCategories {
   factory _SubCategories.fromJson(Map<String, dynamic> json) =
       _$SubCategoriesImpl.fromJson;
 
+  //@Default(0) int sub_category_ids,
   @override
-  int get sub_category_ids;
+  @_StringConverter()
+  String get sub_category_ids;
   @override
   String get sub_category_names;
   @override
@@ -3506,7 +3604,9 @@ JobType _$JobTypeFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$JobType {
-  int get job_type_ids => throw _privateConstructorUsedError;
+  //@Default(0) int job_type_ids,
+  @_StringConverter()
+  String get job_type_ids => throw _privateConstructorUsedError;
   String get job_type_names => throw _privateConstructorUsedError;
 
   /// Serializes this JobType to a JSON map.
@@ -3523,7 +3623,7 @@ abstract class $JobTypeCopyWith<$Res> {
   factory $JobTypeCopyWith(JobType value, $Res Function(JobType) then) =
       _$JobTypeCopyWithImpl<$Res, JobType>;
   @useResult
-  $Res call({int job_type_ids, String job_type_names});
+  $Res call({@_StringConverter() String job_type_ids, String job_type_names});
 }
 
 /// @nodoc
@@ -3546,7 +3646,7 @@ class _$JobTypeCopyWithImpl<$Res, $Val extends JobType>
             job_type_ids: null == job_type_ids
                 ? _value.job_type_ids
                 : job_type_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             job_type_names: null == job_type_names
                 ? _value.job_type_names
                 : job_type_names // ignore: cast_nullable_to_non_nullable
@@ -3565,7 +3665,7 @@ abstract class _$$JobTypeImplCopyWith<$Res> implements $JobTypeCopyWith<$Res> {
   ) = __$$JobTypeImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int job_type_ids, String job_type_names});
+  $Res call({@_StringConverter() String job_type_ids, String job_type_names});
 }
 
 /// @nodoc
@@ -3587,7 +3687,7 @@ class __$$JobTypeImplCopyWithImpl<$Res>
         job_type_ids: null == job_type_ids
             ? _value.job_type_ids
             : job_type_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         job_type_names: null == job_type_names
             ? _value.job_type_names
             : job_type_names // ignore: cast_nullable_to_non_nullable
@@ -3600,14 +3700,19 @@ class __$$JobTypeImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$JobTypeImpl implements _JobType {
-  const _$JobTypeImpl({this.job_type_ids = 0, this.job_type_names = ''});
+  const _$JobTypeImpl({
+    @_StringConverter() this.job_type_ids = '',
+    this.job_type_names = '',
+  });
 
   factory _$JobTypeImpl.fromJson(Map<String, dynamic> json) =>
       _$$JobTypeImplFromJson(json);
 
+  //@Default(0) int job_type_ids,
   @override
   @JsonKey()
-  final int job_type_ids;
+  @_StringConverter()
+  final String job_type_ids;
   @override
   @JsonKey()
   final String job_type_names;
@@ -3648,14 +3753,16 @@ class _$JobTypeImpl implements _JobType {
 
 abstract class _JobType implements JobType {
   const factory _JobType({
-    final int job_type_ids,
+    @_StringConverter() final String job_type_ids,
     final String job_type_names,
   }) = _$JobTypeImpl;
 
   factory _JobType.fromJson(Map<String, dynamic> json) = _$JobTypeImpl.fromJson;
 
+  //@Default(0) int job_type_ids,
   @override
-  int get job_type_ids;
+  @_StringConverter()
+  String get job_type_ids;
   @override
   String get job_type_names;
 
@@ -3673,10 +3780,14 @@ Category _$CategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Category {
-  int get category_ids => throw _privateConstructorUsedError;
-  String get category_names => throw _privateConstructorUsedError;
-  String get vacancies => throw _privateConstructorUsedError;
+  //@Default(0) int category_ids,
+  String get category_names =>
+      throw _privateConstructorUsedError; //@Default('') String vacancies,
   String get name => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get category_ids => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get vacancies => throw _privateConstructorUsedError;
 
   /// Serializes this Category to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3694,10 +3805,10 @@ abstract class $CategoryCopyWith<$Res> {
       _$CategoryCopyWithImpl<$Res, Category>;
   @useResult
   $Res call({
-    int category_ids,
     String category_names,
-    String vacancies,
     String name,
+    @_StringConverter() String category_ids,
+    @_StringConverter() String vacancies,
   });
 }
 
@@ -3716,28 +3827,28 @@ class _$CategoryCopyWithImpl<$Res, $Val extends Category>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? category_ids = null,
     Object? category_names = null,
-    Object? vacancies = null,
     Object? name = null,
+    Object? category_ids = null,
+    Object? vacancies = null,
   }) {
     return _then(
       _value.copyWith(
-            category_ids: null == category_ids
-                ? _value.category_ids
-                : category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
             category_names: null == category_names
                 ? _value.category_names
                 : category_names // ignore: cast_nullable_to_non_nullable
                       as String,
-            vacancies: null == vacancies
-                ? _value.vacancies
-                : vacancies // ignore: cast_nullable_to_non_nullable
-                      as String,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            category_ids: null == category_ids
+                ? _value.category_ids
+                : category_ids // ignore: cast_nullable_to_non_nullable
+                      as String,
+            vacancies: null == vacancies
+                ? _value.vacancies
+                : vacancies // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -3755,10 +3866,10 @@ abstract class _$$CategoryImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int category_ids,
     String category_names,
-    String vacancies,
     String name,
+    @_StringConverter() String category_ids,
+    @_StringConverter() String vacancies,
   });
 }
 
@@ -3776,28 +3887,28 @@ class __$$CategoryImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? category_ids = null,
     Object? category_names = null,
-    Object? vacancies = null,
     Object? name = null,
+    Object? category_ids = null,
+    Object? vacancies = null,
   }) {
     return _then(
       _$CategoryImpl(
-        category_ids: null == category_ids
-            ? _value.category_ids
-            : category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
         category_names: null == category_names
             ? _value.category_names
             : category_names // ignore: cast_nullable_to_non_nullable
                   as String,
-        vacancies: null == vacancies
-            ? _value.vacancies
-            : vacancies // ignore: cast_nullable_to_non_nullable
-                  as String,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        category_ids: null == category_ids
+            ? _value.category_ids
+            : category_ids // ignore: cast_nullable_to_non_nullable
+                  as String,
+        vacancies: null == vacancies
+            ? _value.vacancies
+            : vacancies // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -3808,31 +3919,35 @@ class __$$CategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryImpl implements _Category {
   const _$CategoryImpl({
-    this.category_ids = 0,
     this.category_names = '',
-    this.vacancies = '',
     this.name = '',
+    @_StringConverter() this.category_ids = '',
+    @_StringConverter() this.vacancies = '',
   });
 
   factory _$CategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryImplFromJson(json);
 
-  @override
-  @JsonKey()
-  final int category_ids;
+  //@Default(0) int category_ids,
   @override
   @JsonKey()
   final String category_names;
-  @override
-  @JsonKey()
-  final String vacancies;
+  //@Default('') String vacancies,
   @override
   @JsonKey()
   final String name;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String category_ids;
+  @override
+  @JsonKey()
+  @_StringConverter()
+  final String vacancies;
 
   @override
   String toString() {
-    return 'Category(category_ids: $category_ids, category_names: $category_names, vacancies: $vacancies, name: $name)';
+    return 'Category(category_names: $category_names, name: $name, category_ids: $category_ids, vacancies: $vacancies)';
   }
 
   @override
@@ -3840,19 +3955,19 @@ class _$CategoryImpl implements _Category {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CategoryImpl &&
-            (identical(other.category_ids, category_ids) ||
-                other.category_ids == category_ids) &&
             (identical(other.category_names, category_names) ||
                 other.category_names == category_names) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.category_ids, category_ids) ||
+                other.category_ids == category_ids) &&
             (identical(other.vacancies, vacancies) ||
-                other.vacancies == vacancies) &&
-            (identical(other.name, name) || other.name == name));
+                other.vacancies == vacancies));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, category_ids, category_names, vacancies, name);
+      Object.hash(runtimeType, category_names, name, category_ids, vacancies);
 
   /// Create a copy of Category
   /// with the given fields replaced by the non-null parameter values.
@@ -3870,23 +3985,26 @@ class _$CategoryImpl implements _Category {
 
 abstract class _Category implements Category {
   const factory _Category({
-    final int category_ids,
     final String category_names,
-    final String vacancies,
     final String name,
+    @_StringConverter() final String category_ids,
+    @_StringConverter() final String vacancies,
   }) = _$CategoryImpl;
 
   factory _Category.fromJson(Map<String, dynamic> json) =
       _$CategoryImpl.fromJson;
 
+  //@Default(0) int category_ids,
   @override
-  int get category_ids;
-  @override
-  String get category_names;
-  @override
-  String get vacancies;
+  String get category_names; //@Default('') String vacancies,
   @override
   String get name;
+  @override
+  @_StringConverter()
+  String get category_ids;
+  @override
+  @_StringConverter()
+  String get vacancies;
 
   /// Create a copy of Category
   /// with the given fields replaced by the non-null parameter values.
@@ -3902,7 +4020,9 @@ SubCategory _$SubCategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCategory {
-  int get sub_category_ids => throw _privateConstructorUsedError;
+  //@Default(0) int sub_category_ids,
+  @_StringConverter()
+  String get sub_category_ids => throw _privateConstructorUsedError;
   String get sub_category_names => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -3923,7 +4043,11 @@ abstract class $SubCategoryCopyWith<$Res> {
     $Res Function(SubCategory) then,
   ) = _$SubCategoryCopyWithImpl<$Res, SubCategory>;
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -3950,7 +4074,7 @@ class _$SubCategoryCopyWithImpl<$Res, $Val extends SubCategory>
             sub_category_ids: null == sub_category_ids
                 ? _value.sub_category_ids
                 : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             sub_category_names: null == sub_category_names
                 ? _value.sub_category_names
                 : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -3974,7 +4098,11 @@ abstract class _$$SubCategoryImplCopyWith<$Res>
   ) = __$$SubCategoryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int sub_category_ids, String sub_category_names, String name});
+  $Res call({
+    @_StringConverter() String sub_category_ids,
+    String sub_category_names,
+    String name,
+  });
 }
 
 /// @nodoc
@@ -4000,7 +4128,7 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
         sub_category_ids: null == sub_category_ids
             ? _value.sub_category_ids
             : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         sub_category_names: null == sub_category_names
             ? _value.sub_category_names
             : sub_category_names // ignore: cast_nullable_to_non_nullable
@@ -4018,7 +4146,7 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubCategoryImpl implements _SubCategory {
   const _$SubCategoryImpl({
-    this.sub_category_ids = 0,
+    @_StringConverter() this.sub_category_ids = '',
     this.sub_category_names = '',
     this.name = '',
   });
@@ -4026,9 +4154,11 @@ class _$SubCategoryImpl implements _SubCategory {
   factory _$SubCategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCategoryImplFromJson(json);
 
+  //@Default(0) int sub_category_ids,
   @override
   @JsonKey()
-  final int sub_category_ids;
+  @_StringConverter()
+  final String sub_category_ids;
   @override
   @JsonKey()
   final String sub_category_names;
@@ -4074,7 +4204,7 @@ class _$SubCategoryImpl implements _SubCategory {
 
 abstract class _SubCategory implements SubCategory {
   const factory _SubCategory({
-    final int sub_category_ids,
+    @_StringConverter() final String sub_category_ids,
     final String sub_category_names,
     final String name,
   }) = _$SubCategoryImpl;
@@ -4082,8 +4212,10 @@ abstract class _SubCategory implements SubCategory {
   factory _SubCategory.fromJson(Map<String, dynamic> json) =
       _$SubCategoryImpl.fromJson;
 
+  //@Default(0) int sub_category_ids,
   @override
-  int get sub_category_ids;
+  @_StringConverter()
+  String get sub_category_ids;
   @override
   String get sub_category_names;
   @override
@@ -4508,7 +4640,9 @@ SkillData _$SkillDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SkillData {
-  int get id => throw _privateConstructorUsedError;
+  //@Default(0) int id,
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   String get training_partner_name => throw _privateConstructorUsedError;
   String get training_center_name => throw _privateConstructorUsedError;
   String get training_center_address => throw _privateConstructorUsedError;
@@ -4534,7 +4668,7 @@ abstract class $SkillDataCopyWith<$Res> {
       _$SkillDataCopyWithImpl<$Res, SkillData>;
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String training_partner_name,
     String training_center_name,
     String training_center_address,
@@ -4576,7 +4710,7 @@ class _$SkillDataCopyWithImpl<$Res, $Val extends SkillData>
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             training_partner_name: null == training_partner_name
                 ? _value.training_partner_name
                 : training_partner_name // ignore: cast_nullable_to_non_nullable
@@ -4625,7 +4759,7 @@ abstract class _$$SkillDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String training_partner_name,
     String training_center_name,
     String training_center_address,
@@ -4666,7 +4800,7 @@ class __$$SkillDataImplCopyWithImpl<$Res>
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         training_partner_name: null == training_partner_name
             ? _value.training_partner_name
             : training_partner_name // ignore: cast_nullable_to_non_nullable
@@ -4708,7 +4842,7 @@ class __$$SkillDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SkillDataImpl implements _SkillData {
   const _$SkillDataImpl({
-    this.id = 0,
+    @_StringConverter() this.id = '',
     this.training_partner_name = '',
     this.training_center_name = '',
     this.training_center_address = '',
@@ -4722,9 +4856,11 @@ class _$SkillDataImpl implements _SkillData {
   factory _$SkillDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$SkillDataImplFromJson(json);
 
+  //@Default(0) int id,
   @override
   @JsonKey()
-  final int id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey()
   final String training_partner_name;
@@ -4811,7 +4947,7 @@ class _$SkillDataImpl implements _SkillData {
 
 abstract class _SkillData implements SkillData {
   const factory _SkillData({
-    final int id,
+    @_StringConverter() final String id,
     final String training_partner_name,
     final String training_center_name,
     final String training_center_address,
@@ -4825,8 +4961,10 @@ abstract class _SkillData implements SkillData {
   factory _SkillData.fromJson(Map<String, dynamic> json) =
       _$SkillDataImpl.fromJson;
 
+  //@Default(0) int id,
   @override
-  int get id;
+  @_StringConverter()
+  String get id;
   @override
   String get training_partner_name;
   @override
@@ -4858,7 +4996,9 @@ AdsData _$AdsDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AdsData {
-  int get id => throw _privateConstructorUsedError;
+  //@Default(0) int id,
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   String get section_name => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get image => throw _privateConstructorUsedError;
@@ -4880,7 +5020,7 @@ abstract class $AdsDataCopyWith<$Res> {
       _$AdsDataCopyWithImpl<$Res, AdsData>;
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String section_name,
     String name,
     String image,
@@ -4916,7 +5056,7 @@ class _$AdsDataCopyWithImpl<$Res, $Val extends AdsData>
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             section_name: null == section_name
                 ? _value.section_name
                 : section_name // ignore: cast_nullable_to_non_nullable
@@ -4952,7 +5092,7 @@ abstract class _$$AdsDataImplCopyWith<$Res> implements $AdsDataCopyWith<$Res> {
   @override
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String section_name,
     String name,
     String image,
@@ -4987,7 +5127,7 @@ class __$$AdsDataImplCopyWithImpl<$Res>
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         section_name: null == section_name
             ? _value.section_name
             : section_name // ignore: cast_nullable_to_non_nullable
@@ -5017,7 +5157,7 @@ class __$$AdsDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AdsDataImpl implements _AdsData {
   const _$AdsDataImpl({
-    this.id = 0,
+    @_StringConverter() this.id = '',
     this.section_name = '',
     this.name = '',
     this.image = '',
@@ -5028,9 +5168,11 @@ class _$AdsDataImpl implements _AdsData {
   factory _$AdsDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$AdsDataImplFromJson(json);
 
+  //@Default(0) int id,
   @override
   @JsonKey()
-  final int id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey()
   final String section_name;
@@ -5087,7 +5229,7 @@ class _$AdsDataImpl implements _AdsData {
 
 abstract class _AdsData implements AdsData {
   const factory _AdsData({
-    final int id,
+    @_StringConverter() final String id,
     final String section_name,
     final String name,
     final String image,
@@ -5097,8 +5239,10 @@ abstract class _AdsData implements AdsData {
 
   factory _AdsData.fromJson(Map<String, dynamic> json) = _$AdsDataImpl.fromJson;
 
+  //@Default(0) int id,
   @override
-  int get id;
+  @_StringConverter()
+  String get id;
   @override
   String get section_name;
   @override
@@ -5339,7 +5483,9 @@ ReelsData _$ReelsDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ReelsData {
-  int get id => throw _privateConstructorUsedError;
+  //@Default(0) int id,
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   String get thumbnail => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
   String get videoLow => throw _privateConstructorUsedError;
@@ -5363,7 +5509,7 @@ abstract class $ReelsDataCopyWith<$Res> {
       _$ReelsDataCopyWithImpl<$Res, ReelsData>;
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String thumbnail,
     String title,
     String videoLow,
@@ -5401,7 +5547,7 @@ class _$ReelsDataCopyWithImpl<$Res, $Val extends ReelsData>
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             thumbnail: null == thumbnail
                 ? _value.thumbnail
                 : thumbnail // ignore: cast_nullable_to_non_nullable
@@ -5442,7 +5588,7 @@ abstract class _$$ReelsDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String thumbnail,
     String title,
     String videoLow,
@@ -5479,7 +5625,7 @@ class __$$ReelsDataImplCopyWithImpl<$Res>
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         thumbnail: null == thumbnail
             ? _value.thumbnail
             : thumbnail // ignore: cast_nullable_to_non_nullable
@@ -5513,7 +5659,7 @@ class __$$ReelsDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ReelsDataImpl implements _ReelsData {
   const _$ReelsDataImpl({
-    this.id = 0,
+    @_StringConverter() this.id = '',
     this.thumbnail = '',
     this.title = '',
     this.videoLow = '',
@@ -5525,9 +5671,11 @@ class _$ReelsDataImpl implements _ReelsData {
   factory _$ReelsDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$ReelsDataImplFromJson(json);
 
+  //@Default(0) int id,
   @override
   @JsonKey()
-  final int id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey()
   final String thumbnail;
@@ -5598,7 +5746,7 @@ class _$ReelsDataImpl implements _ReelsData {
 
 abstract class _ReelsData implements ReelsData {
   const factory _ReelsData({
-    final int id,
+    @_StringConverter() final String id,
     final String thumbnail,
     final String title,
     final String videoLow,
@@ -5610,8 +5758,10 @@ abstract class _ReelsData implements ReelsData {
   factory _ReelsData.fromJson(Map<String, dynamic> json) =
       _$ReelsDataImpl.fromJson;
 
+  //@Default(0) int id,
   @override
-  int get id;
+  @_StringConverter()
+  String get id;
   @override
   String get thumbnail;
   @override
@@ -5639,7 +5789,9 @@ ELearnData _$ELearnDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ELearnData {
-  int get id => throw _privateConstructorUsedError;
+  //@Default(0) int id,
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   String get e_learn_category_name => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
   String get video_url => throw _privateConstructorUsedError;
@@ -5663,7 +5815,7 @@ abstract class $ELearnDataCopyWith<$Res> {
   ) = _$ELearnDataCopyWithImpl<$Res, ELearnData>;
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String e_learn_category_name,
     String title,
     String video_url,
@@ -5697,7 +5849,7 @@ class _$ELearnDataCopyWithImpl<$Res, $Val extends ELearnData>
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             e_learn_category_name: null == e_learn_category_name
                 ? _value.e_learn_category_name
                 : e_learn_category_name // ignore: cast_nullable_to_non_nullable
@@ -5730,7 +5882,7 @@ abstract class _$$ELearnDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int id,
+    @_StringConverter() String id,
     String e_learn_category_name,
     String title,
     String video_url,
@@ -5763,7 +5915,7 @@ class __$$ELearnDataImplCopyWithImpl<$Res>
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         e_learn_category_name: null == e_learn_category_name
             ? _value.e_learn_category_name
             : e_learn_category_name // ignore: cast_nullable_to_non_nullable
@@ -5789,7 +5941,7 @@ class __$$ELearnDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ELearnDataImpl implements _ELearnData {
   const _$ELearnDataImpl({
-    this.id = 0,
+    @_StringConverter() this.id = '',
     this.e_learn_category_name = '',
     this.title = '',
     this.video_url = '',
@@ -5799,9 +5951,11 @@ class _$ELearnDataImpl implements _ELearnData {
   factory _$ELearnDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$ELearnDataImplFromJson(json);
 
+  //@Default(0) int id,
   @override
   @JsonKey()
-  final int id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey()
   final String e_learn_category_name;
@@ -5861,7 +6015,7 @@ class _$ELearnDataImpl implements _ELearnData {
 
 abstract class _ELearnData implements ELearnData {
   const factory _ELearnData({
-    final int id,
+    @_StringConverter() final String id,
     final String e_learn_category_name,
     final String title,
     final String video_url,
@@ -5871,8 +6025,10 @@ abstract class _ELearnData implements ELearnData {
   factory _ELearnData.fromJson(Map<String, dynamic> json) =
       _$ELearnDataImpl.fromJson;
 
+  //@Default(0) int id,
   @override
-  int get id;
+  @_StringConverter()
+  String get id;
   @override
   String get e_learn_category_name;
   @override

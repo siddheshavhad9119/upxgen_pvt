@@ -2218,10 +2218,31 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   // ── Type converters — models are structurally identical across packages ────
   // Convert empr/mentor types to emp types via JSON round-trip
   // (Same Kotlin data classes duplicated per package — fields are identical)
-  List<emp.JobListData> _toEmpJobs(List items) =>
-      items.map((e) => emp.JobListData.fromJson(
-          (e as dynamic).toJson() as Map<String, dynamic>)).toList();
+  // List<emp.JobListData> _toEmpJobs(List items) =>
+  //     items.map((e) => emp.JobListData.fromJson(
+  //         (e as dynamic).toJson() as Map<String, dynamic>)).toList();
 
+  List<emp.JobListData> _toEmpJobs(List items) =>
+      items.map((e) {
+        final json = (e as dynamic).toJson() as Map<String, dynamic>;
+        // Re-serialize nested lists to plain maps
+        if (json['categories'] is List) {
+          json['categories'] = (json['categories'] as List)
+              .map((c) => c is Map ? c : (c as dynamic).toJson())
+              .toList();
+        }
+        if (json['job_types'] is List) {
+          json['job_types'] = (json['job_types'] as List)
+              .map((c) => c is Map ? c : (c as dynamic).toJson())
+              .toList();
+        }
+        if (json['sub_categories'] is List) {
+          json['sub_categories'] = (json['sub_categories'] as List)
+              .map((c) => c is Map ? c : (c as dynamic).toJson())
+              .toList();
+        }
+        return emp.JobListData.fromJson(json);
+      }).toList();
   List<emp.AdsData> _toEmpAds(List items) =>
       items.map((e) => emp.AdsData.fromJson(
           (e as dynamic).toJson() as Map<String, dynamic>)).toList();
@@ -2242,9 +2263,31 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
       items.map((e) => emp.ChallenegeTypeData.fromJson(
           (e as dynamic).toJson() as Map<String, dynamic>)).toList();
 
+  // List<emp.MentorData> _toEmpMentors(List items) =>
+  //     items.map((e) => emp.MentorData.fromJson(
+  //         (e as dynamic).toJson() as Map<String, dynamic>)).toList();
+
   List<emp.MentorData> _toEmpMentors(List items) =>
-      items.map((e) => emp.MentorData.fromJson(
-          (e as dynamic).toJson() as Map<String, dynamic>)).toList();
+      items.map((e) {
+        final json = (e as dynamic).toJson() as Map<String, dynamic>;
+        // sub_category_id is List from API but model expects String?
+        if (json['sub_category_id'] is List) {
+          json['sub_category_id'] = null;
+        }
+        for (final key in ['mentor_main_category', 'mentorMainCategory']) {
+          if (json[key] is List) {
+            json[key] = (json[key] as List)
+                .map((c) => c is Map<String, dynamic> ? c : (c as dynamic).toJson() as Map<String, dynamic>)
+                .toList();
+          }
+        }
+        if (json['category_id'] is List) {
+          json['category_id'] = (json['category_id'] as List)
+              .map((c) => c?.toString() ?? '')
+              .toList();
+        }
+        return emp.MentorData.fromJson(json);
+      }).toList();
 
   List<emp.QuizData> _toEmpQuiz(List items) =>
       items.map((e) => emp.QuizData.fromJson(
@@ -2603,7 +2646,7 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
 
   Widget _opportunitiesList(BuildContext context, List<emp.JobListData> jobs) {
     return SizedBox(
-      height: 210,
+      height: 230,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding:  const EdgeInsets.symmetric(horizontal: 16),
@@ -2654,15 +2697,18 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
                       ),
                       const SizedBox(width: 6),
                       _gradChip(j.apply_status.isNotEmpty ? j.apply_status : 'Intern'),
-                      const Spacer(),
+                      //const Spacer(),
                       Icon(Icons.calendar_today_outlined, size: 11,
                           color: context.colorScheme.onBackground.withOpacity(0.5)),
                       const SizedBox(width: 4),
-                      Text(
-                        j.created_at.length >= 10
-                            ? j.created_at.substring(0, 10) : j.created_at,
-                        style: context.textTheme.bodySmall,
-                        overflow: TextOverflow.ellipsis,
+                      Flexible(
+                        child: Text(
+                          j.created_at.length >= 10
+                              ? j.created_at.substring(0, 10) : j.created_at,
+                          style: context.textTheme.bodySmall,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
                       ),
                     ],
                   ),

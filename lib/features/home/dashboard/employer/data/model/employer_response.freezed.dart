@@ -24,8 +24,10 @@ mixin _$EmployeerResponse {
   String get code => throw _privateConstructorUsedError; // String — not Int
   String get status => throw _privateConstructorUsedError;
   String get count => throw _privateConstructorUsedError; // String — not Int
-  bool get posted_status => throw _privateConstructorUsedError;
-  int get total_jobs_posted => throw _privateConstructorUsedError;
+  bool get posted_status =>
+      throw _privateConstructorUsedError; //@Default(0) int total_jobs_posted,
+  @_StringConverter()
+  String get total_jobs_posted => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   List<EmployeerData> get data => throw _privateConstructorUsedError;
 
@@ -51,7 +53,7 @@ abstract class $EmployeerResponseCopyWith<$Res> {
     String status,
     String count,
     bool posted_status,
-    int total_jobs_posted,
+    @_StringConverter() String total_jobs_posted,
     String message,
     List<EmployeerData> data,
   });
@@ -101,7 +103,7 @@ class _$EmployeerResponseCopyWithImpl<$Res, $Val extends EmployeerResponse>
             total_jobs_posted: null == total_jobs_posted
                 ? _value.total_jobs_posted
                 : total_jobs_posted // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             message: null == message
                 ? _value.message
                 : message // ignore: cast_nullable_to_non_nullable
@@ -130,7 +132,7 @@ abstract class _$$EmployeerResponseImplCopyWith<$Res>
     String status,
     String count,
     bool posted_status,
-    int total_jobs_posted,
+    @_StringConverter() String total_jobs_posted,
     String message,
     List<EmployeerData> data,
   });
@@ -179,7 +181,7 @@ class __$$EmployeerResponseImplCopyWithImpl<$Res>
         total_jobs_posted: null == total_jobs_posted
             ? _value.total_jobs_posted
             : total_jobs_posted // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         message: null == message
             ? _value.message
             : message // ignore: cast_nullable_to_non_nullable
@@ -201,7 +203,7 @@ class _$EmployeerResponseImpl implements _EmployeerResponse {
     this.status = '',
     this.count = '',
     this.posted_status = false,
-    this.total_jobs_posted = 0,
+    @_StringConverter() this.total_jobs_posted = '',
     this.message = '',
     final List<EmployeerData> data = const [],
   }) : _data = data;
@@ -223,9 +225,11 @@ class _$EmployeerResponseImpl implements _EmployeerResponse {
   @override
   @JsonKey()
   final bool posted_status;
+  //@Default(0) int total_jobs_posted,
   @override
   @JsonKey()
-  final int total_jobs_posted;
+  @_StringConverter()
+  final String total_jobs_posted;
   @override
   @JsonKey()
   final String message;
@@ -295,7 +299,7 @@ abstract class _EmployeerResponse implements EmployeerResponse {
     final String status,
     final String count,
     final bool posted_status,
-    final int total_jobs_posted,
+    @_StringConverter() final String total_jobs_posted,
     final String message,
     final List<EmployeerData> data,
   }) = _$EmployeerResponseImpl;
@@ -310,9 +314,10 @@ abstract class _EmployeerResponse implements EmployeerResponse {
   @override
   String get count; // String — not Int
   @override
-  bool get posted_status;
+  bool get posted_status; //@Default(0) int total_jobs_posted,
   @override
-  int get total_jobs_posted;
+  @_StringConverter()
+  String get total_jobs_posted;
   @override
   String get message;
   @override
@@ -1752,7 +1757,9 @@ JobType _$JobTypeFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$JobType {
-  int get job_type_ids => throw _privateConstructorUsedError;
+  //@Default(0) int job_type_ids,
+  @_StringConverter()
+  String get job_type_ids => throw _privateConstructorUsedError;
   String get job_type_names => throw _privateConstructorUsedError;
 
   /// Serializes this JobType to a JSON map.
@@ -1769,7 +1776,7 @@ abstract class $JobTypeCopyWith<$Res> {
   factory $JobTypeCopyWith(JobType value, $Res Function(JobType) then) =
       _$JobTypeCopyWithImpl<$Res, JobType>;
   @useResult
-  $Res call({int job_type_ids, String job_type_names});
+  $Res call({@_StringConverter() String job_type_ids, String job_type_names});
 }
 
 /// @nodoc
@@ -1792,7 +1799,7 @@ class _$JobTypeCopyWithImpl<$Res, $Val extends JobType>
             job_type_ids: null == job_type_ids
                 ? _value.job_type_ids
                 : job_type_ids // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             job_type_names: null == job_type_names
                 ? _value.job_type_names
                 : job_type_names // ignore: cast_nullable_to_non_nullable
@@ -1811,7 +1818,7 @@ abstract class _$$JobTypeImplCopyWith<$Res> implements $JobTypeCopyWith<$Res> {
   ) = __$$JobTypeImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int job_type_ids, String job_type_names});
+  $Res call({@_StringConverter() String job_type_ids, String job_type_names});
 }
 
 /// @nodoc
@@ -1833,7 +1840,7 @@ class __$$JobTypeImplCopyWithImpl<$Res>
         job_type_ids: null == job_type_ids
             ? _value.job_type_ids
             : job_type_ids // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         job_type_names: null == job_type_names
             ? _value.job_type_names
             : job_type_names // ignore: cast_nullable_to_non_nullable
@@ -1846,14 +1853,19 @@ class __$$JobTypeImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$JobTypeImpl implements _JobType {
-  const _$JobTypeImpl({this.job_type_ids = 0, this.job_type_names = ''});
+  const _$JobTypeImpl({
+    @_StringConverter() this.job_type_ids = '',
+    this.job_type_names = '',
+  });
 
   factory _$JobTypeImpl.fromJson(Map<String, dynamic> json) =>
       _$$JobTypeImplFromJson(json);
 
+  //@Default(0) int job_type_ids,
   @override
   @JsonKey()
-  final int job_type_ids;
+  @_StringConverter()
+  final String job_type_ids;
   @override
   @JsonKey()
   final String job_type_names;
@@ -1894,14 +1906,16 @@ class _$JobTypeImpl implements _JobType {
 
 abstract class _JobType implements JobType {
   const factory _JobType({
-    final int job_type_ids,
+    @_StringConverter() final String job_type_ids,
     final String job_type_names,
   }) = _$JobTypeImpl;
 
   factory _JobType.fromJson(Map<String, dynamic> json) = _$JobTypeImpl.fromJson;
 
+  //@Default(0) int job_type_ids,
   @override
-  int get job_type_ids;
+  @_StringConverter()
+  String get job_type_ids;
   @override
   String get job_type_names;
 

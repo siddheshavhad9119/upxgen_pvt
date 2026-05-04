@@ -3,6 +3,20 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'emp_home_response.freezed.dart';
 part 'emp_home_response.g.dart';
 
+String _toString(dynamic value) {
+  if (value == null) return '';
+  return value.toString();
+}
+
+class _StringConverter implements JsonConverter<String, dynamic> {
+  const _StringConverter();
+
+  @override
+  String fromJson(dynamic json) => _toString(json);
+
+  @override
+  dynamic toJson(String value) => value;
+}
 // =============================================================================
 // EmpHomeResponse — root wrapper
 // =============================================================================
@@ -100,9 +114,12 @@ class EmpHomeMainData with _$EmpHomeMainData {
 @freezed
 class SectionData with _$SectionData {
   const factory SectionData({
-    @Default('') String id,
-    @Default('') String section_id,
-    @Default('') String main_category_id,
+    //@Default('') String id,
+    //@Default('') String section_id,
+    //@Default('') String main_category_id,
+    @_StringConverter() @Default('') String id,
+    @_StringConverter() @Default('') String section_id,
+    @_StringConverter() @Default('') String main_category_id,
     @Default('') String section_name,
     @Default('') String section_status,
     @Default('') String main_category_name,
@@ -131,8 +148,10 @@ class SectionData with _$SectionData {
 @freezed
 class CategoryData with _$CategoryData {
   const factory CategoryData({
-    @Default('') String main_category_id,
-    @Default('') String category_id,
+    //@Default('') String main_category_id,
+    //@Default('') String category_id,
+    @_StringConverter() @Default('') String main_category_id,
+    @_StringConverter() @Default('') String category_id,
     @Default('') String category_name,
     @Default('') String image,
   }) = _CategoryData;
@@ -171,14 +190,21 @@ class CategoryData with _$CategoryData {
 @freezed
 class JobListData with _$JobListData {
   const factory JobListData({
-    @Default('') String user_id,
+    @_StringConverter() @Default('') String id,
+    @_StringConverter() @Default('') String user_id,
+    @_StringConverter() @Default('') String main_category_id,
+    @_StringConverter() @Default('') String salary_amount,
+    @_StringConverter() @Default('') String salary,
+    @_StringConverter() @Default('') String salary_type_id,
+    @_StringConverter() @Default('') String salary_range_id,
+    //@Default('') String user_id,
     @Default('') String user_name,
     @Default('') String designation,
     @Default('') String address,
     @Default('') String profile_image,
-    @Default('') String main_category_id,
+    //@Default('') String main_category_id,
     @Default('') String main_category_name,
-    @Default('') String id,
+    //@Default('') String id,
     @Default('') String available_status,
     @Default('') String selected_status,
     @Default('') String mobile_no,
@@ -195,11 +221,11 @@ class JobListData with _$JobListData {
     @Default('') String created_date,
     @Default('') String name,
     @Default('') String company_name,
-    @Default('') String salary_amount,
-    @Default('') String salary,
+    //@Default('') String salary_amount,
+    //@Default('') String salary,
     @Default('') String salary_type,
-    @Default('') String salary_type_id,
-    @Default('') String salary_range_id,
+   // @Default('') String salary_type_id,
+    //@Default('') String salary_range_id,
     @Default('') String created_at,
     @Default([]) List<JobTypes> job_types,
     @Default([]) List<Categories> categories,
@@ -228,7 +254,8 @@ class JobListData with _$JobListData {
 @freezed
 class JobTypes with _$JobTypes {
   const factory JobTypes({
-    @Default(0) int job_type_ids,
+    //@Default(0) int job_type_ids,
+    @_StringConverter() @Default('') String job_type_ids,
     @Default('') String job_type_names,
   }) = _JobTypes;
 
@@ -248,10 +275,12 @@ class JobTypes with _$JobTypes {
 @freezed
 class Categories with _$Categories {
   const factory Categories({
-    @Default(0) int category_ids,
+    //@Default(0) int category_ids,
     @Default('') String category_names,
-    @Default('') String vacancies, // String in Kotlin
+    //@Default('') String vacancies, // String in Kotlin
     @Default('') String name,
+    @_StringConverter() @Default('') String category_ids,
+    @_StringConverter() @Default('') String vacancies,
   }) = _Categories;
 
   factory Categories.fromJson(Map<String, dynamic> json) =>
@@ -269,7 +298,8 @@ class Categories with _$Categories {
 @freezed
 class SubCategories with _$SubCategories {
   const factory SubCategories({
-    @Default(0) int sub_category_ids,
+    //@Default(0) int sub_category_ids,
+    @_StringConverter() @Default('') String sub_category_ids,
     @Default('') String sub_category_names,
     @Default('') String name,
   }) = _SubCategories;
@@ -332,7 +362,8 @@ class GotJobData with _$GotJobData {
 @freezed
 class JobType with _$JobType {
   const factory JobType({
-    @Default(0) int job_type_ids,
+    //@Default(0) int job_type_ids,
+    @_StringConverter() @Default('') String job_type_ids,
     @Default('') String job_type_names,
   }) = _JobType;
 
@@ -352,10 +383,12 @@ class JobType with _$JobType {
 @freezed
 class Category with _$Category {
   const factory Category({
-    @Default(0) int category_ids,
+    //@Default(0) int category_ids,
     @Default('') String category_names,
-    @Default('') String vacancies,
+    //@Default('') String vacancies,
     @Default('') String name,
+    @_StringConverter() @Default('') String category_ids,
+    @_StringConverter() @Default('') String vacancies,
   }) = _Category;
 
   factory Category.fromJson(Map<String, dynamic> json) =>
@@ -373,7 +406,8 @@ class Category with _$Category {
 @freezed
 class SubCategory with _$SubCategory {
   const factory SubCategory({
-    @Default(0) int sub_category_ids,
+    //@Default(0) int sub_category_ids,
+    @_StringConverter() @Default('') String sub_category_ids,
     @Default('') String sub_category_names,
     @Default('') String name,
   }) = _SubCategory;
@@ -438,7 +472,8 @@ class EmpData with _$EmpData {
 @freezed
 class SkillData with _$SkillData {
   const factory SkillData({
-    @Default(0) int id,
+    //@Default(0) int id,
+    @_StringConverter() @Default('') String id,
     @Default('') String training_partner_name,
     @Default('') String training_center_name,
     @Default('') String training_center_address,
@@ -469,7 +504,8 @@ class SkillData with _$SkillData {
 @freezed
 class AdsData with _$AdsData {
   const factory AdsData({
-    @Default(0) int id,
+    //@Default(0) int id,
+    @_StringConverter() @Default('') String id,
     @Default('') String section_name,
     @Default('') String name,
     @Default('') String image,
@@ -521,7 +557,8 @@ class QuizData with _$QuizData {
 @freezed
 class ReelsData with _$ReelsData {
   const factory ReelsData({
-    @Default(0) int id,
+    //@Default(0) int id,
+    @_StringConverter() @Default('') String id,
     @Default('') String thumbnail,
     @Default('') String title,
     @Default('') String videoLow,
@@ -550,7 +587,8 @@ class ReelsData with _$ReelsData {
 @freezed
 class ELearnData with _$ELearnData {
   const factory ELearnData({
-    @Default(0) int id,
+    //@Default(0) int id,
+    @_StringConverter() @Default('') String id,
     @Default('') String e_learn_category_name,
     @Default('') String title,
     @Default('') String video_url,

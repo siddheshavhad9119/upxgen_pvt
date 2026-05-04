@@ -213,7 +213,7 @@ class EmployeeDashboardRepository {
     return raw.map((e) {
       final m = e as Map<String, dynamic>;
       return AdsData(
-        id:           _i(m['id']),
+        id:           _s(m['id']),
         section_name: _s(m['section_name']),
         name:         _s(m['name']),
         image:        _s(m['image']),
@@ -244,7 +244,7 @@ class EmployeeDashboardRepository {
     return raw.map((e) {
       final m = e as Map<String, dynamic>;
       return ELearnData(
-        id:                     _i(m['id']),
+        id:                     _s(m['id']),
         title:                  _s(m['title']),
         video_url:              _s(m['video_url']),
         e_learn_category_name:  _s(m['e_learn_category_name']),
@@ -303,7 +303,7 @@ class EmployeeDashboardRepository {
     return raw.map((e) {
       final m = e as Map<String, dynamic>;
       return ReelsData(
-        id:        _i(m['id']),
+        id:        _s(m['id']),
         title:     _s(m['title']),
         thumbnail: _s(m['thumbnail']),
         videoLow:  _s(m['videoLow'] ?? m['video_low'] ?? ''),
