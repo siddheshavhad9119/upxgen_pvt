@@ -13,7 +13,9 @@ _$EmployeerResponseImpl _$$EmployeerResponseImplFromJson(
   status: json['status'] as String? ?? '',
   count: json['count'] as String? ?? '',
   posted_status: json['posted_status'] as bool? ?? false,
-  total_jobs_posted: (json['total_jobs_posted'] as num?)?.toInt() ?? 0,
+  total_jobs_posted: json['total_jobs_posted'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['total_jobs_posted']),
   message: json['message'] as String? ?? '',
   data:
       (json['data'] as List<dynamic>?)
@@ -29,7 +31,9 @@ Map<String, dynamic> _$$EmployeerResponseImplToJson(
   'status': instance.status,
   'count': instance.count,
   'posted_status': instance.posted_status,
-  'total_jobs_posted': instance.total_jobs_posted,
+  'total_jobs_posted': const _StringConverter().toJson(
+    instance.total_jobs_posted,
+  ),
   'message': instance.message,
   'data': instance.data,
 };
@@ -178,13 +182,15 @@ Map<String, dynamic> _$$EmpDataImplToJson(
 
 _$JobTypeImpl _$$JobTypeImplFromJson(Map<String, dynamic> json) =>
     _$JobTypeImpl(
-      job_type_ids: (json['job_type_ids'] as num?)?.toInt() ?? 0,
+      job_type_ids: json['job_type_ids'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['job_type_ids']),
       job_type_names: json['job_type_names'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$JobTypeImplToJson(_$JobTypeImpl instance) =>
     <String, dynamic>{
-      'job_type_ids': instance.job_type_ids,
+      'job_type_ids': const _StringConverter().toJson(instance.job_type_ids),
       'job_type_names': instance.job_type_names,
     };
 

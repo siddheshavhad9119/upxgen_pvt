@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/authentication/login/data/model/otp_response.dart';
-
 import '../../../../../core/encryption/AES_util.dart';
 
 part 'login_repository.g.dart';

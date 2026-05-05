@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/home/dashboard/mentor/data/model/mentor_home_response.dart';
-
 
 part 'mentor_dashboard_repository.g.dart';
 
@@ -53,7 +53,14 @@ class MentorDashboardRepository {
         'language_code': languageCode,       // @Query("language_code")
       },
     );
-    return MentorHomeResponse.fromJson(response.data!);
+    //return MentorHomeResponse.fromJson(response.data!);
+    try {
+      return MentorHomeResponse.fromJson(response.data!);
+    } catch (e, st) {
+      debugPrint('❌ MentorHomeResponse.fromJson CRASH: $e');
+      debugPrint('$st');
+      rethrow;
+    }
   }
 }
 

@@ -46,7 +46,10 @@ class EmployeerResponse with _$EmployeerResponse {
     @Default('') String status,
     @Default('') String count,            // String — not Int
     @Default(false) bool posted_status,
-    @Default(0) int total_jobs_posted,
+    //@Default(0) int total_jobs_posted,
+    @_StringConverter()
+    @Default('')
+    String total_jobs_posted,
     @Default('') String message,
     @Default([]) List<EmployeerData> data,
   }) = _EmployeerResponse;
@@ -215,7 +218,10 @@ class EmpData with _$EmpData {
 @freezed
 class JobType with _$JobType {
   const factory JobType({
-    @Default(0) int job_type_ids,
+    //@Default(0) int job_type_ids,
+    @_StringConverter()
+    @Default('')
+    String job_type_ids,
     @Default('') String job_type_names,
   }) = _JobType;
 

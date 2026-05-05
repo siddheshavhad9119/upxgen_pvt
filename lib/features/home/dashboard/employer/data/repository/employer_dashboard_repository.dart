@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/home/dashboard/employer/data/model/home_response.dart';
@@ -53,7 +54,15 @@ class EmployerDashboardRepository {
         'language_code': languageCode, // @Query("language_code")
       },
     );
-    return HomeResponse.fromJson(response.data!);
+    // TEMP DEBUG
+    try {
+      return HomeResponse.fromJson(response.data!);
+    } catch (e, st) {
+      debugPrint('❌ HomeResponse.fromJson CRASH: $e');
+      debugPrint('$st');
+      rethrow;
+    }
+    //return HomeResponse.fromJson(response.data!);
   }
 }
 
