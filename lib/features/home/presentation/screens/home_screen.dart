@@ -2644,31 +2644,109 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     Color(0xFF6A1B9A), Color(0xFF00695C), Color(0xFF880E4F),
   ];
 
+  // Widget _opportunitiesList(BuildContext context, List<emp.JobListData> jobs) {
+  //   return SizedBox(
+  //     height: 230,
+  //     child: ListView.builder(
+  //       scrollDirection: Axis.horizontal,
+  //       padding:  const EdgeInsets.symmetric(horizontal: 16),
+  //       physics:  const BouncingScrollPhysics(),
+  //       itemCount: jobs.length,
+  //       itemBuilder: (_, i) {
+  //         final j     = jobs[i];
+  //         final color = _cardColors[i % _cardColors.length];
+  //         final title = j.title.isNotEmpty ? j.title : j.job_title;
+  //         return GestureDetector(
+  //           onTap: () => context.push(AppRoutes.opportunities),
+  //           child: Container(
+  //             width:  270,
+  //             margin: const EdgeInsets.only(right: 14),
+  //             padding: const EdgeInsets.all(14),
+  //             decoration: _cardDecor(context),
+  //             child: Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               mainAxisSize: MainAxisSize.min,
+  //               children: [
+  //                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+  //                   _logoBox(color, j.image, j.company_name),
+  //                   const SizedBox(width: 10),
+  //                   Expanded(child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       Text(title, style: context.textTheme.labelLarge,
+  //                           maxLines: 1, overflow: TextOverflow.ellipsis),
+  //                       Text(j.company_name, style: context.textTheme.bodySmall,
+  //                           maxLines: 1, overflow: TextOverflow.ellipsis),
+  //                     ],
+  //                   )),
+  //                   Icon(Icons.bookmark_border,
+  //                       size: 18, color: Colors.grey.shade400),
+  //                 ]),
+  //                 const SizedBox(height: 6),
+  //                 Text(j.description, style: context.textTheme.bodySmall,
+  //                     maxLines: 1, overflow: TextOverflow.ellipsis),
+  //                 const SizedBox(height: 8),
+  //                 Row(
+  //                   children: [
+  //                     Flexible(
+  //                       child: _chip(
+  //                         j.location.isNotEmpty ? j.location : 'Remote',
+  //                         context.colorScheme.surfaceVariant,
+  //                         context.colorScheme.onBackground,
+  //                       ),
+  //                     ),
+  //                     const SizedBox(width: 6),
+  //                     _gradChip(j.apply_status.isNotEmpty ? j.apply_status : 'Intern'),
+  //                     //const Spacer(),
+  //                     Icon(Icons.calendar_today_outlined, size: 11,
+  //                         color: context.colorScheme.onBackground.withOpacity(0.5)),
+  //                     const SizedBox(width: 4),
+  //                     Flexible(
+  //                       child: Text(
+  //                         j.created_at.length >= 10
+  //                             ? j.created_at.substring(0, 10) : j.created_at,
+  //                         style: context.textTheme.bodySmall,
+  //                         overflow: TextOverflow.ellipsis,
+  //                         maxLines: 1,
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
+
   Widget _opportunitiesList(BuildContext context, List<emp.JobListData> jobs) {
     return SizedBox(
-      height: 230,
+      height: 200,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding:  const EdgeInsets.symmetric(horizontal: 16),
-        physics:  const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        physics: const BouncingScrollPhysics(),
         itemCount: jobs.length,
         itemBuilder: (_, i) {
-          final j     = jobs[i];
+          final j = jobs[i];
           final color = _cardColors[i % _cardColors.length];
           final title = j.title.isNotEmpty ? j.title : j.job_title;
+          final jobTypesText = j.job_types.map((t) => t.job_type_names).where((t) => t.isNotEmpty).join(' · ');
           return GestureDetector(
             onTap: () => context.push(AppRoutes.opportunities),
             child: Container(
-              width:  270,
+              width: 300,
               margin: const EdgeInsets.only(right: 14),
               padding: const EdgeInsets.all(14),
               decoration: _cardDecor(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Top row: logo + title/company + bookmark
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    _logoBox(color, j.image, j.company_name),
+                    _logoBox(color, j.profile_image.isNotEmpty ? j.profile_image : j.image, j.company_name),
                     const SizedBox(width: 10),
                     Expanded(child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -2679,39 +2757,30 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
                             maxLines: 1, overflow: TextOverflow.ellipsis),
                       ],
                     )),
-                    Icon(Icons.bookmark_border,
-                        size: 18, color: Colors.grey.shade400),
+                    Icon(Icons.bookmark_border, size: 18, color: Colors.grey.shade400),
                   ]),
-                  const SizedBox(height: 6),
-                  Text(j.description, style: context.textTheme.bodySmall,
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Flexible(
-                        child: _chip(
-                          j.location.isNotEmpty ? j.location : 'Remote',
+                  // Description — 2 lines like Kotlin
+                  Text(j.description, style: context.textTheme.bodySmall,
+                      maxLines: 2, overflow: TextOverflow.ellipsis),
+                  const Spacer(),
+                  // Bottom row: job types | date
+                  Row(children: [
+                    if (jobTypesText.isNotEmpty)
+                      _chip(jobTypesText,
                           context.colorScheme.surfaceVariant,
-                          context.colorScheme.onBackground,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      _gradChip(j.apply_status.isNotEmpty ? j.apply_status : 'Intern'),
-                      //const Spacer(),
-                      Icon(Icons.calendar_today_outlined, size: 11,
-                          color: context.colorScheme.onBackground.withOpacity(0.5)),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(
-                          j.created_at.length >= 10
-                              ? j.created_at.substring(0, 10) : j.created_at,
-                          style: context.textTheme.bodySmall,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                      ),
-                    ],
-                  ),
+                          context.colorScheme.onBackground),
+                    const Spacer(),
+                    Icon(Icons.calendar_today_outlined, size: 11,
+                        color: context.colorScheme.onBackground.withOpacity(0.5)),
+                    const SizedBox(width: 4),
+                    Text(
+                      j.created_at.length >= 10
+                          ? j.created_at.substring(0, 10) : j.created_at,
+                      style: context.textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ]),
                 ],
               ),
             ),
