@@ -48,9 +48,10 @@ class MainCategoryResponse with _$MainCategoryResponse {
 class MainCategory with _$MainCategory {
   const factory MainCategory({
     @Default(0) int id,
-    @Default('') String name,
+    //@Default('') String name,
     @Default(0) int main_category_id,
-    String? main_category_name, // nullable — matches Kotlin String?
+    //String? main_category_name, // nullable — matches Kotlin String?
+    @JsonKey(name: 'main_category_name') @Default('') String name,
     @Default('') String image,
     // UI-state field — not from server; default false (mirrors Kotlin)
     // var isSelected: Boolean = false

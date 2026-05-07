@@ -257,11 +257,11 @@ MainCategory _$MainCategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MainCategory {
-  int get id => throw _privateConstructorUsedError;
+  int get id => throw _privateConstructorUsedError; //@Default('') String name,
+  int get main_category_id =>
+      throw _privateConstructorUsedError; //String? main_category_name, // nullable — matches Kotlin String?
+  @JsonKey(name: 'main_category_name')
   String get name => throw _privateConstructorUsedError;
-  int get main_category_id => throw _privateConstructorUsedError;
-  String? get main_category_name =>
-      throw _privateConstructorUsedError; // nullable — matches Kotlin String?
   String get image =>
       throw _privateConstructorUsedError; // UI-state field — not from server; default false (mirrors Kotlin)
   // var isSelected: Boolean = false
@@ -286,9 +286,8 @@ abstract class $MainCategoryCopyWith<$Res> {
   @useResult
   $Res call({
     int id,
-    String name,
     int main_category_id,
-    String? main_category_name,
+    @JsonKey(name: 'main_category_name') String name,
     String image,
     bool isSelected,
   });
@@ -310,9 +309,8 @@ class _$MainCategoryCopyWithImpl<$Res, $Val extends MainCategory>
   @override
   $Res call({
     Object? id = null,
-    Object? name = null,
     Object? main_category_id = null,
-    Object? main_category_name = freezed,
+    Object? name = null,
     Object? image = null,
     Object? isSelected = null,
   }) {
@@ -322,18 +320,14 @@ class _$MainCategoryCopyWithImpl<$Res, $Val extends MainCategory>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as int,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
             main_category_id: null == main_category_id
                 ? _value.main_category_id
                 : main_category_id // ignore: cast_nullable_to_non_nullable
                       as int,
-            main_category_name: freezed == main_category_name
-                ? _value.main_category_name
-                : main_category_name // ignore: cast_nullable_to_non_nullable
-                      as String?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
             image: null == image
                 ? _value.image
                 : image // ignore: cast_nullable_to_non_nullable
@@ -359,9 +353,8 @@ abstract class _$$MainCategoryImplCopyWith<$Res>
   @useResult
   $Res call({
     int id,
-    String name,
     int main_category_id,
-    String? main_category_name,
+    @JsonKey(name: 'main_category_name') String name,
     String image,
     bool isSelected,
   });
@@ -382,9 +375,8 @@ class __$$MainCategoryImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? name = null,
     Object? main_category_id = null,
-    Object? main_category_name = freezed,
+    Object? name = null,
     Object? image = null,
     Object? isSelected = null,
   }) {
@@ -394,18 +386,14 @@ class __$$MainCategoryImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as int,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
         main_category_id: null == main_category_id
             ? _value.main_category_id
             : main_category_id // ignore: cast_nullable_to_non_nullable
                   as int,
-        main_category_name: freezed == main_category_name
-            ? _value.main_category_name
-            : main_category_name // ignore: cast_nullable_to_non_nullable
-                  as String?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
         image: null == image
             ? _value.image
             : image // ignore: cast_nullable_to_non_nullable
@@ -424,9 +412,8 @@ class __$$MainCategoryImplCopyWithImpl<$Res>
 class _$MainCategoryImpl implements _MainCategory {
   const _$MainCategoryImpl({
     this.id = 0,
-    this.name = '',
     this.main_category_id = 0,
-    this.main_category_name,
+    @JsonKey(name: 'main_category_name') this.name = '',
     this.image = '',
     this.isSelected = false,
   });
@@ -437,15 +424,14 @@ class _$MainCategoryImpl implements _MainCategory {
   @override
   @JsonKey()
   final int id;
-  @override
-  @JsonKey()
-  final String name;
+  //@Default('') String name,
   @override
   @JsonKey()
   final int main_category_id;
+  //String? main_category_name, // nullable — matches Kotlin String?
   @override
-  final String? main_category_name;
-  // nullable — matches Kotlin String?
+  @JsonKey(name: 'main_category_name')
+  final String name;
   @override
   @JsonKey()
   final String image;
@@ -457,7 +443,7 @@ class _$MainCategoryImpl implements _MainCategory {
 
   @override
   String toString() {
-    return 'MainCategory(id: $id, name: $name, main_category_id: $main_category_id, main_category_name: $main_category_name, image: $image, isSelected: $isSelected)';
+    return 'MainCategory(id: $id, main_category_id: $main_category_id, name: $name, image: $image, isSelected: $isSelected)';
   }
 
   @override
@@ -466,11 +452,9 @@ class _$MainCategoryImpl implements _MainCategory {
         (other.runtimeType == runtimeType &&
             other is _$MainCategoryImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
             (identical(other.main_category_id, main_category_id) ||
                 other.main_category_id == main_category_id) &&
-            (identical(other.main_category_name, main_category_name) ||
-                other.main_category_name == main_category_name) &&
+            (identical(other.name, name) || other.name == name) &&
             (identical(other.image, image) || other.image == image) &&
             (identical(other.isSelected, isSelected) ||
                 other.isSelected == isSelected));
@@ -478,15 +462,8 @@ class _$MainCategoryImpl implements _MainCategory {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    main_category_id,
-    main_category_name,
-    image,
-    isSelected,
-  );
+  int get hashCode =>
+      Object.hash(runtimeType, id, main_category_id, name, image, isSelected);
 
   /// Create a copy of MainCategory
   /// with the given fields replaced by the non-null parameter values.
@@ -505,9 +482,8 @@ class _$MainCategoryImpl implements _MainCategory {
 abstract class _MainCategory implements MainCategory {
   const factory _MainCategory({
     final int id,
-    final String name,
     final int main_category_id,
-    final String? main_category_name,
+    @JsonKey(name: 'main_category_name') final String name,
     final String image,
     final bool isSelected,
   }) = _$MainCategoryImpl;
@@ -516,13 +492,12 @@ abstract class _MainCategory implements MainCategory {
       _$MainCategoryImpl.fromJson;
 
   @override
-  int get id;
+  int get id; //@Default('') String name,
   @override
+  int get main_category_id; //String? main_category_name, // nullable — matches Kotlin String?
+  @override
+  @JsonKey(name: 'main_category_name')
   String get name;
-  @override
-  int get main_category_id;
-  @override
-  String? get main_category_name; // nullable — matches Kotlin String?
   @override
   String get image; // UI-state field — not from server; default false (mirrors Kotlin)
   // var isSelected: Boolean = false
