@@ -64,7 +64,7 @@ class BaseUrlRepository {
     final urlMatch = RegExp(r'"url"\s*:\s*"([^"]+)"').firstMatch(raw);
     final cleanUrl = urlMatch?.group(1) ?? raw;
 
-    debugPrint('✅ Base URL set to: $cleanUrl');
+    debugPrint(' Base URL set to: $cleanUrl');
     return BaseUrlResponse.fromPlainString(cleanUrl);
   }
 }
