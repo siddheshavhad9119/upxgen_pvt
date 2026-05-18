@@ -1,301 +1,278 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+// 📁 lib/features/common/post/data/models/story_post_response.dart
 
-part 'story_post_response.freezed.dart';
-part 'story_post_response.g.dart';
+// ─────────────────────────────────────────────────────────────────────────────
+// STORY POST
+// ─────────────────────────────────────────────────────────────────────────────
 
-// =============================================================================
-// PostModel
-// =============================================================================
+class StoryPostResponse {
+  final String? id;
+  final String? authorName;
+  final String? authorAvatar;
+  final String? imageUrl;
+  final String? body;
+  final String? field;
+  final String? dateTime;
+  bool liked;
+  int likes;
+  int comments;
+  final bool? isOwn;
 
-/// Flutter/Freezed equivalent of Kotlin [PostModel].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class PostModel(
-///     val user_name: String,
-///     val comp_name: String,
-///     val description: String,
-///     val imageUrl: Any
-/// )
-/// ```
-///
-/// Note: [imageUrl] is Kotlin [Any] (can be String, Uri, Drawable etc.)
-/// → mapped to [dynamic] in Dart.
-@freezed
-class PostModel with _$PostModel {
-  const factory PostModel({
-    @Default('') String user_name,
-    @Default('') String comp_name,
-    @Default('') String description,
-    dynamic imageUrl, // Any in Kotlin → dynamic in Dart
-  }) = _PostModel;
+  // Raw API fields
+  final String? userId;
+  final String? location;
+  final String? companyName;
+  final String? roleId;
+  final String? role;
+  final String? rawDatetime;
+  final bool? saveStatus;
+  final bool? repostStatus;
+  final String? repostId;
+  final String? repostUserId;
+  final String? repostUserName;
+  final String? repostDate;
+  final String? repostComment;
 
-  factory PostModel.fromJson(Map<String, dynamic> json) =>
-      _$PostModelFromJson(json);
-}
+  StoryPostResponse({
+    this.id,
+    this.authorName,
+    this.authorAvatar,
+    this.imageUrl,
+    this.body,
+    this.field,
+    this.dateTime,
+    this.liked = false,
+    this.likes = 0,
+    this.comments = 0,
+    this.isOwn,
+    this.userId,
+    this.location,
+    this.companyName,
+    this.roleId,
+    this.role,
+    this.rawDatetime,
+    this.saveStatus,
+    this.repostStatus,
+    this.repostId,
+    this.repostUserId,
+    this.repostUserName,
+    this.repostDate,
+    this.repostComment,
+  });
 
-// =============================================================================
-// StoryPostResponse — root wrapper (used by ALL endpoints)
-// =============================================================================
+  factory StoryPostResponse.fromJson(
+    Map<String, dynamic> json, {
+    String? currentUserId,
+  }) {
+    final rawUserId = json['user_id']?.toString() ?? '';
+    final profileImage = (json['profile_image'] as String? ?? '').trim();
+    final postImage = (json['story_post_image'] as String? ?? '').trim();
+    final companyName = (json['company_name'] as String? ?? '').trim();
+    final role = (json['role'] as String? ?? '').trim();
+    final userName = (json['user_name'] as String? ?? '').trim();
+    final name = (json['name'] as String? ?? '').trim();
+    final displayName = userName.isNotEmpty ? userName : name;
+    final fieldParts = <String>[
+      if (role.isNotEmpty) role,
+      if (companyName.isNotEmpty) companyName,
+    ];
+    final rawBody = (json['description'] as String? ?? '').trim();
 
-/// Flutter/Freezed equivalent of Kotlin [StoryPostResponse].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class StoryPostResponse(
-///     val code: String,
-///     val status: String,
-///     val message: String,
-///     val link: String,
-///     val type: String,
-///     val story_post_id: String,
-///     val like_count: Int,
-///     val is_like: Boolean,
-///     val data: List<StoryPostData>
-/// )
-/// ```
-@freezed
-class StoryPostResponse with _$StoryPostResponse {
-  const factory StoryPostResponse({
-    @Default('') String code,          // String — not Int
-    @Default('') String status,
-    @Default('') String message,
-    @Default('') String link,
-    @Default('') String type,
-    @Default('') String story_post_id,
-    @Default(0) int like_count,
-    @Default(false) bool is_like,
-    @Default([]) List<StoryPostData> data,
-  }) = _StoryPostResponse;
+    return StoryPostResponse(
+      id: json['id']?.toString(),
+      userId: rawUserId,
+      authorName: displayName.isNotEmpty ? displayName : null,
+      authorAvatar: profileImage.isNotEmpty ? profileImage : null,
+      imageUrl: postImage.isNotEmpty ? postImage : null,
+      body: rawBody.isEmpty ? null : rawBody,
+      field: fieldParts.isNotEmpty ? fieldParts.join(' · ') : null,
+      dateTime: json['created_at'] as String?,
+      liked: json['is_like'] as bool? ?? false,
+      likes: _parseInt(json['like_count']),
+      comments: _parseInt(json['comment_count']),
+      isOwn: currentUserId != null && rawUserId == currentUserId,
+      location: json['location'] as String?,
+      companyName: companyName,
+      roleId: json['role_id']?.toString(),
+      role: role,
+      rawDatetime: json['raw_datetime'] as String?,
+      saveStatus: json['save_status'] as bool?,
+      repostStatus: json['repost_status'] as bool?,
+      repostId: json['repost_id']?.toString(),
+      repostUserId: json['repost_user_id']?.toString(),
+      repostUserName: json['repost_user_name'] as String?,
+      repostDate: json['repost_date'] as String?,
+      repostComment: json['repost_comment'] as String?,
+    );
+  }
 
-  factory StoryPostResponse.fromJson(Map<String, dynamic> json) =>
-      _$StoryPostResponseFromJson(json);
-}
-
-// =============================================================================
-// StoryPostData
-// =============================================================================
-
-/// Flutter/Freezed equivalent of Kotlin [StoryPostData].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class StoryPostData(
-///     val id: String?,
-///     val user_id: String?,
-///     val name: String?,
-///     val story_post_image: String?,
-///     val location: String?,
-///     val company_name: String?,
-///     val description: String,        // non-nullable
-///     val role: String?,
-///     val user_name: String?,
-///     val profile_image: String?,
-///     var is_like: Boolean?,
-///     var save_status: Boolean?,
-///     var like_count: String?,
-///     var comment_count: String?,
-///     val created_at: String,         // non-nullable
-///     val repost_status: Boolean?,
-///     val repost_id: String?,
-///     val repost_user_id: String?,
-///     val repost_user_name: String?,
-///     val repost_date: String?,
-///     val repost_comment: String?,
-///     var isExpanded: Boolean = false  // ADD THIS — UI state field
-/// )
-/// ```
-///
-/// Note: [isExpanded] is a UI-state field (var with default false in Kotlin).
-/// All nullable fields preserved as nullable exactly as Kotlin.
-@freezed
-class StoryPostData with _$StoryPostData {
-  const factory StoryPostData({
+  StoryPostResponse copyWith({
     String? id,
-    String? user_id,
-    String? name,
-    String? story_post_image,
-    String? location,
-    String? company_name,
-    @Default('') String description,  // non-nullable in Kotlin
-    String? role,
-    String? user_name,
-    String? profile_image,
-    bool? is_like,                    // var Boolean?
-    bool? save_status,                // var Boolean?
-    String? like_count,               // var String?
-    String? comment_count,            // var String?
-    @Default('') String created_at,   // non-nullable in Kotlin
-    bool? repost_status,
-    String? repost_id,
-    String? repost_user_id,
-    String? repost_user_name,
-    String? repost_date,
-    String? repost_comment,
-    // UI-state field — var isExpanded: Boolean = false
-    @Default(false) bool isExpanded,
-  }) = _StoryPostData;
+    String? authorName,
+    String? authorAvatar,
+    String? imageUrl,
+    String? body,
+    String? field,
+    String? dateTime,
+    bool? liked,
+    int? likes,
+    int? comments,
+    bool? isOwn,
+    bool? repostStatus,
+    String? repostUserName,
+  }) => StoryPostResponse(
+    id: id ?? this.id,
+    authorName: authorName ?? this.authorName,
+    authorAvatar: authorAvatar ?? this.authorAvatar,
+    imageUrl: imageUrl ?? this.imageUrl,
+    body: body ?? this.body,
+    field: field ?? this.field,
+    dateTime: dateTime ?? this.dateTime,
+    liked: liked ?? this.liked,
+    likes: likes ?? this.likes,
+    comments: comments ?? this.comments,
+    isOwn: isOwn ?? this.isOwn,
+    userId: userId,
+    location: location,
+    companyName: companyName,
+    roleId: roleId,
+    role: role,
+    rawDatetime: rawDatetime,
+    saveStatus: saveStatus,
+    repostStatus: repostStatus ?? this.repostStatus,
+    repostId: repostId,
+    repostUserId: repostUserId,
+    repostUserName: repostUserName ?? this.repostUserName,
+    repostDate: repostDate,
+    repostComment: repostComment,
+  );
 
-  factory StoryPostData.fromJson(Map<String, dynamic> json) =>
-      _$StoryPostDataFromJson(json);
+  static int _parseInt(dynamic value) {
+    if (value == null) return 0;
+    if (value is int) return value;
+    return int.tryParse(value.toString()) ?? 0;
+  }
 }
 
-// =============================================================================
-// StoryPostRequestBody
-// =============================================================================
+// ─────────────────────────────────────────────────────────────────────────────
+// STORY REPLY
+// ─────────────────────────────────────────────────────────────────────────────
 
-/// Flutter/Freezed equivalent of Kotlin [StoryPostRequestBody].
-///
-/// Used as @Body in the commented-out add_story_post endpoint.
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class StoryPostRequestBody(
-///     val token: String,
-///     val user_id: String,
-///     val name: String,
-///     val location: String,
-///     val company_name: String,
-///     val role: String,
-///     val description: String,
-///     val story_post_image: String
-/// )
-/// ```
-@freezed
-class StoryPostRequestBody with _$StoryPostRequestBody {
-  const factory StoryPostRequestBody({
-    @Default('') String token,
-    @Default('') String user_id,
-    @Default('') String name,
-    @Default('') String location,
-    @Default('') String company_name,
-    @Default('') String role,
-    @Default('') String description,
-    @Default('') String story_post_image,
-  }) = _StoryPostRequestBody;
+class StoryReplyResponse {
+  final String? id;
+  final String? author;
+  final String? authorAvatar;
+  final String? text;
+  final int? elapsed;
 
-  factory StoryPostRequestBody.fromJson(Map<String, dynamic> json) =>
-      _$StoryPostRequestBodyFromJson(json);
+  StoryReplyResponse({
+    this.id,
+    this.author,
+    this.authorAvatar,
+    this.text,
+    this.elapsed,
+  });
+
+  factory StoryReplyResponse.fromJson(Map<String, dynamic> json) {
+    final profileImage = (json['profile_image'] as String? ?? '').trim();
+    final userName = (json['user_name'] as String? ?? '').trim();
+    final name = (json['name'] as String? ?? '').trim();
+    final displayName = userName.isNotEmpty ? userName : name;
+
+    int elapsedSeconds = 0;
+    final rawDt = (json['raw_datetime'] as String? ?? '').trim();
+    if (rawDt.isNotEmpty) {
+      final parsed = DateTime.tryParse(rawDt);
+      if (parsed != null) {
+        elapsedSeconds = DateTime.now().difference(parsed).inSeconds.abs();
+      }
+    }
+
+    final rawText = ((json['reply'] ?? json['comment'] ?? '') as Object)
+        .toString()
+        .trim();
+
+    return StoryReplyResponse(
+      id: json['id']?.toString(),
+      author: displayName.isNotEmpty ? displayName : null,
+      authorAvatar: profileImage.isNotEmpty ? profileImage : null,
+      text: rawText.isEmpty ? null : rawText,
+      elapsed: elapsedSeconds,
+    );
+  }
 }
 
-// =============================================================================
-// CommentResponse
-// =============================================================================
+// ─────────────────────────────────────────────────────────────────────────────
+// STORY COMMENT
+// ─────────────────────────────────────────────────────────────────────────────
 
-/// Flutter/Freezed equivalent of Kotlin [CommentResponse].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class CommentResponse(
-///     val code: Int,
-///     val status: String,
-///     val data: List<Comment>,
-///     val message: String
-/// )
-/// ```
-@freezed
-class CommentResponse with _$CommentResponse {
-  const factory CommentResponse({
-    @Default(0) int code,
-    @Default('') String status,
-    @Default([]) List<Comment> data,
-    @Default('') String message,
-  }) = _CommentResponse;
+class StoryCommentResponse {
+  final String? id;
+  final String? author;
+  final String? authorAvatar;
+  final String? text;
+  final int? elapsed;
+  int likes;
+  bool? likedByMe;
+  final List<StoryReplyResponse>? replies;
 
-  factory CommentResponse.fromJson(Map<String, dynamic> json) =>
-      _$CommentResponseFromJson(json);
-}
+  StoryCommentResponse({
+    this.id,
+    this.author,
+    this.authorAvatar,
+    this.text,
+    this.elapsed,
+    this.likes = 0,
+    this.likedByMe = false,
+    this.replies,
+  });
 
-// =============================================================================
-// Comment
-// =============================================================================
+  factory StoryCommentResponse.fromJson(Map<String, dynamic> json) {
+    final profileImage = (json['profile_image'] as String? ?? '').trim();
+    final userName = (json['user_name'] as String? ?? '').trim();
+    final name = (json['name'] as String? ?? '').trim();
+    final displayName = userName.isNotEmpty ? userName : name;
 
-/// Flutter/Freezed equivalent of Kotlin [Comment].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class Comment(
-///     val id: String,
-///     val commented_user_profile_image: String,
-///     val story_post_user_id: String,
-///     val story_post_id: String,
-///     val comment: String,
-///     val parent_comment_id: String,
-///     val commented_user_name: String,
-///     val story_post_name: String,
-///     val story_post_added_by: String,
-///     // val is_like: Boolean,  // commented out in Kotlin
-///     val is_like: String,      // active version
-///     val like_count: String,
-///     val comment_time: String,
-///     val reply_count: String,
-///     val repost_id: String,
-///     val replies: List<Reply>
-/// )
-/// ```
-///
-/// Note: [is_like] is String (not Boolean) — the Boolean version is commented
-/// out in Kotlin; the String version is the active one.
-@freezed
-class Comment with _$Comment {
-  const factory Comment({
-    @Default('') String id,
-    @Default('') String commented_user_profile_image,
-    @Default('') String story_post_user_id,
-    @Default('') String story_post_id,
-    @Default('') String comment,
-    @Default('') String parent_comment_id,
-    @Default('') String commented_user_name,
-    @Default('') String story_post_name,
-    @Default('') String story_post_added_by,
-    // Commented-out alternative (kept for reference):
-    // bool is_like,
-    @Default('') String is_like, // active — String not Boolean
-    @Default('') String like_count,
-    @Default('') String comment_time,
-    @Default('') String reply_count,
-    @Default('') String repost_id,
-    @Default([]) List<Reply> replies,
-  }) = _Comment;
+    int elapsedSeconds = 0;
+    final rawDt = (json['raw_datetime'] as String? ?? '').trim();
+    if (rawDt.isNotEmpty) {
+      final parsed = DateTime.tryParse(rawDt);
+      if (parsed != null) {
+        elapsedSeconds = DateTime.now().difference(parsed).inSeconds.abs();
+      }
+    }
 
-  factory Comment.fromJson(Map<String, dynamic> json) =>
-      _$CommentFromJson(json);
-}
+    final rawText = (json['comment'] as String? ?? '').trim();
 
-// =============================================================================
-// Reply
-// =============================================================================
+    // ✅ Explicit cast to List<StoryReplyResponse> — fixes List<dynamic> error
+    final repliesList = (json['replies'] as List<dynamic>?)
+        ?.map((e) => StoryReplyResponse.fromJson(e as Map<String, dynamic>))
+        .toList()
+        .cast<StoryReplyResponse>();
 
-/// Flutter/Freezed equivalent of Kotlin [Reply].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class Reply(
-///     val id: String,
-///     val story_post_user_id: String,
-///     val story_post_id: String,
-///     val comment: String,
-///     val reply_time: String,
-///     val parent_comment_id: String,
-///     val commented_user_name: String,
-///     val story_post_name: String,
-///     val story_post_added_by: String
-/// )
-/// ```
-@freezed
-class Reply with _$Reply {
-  const factory Reply({
-    @Default('') String id,
-    @Default('') String story_post_user_id,
-    @Default('') String story_post_id,
-    @Default('') String comment,
-    @Default('') String reply_time,
-    @Default('') String parent_comment_id,
-    @Default('') String commented_user_name,
-    @Default('') String story_post_name,
-    @Default('') String story_post_added_by,
-  }) = _Reply;
+    return StoryCommentResponse(
+      id: json['id']?.toString(),
+      author: displayName.isNotEmpty ? displayName : null,
+      authorAvatar: profileImage.isNotEmpty ? profileImage : null,
+      text: rawText.isEmpty ? null : rawText,
+      elapsed: elapsedSeconds,
+      likes: StoryPostResponse._parseInt(json['like_count']),
+      likedByMe: json['is_like'] as bool? ?? false,
+      replies: repliesList,
+    );
+  }
 
-  factory Reply.fromJson(Map<String, dynamic> json) =>
-      _$ReplyFromJson(json);
+  StoryCommentResponse copyWith({
+    int? likes,
+    bool? likedByMe,
+    List<StoryReplyResponse>? replies,
+  }) => StoryCommentResponse(
+    id: id,
+    author: author,
+    authorAvatar: authorAvatar,
+    text: text,
+    elapsed: elapsed,
+    likes: likes ?? this.likes,
+    likedByMe: likedByMe ?? this.likedByMe,
+    replies: replies ?? this.replies,
+  );
 }

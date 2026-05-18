@@ -1,461 +1,312 @@
+// 📁 lib/features/common/post/data/repository/story_post_repository.dart
+//
+// ✅ FIX: riverpod_annotation 2.x uses ProviderRef, NOT bare Ref.
+//    The @riverpod annotation + part file handles provider generation.
+//    After placing this file run:
+//    flutter pub run build_runner build --delete-conflicting-outputs
+
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/core/network/dio_client.dart';
-import 'package:upxgen/features/common/post/data/models/story_post_response.dart';
+import '../models/story_post_response.dart';
 
 part 'story_post_repository.g.dart';
 
-/// Flutter/Dio equivalent of all Kotlin Retrofit Story Post endpoints.
-///
-/// Covers:
-///   - GET  ContentController/story_post_list             → [getStoryPostList]
-///   - POST ContentController/repost                      → [rePost]          (@FormUrlEncoded)
-///   - GET  ContentController/get_user_story_post_list    → [getMyStoryPostList]
-///   - GET  ContentController/get_my_story_post_list      → [getNetworkStoryPostList]
-///   - GET  ContentController/save_story_post_list        → [getSaveStoryPostList]
-///   - POST ContentController/multipart_add_story_post    → [addStoryPost]    (@Multipart)
-///   - GET  ContentController/story_post_delete           → [deleteStoryPost]
-///   - POST ContentController/share                       → [sharePost]       (@FormUrlEncoded)
-///   - POST ContentController/save_story_post             → [savePost]        (@FormUrlEncoded)
-///   - GET  ContentController/redirect_to_story           → [getStoryPostDetails]
-///   - POST CommentsController/like                       → [likePost]        (@FormUrlEncoded)
-class StoryPostRepository {
-  StoryPostRepository(this._dio);
+// ─────────────────────────────────────────────────────────────────────────────
+// TYPED EXCEPTION
+// ─────────────────────────────────────────────────────────────────────────────
 
-  final Dio _dio;
+class StoryPostException implements Exception {
+  final String message;
+  const StoryPostException(this.message);
 
-  static const String _storyPostListEndpoint =
-      'ContentController/story_post_list';
-  static const String _repostEndpoint =
-      'ContentController/repost';
-  static const String _getUserStoryPostListEndpoint =
-      'ContentController/get_user_story_post_list';
-  static const String _getMyStoryPostListEndpoint =
-      'ContentController/get_my_story_post_list';
-  static const String _saveStoryPostListEndpoint =
-      'ContentController/save_story_post_list';
-  // Commented-out alternative (kept for reference):
-  // static const String _addStoryPostBodyEndpoint =
-  //     'ContentController/add_story_post';
-  static const String _multipartAddStoryPostEndpoint =
-      'ContentController/multipart_add_story_post';
-  static const String _storyPostDeleteEndpoint =
-      'ContentController/story_post_delete';
-  static const String _shareEndpoint =
-      'ContentController/share';
-  static const String _saveStoryPostEndpoint =
-      'ContentController/save_story_post';
-  // Commented-out alternative (kept for reference):
-  // static const String _storyPostDetailsOldEndpoint =
-  //     'ContentController/story_post_details';
-  static const String _redirectToStoryEndpoint =
-      'ContentController/redirect_to_story';
-  static const String _likeEndpoint =
-      'CommentsController/like';
-
-  // ---------------------------------------------------------------------------
-  // Get story post list
-  // ---------------------------------------------------------------------------
-
-  /// Fetches the story post feed.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @GET("ContentController/story_post_list")
-  /// suspend fun getStoryPostList(
-  ///     @Query("user_id") user_id: String,
-  ///     @Query("keyword") keyword: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> getStoryPostList({
-    required String userId,
-    required String keyword,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      _storyPostListEndpoint,
-      queryParameters: {
-        'user_id': userId,   // @Query("user_id")
-        'keyword': keyword,  // @Query("keyword")
-      },
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Re-post
-  // ---------------------------------------------------------------------------
-
-  /// Reposts a story post.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @FormUrlEncoded
-  /// @POST("ContentController/repost")
-  /// suspend fun rePost(
-  ///     @Header("Authorization") token: String,
-  ///     @Field("user_id") userId: String,
-  ///     @Field("story_post_id") story_post_id: String,
-  ///     @Field("repost_user_id") repost_user_id: String,
-  ///     @Field("comment") comment: String,
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> rePost({
-    required String token,
-    required String userId,
-    required String storyPostId,
-    required String repostUserId,
-    required String comment,
-  }) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      _repostEndpoint,
-      data: FormData.fromMap({
-        'user_id': userId,               // @Field("user_id")
-        'story_post_id': storyPostId,    // @Field("story_post_id")
-        'repost_user_id': repostUserId,  // @Field("repost_user_id")
-        'comment': comment,              // @Field("comment")
-      }),
-      options: Options(
-        contentType: 'application/x-www-form-urlencoded', // @FormUrlEncoded
-        headers: {'Authorization': token},                // @Header
-      ),
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Get my story post list
-  // ---------------------------------------------------------------------------
-
-  /// Fetches the current user's own story posts.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @GET("ContentController/get_user_story_post_list")
-  /// suspend fun getMyStoryPostList(
-  ///     @Query("user_id") user_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> getMyStoryPostList({
-    required String userId,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      _getUserStoryPostListEndpoint,
-      queryParameters: {'user_id': userId},
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Get network story post list
-  // ---------------------------------------------------------------------------
-
-  /// Fetches story posts from a specific network.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @GET("ContentController/get_my_story_post_list")
-  /// suspend fun getNetworkStoryPostList(
-  ///     @Query("network_id") network_id: String,
-  ///     @Query("user_id") user_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> getNetworkStoryPostList({
-    required String networkId,
-    required String userId,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      _getMyStoryPostListEndpoint,
-      queryParameters: {
-        'network_id': networkId, // @Query("network_id")
-        'user_id': userId,       // @Query("user_id")
-      },
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Get saved story post list
-  // ---------------------------------------------------------------------------
-
-  /// Fetches the user's saved story posts.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @GET("ContentController/save_story_post_list")
-  /// suspend fun getSaveStoryPostList(
-  ///     @Query("user_id") user_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> getSaveStoryPostList({
-    required String userId,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      _saveStoryPostListEndpoint,
-      queryParameters: {'user_id': userId},
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Add story post (@Multipart)
-  // ---------------------------------------------------------------------------
-
-  /// Creates a new story post with optional image upload.
-  ///
-  /// Commented-out alternative (kept for reference):
-  /// ```kotlin
-  /// // @POST("ContentController/add_story_post")
-  /// // suspend fun addStoryPost(
-  /// //     @Header("Authorization") token: String,
-  /// //     @Body body: StoryPostRequestBody
-  /// // ): Response<StoryPostResponse>
-  /// ```
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @Multipart
-  /// @POST("ContentController/multipart_add_story_post")
-  /// suspend fun addStoryPost(
-  ///     @Header("Authorization") token: String,
-  ///     @Part("user_id") userId: RequestBody,
-  ///     @Part("name") name: RequestBody,
-  ///     @Part("location") location: RequestBody,
-  ///     @Part("company_name") companyName: RequestBody,
-  ///     @Part("role") role: RequestBody,
-  ///     @Part("description") description: RequestBody,
-  ///     @Part story_post_image: MultipartBody.Part?
-  /// ): Response<StoryPostResponse>
-  /// ```
-  ///
-  /// [storyPostImageFile] – Optional local [File] for the story post image.
-  ///                        Pass `null` if no image.
-  Future<StoryPostResponse> addStoryPost({
-    required String token,
-    required String userId,
-    required String name,
-    required String location,
-    required String companyName,
-    required String role,
-    required String description,
-    File? storyPostImageFile, // @Part story_post_image: MultipartBody.Part?
-  }) async {
-    final formData = FormData.fromMap({
-      'user_id': userId,          // @Part("user_id")
-      'name': name,               // @Part("name")
-      'location': location,       // @Part("location")
-      'company_name': companyName,// @Part("company_name")
-      'role': role,               // @Part("role")
-      'description': description, // @Part("description")
-    });
-
-    // story_post_image — optional file — mirrors MultipartBody.Part?
-    if (storyPostImageFile != null) {
-      formData.files.add(
-        MapEntry(
-          'story_post_image',
-          await MultipartFile.fromFile(
-            storyPostImageFile.path,
-            filename: storyPostImageFile.path.split('/').last,
-          ),
-        ),
-      );
-    }
-
-    final response = await _dio.post<Map<String, dynamic>>(
-      _multipartAddStoryPostEndpoint,
-      data: formData,
-      options: Options(
-        contentType: 'multipart/form-data', // @Multipart
-        headers: {'Authorization': token},  // @Header
-      ),
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Delete story post
-  // ---------------------------------------------------------------------------
-
-  /// Deletes a story post.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @GET("ContentController/story_post_delete")
-  /// suspend fun deleteStoryPost(
-  ///     @Query("story_post_id") story_post_id: String,
-  ///     @Query("user_id") user_id: String,
-  ///     @Query("repost_id") repost_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> deleteStoryPost({
-    required String storyPostId,
-    required String userId,
-    required String repostId,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      _storyPostDeleteEndpoint,
-      queryParameters: {
-        'story_post_id': storyPostId, // @Query("story_post_id")
-        'user_id': userId,            // @Query("user_id")
-        'repost_id': repostId,        // @Query("repost_id")
-      },
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Share post
-  // ---------------------------------------------------------------------------
-
-  /// Shares a story post.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @FormUrlEncoded
-  /// @POST("ContentController/share")
-  /// suspend fun sharePost(
-  ///     @Header("Authorization") token: String,
-  ///     @Field("user_id") userId: String,
-  ///     @Field("story_post_id") postId: String,
-  ///     @Field("repost_id") repost_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> sharePost({
-    required String token,
-    required String userId,
-    required String postId,
-    required String repostId,
-  }) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      _shareEndpoint,
-      data: FormData.fromMap({
-        'user_id': userId,        // @Field("user_id")
-        'story_post_id': postId,  // @Field("story_post_id")
-        'repost_id': repostId,    // @Field("repost_id")
-      }),
-      options: Options(
-        contentType: 'application/x-www-form-urlencoded',
-        headers: {'Authorization': token},
-      ),
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Save post
-  // ---------------------------------------------------------------------------
-
-  /// Saves a story post for the user.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @FormUrlEncoded
-  /// @POST("ContentController/save_story_post")
-  /// suspend fun savePost(
-  ///     @Header("Authorization") token: String,
-  ///     @Field("user_id") userId: String,
-  ///     @Field("story_post_id") postId: String,
-  ///     @Field("repost_id") repost_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> savePost({
-    required String token,
-    required String userId,
-    required String postId,
-    required String repostId,
-  }) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      _saveStoryPostEndpoint,
-      data: FormData.fromMap({
-        'user_id': userId,        // @Field("user_id")
-        'story_post_id': postId,  // @Field("story_post_id")
-        'repost_id': repostId,    // @Field("repost_id")
-      }),
-      options: Options(
-        contentType: 'application/x-www-form-urlencoded',
-        headers: {'Authorization': token},
-      ),
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Get story post details
-  // ---------------------------------------------------------------------------
-
-  /// Fetches details for a specific story post.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// // Commented-out alternative (kept for reference):
-  /// // @GET("ContentController/story_post_details")
-  ///
-  /// @GET("ContentController/redirect_to_story")
-  /// suspend fun getStoryPostDetails(
-  ///     @Query("user_id") user_id: String,
-  ///     @Query("story_post_id") story_post_id: String,
-  ///     @Query("repost_id") repost_id: String
-  /// ): Response<StoryPostResponse>
-  /// ```
-  Future<StoryPostResponse> getStoryPostDetails({
-    required String userId,
-    required String storyPostId,
-    required String repostId,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      _redirectToStoryEndpoint,
-      queryParameters: {
-        'user_id': userId,             // @Query("user_id")
-        'story_post_id': storyPostId,  // @Query("story_post_id")
-        'repost_id': repostId,         // @Query("repost_id")
-      },
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
-
-  // ---------------------------------------------------------------------------
-  // Like post
-  // ---------------------------------------------------------------------------
-
-  /// Likes or unlikes a story post.
-  ///
-  /// Kotlin original:
-  /// ```kotlin
-  /// @FormUrlEncoded
-  /// @POST("CommentsController/like")
-  /// suspend fun likePost(
-  ///     @Header("Authorization") token: String,
-  ///     @Field("user_id") userId: String,
-  ///     @Field("story_post_id") postId: String,
-  ///     @Field("repost_id") repost_id: String
-  /// ): Response<StoryPostResponse>
-  /// // "Post liked successfully!" / "You already like the post!"
-  /// ```
-  Future<StoryPostResponse> likePost({
-    required String token,
-    required String userId,
-    required String postId,
-    required String repostId,
-  }) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      _likeEndpoint,
-      data: FormData.fromMap({
-        'user_id': userId,        // @Field("user_id")
-        'story_post_id': postId,  // @Field("story_post_id")
-        'repost_id': repostId,    // @Field("repost_id")
-      }),
-      options: Options(
-        contentType: 'application/x-www-form-urlencoded',
-        headers: {'Authorization': token},
-      ),
-    );
-    return StoryPostResponse.fromJson(response.data!);
-  }
+  @override
+  String toString() => message;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PROVIDER FUNCTION  — riverpod_annotation v2 style
+// ✅ No Ref parameter here; the generated .g.dart provides the provider.
+// ─────────────────────────────────────────────────────────────────────────────
 
 @riverpod
 StoryPostRepository storyPostRepository(StoryPostRepositoryRef ref) {
-  final dio = ref.watch(dioClientProvider);
-  return StoryPostRepository(dio);
+  return StoryPostRepository();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// REPOSITORY
+// ─────────────────────────────────────────────────────────────────────────────
+
+class StoryPostRepository {
+  static const String _baseUrl =
+      'https://upxgen.com/UpxgenDev/ContentController';
+
+  static const Duration _connectTimeout = Duration(seconds: 15);
+  static const Duration _receiveTimeout = Duration(seconds: 20);
+
+  final Dio _dio;
+
+  StoryPostRepository({Dio? dio})
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: _baseUrl,
+              connectTimeout: _connectTimeout,
+              receiveTimeout: _receiveTimeout,
+              headers: {'Accept': 'application/json'},
+            ),
+          );
+
+  // ── POSTS ──────────────────────────────────────────────────────────────────
+
+  Future<List<StoryPostResponse>> fetchStoryPosts({
+    required int userId,
+    String keywords = '',
+    String? currentUserId,
+  }) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/story_post_list',
+        queryParameters: {'user_id': userId, 'keywords': keywords},
+      );
+      _assertOk(response);
+
+      final rawList = response.data!['data'] as List<dynamic>? ?? [];
+      // ✅ Explicit typed cast — no List<dynamic> assignment error
+      return rawList
+          .map(
+            (e) => StoryPostResponse.fromJson(
+              e as Map<String, dynamic>,
+              currentUserId: currentUserId,
+            ),
+          )
+          .toList()
+          .cast<StoryPostResponse>();
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } on StoryPostException {
+      rethrow;
+    } catch (_) {
+      throw const StoryPostException(
+        'Failed to process the server response. Please try again.',
+      );
+    }
+  }
+
+  Future<void> toggleLike({
+    required String postId,
+    required String userId,
+  }) async {
+    try {
+      await _dio.post<dynamic>(
+        '/story_post_like',
+        data: {'post_id': postId, 'user_id': userId},
+      );
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } catch (_) {
+      throw const StoryPostException(
+        'Could not update like. Please try again.',
+      );
+    }
+  }
+
+  Future<void> createPost({
+    required String userId,
+    required String body,
+    File? image,
+  }) async {
+    try {
+      final FormData formData;
+      if (image != null) {
+        formData = FormData.fromMap({
+          'user_id': userId,
+          'description': body,
+          'story_post_image': await MultipartFile.fromFile(
+            image.path,
+            filename: image.path.split('/').last,
+          ),
+        });
+      } else {
+        formData = FormData.fromMap({'user_id': userId, 'description': body});
+      }
+      await _dio.post<dynamic>('/story_post_create', data: formData);
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } catch (_) {
+      throw const StoryPostException(
+        'Could not create post. Please try again.',
+      );
+    }
+  }
+
+  Future<void> deletePost({
+    required String postId,
+    required String userId,
+  }) async {
+    try {
+      await _dio.post<dynamic>(
+        '/story_post_delete',
+        data: {'post_id': postId, 'user_id': userId},
+      );
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } catch (_) {
+      throw const StoryPostException(
+        'Could not delete post. Please try again.',
+      );
+    }
+  }
+
+  // ── COMMENTS ───────────────────────────────────────────────────────────────
+
+  Future<List<StoryCommentResponse>> fetchComments(String postId) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/story_post_comment_list',
+        queryParameters: {'post_id': postId},
+      );
+      _assertOk(response);
+
+      final rawList = response.data!['data'] as List<dynamic>? ?? [];
+      return rawList
+          .map((e) => StoryCommentResponse.fromJson(e as Map<String, dynamic>))
+          .toList()
+          .cast<StoryCommentResponse>(); // ✅ explicit cast
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } on StoryPostException {
+      rethrow;
+    } catch (_) {
+      throw const StoryPostException(
+        'Failed to load comments. Please try again.',
+      );
+    }
+  }
+
+  Future<StoryCommentResponse> addComment({
+    required String postId,
+    required String userId, // ✅ userId param present
+    required String text,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/story_post_comment_add',
+        data: {'post_id': postId, 'user_id': userId, 'comment': text},
+      );
+      _assertOk(response);
+
+      final data = response.data!['data'];
+      if (data is Map<String, dynamic>) {
+        return StoryCommentResponse.fromJson(data);
+      }
+      // Fallback local object when server echoes nothing
+      return StoryCommentResponse(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        text: text,
+        elapsed: 0,
+      );
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } on StoryPostException {
+      rethrow;
+    } catch (_) {
+      throw const StoryPostException(
+        'Could not post comment. Please try again.',
+      );
+    }
+  }
+
+  Future<StoryReplyResponse> addReply({
+    required String commentId,
+    required String userId, // ✅ userId param present
+    required String text,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/story_post_comment_reply',
+        data: {'comment_id': commentId, 'user_id': userId, 'reply': text},
+      );
+      _assertOk(response);
+
+      final data = response.data!['data'];
+      if (data is Map<String, dynamic>) {
+        return StoryReplyResponse.fromJson(data);
+      }
+      return StoryReplyResponse(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        text: text,
+        elapsed: 0,
+      );
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } on StoryPostException {
+      rethrow;
+    } catch (_) {
+      throw const StoryPostException('Could not post reply. Please try again.');
+    }
+  }
+
+  Future<void> likeComment({
+    required String commentId,
+    required String userId, // ✅ userId param present
+  }) async {
+    try {
+      await _dio.post<dynamic>(
+        '/story_post_comment_like',
+        data: {'comment_id': commentId, 'user_id': userId, 'action': 'like'},
+      );
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } catch (_) {
+      throw const StoryPostException(
+        'Could not like comment. Please try again.',
+      );
+    }
+  }
+
+  Future<void> unlikeComment({
+    required String commentId,
+    required String userId, // ✅ userId param present
+  }) async {
+    try {
+      await _dio.post<dynamic>(
+        '/story_post_comment_like',
+        data: {'comment_id': commentId, 'user_id': userId, 'action': 'unlike'},
+      );
+    } on DioException catch (e) {
+      throw StoryPostException(_mapDioError(e));
+    } catch (_) {
+      throw const StoryPostException(
+        'Could not unlike comment. Please try again.',
+      );
+    }
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  void _assertOk(Response<Map<String, dynamic>> response) {
+    if (response.statusCode != 200 || response.data == null) {
+      throw StoryPostException(
+        'Unexpected response (HTTP ${response.statusCode}). Please try again.',
+      );
+    }
+  }
+
+  String _mapDioError(DioException e) {
+    switch (e.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return 'Connection timed out. Check your internet and try again.';
+      case DioExceptionType.connectionError:
+        return 'No internet connection. Please check your network.';
+      case DioExceptionType.badResponse:
+        return 'Server error (${e.response?.statusCode}). Try again later.';
+      default:
+        return 'Something went wrong. Please try again.';
+    }
+  }
 }

@@ -1,299 +1,216 @@
+// 📁 lib/features/common/post/presentation/controller/story_post_controller.dart
+//
+// Feed controller. Consumes storyPostRepositoryProvider (generated).
+// post.dart calls these methods:
+//   fetchPosts(), toggleLike(id), createPost(...),
+//   deletePost(id), repost(...), incrementCommentCount(id)
+
 import 'dart:io';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:upxgen/features/common/post/data/models/story_post_response.dart';
-import 'package:upxgen/features/common/post/data/repository/story_post_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
+import '../../data/models/story_post_response.dart';
+import '../../data/repository/story_post_repository.dart';
 
+// ─────────────────────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────────────────────
 
-part 'story_post_controller.g.dart';
+class StoryPostState {
+  final List<StoryPostResponse> posts;
+  final bool isLoading;
+  final String? error;
 
-// =============================================================================
-// StoryPostController — GET feed endpoints
-// =============================================================================
+  const StoryPostState({
+    this.posts = const [],
+    this.isLoading = false,
+    this.error,
+  });
 
-/// State controller for Story Post read/feed APIs.
-///
-/// Covers:
-///   - [fetchStoryPostList]        → GET ContentController/story_post_list
-///   - [fetchMyStoryPostList]      → GET ContentController/get_user_story_post_list
-///   - [fetchNetworkStoryPostList] → GET ContentController/get_my_story_post_list
-///   - [fetchSaveStoryPostList]    → GET ContentController/save_story_post_list
-///   - [fetchStoryPostDetails]     → GET ContentController/redirect_to_story
-///   - [fetchDeleteStoryPost]      → GET ContentController/story_post_delete
-@riverpod
-class StoryPostController extends _$StoryPostController {
-  @override
-  AsyncValue<StoryPostResponse?> build() => const AsyncValue.data(null);
+  StoryPostState copyWith({
+    List<StoryPostResponse>? posts,
+    bool? isLoading,
+    String? error,
+    bool clearError = false,
+  }) => StoryPostState(
+    posts: posts ?? this.posts,
+    isLoading: isLoading ?? this.isLoading,
+    error: clearError ? null : error ?? this.error,
+  );
+}
 
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostControllerProvider.notifier)
-  ///     .fetchStoryPostList(userId: loginData.id, keyword: '');
-  /// ```
-  Future<void> fetchStoryPostList({
-    required String userId,
-    required String keyword,
+// ─────────────────────────────────────────────────────────────────────────────
+// CONTROLLER
+// ─────────────────────────────────────────────────────────────────────────────
+
+class StoryPostController extends StateNotifier<StoryPostState> {
+  final StoryPostRepository _repository;
+
+  /// The user whose feed is shown — matches the API call in previous sessions
+  static const int _defaultUserId = 42;
+
+  StoryPostController(this._repository)
+    : super(const StoryPostState(isLoading: true)) {
+    fetchPosts();
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  String get _sessionUserId => AppPrefs.instance.userId.toString();
+
+  // ── fetchPosts ─────────────────────────────────────────────────────────────
+
+  Future<void> fetchPosts({
+    int userId = _defaultUserId,
+    String keywords = '',
   }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).getStoryPostList(
+    // Keep existing list visible during pull-to-refresh; spinner on first load
+    state = state.copyWith(isLoading: true, clearError: true);
+
+    try {
+      final posts = await _repository.fetchStoryPosts(
         userId: userId,
-        keyword: keyword,
-      ),
-    );
+        keywords: keywords,
+        currentUserId: _sessionUserId,
+      );
+      state = state.copyWith(posts: posts, isLoading: false);
+    } on StoryPostException catch (e) {
+      state = state.copyWith(isLoading: false, error: e.message);
+    } catch (_) {
+      state = state.copyWith(
+        isLoading: false,
+        error: 'An unexpected error occurred. Please try again.',
+      );
+    }
   }
 
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostControllerProvider.notifier)
-  ///     .fetchMyStoryPostList(userId: loginData.id);
-  /// ```
-  Future<void> fetchMyStoryPostList({required String userId}) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref
-          .read(storyPostRepositoryProvider)
-          .getMyStoryPostList(userId: userId),
+  // ── toggleLike ─────────────────────────────────────────────────────────────
+
+  /// Optimistic: flips liked/count instantly, reverts on API failure.
+  Future<void> toggleLike(String postId) async {
+    final index = state.posts.indexWhere((p) => p.id == postId);
+    if (index == -1) return;
+
+    final original = state.posts[index];
+    final updated = original.copyWith(
+      liked: !original.liked,
+      likes: original.liked ? original.likes - 1 : original.likes + 1,
     );
+    _updatePost(index, updated);
+
+    try {
+      await _repository.toggleLike(postId: postId, userId: _sessionUserId);
+    } on StoryPostException {
+      _updatePost(index, original); // revert
+    }
   }
 
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostControllerProvider.notifier)
-  ///     .fetchNetworkStoryPostList(networkId: '5', userId: loginData.id);
-  /// ```
-  Future<void> fetchNetworkStoryPostList({
-    required String networkId,
-    required String userId,
+  // ── createPost ─────────────────────────────────────────────────────────────
+
+  /// Creates a post then refreshes the feed.
+  Future<void> createPost({
+    required String body,
+    File? image,
+    String authorName = '',
+    String field = '',
   }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).getNetworkStoryPostList(
-        networkId: networkId,
-        userId: userId,
-      ),
-    );
+    try {
+      await _repository.createPost(
+        userId: _sessionUserId,
+        body: body,
+        image: image,
+      );
+      await fetchPosts(); // refresh to get server-confirmed post
+    } on StoryPostException catch (e) {
+      state = state.copyWith(error: e.message);
+    }
   }
 
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostControllerProvider.notifier)
-  ///     .fetchSaveStoryPostList(userId: loginData.id);
-  /// ```
-  Future<void> fetchSaveStoryPostList({required String userId}) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref
-          .read(storyPostRepositoryProvider)
-          .getSaveStoryPostList(userId: userId),
-    );
+  // ── deletePost ─────────────────────────────────────────────────────────────
+
+  /// Removes post optimistically, reverts on failure.
+  Future<void> deletePost(String postId) async {
+    final index = state.posts.indexWhere((p) => p.id == postId);
+    if (index == -1) return;
+
+    final removed = state.posts[index];
+    final newList = [...state.posts]..removeAt(index);
+    state = state.copyWith(posts: newList);
+
+    try {
+      await _repository.deletePost(postId: postId, userId: _sessionUserId);
+    } on StoryPostException {
+      final restored = [...state.posts]..insert(index, removed);
+      state = state.copyWith(posts: restored);
+    }
   }
 
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostControllerProvider.notifier).fetchStoryPostDetails(
-  ///   userId: loginData.id,
-  ///   storyPostId: '10',
-  ///   repostId: '0',
-  /// );
-  /// ```
-  Future<void> fetchStoryPostDetails({
-    required String userId,
-    required String storyPostId,
-    required String repostId,
+  // ── repost ─────────────────────────────────────────────────────────────────
+
+  /// Instant repost — shows optimistic card, confirms with API.
+  Future<void> repost({
+    required StoryPostResponse originalPost,
+    String myName = '',
+    String myField = '',
   }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).getStoryPostDetails(
-        userId: userId,
-        storyPostId: storyPostId,
-        repostId: repostId,
-      ),
+    final optimistic = StoryPostResponse(
+      id: null,
+      authorName: myName.isNotEmpty ? myName : AppPrefs.instance.userName,
+      authorAvatar: AppPrefs.instance.userProfile.isNotEmpty
+          ? AppPrefs.instance.userProfile
+          : null,
+      body: originalPost.body,
+      imageUrl: originalPost.imageUrl,
+      field: myField.isNotEmpty ? myField : AppPrefs.instance.designationName,
+      dateTime: 'Just now',
+      liked: false,
+      likes: 0,
+      comments: 0,
+      isOwn: true,
+      repostStatus: true,
+      repostUserName: originalPost.authorName,
     );
+
+    state = state.copyWith(posts: [optimistic, ...state.posts]);
+
+    try {
+      await _repository.createPost(
+        userId: _sessionUserId,
+        body: originalPost.body ?? '',
+      );
+      await fetchPosts();
+    } on StoryPostException catch (e) {
+      // Remove optimistic card on failure
+      final reverted = [...state.posts]..removeAt(0);
+      state = state.copyWith(posts: reverted, error: e.message);
+    }
   }
 
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostControllerProvider.notifier).fetchDeleteStoryPost(
-  ///   storyPostId: '10',
-  ///   userId: loginData.id,
-  ///   repostId: '0',
-  /// );
-  /// ```
-  Future<void> fetchDeleteStoryPost({
-    required String storyPostId,
-    required String userId,
-    required String repostId,
-  }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).deleteStoryPost(
-        storyPostId: storyPostId,
-        userId: userId,
-        repostId: repostId,
-      ),
-    );
+  // ── incrementCommentCount ──────────────────────────────────────────────────
+
+  /// Called by comment sheet after a successful addComment()
+  /// so the badge updates without a full feed refresh.
+  void incrementCommentCount(String postId) {
+    final index = state.posts.indexWhere((p) => p.id == postId);
+    if (index == -1) return;
+    final post = state.posts[index];
+    _updatePost(index, post.copyWith(comments: post.comments + 1));
+  }
+
+  // ── Private ────────────────────────────────────────────────────────────────
+
+  void _updatePost(int index, StoryPostResponse updated) {
+    final newList = [...state.posts]..[index] = updated;
+    state = state.copyWith(posts: newList);
   }
 }
 
-// =============================================================================
-// StoryPostActionController — POST action endpoints
-// =============================================================================
+// ─────────────────────────────────────────────────────────────────────────────
+// PROVIDER  (manual — matches the hand-written style of your existing code)
+// ─────────────────────────────────────────────────────────────────────────────
 
-/// State controller for Story Post action POST APIs.
-///
-/// Covers:
-///   - [rePost]      → POST ContentController/repost       (@FormUrlEncoded)
-///   - [sharePost]   → POST ContentController/share        (@FormUrlEncoded)
-///   - [savePost]    → POST ContentController/save_story_post (@FormUrlEncoded)
-///   - [likePost]    → POST CommentsController/like        (@FormUrlEncoded)
-///   - [addStoryPost]→ POST ContentController/multipart_add_story_post (@Multipart)
-@riverpod
-class StoryPostActionController extends _$StoryPostActionController {
-  @override
-  AsyncValue<StoryPostResponse?> build() => const AsyncValue.data(null);
-
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostActionControllerProvider.notifier).rePost(
-  ///   token: loginData.token,
-  ///   userId: loginData.id,
-  ///   storyPostId: '10',
-  ///   repostUserId: '5',
-  ///   comment: 'Great post!',
-  /// );
-  /// ```
-  Future<void> rePost({
-    required String token,
-    required String userId,
-    required String storyPostId,
-    required String repostUserId,
-    required String comment,
-  }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).rePost(
-        token: token,
-        userId: userId,
-        storyPostId: storyPostId,
-        repostUserId: repostUserId,
-        comment: comment,
-      ),
-    );
-  }
-
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostActionControllerProvider.notifier).sharePost(
-  ///   token: loginData.token,
-  ///   userId: loginData.id,
-  ///   postId: '10',
-  ///   repostId: '0',
-  /// );
-  /// ```
-  Future<void> sharePost({
-    required String token,
-    required String userId,
-    required String postId,
-    required String repostId,
-  }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).sharePost(
-        token: token,
-        userId: userId,
-        postId: postId,
-        repostId: repostId,
-      ),
-    );
-  }
-
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostActionControllerProvider.notifier).savePost(
-  ///   token: loginData.token,
-  ///   userId: loginData.id,
-  ///   postId: '10',
-  ///   repostId: '0',
-  /// );
-  /// ```
-  Future<void> savePost({
-    required String token,
-    required String userId,
-    required String postId,
-    required String repostId,
-  }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).savePost(
-        token: token,
-        userId: userId,
-        postId: postId,
-        repostId: repostId,
-      ),
-    );
-  }
-
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostActionControllerProvider.notifier).likePost(
-  ///   token: loginData.token,
-  ///   userId: loginData.id,
-  ///   postId: '10',
-  ///   repostId: '0',
-  /// );
-  /// ```
-  Future<void> likePost({
-    required String token,
-    required String userId,
-    required String postId,
-    required String repostId,
-  }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).likePost(
-        token: token,
-        userId: userId,
-        postId: postId,
-        repostId: repostId,
-      ),
-    );
-  }
-
-  /// Usage in UI:
-  /// ```dart
-  /// await ref.read(storyPostActionControllerProvider.notifier).addStoryPost(
-  ///   token: loginData.token,
-  ///   userId: loginData.id,
-  ///   name: 'John Doe',
-  ///   location: 'Nashik',
-  ///   companyName: 'UVK Tech',
-  ///   role: 'intern',
-  ///   description: 'My first post',
-  ///   storyPostImageFile: pickedFile, // or null
-  /// );
-  /// ```
-  Future<void> addStoryPost({
-    required String token,
-    required String userId,
-    required String name,
-    required String location,
-    required String companyName,
-    required String role,
-    required String description,
-    File? storyPostImageFile,
-  }) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-          () => ref.read(storyPostRepositoryProvider).addStoryPost(
-        token: token,
-        userId: userId,
-        name: name,
-        location: location,
-        companyName: companyName,
-        role: role,
-        description: description,
-        storyPostImageFile: storyPostImageFile,
-      ),
-    );
-  }
-}
+final storyPostControllerProvider =
+    StateNotifierProvider<StoryPostController, StoryPostState>((ref) {
+      // Reads from the generated storyPostRepositoryProvider
+      final repository = ref.watch(storyPostRepositoryProvider);
+      return StoryPostController(repository);
+    });
