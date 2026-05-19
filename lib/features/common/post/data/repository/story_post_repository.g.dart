@@ -7,7 +7,7 @@ part of 'story_post_repository.dart';
 // **************************************************************************
 
 String _$storyPostRepositoryHash() =>
-    r'199daca1bdfd9a80026579f90d9c7d4b36e27549';
+    r'24599aa7dbbb53f595707486c6970e424fa05389';
 
 /// See also [storyPostRepository].
 @ProviderFor(storyPostRepository)

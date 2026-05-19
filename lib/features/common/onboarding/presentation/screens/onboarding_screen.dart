@@ -1,13 +1,14 @@
 import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/core/utils/role_utils.dart';
 import 'package:upxgen/features/common/onboarding/data/models/walkthrough_response.dart';
 import 'package:upxgen/features/common/onboarding/presentation/controller/walkthrough_controller.dart';
 
@@ -107,10 +108,30 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   ///   finish()
   /// }
   /// ```
+  // Future<void> _finishOnboarding() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.setBool('onboarding_completed', true);
+  //   if (mounted) context.go(AppRoutes.selectRole);
+  // }
+
   Future<void> _finishOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('onboarding_completed', true);
-    if (mounted) context.go(AppRoutes.selectRole);
+    if (!mounted) return;
+
+    // ← ADD THIS: if already logged in, skip select role, go to home
+    final appPrefs = AppPrefs.instance;
+    if (appPrefs.isLoggedIn && appPrefs.userId.isNotEmpty) {
+      final role = RoleUtils.resolve(
+        isLoggedIn: appPrefs.isLoggedIn,
+        roleId: appPrefs.roleId,
+        appRole: appPrefs.appRole,
+      );
+      context.go(RoleUtils.homeRouteFor(role));
+      return;
+    }
+
+    context.go(AppRoutes.selectRole);
   }
 
   /// Kotlin equivalent:

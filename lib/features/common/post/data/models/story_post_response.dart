@@ -12,9 +12,9 @@ class StoryPostResponse {
   final String? body;
   final String? field;
   final String? dateTime;
-  bool liked;
-  int likes;
-  int comments;
+  final bool liked;
+  final int likes;
+  final int comments;
   final bool? isOwn;
 
   // Raw API fields
@@ -86,7 +86,8 @@ class StoryPostResponse {
       body: rawBody.isEmpty ? null : rawBody,
       field: fieldParts.isNotEmpty ? fieldParts.join(' · ') : null,
       dateTime: json['created_at'] as String?,
-      liked: json['is_like'] as bool? ?? false,
+      //liked: json['is_like'] as bool? ?? false,
+      liked: _parseBool(json['is_like']),
       likes: _parseInt(json['like_count']),
       comments: _parseInt(json['comment_count']),
       isOwn: currentUserId != null && rawUserId == currentUserId,
@@ -150,6 +151,13 @@ class StoryPostResponse {
     if (value == null) return 0;
     if (value is int) return value;
     return int.tryParse(value.toString()) ?? 0;
+  }
+  static bool _parseBool(dynamic value) {
+    if (value == null) return false;
+    if (value is bool) return value;
+    if (value is int) return value == 1;
+    if (value is String) return value == '1' || value.toLowerCase() == 'true';
+    return false;
   }
 }
 
@@ -256,7 +264,8 @@ class StoryCommentResponse {
       text: rawText.isEmpty ? null : rawText,
       elapsed: elapsedSeconds,
       likes: StoryPostResponse._parseInt(json['like_count']),
-      likedByMe: json['is_like'] as bool? ?? false,
+      //likedByMe: json['is_like'] as bool? ?? false,
+      likedByMe: StoryPostResponse._parseBool(json['is_like']),
       replies: repliesList,
     );
   }

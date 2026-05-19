@@ -5,17 +5,19 @@ import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
 import 'package:upxgen/core/utils/role_utils.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upxgen/features/authentication/verify_otp/presentation/controller/otp_controller.dart';
 
-class OtpVerificationScreen extends StatefulWidget {
+class OtpVerificationScreen extends ConsumerStatefulWidget  {
   final String mobileNumber;
 
   const OtpVerificationScreen({super.key, required this.mobileNumber});
 
   @override
-  State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
+  ConsumerState<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
 }
 
-class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
+class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
   static const int _otpLength = 4;
   static const int _timerSeconds = 57;
 
@@ -122,28 +124,90 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   }
 
   // ── Verify + Validate + Route ──────────────────────────────────────────────
+  // Future<void> _verifyOTP() async {
+  //   // FIX 2: double-trigger guard — check FIRST before anything else
+  //   if (_isVerifying) return;
+  //
+  //   // FIX 2: re-read OTP fresh here (not from a closure captured 300ms ago)
+  //   final otp = _controllers.map((c) => c.text).join();
+  //
+  //   // Validate: all digits entered
+  //   if (otp.length != _otpLength) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(content: Text('Please enter complete OTP')),
+  //     );
+  //     return;
+  //   }
+  //
+  //   // FIX 1: Validate timer — reject if OTP has expired
+  //   if (_remainingSeconds == 0) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(
+  //         content: Text('OTP expired. Please request a new one.'),
+  //         backgroundColor: Colors.redAccent,
+  //         duration: Duration(seconds: 3),
+  //       ),
+  //     );
+  //     return;
+  //   }
+  //
+  //   setState(() {
+  //     _isLoading = true;
+  //     _isVerifying = true;
+  //   });
+  //
+  //   try {
+  //     // TODO: Replace with real API call:
+  //     // await OtpRepository.instance.verifyOtp(
+  //     //   mobile: widget.mobileNumber, otp: otp);
+  //     // On success, OtpRepository saves:
+  //     //   AppPrefs.instance.saveLoginSession(
+  //     //     isLoggedIn: true, roleId: apiRoleId, appRole: apiAppRole)
+  //     await Future.delayed(
+  //       const Duration(seconds: 2),
+  //     ); // ← remove with real API
+  //
+  //     if (!mounted) return;
+  //
+  //     final prefs = AppPrefs.instance;
+  //     final role = RoleUtils.resolve(
+  //       isLoggedIn: prefs.isLoggedIn,
+  //       roleId: prefs.roleId,
+  //       appRole: prefs.appRole,
+  //     );
+  //
+  //     context.go(RoleUtils.homeRouteFor(role));
+  //   } catch (e) {
+  //     if (mounted) {
+  //       // FIX 3: reset _isVerifying on failure so user can try again
+  //       setState(() {
+  //         _isVerifying = false;
+  //         _isLoading = false;
+  //       });
+  //       ScaffoldMessenger.of(
+  //         context,
+  //       ).showSnackBar(SnackBar(content: Text(e.toString())));
+  //     }
+  //   } finally {
+  //     if (mounted) setState(() => _isLoading = false);
+  //   }
+  // }
+
   Future<void> _verifyOTP() async {
-    // FIX 2: double-trigger guard — check FIRST before anything else
     if (_isVerifying) return;
 
-    // FIX 2: re-read OTP fresh here (not from a closure captured 300ms ago)
     final otp = _controllers.map((c) => c.text).join();
-
-    // Validate: all digits entered
     if (otp.length != _otpLength) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter complete OTP')),
       );
       return;
     }
-
-    // FIX 1: Validate timer — reject if OTP has expired
     if (_remainingSeconds == 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('OTP expired. Please request a new one.'),
           backgroundColor: Colors.redAccent,
-          duration: Duration(seconds: 3),
         ),
       );
       return;
@@ -155,36 +219,39 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     });
 
     try {
-      // TODO: Replace with real API call:
-      // await OtpRepository.instance.verifyOtp(
-      //   mobile: widget.mobileNumber, otp: otp);
-      // On success, OtpRepository saves:
-      //   AppPrefs.instance.saveLoginSession(
-      //     isLoggedIn: true, roleId: apiRoleId, appRole: apiAppRole)
-      await Future.delayed(
-        const Duration(seconds: 2),
-      ); // ← remove with real API
+      final prefs = AppPrefs.instance;
+
+      await ref.read(otpControllerProvider.notifier).verifyOtp(
+        token: prefs.token,
+        key: prefs.encryptionKey,
+        iv: prefs.encryptionIv,
+        mobileNo: widget.mobileNumber,
+        otp: otp,
+      );
+
+      final otpState = ref.read(otpControllerProvider);
+      if (otpState is AsyncError) {
+        throw otpState.error ?? Exception('OTP verification failed');
+      }
 
       if (!mounted) return;
 
-      final prefs = AppPrefs.instance;
+      // Session is saved inside OtpRepository.verifyOtp — read fresh values
       final role = RoleUtils.resolve(
         isLoggedIn: prefs.isLoggedIn,
         roleId: prefs.roleId,
         appRole: prefs.appRole,
       );
-
       context.go(RoleUtils.homeRouteFor(role));
     } catch (e) {
       if (mounted) {
-        // FIX 3: reset _isVerifying on failure so user can try again
         setState(() {
           _isVerifying = false;
           _isLoading = false;
         });
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString())),
+        );
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);

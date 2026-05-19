@@ -212,6 +212,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/authentication/verify_otp/data/models/verify_otp_response.dart';
@@ -236,13 +237,27 @@ class OtpRepository {
     required String mobileNo,
     required String otp,
   }) async {
+    // ← ADD THIS: encrypt mobileNo before sending, same as login step
+    final encryptedMobile = AESUtil.encrypt(
+      data: mobileNo,
+      base64Key: key,
+      base64Iv: iv,
+    );
+
+    final encryptedOtp = AESUtil.encrypt(
+      data: otp,
+      base64Key: key,
+      base64Iv: iv,
+    );
+
     final response = await _dio.post<Map<String, dynamic>>(
       _verifyEndpoint,
       data: FormData.fromMap({
         'key':       key,
         'iv':        iv,
-        'mobile_no': mobileNo,
-        'otp':       otp,
+        //'mobile_no': mobileNo,
+        'mobile_no': encryptedMobile,
+        'otp':       encryptedOtp,
       }),
       options: Options(
         headers:     {'Authorization': token},
@@ -264,19 +279,19 @@ class OtpRepository {
 
       // Safe field extraction — API mixes int and String freely
       //final userId   = _s(d['id']);
-      final userId = _s(d['id'] ?? d['user_id']);
-      final name     = _s(d['name']);
-      final mobile   = _s(d['mobile_no']);
+      final userId = _d(d['id'] ?? d['user_id']);
+      final name     = _d(d['name']);
+      final mobile   = _d(d['mobile_no']);
       final tok      = _s(d['token']);
-      final roleId   = _s(d['role_id']);
-      final appRole  = _s(d['role']);        // "Find Job" / "Hire Top Talent" / "Mentor"
+      final roleId   = _d(d['role_id']);
+      final appRole  = _d(d['role']);        // "Find Job" / "Hire Top Talent" / "Mentor"
       final encKey   = _s(d['encryption_key']);
-      final profile  = _s(d['profile_image']);
-      final desig    = _s(d['designation']);
-      final company  = _s(d['company_name']);
-      final coin     = _s(d['coin_count'] ?? d['coinCount'] ?? '0');
-      final stateId  = _s(d['state_id']);
-      final distId   = _s(d['district_id']);
+      final profile  = _d(d['profile_image']);
+      final desig    = _d(d['designation']);
+      final company  = _d(d['company_name']);
+      final coin     = _d(d['coin_count'] ?? d['coinCount'] ?? '0');
+      final stateId  = _d(d['state_id']);
+      final distId   = _d(d['district_id']);
 
       AppPrefs.instance.saveLoginSession(
         userId:          userId,
@@ -380,6 +395,22 @@ class OtpRepository {
   // ── Helpers ────────────────────────────────────────────────────────────────
   /// Safely convert anything → String
   String _s(dynamic v) => v?.toString() ?? '';
+
+  // ← ADD THIS
+  /// Decrypt AES-encrypted field from server response
+  String _d(dynamic v) {
+    final raw = v?.toString() ?? '';
+    if (raw.isEmpty) return '';
+    try {
+      return AESUtil.decrypt(
+        base64Encrypted: raw,
+        base64Key: AppPrefs.instance.encryptionKey,
+        base64Iv: AppPrefs.instance.encryptionIv,
+      );
+    } catch (_) {
+      return raw;
+    }
+  }
 
   /// Safely convert anything → int
   int _parseInt(dynamic v) {

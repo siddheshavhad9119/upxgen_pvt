@@ -568,8 +568,24 @@ class _PostPageState extends ConsumerState<PostPage>
             ),
             const SizedBox(width: 10),
             Expanded(
+              // child: TextField(
+              //   controller: _searchCtrl,
+              //   decoration: InputDecoration(
+              //     hintText: 'Search...',
+              //     hintStyle: context.textTheme.bodyMedium?.copyWith(
+              //       color: context.colorScheme.onBackground.withOpacity(0.4),
+              //     ),
+              //     border: InputBorder.none,
+              //     isDense: true,
+              //     contentPadding: EdgeInsets.zero,
+              //   ),
+              // ),
               child: TextField(
                 controller: _searchCtrl,
+                onSubmitted: (val) => ref
+                    .read(storyPostControllerProvider.notifier)
+                    .fetchPosts(keywords: val.trim()),
+                textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: 'Search...',
                   hintStyle: context.textTheme.bodyMedium?.copyWith(
@@ -580,6 +596,7 @@ class _PostPageState extends ConsumerState<PostPage>
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
+
             ),
             Icon(
               Icons.mic_none_outlined,
@@ -725,9 +742,17 @@ class _PostPageState extends ConsumerState<PostPage>
             children: [
               Image.asset(AppAssets.likeCount, width: 18, height: 18),
               const SizedBox(width: 4),
+              // TweenAnimationBuilder<int>(
+              //   tween: IntTween(begin: 0, end: post.likes ?? 0),
+              //   duration: const Duration(milliseconds: 600),
+              //   curve: Curves.easeOutCubic,
+              //   builder: (_, val, __) =>
+              //       Text('$val', style: context.textTheme.bodySmall),
+              // ),
               TweenAnimationBuilder<int>(
-                tween: IntTween(begin: 0, end: post.likes ?? 0),
-                duration: const Duration(milliseconds: 600),
+                key: ValueKey('likes_${post.id}_${post.likes}'),
+                tween: IntTween(begin: post.likes, end: post.likes),
+                duration: const Duration(milliseconds: 400),
                 curve: Curves.easeOutCubic,
                 builder: (_, val, __) =>
                     Text('$val', style: context.textTheme.bodySmall),

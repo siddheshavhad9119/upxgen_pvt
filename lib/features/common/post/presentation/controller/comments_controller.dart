@@ -1,12 +1,12 @@
-// 📁 lib/features/common/post/presentation/controller/comments_controller.dart
+//  lib/features/common/post/presentation/controller/comments_controller.dart
 //
 // Per-post comments StateNotifier.
 // post.dart calls: commentsControllerProvider(post.id!)
 // Methods:         addComment(...), addReply(...), toggleCommentLike(id)
 //
-// ✅ FIX 1: userId passed via CommentsRepository (all params required named)
-// ✅ FIX 2: explicit List<StoryCommentResponse> cast on .map().toList()
-// ✅ FIX 3: likeComment / unlikeComment use named params
+//  FIX 1: userId passed via CommentsRepository (all params required named)
+//  FIX 2: explicit List<StoryCommentResponse> cast on .map().toList()
+//  FIX 3: likeComment / unlikeComment use named params
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upxgen/core/local/app_prefs.dart';

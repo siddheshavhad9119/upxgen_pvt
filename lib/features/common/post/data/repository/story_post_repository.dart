@@ -1,6 +1,6 @@
-// 📁 lib/features/common/post/data/repository/story_post_repository.dart
+// lib/features/common/post/data/repository/story_post_repository.dart
 //
-// ✅ FIX: riverpod_annotation 2.x uses ProviderRef, NOT bare Ref.
+// FIX: riverpod_annotation 2.x uses ProviderRef, NOT bare Ref.
 //    The @riverpod annotation + part file handles provider generation.
 //    After placing this file run:
 //    flutter pub run build_runner build --delete-conflicting-outputs
@@ -26,7 +26,7 @@ class StoryPostException implements Exception {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PROVIDER FUNCTION  — riverpod_annotation v2 style
-// ✅ No Ref parameter here; the generated .g.dart provides the provider.
+//  No Ref parameter here; the generated .g.dart provides the provider.
 // ─────────────────────────────────────────────────────────────────────────────
 
 @riverpod
@@ -74,7 +74,7 @@ class StoryPostRepository {
       _assertOk(response);
 
       final rawList = response.data!['data'] as List<dynamic>? ?? [];
-      // ✅ Explicit typed cast — no List<dynamic> assignment error
+      // Explicit typed cast — no List<dynamic> assignment error
       return rawList
           .map(
             (e) => StoryPostResponse.fromJson(

@@ -28,7 +28,8 @@ class BaseUrlRepository {
   //static const String _endpoint = 'UpxgenProd.php';
 
   // Dev endpoint (swap _endpoint above when needed):
-  static const String _endpoint = 'UpxgenDev/UpxgenDev.php';
+  static const String _endpoint = 'UpxgenDev.php';
+  //static const String _endpoint = 'UpxgenDev/UpxgenDev.php';
 
   /// Fetches the remote base URL configuration.
   ///

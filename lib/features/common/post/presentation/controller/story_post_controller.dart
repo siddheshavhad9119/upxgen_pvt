@@ -1,4 +1,4 @@
-// 📁 lib/features/common/post/presentation/controller/story_post_controller.dart
+// lib/features/common/post/presentation/controller/story_post_controller.dart
 //
 // Feed controller. Consumes storyPostRepositoryProvider (generated).
 // post.dart calls these methods:
@@ -87,6 +87,8 @@ class StoryPostController extends StateNotifier<StoryPostState> {
 
   /// Optimistic: flips liked/count instantly, reverts on API failure.
   Future<void> toggleLike(String postId) async {
+    // Guard — don't attempt if not logged in
+    if (_sessionUserId.isEmpty) return;
     final index = state.posts.indexWhere((p) => p.id == postId);
     if (index == -1) return;
 

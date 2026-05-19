@@ -49,6 +49,7 @@
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/encryption/AES_util.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/features/authentication/login/data/login_repository/login_repository.dart';
 import 'package:upxgen/features/authentication/login/data/model/otp_response.dart';
 
@@ -108,6 +109,11 @@ class LoginController extends _$LoginController {
         mobileNo: encryptedMobile,
         userName: encryptedUserName,
       );
+
+      // ← ADD THESE 3 LINES
+      AppPrefs.instance.encryptionKey = key;
+      AppPrefs.instance.encryptionIv  = iv;
+      AppPrefs.instance.token         = otpResponse.data.firstOrNull?.token ?? '';
 
       return otpResponse;
     });
