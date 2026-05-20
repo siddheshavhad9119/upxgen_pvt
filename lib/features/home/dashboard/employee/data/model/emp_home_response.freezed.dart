@@ -7308,7 +7308,8 @@ MentorData _$MentorDataFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MentorData {
   @JsonKey(name: 'id')
-  String? get id => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'name')
   String? get name => throw _privateConstructorUsedError;
   @JsonKey(name: 'mobile_no')
@@ -7318,19 +7319,23 @@ mixin _$MentorData {
   @JsonKey(name: 'address')
   String? get address => throw _privateConstructorUsedError;
   @JsonKey(name: 'role_id')
-  String? get roleId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get roleId => throw _privateConstructorUsedError;
   @JsonKey(name: 'role_name')
   String? get roleName => throw _privateConstructorUsedError;
   @JsonKey(name: 'state_id')
-  String? get stateId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get stateId => throw _privateConstructorUsedError;
   @JsonKey(name: 'district_id')
-  String? get districtId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get districtId => throw _privateConstructorUsedError;
   @JsonKey(name: 'state_name')
   String? get stateName => throw _privateConstructorUsedError;
   @JsonKey(name: 'district_name')
   String? get districtName => throw _privateConstructorUsedError;
   @JsonKey(name: 'pincode')
-  String? get pincode => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get pincode => throw _privateConstructorUsedError;
   @JsonKey(name: 'profile_image')
   String? get profileImage => throw _privateConstructorUsedError;
   @JsonKey(name: 'aadhar_image')
@@ -7348,13 +7353,15 @@ mixin _$MentorData {
   @JsonKey(name: 'about_me')
   String? get aboutMe => throw _privateConstructorUsedError; // Extra field vs employer MentorData:
   @JsonKey(name: 'average_rating')
-  String? get averageRating => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get averageRating => throw _privateConstructorUsedError;
   @JsonKey(name: 'mentor_document')
-  String? get mentorDocument => throw _privateConstructorUsedError; // Extra field vs employer MentorData:
+  String? get mentorDocument => throw _privateConstructorUsedError;
   @JsonKey(name: 'mentor_specialization')
-  String? get mentorSpecialization => throw _privateConstructorUsedError; // Extra field vs employer MentorData:
+  String? get mentorSpecialization => throw _privateConstructorUsedError;
   @JsonKey(name: 'total_mentees_count')
-  String? get totalMenteesCount => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get totalMenteesCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'mentor_main_category')
   List<MentorMainCategory> get mentorMainCategory =>
       throw _privateConstructorUsedError;
@@ -7363,7 +7370,8 @@ mixin _$MentorData {
   @JsonKey(name: 'sub_category_id')
   String? get subCategoryId => throw _privateConstructorUsedError;
   @JsonKey(name: 'gender_id')
-  String? get genderId => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get genderId => throw _privateConstructorUsedError;
   @JsonKey(name: 'created_at')
   String? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: 'updated_at')
@@ -7389,18 +7397,18 @@ abstract class $MentorDataCopyWith<$Res> {
   ) = _$MentorDataCopyWithImpl<$Res, MentorData>;
   @useResult
   $Res call({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -7409,15 +7417,17 @@ abstract class $MentorDataCopyWith<$Res> {
     @JsonKey(name: 'mentor_experience') String? mentorExperience,
     @JsonKey(name: 'mentor_education') String? mentorEducation,
     @JsonKey(name: 'about_me') String? aboutMe,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating') @_StringConverter() String averageRating,
     @JsonKey(name: 'mentor_document') String? mentorDocument,
     @JsonKey(name: 'mentor_specialization') String? mentorSpecialization,
-    @JsonKey(name: 'total_mentees_count') String? totalMenteesCount,
+    @JsonKey(name: 'total_mentees_count')
+    @_StringConverter()
+    String totalMenteesCount,
     @JsonKey(name: 'mentor_main_category')
     List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') List<String> categoryId,
     @JsonKey(name: 'sub_category_id') String? subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'gender_id') @_StringConverter() String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
     @JsonKey(name: 'is_join') int? isJoin,
@@ -7439,18 +7449,18 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? name = freezed,
     Object? mobileNo = freezed,
     Object? email = freezed,
     Object? address = freezed,
-    Object? roleId = freezed,
+    Object? roleId = null,
     Object? roleName = freezed,
-    Object? stateId = freezed,
-    Object? districtId = freezed,
+    Object? stateId = null,
+    Object? districtId = null,
     Object? stateName = freezed,
     Object? districtName = freezed,
-    Object? pincode = freezed,
+    Object? pincode = null,
     Object? profileImage = freezed,
     Object? aadharImage = freezed,
     Object? designation = freezed,
@@ -7459,24 +7469,24 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
     Object? mentorExperience = freezed,
     Object? mentorEducation = freezed,
     Object? aboutMe = freezed,
-    Object? averageRating = freezed,
+    Object? averageRating = null,
     Object? mentorDocument = freezed,
     Object? mentorSpecialization = freezed,
-    Object? totalMenteesCount = freezed,
+    Object? totalMenteesCount = null,
     Object? mentorMainCategory = null,
     Object? categoryId = null,
     Object? subCategoryId = freezed,
-    Object? genderId = freezed,
+    Object? genderId = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? isJoin = freezed,
   }) {
     return _then(
       _value.copyWith(
-            id: freezed == id
+            id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             name: freezed == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -7493,22 +7503,22 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.address
                 : address // ignore: cast_nullable_to_non_nullable
                       as String?,
-            roleId: freezed == roleId
+            roleId: null == roleId
                 ? _value.roleId
                 : roleId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             roleName: freezed == roleName
                 ? _value.roleName
                 : roleName // ignore: cast_nullable_to_non_nullable
                       as String?,
-            stateId: freezed == stateId
+            stateId: null == stateId
                 ? _value.stateId
                 : stateId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            districtId: freezed == districtId
+                      as String,
+            districtId: null == districtId
                 ? _value.districtId
                 : districtId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             stateName: freezed == stateName
                 ? _value.stateName
                 : stateName // ignore: cast_nullable_to_non_nullable
@@ -7517,10 +7527,10 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.districtName
                 : districtName // ignore: cast_nullable_to_non_nullable
                       as String?,
-            pincode: freezed == pincode
+            pincode: null == pincode
                 ? _value.pincode
                 : pincode // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             profileImage: freezed == profileImage
                 ? _value.profileImage
                 : profileImage // ignore: cast_nullable_to_non_nullable
@@ -7553,10 +7563,10 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.aboutMe
                 : aboutMe // ignore: cast_nullable_to_non_nullable
                       as String?,
-            averageRating: freezed == averageRating
+            averageRating: null == averageRating
                 ? _value.averageRating
                 : averageRating // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             mentorDocument: freezed == mentorDocument
                 ? _value.mentorDocument
                 : mentorDocument // ignore: cast_nullable_to_non_nullable
@@ -7565,10 +7575,10 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.mentorSpecialization
                 : mentorSpecialization // ignore: cast_nullable_to_non_nullable
                       as String?,
-            totalMenteesCount: freezed == totalMenteesCount
+            totalMenteesCount: null == totalMenteesCount
                 ? _value.totalMenteesCount
                 : totalMenteesCount // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             mentorMainCategory: null == mentorMainCategory
                 ? _value.mentorMainCategory
                 : mentorMainCategory // ignore: cast_nullable_to_non_nullable
@@ -7581,10 +7591,10 @@ class _$MentorDataCopyWithImpl<$Res, $Val extends MentorData>
                 ? _value.subCategoryId
                 : subCategoryId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            genderId: freezed == genderId
+            genderId: null == genderId
                 ? _value.genderId
                 : genderId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -7613,18 +7623,18 @@ abstract class _$$MentorDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -7633,15 +7643,17 @@ abstract class _$$MentorDataImplCopyWith<$Res>
     @JsonKey(name: 'mentor_experience') String? mentorExperience,
     @JsonKey(name: 'mentor_education') String? mentorEducation,
     @JsonKey(name: 'about_me') String? aboutMe,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating') @_StringConverter() String averageRating,
     @JsonKey(name: 'mentor_document') String? mentorDocument,
     @JsonKey(name: 'mentor_specialization') String? mentorSpecialization,
-    @JsonKey(name: 'total_mentees_count') String? totalMenteesCount,
+    @JsonKey(name: 'total_mentees_count')
+    @_StringConverter()
+    String totalMenteesCount,
     @JsonKey(name: 'mentor_main_category')
     List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') List<String> categoryId,
     @JsonKey(name: 'sub_category_id') String? subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'gender_id') @_StringConverter() String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
     @JsonKey(name: 'is_join') int? isJoin,
@@ -7662,18 +7674,18 @@ class __$$MentorDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? name = freezed,
     Object? mobileNo = freezed,
     Object? email = freezed,
     Object? address = freezed,
-    Object? roleId = freezed,
+    Object? roleId = null,
     Object? roleName = freezed,
-    Object? stateId = freezed,
-    Object? districtId = freezed,
+    Object? stateId = null,
+    Object? districtId = null,
     Object? stateName = freezed,
     Object? districtName = freezed,
-    Object? pincode = freezed,
+    Object? pincode = null,
     Object? profileImage = freezed,
     Object? aadharImage = freezed,
     Object? designation = freezed,
@@ -7682,24 +7694,24 @@ class __$$MentorDataImplCopyWithImpl<$Res>
     Object? mentorExperience = freezed,
     Object? mentorEducation = freezed,
     Object? aboutMe = freezed,
-    Object? averageRating = freezed,
+    Object? averageRating = null,
     Object? mentorDocument = freezed,
     Object? mentorSpecialization = freezed,
-    Object? totalMenteesCount = freezed,
+    Object? totalMenteesCount = null,
     Object? mentorMainCategory = null,
     Object? categoryId = null,
     Object? subCategoryId = freezed,
-    Object? genderId = freezed,
+    Object? genderId = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? isJoin = freezed,
   }) {
     return _then(
       _$MentorDataImpl(
-        id: freezed == id
+        id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         name: freezed == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -7716,22 +7728,22 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.address
             : address // ignore: cast_nullable_to_non_nullable
                   as String?,
-        roleId: freezed == roleId
+        roleId: null == roleId
             ? _value.roleId
             : roleId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         roleName: freezed == roleName
             ? _value.roleName
             : roleName // ignore: cast_nullable_to_non_nullable
                   as String?,
-        stateId: freezed == stateId
+        stateId: null == stateId
             ? _value.stateId
             : stateId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        districtId: freezed == districtId
+                  as String,
+        districtId: null == districtId
             ? _value.districtId
             : districtId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         stateName: freezed == stateName
             ? _value.stateName
             : stateName // ignore: cast_nullable_to_non_nullable
@@ -7740,10 +7752,10 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.districtName
             : districtName // ignore: cast_nullable_to_non_nullable
                   as String?,
-        pincode: freezed == pincode
+        pincode: null == pincode
             ? _value.pincode
             : pincode // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         profileImage: freezed == profileImage
             ? _value.profileImage
             : profileImage // ignore: cast_nullable_to_non_nullable
@@ -7776,10 +7788,10 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.aboutMe
             : aboutMe // ignore: cast_nullable_to_non_nullable
                   as String?,
-        averageRating: freezed == averageRating
+        averageRating: null == averageRating
             ? _value.averageRating
             : averageRating // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         mentorDocument: freezed == mentorDocument
             ? _value.mentorDocument
             : mentorDocument // ignore: cast_nullable_to_non_nullable
@@ -7788,10 +7800,10 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.mentorSpecialization
             : mentorSpecialization // ignore: cast_nullable_to_non_nullable
                   as String?,
-        totalMenteesCount: freezed == totalMenteesCount
+        totalMenteesCount: null == totalMenteesCount
             ? _value.totalMenteesCount
             : totalMenteesCount // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         mentorMainCategory: null == mentorMainCategory
             ? _value._mentorMainCategory
             : mentorMainCategory // ignore: cast_nullable_to_non_nullable
@@ -7804,10 +7816,10 @@ class __$$MentorDataImplCopyWithImpl<$Res>
             ? _value.subCategoryId
             : subCategoryId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        genderId: freezed == genderId
+        genderId: null == genderId
             ? _value.genderId
             : genderId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -7829,18 +7841,18 @@ class __$$MentorDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MentorDataImpl implements _MentorData {
   const _$MentorDataImpl({
-    @JsonKey(name: 'id') this.id,
+    @JsonKey(name: 'id') @_StringConverter() this.id = '',
     @JsonKey(name: 'name') this.name,
     @JsonKey(name: 'mobile_no') this.mobileNo,
     @JsonKey(name: 'email') this.email,
     @JsonKey(name: 'address') this.address,
-    @JsonKey(name: 'role_id') this.roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() this.roleId = '',
     @JsonKey(name: 'role_name') this.roleName,
-    @JsonKey(name: 'state_id') this.stateId,
-    @JsonKey(name: 'district_id') this.districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() this.stateId = '',
+    @JsonKey(name: 'district_id') @_StringConverter() this.districtId = '',
     @JsonKey(name: 'state_name') this.stateName,
     @JsonKey(name: 'district_name') this.districtName,
-    @JsonKey(name: 'pincode') this.pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() this.pincode = '',
     @JsonKey(name: 'profile_image') this.profileImage,
     @JsonKey(name: 'aadhar_image') this.aadharImage,
     @JsonKey(name: 'designation') this.designation,
@@ -7849,15 +7861,19 @@ class _$MentorDataImpl implements _MentorData {
     @JsonKey(name: 'mentor_experience') this.mentorExperience,
     @JsonKey(name: 'mentor_education') this.mentorEducation,
     @JsonKey(name: 'about_me') this.aboutMe,
-    @JsonKey(name: 'average_rating') this.averageRating,
+    @JsonKey(name: 'average_rating')
+    @_StringConverter()
+    this.averageRating = '',
     @JsonKey(name: 'mentor_document') this.mentorDocument,
     @JsonKey(name: 'mentor_specialization') this.mentorSpecialization,
-    @JsonKey(name: 'total_mentees_count') this.totalMenteesCount,
+    @JsonKey(name: 'total_mentees_count')
+    @_StringConverter()
+    this.totalMenteesCount = '',
     @JsonKey(name: 'mentor_main_category')
     final List<MentorMainCategory> mentorMainCategory = const [],
     @JsonKey(name: 'category_id') final List<String> categoryId = const [],
     @JsonKey(name: 'sub_category_id') this.subCategoryId,
-    @JsonKey(name: 'gender_id') this.genderId,
+    @JsonKey(name: 'gender_id') @_StringConverter() this.genderId = '',
     @JsonKey(name: 'created_at') this.createdAt,
     @JsonKey(name: 'updated_at') this.updatedAt,
     @JsonKey(name: 'is_join') this.isJoin,
@@ -7869,7 +7885,8 @@ class _$MentorDataImpl implements _MentorData {
 
   @override
   @JsonKey(name: 'id')
-  final String? id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey(name: 'name')
   final String? name;
@@ -7884,16 +7901,19 @@ class _$MentorDataImpl implements _MentorData {
   final String? address;
   @override
   @JsonKey(name: 'role_id')
-  final String? roleId;
+  @_StringConverter()
+  final String roleId;
   @override
   @JsonKey(name: 'role_name')
   final String? roleName;
   @override
   @JsonKey(name: 'state_id')
-  final String? stateId;
+  @_StringConverter()
+  final String stateId;
   @override
   @JsonKey(name: 'district_id')
-  final String? districtId;
+  @_StringConverter()
+  final String districtId;
   @override
   @JsonKey(name: 'state_name')
   final String? stateName;
@@ -7902,7 +7922,8 @@ class _$MentorDataImpl implements _MentorData {
   final String? districtName;
   @override
   @JsonKey(name: 'pincode')
-  final String? pincode;
+  @_StringConverter()
+  final String pincode;
   @override
   @JsonKey(name: 'profile_image')
   final String? profileImage;
@@ -7931,18 +7952,18 @@ class _$MentorDataImpl implements _MentorData {
   // Extra field vs employer MentorData:
   @override
   @JsonKey(name: 'average_rating')
-  final String? averageRating;
+  @_StringConverter()
+  final String averageRating;
   @override
   @JsonKey(name: 'mentor_document')
   final String? mentorDocument;
-  // Extra field vs employer MentorData:
   @override
   @JsonKey(name: 'mentor_specialization')
   final String? mentorSpecialization;
-  // Extra field vs employer MentorData:
   @override
   @JsonKey(name: 'total_mentees_count')
-  final String? totalMenteesCount;
+  @_StringConverter()
+  final String totalMenteesCount;
   final List<MentorMainCategory> _mentorMainCategory;
   @override
   @JsonKey(name: 'mentor_main_category')
@@ -7967,7 +7988,8 @@ class _$MentorDataImpl implements _MentorData {
   final String? subCategoryId;
   @override
   @JsonKey(name: 'gender_id')
-  final String? genderId;
+  @_StringConverter()
+  final String genderId;
   @override
   @JsonKey(name: 'created_at')
   final String? createdAt;
@@ -8101,18 +8123,18 @@ class _$MentorDataImpl implements _MentorData {
 
 abstract class _MentorData implements MentorData {
   const factory _MentorData({
-    @JsonKey(name: 'id') final String? id,
+    @JsonKey(name: 'id') @_StringConverter() final String id,
     @JsonKey(name: 'name') final String? name,
     @JsonKey(name: 'mobile_no') final String? mobileNo,
     @JsonKey(name: 'email') final String? email,
     @JsonKey(name: 'address') final String? address,
-    @JsonKey(name: 'role_id') final String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() final String roleId,
     @JsonKey(name: 'role_name') final String? roleName,
-    @JsonKey(name: 'state_id') final String? stateId,
-    @JsonKey(name: 'district_id') final String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() final String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() final String districtId,
     @JsonKey(name: 'state_name') final String? stateName,
     @JsonKey(name: 'district_name') final String? districtName,
-    @JsonKey(name: 'pincode') final String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() final String pincode,
     @JsonKey(name: 'profile_image') final String? profileImage,
     @JsonKey(name: 'aadhar_image') final String? aadharImage,
     @JsonKey(name: 'designation') final String? designation,
@@ -8121,15 +8143,19 @@ abstract class _MentorData implements MentorData {
     @JsonKey(name: 'mentor_experience') final String? mentorExperience,
     @JsonKey(name: 'mentor_education') final String? mentorEducation,
     @JsonKey(name: 'about_me') final String? aboutMe,
-    @JsonKey(name: 'average_rating') final String? averageRating,
+    @JsonKey(name: 'average_rating')
+    @_StringConverter()
+    final String averageRating,
     @JsonKey(name: 'mentor_document') final String? mentorDocument,
     @JsonKey(name: 'mentor_specialization') final String? mentorSpecialization,
-    @JsonKey(name: 'total_mentees_count') final String? totalMenteesCount,
+    @JsonKey(name: 'total_mentees_count')
+    @_StringConverter()
+    final String totalMenteesCount,
     @JsonKey(name: 'mentor_main_category')
     final List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') final List<String> categoryId,
     @JsonKey(name: 'sub_category_id') final String? subCategoryId,
-    @JsonKey(name: 'gender_id') final String? genderId,
+    @JsonKey(name: 'gender_id') @_StringConverter() final String genderId,
     @JsonKey(name: 'created_at') final String? createdAt,
     @JsonKey(name: 'updated_at') final String? updatedAt,
     @JsonKey(name: 'is_join') final int? isJoin,
@@ -8140,7 +8166,8 @@ abstract class _MentorData implements MentorData {
 
   @override
   @JsonKey(name: 'id')
-  String? get id;
+  @_StringConverter()
+  String get id;
   @override
   @JsonKey(name: 'name')
   String? get name;
@@ -8155,16 +8182,19 @@ abstract class _MentorData implements MentorData {
   String? get address;
   @override
   @JsonKey(name: 'role_id')
-  String? get roleId;
+  @_StringConverter()
+  String get roleId;
   @override
   @JsonKey(name: 'role_name')
   String? get roleName;
   @override
   @JsonKey(name: 'state_id')
-  String? get stateId;
+  @_StringConverter()
+  String get stateId;
   @override
   @JsonKey(name: 'district_id')
-  String? get districtId;
+  @_StringConverter()
+  String get districtId;
   @override
   @JsonKey(name: 'state_name')
   String? get stateName;
@@ -8173,7 +8203,8 @@ abstract class _MentorData implements MentorData {
   String? get districtName;
   @override
   @JsonKey(name: 'pincode')
-  String? get pincode;
+  @_StringConverter()
+  String get pincode;
   @override
   @JsonKey(name: 'profile_image')
   String? get profileImage;
@@ -8200,16 +8231,18 @@ abstract class _MentorData implements MentorData {
   String? get aboutMe; // Extra field vs employer MentorData:
   @override
   @JsonKey(name: 'average_rating')
-  String? get averageRating;
+  @_StringConverter()
+  String get averageRating;
   @override
   @JsonKey(name: 'mentor_document')
-  String? get mentorDocument; // Extra field vs employer MentorData:
+  String? get mentorDocument;
   @override
   @JsonKey(name: 'mentor_specialization')
-  String? get mentorSpecialization; // Extra field vs employer MentorData:
+  String? get mentorSpecialization;
   @override
   @JsonKey(name: 'total_mentees_count')
-  String? get totalMenteesCount;
+  @_StringConverter()
+  String get totalMenteesCount;
   @override
   @JsonKey(name: 'mentor_main_category')
   List<MentorMainCategory> get mentorMainCategory;
@@ -8221,7 +8254,8 @@ abstract class _MentorData implements MentorData {
   String? get subCategoryId;
   @override
   @JsonKey(name: 'gender_id')
-  String? get genderId;
+  @_StringConverter()
+  String get genderId;
   @override
   @JsonKey(name: 'created_at')
   String? get createdAt;
@@ -8247,7 +8281,8 @@ MentorMainCategory _$MentorMainCategoryFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MentorMainCategory {
   @JsonKey(name: 'id')
-  String? get id => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'name')
   String? get name => throw _privateConstructorUsedError;
 
@@ -8269,7 +8304,7 @@ abstract class $MentorMainCategoryCopyWith<$Res> {
   ) = _$MentorMainCategoryCopyWithImpl<$Res, MentorMainCategory>;
   @useResult
   $Res call({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() String id,
     @JsonKey(name: 'name') String? name,
   });
 }
@@ -8288,13 +8323,13 @@ class _$MentorMainCategoryCopyWithImpl<$Res, $Val extends MentorMainCategory>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = freezed, Object? name = freezed}) {
+  $Res call({Object? id = null, Object? name = freezed}) {
     return _then(
       _value.copyWith(
-            id: freezed == id
+            id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             name: freezed == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -8315,7 +8350,7 @@ abstract class _$$MentorMainCategoryImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() String id,
     @JsonKey(name: 'name') String? name,
   });
 }
@@ -8333,13 +8368,13 @@ class __$$MentorMainCategoryImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = freezed, Object? name = freezed}) {
+  $Res call({Object? id = null, Object? name = freezed}) {
     return _then(
       _$MentorMainCategoryImpl(
-        id: freezed == id
+        id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         name: freezed == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -8353,7 +8388,7 @@ class __$$MentorMainCategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MentorMainCategoryImpl implements _MentorMainCategory {
   const _$MentorMainCategoryImpl({
-    @JsonKey(name: 'id') this.id,
+    @JsonKey(name: 'id') @_StringConverter() this.id = '',
     @JsonKey(name: 'name') this.name,
   });
 
@@ -8362,7 +8397,8 @@ class _$MentorMainCategoryImpl implements _MentorMainCategory {
 
   @override
   @JsonKey(name: 'id')
-  final String? id;
+  @_StringConverter()
+  final String id;
   @override
   @JsonKey(name: 'name')
   final String? name;
@@ -8404,7 +8440,7 @@ class _$MentorMainCategoryImpl implements _MentorMainCategory {
 
 abstract class _MentorMainCategory implements MentorMainCategory {
   const factory _MentorMainCategory({
-    @JsonKey(name: 'id') final String? id,
+    @JsonKey(name: 'id') @_StringConverter() final String id,
     @JsonKey(name: 'name') final String? name,
   }) = _$MentorMainCategoryImpl;
 
@@ -8413,7 +8449,8 @@ abstract class _MentorMainCategory implements MentorMainCategory {
 
   @override
   @JsonKey(name: 'id')
-  String? get id;
+  @_StringConverter()
+  String get id;
   @override
   @JsonKey(name: 'name')
   String? get name;

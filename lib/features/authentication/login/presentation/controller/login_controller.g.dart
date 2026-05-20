@@ -6,7 +6,7 @@ part of 'login_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$loginControllerHash() => r'67de634d6676823ca871fdaa3c472d0063c700c8';
+String _$loginControllerHash() => r'092fa7f56ceb63bf3f8d83e8d92682ac779f1f98';
 
 /// State controller for the Login screen.
 ///

@@ -663,65 +663,78 @@ Map<String, dynamic> _$$ChallenegeTypeDataImplToJson(
   'description': instance.description,
 };
 
-_$MentorDataImpl _$$MentorDataImplFromJson(Map<String, dynamic> json) =>
-    _$MentorDataImpl(
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-      mobileNo: json['mobile_no'] as String?,
-      email: json['email'] as String?,
-      address: json['address'] as String?,
-      roleId: json['role_id'] as String?,
-      roleName: json['role_name'] as String?,
-      stateId: json['state_id'] as String?,
-      districtId: json['district_id'] as String?,
-      stateName: json['state_name'] as String?,
-      districtName: json['district_name'] as String?,
-      pincode: json['pincode'] as String?,
-      profileImage: json['profile_image'] as String?,
-      aadharImage: json['aadhar_image'] as String?,
-      designation: json['designation'] as String?,
-      mentorCompanyName: json['mentor_company_name'] as String?,
-      mentorSkill: json['mentor_skill'] as String?,
-      mentorExperience: json['mentor_experience'] as String?,
-      mentorEducation: json['mentor_education'] as String?,
-      aboutMe: json['about_me'] as String?,
-      averageRating: json['average_rating'] as String?,
-      mentorDocument: json['mentor_document'] as String?,
-      mentorSpecialization: json['mentor_specialization'] as String?,
-      totalMenteesCount: json['total_mentees_count'] as String?,
-      mentorMainCategory:
-          (json['mentor_main_category'] as List<dynamic>?)
-              ?.map(
-                (e) => MentorMainCategory.fromJson(e as Map<String, dynamic>),
-              )
-              .toList() ??
-          const [],
-      categoryId:
-          (json['category_id'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const [],
-      subCategoryId: json['sub_category_id'] as String?,
-      genderId: json['gender_id'] as String?,
-      createdAt: json['created_at'] as String?,
-      updatedAt: json['updated_at'] as String?,
-      isJoin: (json['is_join'] as num?)?.toInt(),
-    );
+_$MentorDataImpl _$$MentorDataImplFromJson(
+  Map<String, dynamic> json,
+) => _$MentorDataImpl(
+  id: json['id'] == null ? '' : const _StringConverter().fromJson(json['id']),
+  name: json['name'] as String?,
+  mobileNo: json['mobile_no'] as String?,
+  email: json['email'] as String?,
+  address: json['address'] as String?,
+  roleId: json['role_id'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['role_id']),
+  roleName: json['role_name'] as String?,
+  stateId: json['state_id'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['state_id']),
+  districtId: json['district_id'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['district_id']),
+  stateName: json['state_name'] as String?,
+  districtName: json['district_name'] as String?,
+  pincode: json['pincode'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['pincode']),
+  profileImage: json['profile_image'] as String?,
+  aadharImage: json['aadhar_image'] as String?,
+  designation: json['designation'] as String?,
+  mentorCompanyName: json['mentor_company_name'] as String?,
+  mentorSkill: json['mentor_skill'] as String?,
+  mentorExperience: json['mentor_experience'] as String?,
+  mentorEducation: json['mentor_education'] as String?,
+  aboutMe: json['about_me'] as String?,
+  averageRating: json['average_rating'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['average_rating']),
+  mentorDocument: json['mentor_document'] as String?,
+  mentorSpecialization: json['mentor_specialization'] as String?,
+  totalMenteesCount: json['total_mentees_count'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['total_mentees_count']),
+  mentorMainCategory:
+      (json['mentor_main_category'] as List<dynamic>?)
+          ?.map((e) => MentorMainCategory.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  categoryId:
+      (json['category_id'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  subCategoryId: json['sub_category_id'] as String?,
+  genderId: json['gender_id'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['gender_id']),
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+  isJoin: (json['is_join'] as num?)?.toInt(),
+);
 
 Map<String, dynamic> _$$MentorDataImplToJson(_$MentorDataImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': const _StringConverter().toJson(instance.id),
       'name': instance.name,
       'mobile_no': instance.mobileNo,
       'email': instance.email,
       'address': instance.address,
-      'role_id': instance.roleId,
+      'role_id': const _StringConverter().toJson(instance.roleId),
       'role_name': instance.roleName,
-      'state_id': instance.stateId,
-      'district_id': instance.districtId,
+      'state_id': const _StringConverter().toJson(instance.stateId),
+      'district_id': const _StringConverter().toJson(instance.districtId),
       'state_name': instance.stateName,
       'district_name': instance.districtName,
-      'pincode': instance.pincode,
+      'pincode': const _StringConverter().toJson(instance.pincode),
       'profile_image': instance.profileImage,
       'aadhar_image': instance.aadharImage,
       'designation': instance.designation,
@@ -730,14 +743,16 @@ Map<String, dynamic> _$$MentorDataImplToJson(_$MentorDataImpl instance) =>
       'mentor_experience': instance.mentorExperience,
       'mentor_education': instance.mentorEducation,
       'about_me': instance.aboutMe,
-      'average_rating': instance.averageRating,
+      'average_rating': const _StringConverter().toJson(instance.averageRating),
       'mentor_document': instance.mentorDocument,
       'mentor_specialization': instance.mentorSpecialization,
-      'total_mentees_count': instance.totalMenteesCount,
+      'total_mentees_count': const _StringConverter().toJson(
+        instance.totalMenteesCount,
+      ),
       'mentor_main_category': instance.mentorMainCategory,
       'category_id': instance.categoryId,
       'sub_category_id': instance.subCategoryId,
-      'gender_id': instance.genderId,
+      'gender_id': const _StringConverter().toJson(instance.genderId),
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
       'is_join': instance.isJoin,
@@ -746,10 +761,13 @@ Map<String, dynamic> _$$MentorDataImplToJson(_$MentorDataImpl instance) =>
 _$MentorMainCategoryImpl _$$MentorMainCategoryImplFromJson(
   Map<String, dynamic> json,
 ) => _$MentorMainCategoryImpl(
-  id: json['id'] as String?,
+  id: json['id'] == null ? '' : const _StringConverter().fromJson(json['id']),
   name: json['name'] as String?,
 );
 
 Map<String, dynamic> _$$MentorMainCategoryImplToJson(
   _$MentorMainCategoryImpl instance,
-) => <String, dynamic>{'id': instance.id, 'name': instance.name};
+) => <String, dynamic>{
+  'id': const _StringConverter().toJson(instance.id),
+  'name': instance.name,
+};

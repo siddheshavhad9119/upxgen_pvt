@@ -785,18 +785,18 @@ class ChallenegeTypeData with _$ChallenegeTypeData {
 @freezed
 class MentorData with _$MentorData {
   const factory MentorData({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() @Default('') String id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'mobile_no') String? mobileNo,
     @JsonKey(name: 'email') String? email,
     @JsonKey(name: 'address') String? address,
-    @JsonKey(name: 'role_id') String? roleId,
+    @JsonKey(name: 'role_id') @_StringConverter() @Default('') String roleId,
     @JsonKey(name: 'role_name') String? roleName,
-    @JsonKey(name: 'state_id') String? stateId,
-    @JsonKey(name: 'district_id') String? districtId,
+    @JsonKey(name: 'state_id') @_StringConverter() @Default('') String stateId,
+    @JsonKey(name: 'district_id') @_StringConverter() @Default('') String districtId,
     @JsonKey(name: 'state_name') String? stateName,
     @JsonKey(name: 'district_name') String? districtName,
-    @JsonKey(name: 'pincode') String? pincode,
+    @JsonKey(name: 'pincode') @_StringConverter() @Default('') String pincode,
     @JsonKey(name: 'profile_image') String? profileImage,
     @JsonKey(name: 'aadhar_image') String? aadharImage,
     @JsonKey(name: 'designation') String? designation,
@@ -807,18 +807,16 @@ class MentorData with _$MentorData {
     @JsonKey(name: 'mentor_education') String? mentorEducation,
     @JsonKey(name: 'about_me') String? aboutMe,
     // Extra field vs employer MentorData:
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating') @_StringConverter() @Default('') String averageRating,
     @JsonKey(name: 'mentor_document') String? mentorDocument,
-    // Extra field vs employer MentorData:
     @JsonKey(name: 'mentor_specialization') String? mentorSpecialization,
-    // Extra field vs employer MentorData:
-    @JsonKey(name: 'total_mentees_count') String? totalMenteesCount,
+    @JsonKey(name: 'total_mentees_count') @_StringConverter() @Default('') String totalMenteesCount,
     @JsonKey(name: 'mentor_main_category')
     @Default([])
     List<MentorMainCategory> mentorMainCategory,
     @JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
     @JsonKey(name: 'sub_category_id') String? subCategoryId,
-    @JsonKey(name: 'gender_id') String? genderId,
+    @JsonKey(name: 'gender_id') @_StringConverter() @Default('') String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
     // Extra field vs employer MentorData:
@@ -845,7 +843,7 @@ class MentorData with _$MentorData {
 @freezed
 class MentorMainCategory with _$MentorMainCategory {
   const factory MentorMainCategory({
-    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'id') @_StringConverter() @Default('') String id,
     @JsonKey(name: 'name') String? name,
   }) = _MentorMainCategory;
 
