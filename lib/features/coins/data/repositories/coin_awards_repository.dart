@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/coins/data/models/coin_awards_response.dart';
 
@@ -52,12 +55,15 @@ class CoinAwardsRepository {
     required String iv,
     required String userId,
   }) async {
+    // ← ADD: encrypt userId
+    final encryptedUserId = AESUtil.encrypt(data: userId, base64Key: key, base64Iv: iv);
+
     final response = await _dio.post<Map<String, dynamic>>(
       _getAwardsDataEndpoint,
       data: FormData.fromMap({
         'key': key,        // @Field("key")
         'iv': iv,          // @Field("iv")
-        'user_id': userId, // @Field("user_id")
+        'user_id': encryptedUserId, // @Field("user_id")
       }),
       options: Options(
         contentType: 'application/x-www-form-urlencoded', // @FormUrlEncoded
@@ -125,12 +131,15 @@ class CoinAwardsRepository {
     required String iv,
     required String userId,
   }) async {
+    // ← ADD: encrypt userId
+    final encryptedUserId = AESUtil.encrypt(data: userId, base64Key: key, base64Iv: iv);
+
     final response = await _dio.post<Map<String, dynamic>>(
       _getUserCoinsDetailsEndpoint,
       data: FormData.fromMap({
         'key': key,
         'iv': iv,
-        'user_id': userId,
+        'user_id': encryptedUserId,
       }),
       options: Options(
         contentType: 'application/x-www-form-urlencoded',
@@ -164,12 +173,15 @@ class CoinAwardsRepository {
     required String iv,
     required String userId,
   }) async {
+    // ← ADD: encrypt userId
+    final encryptedUserId = AESUtil.encrypt(data: userId, base64Key: key, base64Iv: iv);
+
     final response = await _dio.get<Map<String, dynamic>>(
       _getRedeemHistoryEndpoint,
       queryParameters: {
         'key': key,        // @Query("key")
         'iv': iv,          // @Query("iv")
-        'user_id': userId, // @Query("user_id")
+        'user_id': encryptedUserId, // @Query("user_id")
       },
       options: Options(
         headers: {'Authorization': token}, // @Header
@@ -203,12 +215,14 @@ class CoinAwardsRepository {
     required String userId,
     required String awardId,
   }) async {
+    final encryptedUserId = AESUtil.encrypt(data: userId, base64Key: key, base64Iv: iv); // ← ADD
+
     final response = await _dio.post<Map<String, dynamic>>(
       _redeemCoinsEndpoint,
       data: FormData.fromMap({
         'key': key,          // @Field("key")
         'iv': iv,            // @Field("iv")
-        'user_id': userId,   // @Field("user_id")
+        'user_id': encryptedUserId,   // @Field("user_id")
         'award_id': awardId, // @Field("award_id")
       }),
       options: Options(

@@ -54,7 +54,9 @@ Map<String, dynamic> _$$CoinTaskModelImplToJson(_$CoinTaskModelImpl instance) =>
 _$CoinAwardsDataResponseImpl _$$CoinAwardsDataResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$CoinAwardsDataResponseImpl(
-  code: json['code'] as String? ?? '',
+  code: json['code'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['code']),
   status: json['status'] as String? ?? '',
   message: json['message'] as String? ?? '',
   user_total_coins: json['user_total_coins'] as String? ?? '',
@@ -68,7 +70,7 @@ _$CoinAwardsDataResponseImpl _$$CoinAwardsDataResponseImplFromJson(
 Map<String, dynamic> _$$CoinAwardsDataResponseImplToJson(
   _$CoinAwardsDataResponseImpl instance,
 ) => <String, dynamic>{
-  'code': instance.code,
+  'code': const _StringConverter().toJson(instance.code),
   'status': instance.status,
   'message': instance.message,
   'user_total_coins': instance.user_total_coins,
@@ -103,7 +105,9 @@ Map<String, dynamic> _$$CoinAwardsDataImplToJson(
 _$CoinDetailsResponseImpl _$$CoinDetailsResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$CoinDetailsResponseImpl(
-  code: json['code'] as String? ?? '',
+  code: json['code'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['code']),
   status: json['status'] as String? ?? '',
   message: json['message'] as String? ?? '',
   total_coins: json['total_coins'] as String? ?? '',
@@ -117,7 +121,7 @@ _$CoinDetailsResponseImpl _$$CoinDetailsResponseImplFromJson(
 Map<String, dynamic> _$$CoinDetailsResponseImplToJson(
   _$CoinDetailsResponseImpl instance,
 ) => <String, dynamic>{
-  'code': instance.code,
+  'code': const _StringConverter().toJson(instance.code),
   'status': instance.status,
   'message': instance.message,
   'total_coins': instance.total_coins,
@@ -128,7 +132,9 @@ _$CoinsDataImpl _$$CoinsDataImplFromJson(Map<String, dynamic> json) =>
     _$CoinsDataImpl(
       task: json['task'] as String? ?? '',
       user_coins: json['user_coins'] as String? ?? '',
-      coin_value: json['coin_value'] as String? ?? '',
+      coin_value: json['coin_value'] == null
+          ? ''
+          : const _StringConverter().fromJson(json['coin_value']),
       description: json['description'] as String? ?? '',
     );
 
@@ -136,14 +142,16 @@ Map<String, dynamic> _$$CoinsDataImplToJson(_$CoinsDataImpl instance) =>
     <String, dynamic>{
       'task': instance.task,
       'user_coins': instance.user_coins,
-      'coin_value': instance.coin_value,
+      'coin_value': const _StringConverter().toJson(instance.coin_value),
       'description': instance.description,
     };
 
 _$RedeemHistoryResponseImpl _$$RedeemHistoryResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$RedeemHistoryResponseImpl(
-  code: json['code'] as String? ?? '',
+  code: json['code'] == null
+      ? ''
+      : const _StringConverter().fromJson(json['code']),
   status: json['status'] as String? ?? '',
   message: json['message'] as String? ?? '',
   coin_balance: json['coin_balance'] as String? ?? '',
@@ -157,7 +165,7 @@ _$RedeemHistoryResponseImpl _$$RedeemHistoryResponseImplFromJson(
 Map<String, dynamic> _$$RedeemHistoryResponseImplToJson(
   _$RedeemHistoryResponseImpl instance,
 ) => <String, dynamic>{
-  'code': instance.code,
+  'code': const _StringConverter().toJson(instance.code),
   'status': instance.status,
   'message': instance.message,
   'coin_balance': instance.coin_balance,

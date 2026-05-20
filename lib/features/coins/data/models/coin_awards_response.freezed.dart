@@ -644,7 +644,8 @@ CoinAwardsDataResponse _$CoinAwardsDataResponseFromJson(
 
 /// @nodoc
 mixin _$CoinAwardsDataResponse {
-  String get code => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get code => throw _privateConstructorUsedError; // ← API sends int
   String get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   String get user_total_coins => throw _privateConstructorUsedError;
@@ -668,7 +669,7 @@ abstract class $CoinAwardsDataResponseCopyWith<$Res> {
   ) = _$CoinAwardsDataResponseCopyWithImpl<$Res, CoinAwardsDataResponse>;
   @useResult
   $Res call({
-    String code,
+    @_StringConverter() String code,
     String status,
     String message,
     String user_total_coins,
@@ -738,7 +739,7 @@ abstract class _$$CoinAwardsDataResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
+    @_StringConverter() String code,
     String status,
     String message,
     String user_total_coins,
@@ -798,7 +799,7 @@ class __$$CoinAwardsDataResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CoinAwardsDataResponseImpl implements _CoinAwardsDataResponse {
   const _$CoinAwardsDataResponseImpl({
-    this.code = '',
+    @_StringConverter() this.code = '',
     this.status = '',
     this.message = '',
     this.user_total_coins = '',
@@ -810,7 +811,9 @@ class _$CoinAwardsDataResponseImpl implements _CoinAwardsDataResponse {
 
   @override
   @JsonKey()
+  @_StringConverter()
   final String code;
+  // ← API sends int
   @override
   @JsonKey()
   final String status;
@@ -878,7 +881,7 @@ class _$CoinAwardsDataResponseImpl implements _CoinAwardsDataResponse {
 
 abstract class _CoinAwardsDataResponse implements CoinAwardsDataResponse {
   const factory _CoinAwardsDataResponse({
-    final String code,
+    @_StringConverter() final String code,
     final String status,
     final String message,
     final String user_total_coins,
@@ -889,7 +892,8 @@ abstract class _CoinAwardsDataResponse implements CoinAwardsDataResponse {
       _$CoinAwardsDataResponseImpl.fromJson;
 
   @override
-  String get code;
+  @_StringConverter()
+  String get code; // ← API sends int
   @override
   String get status;
   @override
@@ -1245,7 +1249,8 @@ CoinDetailsResponse _$CoinDetailsResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CoinDetailsResponse {
-  String get code => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get code => throw _privateConstructorUsedError; // ← API sends int
   String get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   String get total_coins => throw _privateConstructorUsedError;
@@ -1269,7 +1274,7 @@ abstract class $CoinDetailsResponseCopyWith<$Res> {
   ) = _$CoinDetailsResponseCopyWithImpl<$Res, CoinDetailsResponse>;
   @useResult
   $Res call({
-    String code,
+    @_StringConverter() String code,
     String status,
     String message,
     String total_coins,
@@ -1336,7 +1341,7 @@ abstract class _$$CoinDetailsResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
+    @_StringConverter() String code,
     String status,
     String message,
     String total_coins,
@@ -1395,7 +1400,7 @@ class __$$CoinDetailsResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CoinDetailsResponseImpl implements _CoinDetailsResponse {
   const _$CoinDetailsResponseImpl({
-    this.code = '',
+    @_StringConverter() this.code = '',
     this.status = '',
     this.message = '',
     this.total_coins = '',
@@ -1407,7 +1412,9 @@ class _$CoinDetailsResponseImpl implements _CoinDetailsResponse {
 
   @override
   @JsonKey()
+  @_StringConverter()
   final String code;
+  // ← API sends int
   @override
   @JsonKey()
   final String status;
@@ -1474,7 +1481,7 @@ class _$CoinDetailsResponseImpl implements _CoinDetailsResponse {
 
 abstract class _CoinDetailsResponse implements CoinDetailsResponse {
   const factory _CoinDetailsResponse({
-    final String code,
+    @_StringConverter() final String code,
     final String status,
     final String message,
     final String total_coins,
@@ -1485,7 +1492,8 @@ abstract class _CoinDetailsResponse implements CoinDetailsResponse {
       _$CoinDetailsResponseImpl.fromJson;
 
   @override
-  String get code;
+  @_StringConverter()
+  String get code; // ← API sends int
   @override
   String get status;
   @override
@@ -1511,7 +1519,8 @@ CoinsData _$CoinsDataFromJson(Map<String, dynamic> json) {
 mixin _$CoinsData {
   String get task => throw _privateConstructorUsedError;
   String get user_coins => throw _privateConstructorUsedError;
-  String get coin_value => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get coin_value => throw _privateConstructorUsedError; // ← may be int
   String get description => throw _privateConstructorUsedError;
 
   /// Serializes this CoinsData to a JSON map.
@@ -1532,7 +1541,7 @@ abstract class $CoinsDataCopyWith<$Res> {
   $Res call({
     String task,
     String user_coins,
-    String coin_value,
+    @_StringConverter() String coin_value,
     String description,
   });
 }
@@ -1593,7 +1602,7 @@ abstract class _$$CoinsDataImplCopyWith<$Res>
   $Res call({
     String task,
     String user_coins,
-    String coin_value,
+    @_StringConverter() String coin_value,
     String description,
   });
 }
@@ -1646,7 +1655,7 @@ class _$CoinsDataImpl implements _CoinsData {
   const _$CoinsDataImpl({
     this.task = '',
     this.user_coins = '',
-    this.coin_value = '',
+    @_StringConverter() this.coin_value = '',
     this.description = '',
   });
 
@@ -1661,7 +1670,9 @@ class _$CoinsDataImpl implements _CoinsData {
   final String user_coins;
   @override
   @JsonKey()
+  @_StringConverter()
   final String coin_value;
+  // ← may be int
   @override
   @JsonKey()
   final String description;
@@ -1708,7 +1719,7 @@ abstract class _CoinsData implements CoinsData {
   const factory _CoinsData({
     final String task,
     final String user_coins,
-    final String coin_value,
+    @_StringConverter() final String coin_value,
     final String description,
   }) = _$CoinsDataImpl;
 
@@ -1720,7 +1731,8 @@ abstract class _CoinsData implements CoinsData {
   @override
   String get user_coins;
   @override
-  String get coin_value;
+  @_StringConverter()
+  String get coin_value; // ← may be int
   @override
   String get description;
 
@@ -1740,7 +1752,8 @@ RedeemHistoryResponse _$RedeemHistoryResponseFromJson(
 
 /// @nodoc
 mixin _$RedeemHistoryResponse {
-  String get code => throw _privateConstructorUsedError;
+  @_StringConverter()
+  String get code => throw _privateConstructorUsedError; // ← API sends int
   String get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   String get coin_balance => throw _privateConstructorUsedError;
@@ -1764,7 +1777,7 @@ abstract class $RedeemHistoryResponseCopyWith<$Res> {
   ) = _$RedeemHistoryResponseCopyWithImpl<$Res, RedeemHistoryResponse>;
   @useResult
   $Res call({
-    String code,
+    @_StringConverter() String code,
     String status,
     String message,
     String coin_balance,
@@ -1834,7 +1847,7 @@ abstract class _$$RedeemHistoryResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
+    @_StringConverter() String code,
     String status,
     String message,
     String coin_balance,
@@ -1894,7 +1907,7 @@ class __$$RedeemHistoryResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$RedeemHistoryResponseImpl implements _RedeemHistoryResponse {
   const _$RedeemHistoryResponseImpl({
-    this.code = '',
+    @_StringConverter() this.code = '',
     this.status = '',
     this.message = '',
     this.coin_balance = '',
@@ -1906,7 +1919,9 @@ class _$RedeemHistoryResponseImpl implements _RedeemHistoryResponse {
 
   @override
   @JsonKey()
+  @_StringConverter()
   final String code;
+  // ← API sends int
   @override
   @JsonKey()
   final String status;
@@ -1974,7 +1989,7 @@ class _$RedeemHistoryResponseImpl implements _RedeemHistoryResponse {
 
 abstract class _RedeemHistoryResponse implements RedeemHistoryResponse {
   const factory _RedeemHistoryResponse({
-    final String code,
+    @_StringConverter() final String code,
     final String status,
     final String message,
     final String coin_balance,
@@ -1985,7 +2000,8 @@ abstract class _RedeemHistoryResponse implements RedeemHistoryResponse {
       _$RedeemHistoryResponseImpl.fromJson;
 
   @override
-  String get code;
+  @_StringConverter()
+  String get code; // ← API sends int
   @override
   String get status;
   @override

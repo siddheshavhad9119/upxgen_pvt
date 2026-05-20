@@ -17,6 +17,20 @@ part 'coin_awards_response.g.dart';
 ///     val data: List<CoinTaskDto>
 /// )
 /// ```
+
+String _toString(dynamic value) {
+  if (value == null) return '';
+  return value.toString();
+}
+
+class _StringConverter implements JsonConverter<String, dynamic> {
+  const _StringConverter();
+  @override
+  String fromJson(dynamic json) => _toString(json);
+  @override
+  dynamic toJson(String value) => value;
+}
+
 @freezed
 class CoinTaskResponse with _$CoinTaskResponse {
   const factory CoinTaskResponse({
@@ -103,7 +117,7 @@ class CoinTaskModel with _$CoinTaskModel {
 @freezed
 class CoinAwardsDataResponse with _$CoinAwardsDataResponse {
   const factory CoinAwardsDataResponse({
-    @Default('') String code,
+    @_StringConverter() @Default('') String code,  // ← API sends int
     @Default('') String status,
     @Default('') String message,
     @Default('') String user_total_coins,
@@ -169,7 +183,7 @@ class CoinAwardsData with _$CoinAwardsData {
 @freezed
 class CoinDetailsResponse with _$CoinDetailsResponse {
   const factory CoinDetailsResponse({
-    @Default('') String code,
+    @_StringConverter() @Default('') String code,  // ← API sends int
     @Default('') String status,
     @Default('') String message,
     @Default('') String total_coins,
@@ -200,7 +214,7 @@ class CoinsData with _$CoinsData {
   const factory CoinsData({
     @Default('') String task,
     @Default('') String user_coins,
-    @Default('') String coin_value,
+    @_StringConverter() @Default('') String coin_value,  // ← may be int
     @Default('') String description,
   }) = _CoinsData;
 
@@ -227,7 +241,7 @@ class CoinsData with _$CoinsData {
 @freezed
 class RedeemHistoryResponse with _$RedeemHistoryResponse {
   const factory RedeemHistoryResponse({
-    @Default('') String code,
+    @_StringConverter() @Default('') String code,  // ← API sends int
     @Default('') String status,
     @Default('') String message,
     @Default('') String coin_balance,
