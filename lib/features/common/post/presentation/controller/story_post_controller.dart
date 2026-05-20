@@ -6,7 +6,9 @@
 //   deletePost(id), repost(...), incrementCommentCount(id)
 
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import '../../data/models/story_post_response.dart';
 import '../../data/repository/story_post_repository.dart';
@@ -55,8 +57,24 @@ class StoryPostController extends StateNotifier<StoryPostState> {
 
   // ── Helpers ────────────────────────────────────────────────────────────────
 
-  String get _sessionUserId => AppPrefs.instance.userId.toString();
+  //String get _sessionUserId => AppPrefs.instance.userId.toString();
 
+  // AFTER
+  String get _sessionUserId {
+    final raw = AppPrefs.instance.userId;
+    if (raw.isEmpty) return '';
+    // Decrypt if it looks encrypted
+    if (raw.length > 20 && raw.endsWith('=')) {
+      try {
+        return AESUtil.decrypt(
+          base64Encrypted: raw,
+          base64Key: AppPrefs.instance.encryptionKey,
+          base64Iv: AppPrefs.instance.encryptionIv,
+        );
+      } catch (_) {}
+    }
+    return raw;
+  }
   // ── fetchPosts ─────────────────────────────────────────────────────────────
 
   Future<void> fetchPosts({
@@ -87,6 +105,7 @@ class StoryPostController extends StateNotifier<StoryPostState> {
 
   /// Optimistic: flips liked/count instantly, reverts on API failure.
   Future<void> toggleLike(String postId) async {
+    debugPrint('toggleLike called — userId: $_sessionUserId, postId: $postId');
     // Guard — don't attempt if not logged in
     if (_sessionUserId.isEmpty) return;
     final index = state.posts.indexWhere((p) => p.id == postId);
@@ -99,9 +118,19 @@ class StoryPostController extends StateNotifier<StoryPostState> {
     );
     _updatePost(index, updated);
 
+    // try {
+    //   await _repository.toggleLike(postId: postId, userId: _sessionUserId);
+    // } on StoryPostException {
+    //   _updatePost(index, original); // revert
+    // }
     try {
       await _repository.toggleLike(postId: postId, userId: _sessionUserId);
-    } on StoryPostException {
+      debugPrint('toggleLike SUCCESS');   // ← add
+    } on StoryPostException catch (e) {
+      debugPrint('toggleLike FAILED: ${e.message}');  // ← add
+      _updatePost(index, original); // revert
+    } catch (e) {
+      debugPrint('toggleLike UNKNOWN ERROR: $e');  // ← add
       _updatePost(index, original); // revert
     }
   }

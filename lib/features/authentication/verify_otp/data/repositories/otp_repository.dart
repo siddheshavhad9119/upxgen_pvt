@@ -277,21 +277,36 @@ class OtpRepository {
       print("data length => ${dataList.length}");
       final d = dataList[0] as Map<String, dynamic>;
 
+      // ← REPLACE all _d() calls with this inline helper using key/iv from params
+      String dec(dynamic v) {
+        final raw = v?.toString() ?? '';
+        if (raw.isEmpty) return '';
+        try {
+          return AESUtil.decrypt(
+            base64Encrypted: raw,
+            base64Key: key,  // ← method param, not AppPrefs
+            base64Iv: iv,    // ← method param, not AppPrefs
+          );
+        } catch (_) {
+          return raw;
+        }
+      }
+
       // Safe field extraction — API mixes int and String freely
       //final userId   = _s(d['id']);
-      final userId = _d(d['id'] ?? d['user_id']);
-      final name     = _d(d['name']);
-      final mobile   = _d(d['mobile_no']);
+      final userId = dec(d['id'] ?? d['user_id']);
+      final name     = dec(d['name']);
+      final mobile   = dec(d['mobile_no']);
       final tok      = _s(d['token']);
-      final roleId   = _d(d['role_id']);
-      final appRole  = _d(d['role']);        // "Find Job" / "Hire Top Talent" / "Mentor"
+      final roleId   = dec(d['role_id']);
+      final appRole  = dec(d['role']);        // "Find Job" / "Hire Top Talent" / "Mentor"
       final encKey   = _s(d['encryption_key']);
-      final profile  = _d(d['profile_image']);
-      final desig    = _d(d['designation']);
-      final company  = _d(d['company_name']);
-      final coin     = _d(d['coin_count'] ?? d['coinCount'] ?? '0');
-      final stateId  = _d(d['state_id']);
-      final distId   = _d(d['district_id']);
+      final profile  = dec(d['profile_image']);
+      final desig    = dec(d['designation']);
+      final company  = dec(d['company_name']);
+      final coin     = dec(d['coin_count'] ?? d['coinCount'] ?? '0');
+      final stateId  = dec(d['state_id']);
+      final distId   = dec(d['district_id']);
 
       AppPrefs.instance.saveLoginSession(
         userId:          userId,
@@ -300,8 +315,10 @@ class OtpRepository {
         token:           tok,
         roleId:          roleId,
         appRole:         appRole,
-        encryptionKey:   encKey,
-        encryptionIv:    AppPrefs.instance.encryptionIv,
+        encryptionKey:   key,   // ← save the session key itself
+        encryptionIv:    iv,    // ← save the session iv itself
+        //encryptionKey:   encKey,
+        //encryptionIv:    AppPrefs.instance.encryptionIv,
         userProfile:     profile,
         designationName: desig,
         companyName:     company,
@@ -396,21 +413,6 @@ class OtpRepository {
   /// Safely convert anything → String
   String _s(dynamic v) => v?.toString() ?? '';
 
-  // ← ADD THIS
-  /// Decrypt AES-encrypted field from server response
-  String _d(dynamic v) {
-    final raw = v?.toString() ?? '';
-    if (raw.isEmpty) return '';
-    try {
-      return AESUtil.decrypt(
-        base64Encrypted: raw,
-        base64Key: AppPrefs.instance.encryptionKey,
-        base64Iv: AppPrefs.instance.encryptionIv,
-      );
-    } catch (_) {
-      return raw;
-    }
-  }
 
   /// Safely convert anything → int
   int _parseInt(dynamic v) {

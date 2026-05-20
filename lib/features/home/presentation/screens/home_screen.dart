@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/routing/app_router.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
@@ -80,8 +81,12 @@ class InternHomeScreen extends ConsumerStatefulWidget {
 class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
 
   // ── Role detection ─────────────────────────────────────────────────────────
-  String get _appRole => AppPrefs.instance.appRole;
-  String get _roleId  => AppPrefs.instance.roleId;
+  // String get _appRole => AppPrefs.instance.appRole;
+  // String get _roleId  => AppPrefs.instance.roleId;
+  // Replace these getters:
+  String get _appRole => _decrypt(AppPrefs.instance.appRole);
+  String get _roleId  => _decrypt(AppPrefs.instance.roleId);
+  String get _userId  => _decrypt(AppPrefs.instance.userId);
 
   // bool get _isEmployer {
   //   if (_appRole == RoleUtils.ROLE_EMPLOYER)           return true;
@@ -110,7 +115,7 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   bool get _isMentor   => currentRole == AppUserRole.mentor;
   bool get _isIntern   => currentRole == AppUserRole.intern;
   // ── Prefs shortcuts ────────────────────────────────────────────────────────
-  String get _userId => AppPrefs.instance.userId;
+  //String get _userId => AppPrefs.instance.userId;
   // Kotlin uses languageName stored as language code e.g. "en", "hi"
   // Default to 'en' if empty — matches Kotlin fallback
   String get _lang {
@@ -134,6 +139,21 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
       }
     });
   }
+
+  // Add this helper in _InternHomeScreenState
+  String _decrypt(String value) {
+    if (value.isEmpty) return '';
+    try {
+      return AESUtil.decrypt(
+        base64Encrypted: value,
+        base64Key: AppPrefs.instance.encryptionKey,
+        base64Iv: AppPrefs.instance.encryptionIv,
+      );
+    } catch (_) {
+      return value; // already plain, return as-is
+    }
+  }
+
 
   @override
   void dispose() {

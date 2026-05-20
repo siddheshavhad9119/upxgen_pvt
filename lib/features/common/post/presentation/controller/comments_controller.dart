@@ -9,6 +9,7 @@
 //  FIX 3: likeComment / unlikeComment use named params
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import '../../data/models/story_post_response.dart';
 import '../../data/repository/comments_repository.dart';
@@ -53,7 +54,26 @@ class CommentsController extends StateNotifier<CommentsState> {
     _loadComments();
   }
 
-  String get _sessionUserId => AppPrefs.instance.userId.toString();
+  //String get _sessionUserId => AppPrefs.instance.userId.toString();
+
+  // BEFORE
+  //String get _sessionUserId => AppPrefs.instance.userId.toString();
+
+  // AFTER
+  String get _sessionUserId {
+    final raw = AppPrefs.instance.userId;
+    if (raw.isEmpty) return '';
+    if (raw.length > 20 && raw.endsWith('=')) {
+      try {
+        return AESUtil.decrypt(
+          base64Encrypted: raw,
+          base64Key: AppPrefs.instance.encryptionKey,
+          base64Iv: AppPrefs.instance.encryptionIv,
+        );
+      } catch (_) {}
+    }
+    return raw;
+  }
 
   // ── Load ───────────────────────────────────────────────────────────────────
 

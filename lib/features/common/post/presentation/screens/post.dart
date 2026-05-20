@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:upxgen/core/constants/assets.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
@@ -315,13 +316,75 @@ class _PostPageState extends ConsumerState<PostPage>
   late final Animation<double> _fabScale;
 
   // ── Prefs ──────────────────────────────────────────────────────────────────
-  String get _myName => AppPrefs.instance.userName.isNotEmpty
-      ? AppPrefs.instance.userName
-      : 'You';
-  String get _myAvatar => AppPrefs.instance.userProfile;
-  String get _myField => AppPrefs.instance.designationName.isNotEmpty
-      ? AppPrefs.instance.designationName
-      : 'Software Engineering';
+  // String get _myName => AppPrefs.instance.userName.isNotEmpty
+  //     ? AppPrefs.instance.userName
+  //     : 'You';
+  // String get _myAvatar => AppPrefs.instance.userProfile;
+  // String get _myField => AppPrefs.instance.designationName.isNotEmpty
+  //     ? AppPrefs.instance.designationName
+  //     : 'Software Engineering';
+
+  String _decrypt(String value) {
+    if (value.isEmpty) return '';
+    try {
+      return AESUtil.decrypt(
+        base64Encrypted: value,
+        base64Key: AppPrefs.instance.encryptionKey,
+        base64Iv: AppPrefs.instance.encryptionIv,
+      );
+    } catch (_) {
+      return value; // already plain text, return as-is
+    }
+  }
+
+
+  String get _myAvatar {
+    final raw = AppPrefs.instance.userProfile;
+    if (raw.isEmpty) return '';
+    if (raw.startsWith('http')) return raw;
+    // Decrypt if it looks encrypted (contains = signs and long base64)
+    String filename = raw;
+    if (raw.length > 50 && raw.contains('=')) {
+      try {
+        filename = AESUtil.decrypt(
+          base64Encrypted: raw,
+          base64Key: AppPrefs.instance.encryptionKey,
+          base64Iv: AppPrefs.instance.encryptionIv,
+        );
+      } catch (_) {
+        filename = raw;
+      }
+    }
+    if (filename.isEmpty) return '';
+    return 'https://upxgen.com/UpxgenDev/uploads/profile_image/$filename';
+  }
+
+  String _decryptIfNeeded(String raw) {
+    if (raw.isEmpty) return '';
+    if (raw.length > 30 && raw.endsWith('=')) {
+      try {
+        return AESUtil.decrypt(
+          base64Encrypted: raw,
+          base64Key: AppPrefs.instance.encryptionKey,
+          base64Iv: AppPrefs.instance.encryptionIv,
+        );
+      } catch (_) {}
+    }
+    return raw;
+  }
+
+  String get _myName {
+    final raw = AppPrefs.instance.userName;
+    final dec = _decryptIfNeeded(raw);
+    return dec.isNotEmpty ? dec : 'You';
+  }
+
+  String get _myField {
+    final raw = AppPrefs.instance.designationName;
+    final dec = _decryptIfNeeded(raw);
+    return dec.isNotEmpty ? dec : 'Software Engineering';
+  }
+
 
   @override
   void initState() {

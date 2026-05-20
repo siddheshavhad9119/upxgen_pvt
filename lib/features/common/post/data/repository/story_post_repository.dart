@@ -100,7 +100,7 @@ class StoryPostRepository {
     required String userId,
   }) async {
     try {
-      await _dio.post<dynamic>(
+      await _dio.get<dynamic>(
         '/story_post_like',
         data: {'post_id': postId, 'user_id': userId},
       );
