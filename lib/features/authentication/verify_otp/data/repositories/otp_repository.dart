@@ -92,7 +92,10 @@ class OtpRepository {
       final profile  = dec(d['profile_image']);
       final desig    = dec(d['designation']);
       final company  = dec(d['company_name']);
-      final coin     = dec(d['coin_count'] ?? d['coinCount'] ?? '0');
+      //final coin     = dec(d['coin_count'] ?? d['coinCount'] ?? '0');
+      final coinRaw = d['coin_count'] ?? d['coinCount'] ?? d['coins'] ?? '0';
+      final coin = coinRaw.toString(); // plain int from API, no decryption needed
+      print('COIN VALUE: $coin');
       final stateId  = dec(d['state_id']);
       final distId   = dec(d['district_id']);
 

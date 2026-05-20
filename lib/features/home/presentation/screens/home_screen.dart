@@ -17,6 +17,7 @@ import 'package:upxgen/features/home/dashboard/mentor/controller/mentor_dashboar
 import 'package:upxgen/features/home/dashboard/mentor/data/model/mentor_home_response.dart' as mentor;
 import 'package:upxgen/features/home/presentation/screens/role_confirm_dialog.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
+import 'package:upxgen/features/coins/presenatation/controller/coin_controller.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HOME SCREEN — Mirrors all 3 Kotlin Fragments exactly
@@ -127,6 +128,7 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   final _searchCtrl = TextEditingController();
   String _catId   = '';   // selected main category — starts empty (all)
   String _keyword = '';   // search keyword (intern + mentor)
+  int    _coins   = 0;    // ← ADD THIS
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
   @override
@@ -205,6 +207,21 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     debugPrint('isIntern   : $_isIntern');
     debugPrint('═══════════════════════');
     _fetchDashboard();
+    // ── Fetch coin count ───────────────────────────────────────────────────
+    if (_userId.isNotEmpty) {
+      try {
+        await ref.read(coinControllerProvider.notifier)
+            .fetchCoinCount(userId: _userId);
+        final coinData = ref.read(coinControllerProvider)
+            .valueOrNull?.data?.firstOrNull;
+        final coins = coinData?.totalCoinCount?.toString() ?? coinData?.coinCount ?? '0';
+        AppPrefs.instance.coinCount = coins;
+        debugPrint('Coins fetched: $coins');
+        if (mounted) setState(() {});
+      } catch (e) {
+        debugPrint('Coin fetch error: $e');
+      }
+    }
   }
 
   // CatalogController/manage_main_category  — all roles
@@ -343,6 +360,10 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     final empState    = _isIntern   ? ref.watch(employeeDashboardControllerProvider)  : null;
     final emprState   = _isEmployer ? ref.watch(employerDashboardControllerProvider)  : null;
     final mentorState = _isMentor   ? ref.watch(mentorDashboardControllerProvider)    : null;
+    final coinState   = ref.watch(coinControllerProvider);                              // ← ADD
+    final coins       = coinState.valueOrNull?.data?.firstOrNull?.totalCoinCount       // ← ADD
+        ?? AppPrefs.instance.coinCountInt;
+    _coins = coins;   // ← ADD THIS
 
     final dashLoading = (empState?.isLoading ?? false) ||
         (emprState?.isLoading ?? false) || (mentorState?.isLoading ?? false);
@@ -756,7 +777,8 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   // ═══════════════════════════════════════════════════════════════════════════
   Widget _buildAppBar(BuildContext context) {
     final scheme = context.colorScheme;
-    final coins  = AppPrefs.instance.coinCountInt;
+    //final coins  = AppPrefs.instance.coinCountInt;
+    final coins  = _coins;
 
     return Container(
       decoration: BoxDecoration(
