@@ -181,6 +181,9 @@ class AppPrefs {
   String get isLoggedInRaw        => _getString(PrefKeys.IS_LOGGED_IN);
   set    isLoggedInRaw(String v)  => _setString(PrefKeys.IS_LOGGED_IN, v);
 
+  bool get isFirstLogin     => _getBool(PrefKeys.IS_FIRST_LOGIN);
+  set  isFirstLogin(bool v) => _setBool(PrefKeys.IS_FIRST_LOGIN, v);
+
   /// Convenience bool — checks both bool storage AND legacy string "true"
   bool get isLoggedIn {
     if (_prefs.containsKey(PrefKeys.IS_LOGGED_IN)) {

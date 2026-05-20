@@ -261,9 +261,39 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   }
 
   // ── First-login role confirm dialog ───────────────────────────────────────
+  // void _checkFirstLogin() {
+  //   final p = AppPrefs.instance;
+  //   if (!p.isLoggedIn || p.generateProfileCheck.isNotEmpty) return;
+  //
+  //   final currentRole = _roleId == RoleUtils.ROLE_ID_EMPLOYER
+  //       ? AppUserRole.employer
+  //       : _roleId == RoleUtils.ROLE_ID_MENTOR
+  //       ? AppUserRole.mentor
+  //       : AppUserRole.intern;
+  //
+  //   showDialog(
+  //     context:          context,
+  //     barrierDismissible: false,
+  //     builder: (_) => RoleConfirmDialog(
+  //       currentRole: currentRole,
+  //       onConfirmed: (confirmed) {
+  //         AppPrefs.instance.appRole              = RoleUtils.toAppRoleString(confirmed);
+  //         AppPrefs.instance.generateProfileCheck = 'done';
+  //         context.go(RoleUtils.homeRouteFor(confirmed));
+  //       },
+  //     ),
+  //   );
+  // }
+
   void _checkFirstLogin() {
     final p = AppPrefs.instance;
-    if (!p.isLoggedIn || p.generateProfileCheck.isNotEmpty) return;
+    // Only show if: logged in + came via actual login (not skip) + not already confirmed
+    if (!p.isLoggedIn) return;
+    if (!p.isFirstLogin) return;           // skipped users never set this
+    if (p.generateProfileCheck.isNotEmpty) return;  // already confirmed once
+
+    // clear the flag immediately so it never shows again
+    p.isFirstLogin = false;
 
     final currentRole = _roleId == RoleUtils.ROLE_ID_EMPLOYER
         ? AppUserRole.employer
@@ -272,7 +302,7 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
         : AppUserRole.intern;
 
     showDialog(
-      context:          context,
+      context: context,
       barrierDismissible: false,
       builder: (_) => RoleConfirmDialog(
         currentRole: currentRole,

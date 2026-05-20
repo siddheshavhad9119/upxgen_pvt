@@ -66,4 +66,5 @@ class PrefKeys {
   static const String DL_USER_CURRENT_RING     = 'dl_current_ring';
   static const String EX_DL_USER_CURRENT_RING  = 'ex_dl_current_ring';
   static const String USER_CHET_NUMBER         = 'user_chet_number';  // Kotlin typo kept
+  static const IS_FIRST_LOGIN = 'is_first_login';
 }
