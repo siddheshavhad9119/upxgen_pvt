@@ -18,6 +18,7 @@ import 'package:upxgen/features/home/dashboard/mentor/data/model/mentor_home_res
 import 'package:upxgen/features/home/presentation/screens/role_confirm_dialog.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 import 'package:upxgen/features/coins/presenatation/controller/coin_controller.dart';
+import 'package:upxgen/features/streaks/presentation/controller/strick_controller.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HOME SCREEN — Mirrors all 3 Kotlin Fragments exactly
@@ -89,6 +90,7 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   String get _roleId  => _decrypt(AppPrefs.instance.roleId);
   String get _userId  => _decrypt(AppPrefs.instance.userId);
 
+
   // bool get _isEmployer {
   //   if (_appRole == RoleUtils.ROLE_EMPLOYER)           return true;
   //   if (_roleId  == RoleUtils.ROLE_ID_EMPLOYER)        return true;
@@ -129,6 +131,7 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
   String _catId   = '';   // selected main category — starts empty (all)
   String _keyword = '';   // search keyword (intern + mentor)
   int    _coins   = 0;    // ← ADD THIS
+  int _streakCount = 0;   // ← ADD alongside `int _coins = 0;`
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
   @override
@@ -222,7 +225,26 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
         debugPrint('Coin fetch error: $e');
       }
     }
+    // ── Fetch streak count (for appbar badge) ─────────────────────────────
+    if (_userId.isNotEmpty) {
+      try {
+        await ref.read(strickControllerProvider.notifier).fetchStrickSummary(
+          token:  AppPrefs.instance.token,
+          key:    AppPrefs.instance.encryptionKey,
+          iv:     AppPrefs.instance.encryptionIv,
+          userId: _userId,
+        );
+        final strickResp = ref.read(strickControllerProvider).valueOrNull;
+        final count = int.tryParse(strickResp?.totalStrickCount ?? '0') ?? 0;
+        if (mounted) setState(() => _streakCount = count);
+        debugPrint('Streak count fetched: $count');
+      } catch (e) {
+        debugPrint('Streak fetch error: $e');
+      }
+    }
   }
+
+
 
   // CatalogController/manage_main_category  — all roles
   void _fetchCategories() {
@@ -364,6 +386,9 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     final coins       = coinState.valueOrNull?.data?.firstOrNull?.totalCoinCount       // ← ADD
         ?? AppPrefs.instance.coinCountInt;
     _coins = coins;   // ← ADD THIS
+    final strickState  = ref.watch(strickControllerProvider);                  // ← ADD
+    final streakBadge  = strickState.valueOrNull?.totalStrickCount;            // ← ADD
+    _streakCount = int.tryParse(streakBadge ?? '0') ?? _streakCount;           // ← ADD
 
     final dashLoading = (empState?.isLoading ?? false) ||
         (emprState?.isLoading ?? false) || (mentorState?.isLoading ?? false);
@@ -810,7 +835,8 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
           // 🔥 Streak
           GestureDetector(
             onTap: () => context.push(AppRoutes.streakSummary),
-            child: _appBarBadge(asset: AppAssets.fire, count: 0),
+            //child: _appBarBadge(asset: AppAssets.fire, count: 0),
+            child: _appBarBadge(asset: AppAssets.fire, count: _streakCount),
           ),
           const SizedBox(width: 14),
 
