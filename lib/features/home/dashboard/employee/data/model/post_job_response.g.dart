@@ -1,0 +1,213 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'post_job_response.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$PostJobResponseImpl _$$PostJobResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$PostJobResponseImpl(
+  code: json['code'] as String? ?? '',
+  status: json['status'] as String? ?? '',
+  count: json['count'] as String? ?? '',
+  message: json['message'] as String? ?? '',
+  data:
+      (json['data'] as List<dynamic>?)
+          ?.map((e) => PostJobData.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$$PostJobResponseImplToJson(
+  _$PostJobResponseImpl instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'status': instance.status,
+  'count': instance.count,
+  'message': instance.message,
+  'data': instance.data,
+};
+
+_$PostJobDataImpl _$$PostJobDataImplFromJson(Map<String, dynamic> json) =>
+    _$PostJobDataImpl(
+      id: json['id'] as String? ?? '',
+      user_id: json['user_id'] as String? ?? '',
+      available_status: json['available_status'] as String? ?? '',
+      selected_status: json['selected_status'] as String? ?? '',
+      user_name: json['user_name'] as String? ?? '',
+      mobile_no: json['mobile_no'] as String? ?? '',
+      email: json['email'] as String? ?? '',
+      skill: json['skill'] as String? ?? '',
+      designation: json['designation'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      profile_image: json['profile_image'] as String? ?? '',
+      image: json['image'] as String? ?? '',
+      job_request_date: json['job_request_date'] as String? ?? '',
+      job_request_id: json['job_request_id'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      location: json['location'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      company_name: json['company_name'] as String? ?? '',
+      salary_amount: json['salary_amount'] as String? ?? '',
+      salary: json['salary'] as String? ?? '',
+      salary_type: json['salary_type'] as String? ?? '',
+      created_at: json['created_at'] as String? ?? '',
+      job_expiry_date: json['job_expiry_date'] as String? ?? '',
+      job_role: json['job_role'] as String? ?? '',
+      job_types:
+          (json['job_types'] as List<dynamic>?)
+              ?.map((e) => JobType.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      categories:
+          (json['categories'] as List<dynamic>?)
+              ?.map((e) => Category.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      sub_categories:
+          (json['sub_categories'] as List<dynamic>?)
+              ?.map((e) => SubCategory.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      job_title: json['job_title'] as String? ?? '',
+      job_id: json['job_id'] as String? ?? '',
+      empdata:
+          (json['empdata'] as List<dynamic>?)
+              ?.map((e) => EmpData.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$$PostJobDataImplToJson(_$PostJobDataImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'user_id': instance.user_id,
+      'available_status': instance.available_status,
+      'selected_status': instance.selected_status,
+      'user_name': instance.user_name,
+      'mobile_no': instance.mobile_no,
+      'email': instance.email,
+      'skill': instance.skill,
+      'designation': instance.designation,
+      'address': instance.address,
+      'profile_image': instance.profile_image,
+      'image': instance.image,
+      'job_request_date': instance.job_request_date,
+      'job_request_id': instance.job_request_id,
+      'title': instance.title,
+      'description': instance.description,
+      'location': instance.location,
+      'name': instance.name,
+      'company_name': instance.company_name,
+      'salary_amount': instance.salary_amount,
+      'salary': instance.salary,
+      'salary_type': instance.salary_type,
+      'created_at': instance.created_at,
+      'job_expiry_date': instance.job_expiry_date,
+      'job_role': instance.job_role,
+      'job_types': instance.job_types,
+      'categories': instance.categories,
+      'sub_categories': instance.sub_categories,
+      'job_title': instance.job_title,
+      'job_id': instance.job_id,
+      'empdata': instance.empdata,
+    };
+
+_$EmpDataImpl _$$EmpDataImplFromJson(Map<String, dynamic> json) =>
+    _$EmpDataImpl(
+      job_request_id: json['job_request_id'] as String?,
+      job_id: json['job_id'] as String?,
+      job_request_status: json['job_request_status'] as String?,
+      job_request_date: json['job_request_date'] as String?,
+      status_date: json['status_date'] as String?,
+      user_id: json['user_id'] as String? ?? '',
+      user_name: json['user_name'] as String? ?? '',
+      mobile_no: json['mobile_no'] as String? ?? '',
+      email: json['email'] as String? ?? '',
+      select_status: json['select_status'] as String?,
+      apply_status: json['apply_status'] as String?,
+      apply_date: json['apply_date'] as String?,
+    );
+
+Map<String, dynamic> _$$EmpDataImplToJson(_$EmpDataImpl instance) =>
+    <String, dynamic>{
+      'job_request_id': instance.job_request_id,
+      'job_id': instance.job_id,
+      'job_request_status': instance.job_request_status,
+      'job_request_date': instance.job_request_date,
+      'status_date': instance.status_date,
+      'user_id': instance.user_id,
+      'user_name': instance.user_name,
+      'mobile_no': instance.mobile_no,
+      'email': instance.email,
+      'select_status': instance.select_status,
+      'apply_status': instance.apply_status,
+      'apply_date': instance.apply_date,
+    };
+
+_$JobTypeImpl _$$JobTypeImplFromJson(Map<String, dynamic> json) =>
+    _$JobTypeImpl(
+      job_type_ids: json['job_type_ids'] as String? ?? '',
+      job_type_names: json['job_type_names'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$JobTypeImplToJson(_$JobTypeImpl instance) =>
+    <String, dynamic>{
+      'job_type_ids': instance.job_type_ids,
+      'job_type_names': instance.job_type_names,
+    };
+
+_$CategoryImpl _$$CategoryImplFromJson(Map<String, dynamic> json) =>
+    _$CategoryImpl(
+      category_ids: json['category_ids'] as String? ?? '',
+      category_names: json['category_names'] as String? ?? '',
+      vacancies: json['vacancies'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$CategoryImplToJson(_$CategoryImpl instance) =>
+    <String, dynamic>{
+      'category_ids': instance.category_ids,
+      'category_names': instance.category_names,
+      'vacancies': instance.vacancies,
+      'name': instance.name,
+    };
+
+_$SubCategoryImpl _$$SubCategoryImplFromJson(Map<String, dynamic> json) =>
+    _$SubCategoryImpl(
+      sub_category_ids: json['sub_category_ids'] as String? ?? '',
+      sub_category_names: json['sub_category_names'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$SubCategoryImplToJson(_$SubCategoryImpl instance) =>
+    <String, dynamic>{
+      'sub_category_ids': instance.sub_category_ids,
+      'sub_category_names': instance.sub_category_names,
+      'name': instance.name,
+    };
+
+_$EmployeerRequestImpl _$$EmployeerRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$EmployeerRequestImpl(
+  token: json['token'] as String? ?? '',
+  user_id: json['user_id'] as String? ?? '',
+  job_id: json['job_id'] as String? ?? '',
+  employee_ids:
+      (json['employee_ids'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$$EmployeerRequestImplToJson(
+  _$EmployeerRequestImpl instance,
+) => <String, dynamic>{
+  'token': instance.token,
+  'user_id': instance.user_id,
+  'job_id': instance.job_id,
+  'employee_ids': instance.employee_ids,
+};
