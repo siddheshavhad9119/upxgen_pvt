@@ -226,13 +226,16 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
       }
     }
     // ── Fetch streak count (for appbar badge) ─────────────────────────────
+    // ── Fetch streak count for appbar badge ────────────────────────────────
+    // FIX: use _userId (decrypted) not AppPrefs.instance.userId (encrypted)
+    // Root cause of 401 "Key invalid or expired": userId was sent encrypted.
     if (_userId.isNotEmpty) {
       try {
         await ref.read(strickControllerProvider.notifier).fetchStrickSummary(
           token:  AppPrefs.instance.token,
           key:    AppPrefs.instance.encryptionKey,
           iv:     AppPrefs.instance.encryptionIv,
-          userId: _userId,
+          userId: _userId,   // ← _userId is already decrypted via _decrypt()
         );
         final strickResp = ref.read(strickControllerProvider).valueOrNull;
         final count = int.tryParse(strickResp?.totalStrickCount ?? '0') ?? 0;
@@ -386,9 +389,9 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     final coins       = coinState.valueOrNull?.data?.firstOrNull?.totalCoinCount       // ← ADD
         ?? AppPrefs.instance.coinCountInt;
     _coins = coins;   // ← ADD THIS
-    final strickState  = ref.watch(strickControllerProvider);                  // ← ADD
-    final streakBadge  = strickState.valueOrNull?.totalStrickCount;            // ← ADD
-    _streakCount = int.tryParse(streakBadge ?? '0') ?? _streakCount;           // ← ADD
+    final strickState = ref.watch(strickControllerProvider);                 // ← ADD
+    final streakBadge = strickState.valueOrNull?.totalStrickCount;           // ← ADD
+    _streakCount = int.tryParse(streakBadge ?? '0') ?? _streakCount;         // ← ADD
 
     final dashLoading = (empState?.isLoading ?? false) ||
         (emprState?.isLoading ?? false) || (mentorState?.isLoading ?? false);
