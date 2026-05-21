@@ -12,7 +12,11 @@ Dio dioClient(DioClientRef ref) {
       baseUrl: 'https://upxgen.com/UpxgenDev/',
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
+<<<<<<< HEAD
       //contentType: 'application/json',
+=======
+      contentType: 'application/json',
+>>>>>>> a8a393b34a0a39269b75c6197f9528d658e85fb0
     ),
   );
 
