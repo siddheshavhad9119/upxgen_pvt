@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
@@ -89,6 +90,11 @@ class OtpRepository {
       final roleId   = dec(d['role_id']);
       final appRole  = dec(d['role']);        // "Find Job" / "Hire Top Talent" / "Mentor"
       final encKey   = _s(d['encryption_key']);
+      debugPrint('══ VERIFY RESPONSE ══');
+      debugPrint('  token  : $tok');
+      debugPrint('  encKey : $encKey');   // ← is this empty or a new key?
+      debugPrint('  key    : $key');      // ← generate_key's key
+      debugPrint('════════════════════');
       final profile  = dec(d['profile_image']);
       final desig    = dec(d['designation']);
       final company  = dec(d['company_name']);
@@ -106,8 +112,10 @@ class OtpRepository {
         token:           tok,
         roleId:          roleId,
         appRole:         appRole,
-        encryptionKey:   key,   // ← save the session key itself
-        encryptionIv:    iv,    // ← save the session iv itself
+        // encryptionKey:   key,   // ← save the session key itself
+        // encryptionIv:    iv,    // ← save the session iv itself
+        encryptionKey: encKey.isNotEmpty ? encKey : key,   // use verify response key
+        encryptionIv:  iv,                                  // iv stays same
         //encryptionKey:   encKey,
         //encryptionIv:    AppPrefs.instance.encryptionIv,
         userProfile:     profile,

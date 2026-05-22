@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/streaks/data/models/total_strick_response.dart';
 import 'package:upxgen/features/streaks/data/repository/strick_repository.dart';
@@ -28,21 +29,48 @@ class StrickController extends _$StrickController {
   ///   userId: loginData.id,
   /// );
   /// ```
+  // Future<void> fetchStrickSummary({
+  //   required String token,
+  //   required String key,
+  //   required String iv,
+  //   required String userId,
+  // }) async {
+  //   state = const AsyncValue.loading();
+  //
+  //   state = await AsyncValue.guard(
+  //         () => ref.read(strickRepositoryProvider).getStrickSummary(
+  //       token: token,
+  //       key: key,
+  //       iv: iv,
+  //       userId: userId,
+  //     ),
+  //   );
+  // }
+
   Future<void> fetchStrickSummary({
     required String token,
     required String key,
     required String iv,
     required String userId,
   }) async {
-    state = const AsyncValue.loading();
+    if (userId.isEmpty || token.isEmpty) {
+      debugPrint('Streak: userId or token empty — skipping');
+      return;
+    }
 
+    state = const AsyncValue.loading();
     state = await AsyncValue.guard(
           () => ref.read(strickRepositoryProvider).getStrickSummary(
-        token: token,
-        key: key,
-        iv: iv,
+        token:  token,
+        key:    key,
+        iv:     iv,
         userId: userId,
       ),
+    );
+
+    state.whenOrNull(
+      data:  (d) => debugPrint('Streak fetched: totalStrickCount=${d?.totalStrickCount}'),
+      error: (e, _) => debugPrint('Streak error: $e'),
     );
   }
 }

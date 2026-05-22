@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/streaks/data/models/total_strick_response.dart';
 
@@ -53,14 +54,23 @@ class StrickRepository {
       data: FormData.fromMap({
         'key': key,        // @Field("key")
         'iv': iv,          // @Field("iv")
-        'user_id': userId, // @Field("user_id")
+        'user_id': AESUtil.encrypt(   // ← encrypt it, same as login fields
+          data:      userId,
+          base64Key: key,
+          base64Iv:  iv,
+        ),
       }),
       options: Options(
         contentType: 'application/x-www-form-urlencoded', // @FormUrlEncoded
         headers: {'Authorization': token},                // @Header
       ),
     );
-    return TotalStrickResponse.fromJson(response.data!);
+    // ← Pass key + iv so all encrypted response fields get decrypted
+    return TotalStrickResponse.fromJson(
+      response.data!,
+      key: key,
+      iv:  iv,
+    );
   }
 }
 

@@ -1,198 +1,137 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+// lib/features/streaks/data/models/total_strick_response.dart
+//
+// PLAIN DART — replaces the Freezed version.
+//
+// WHY: API returns ALL fields AES-encrypted (verified from logs).
+// Freezed's generated fromJson can't decrypt — needs key+iv at parse time.
+//
+// AFTER replacing this file:
+//   DELETE → total_strick_response.freezed.dart
+//   DELETE → total_strick_response.g.dart
+// Then run: fvm dart run build_runner build --delete-conflicting-outputs
 
-part 'total_strick_response.freezed.dart';
-part 'total_strick_response.g.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 
-// =============================================================================
-// TotalStrickResponse — root wrapper
-// =============================================================================
-
-/// Flutter/Freezed equivalent of Kotlin [TotalStrickResponse].
-///
-/// Kotlin original uses @SerializedName → Flutter uses @JsonKey.
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class TotalStrickResponse(
-///     @SerializedName("status")              var status: Boolean? = null,
-///     @SerializedName("message")             var message: String? = null,
-///     @SerializedName("total_count")         var totalCount: String? = null,
-///     @SerializedName("total_strick_count")  var totalStrickCount: String? = null,
-///     @SerializedName("data")                var data: ArrayList<StrickData> = arrayListOf(),
-///     @SerializedName("streak_master")       var streakMaster: ArrayList<StreakMaster> = arrayListOf()
-/// )
-/// ```
-@freezed
-class TotalStrickResponse with _$TotalStrickResponse {
-  const factory TotalStrickResponse({
-    @JsonKey(name: 'status') bool? status,
-    @JsonKey(name: 'message') String? message,
-    @JsonKey(name: 'total_count') String? totalCount,
-    @JsonKey(name: 'total_strick_count') String? totalStrickCount,
-    @JsonKey(name: 'data') @Default([]) List<StrickData> data,
-    @JsonKey(name: 'streak_master') @Default([]) List<StreakMaster> streakMaster,
-  }) = _TotalStrickResponse;
-
-  factory TotalStrickResponse.fromJson(Map<String, dynamic> json) =>
-      _$TotalStrickResponseFromJson(json);
+// ── Decrypt helper — returns plain text, or raw if decryption fails ──────────
+String _d(dynamic v, String key, String iv) {
+  final raw = v?.toString() ?? '';
+  if (raw.isEmpty) return '';
+  try {
+    return AESUtil.decrypt(base64Encrypted: raw, base64Key: key, base64Iv: iv);
+  } catch (_) {
+    return raw;
+  }
 }
 
-// =============================================================================
-// DailyActivity
-// =============================================================================
+// ═════════════════════════════════════════════════════════════════════════════
+// ActivityData  (replaces DailyActivity / Networking / Quiz / ActivityData)
+// ═════════════════════════════════════════════════════════════════════════════
+class ActivityData {
+  final String count;
+  final String percentage;
 
-/// Flutter/Freezed equivalent of Kotlin [DailyActivity].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class DailyActivity(
-///     @SerializedName("count")      var count: String? = null,
-///     @SerializedName("percentage") var percentage: String? = null
-/// )
-/// ```
-@freezed
-class DailyActivity with _$DailyActivity {
-  const factory DailyActivity({
-    @JsonKey(name: 'count') String? count,
-    @JsonKey(name: 'percentage') String? percentage,
-  }) = _DailyActivity;
+  const ActivityData({this.count = '0', this.percentage = '0'});
 
-  factory DailyActivity.fromJson(Map<String, dynamic> json) =>
-      _$DailyActivityFromJson(json);
+  factory ActivityData.fromJson(Map<String, dynamic> json, String key, String iv) =>
+      ActivityData(
+        count:      _d(json['count'],      key, iv),
+        percentage: _d(json['percentage'], key, iv),
+      );
 }
 
-// =============================================================================
-// Networking
-// =============================================================================
+// ═════════════════════════════════════════════════════════════════════════════
+// StrickData
+// ═════════════════════════════════════════════════════════════════════════════
+class StrickData {
+  final ActivityData dailyActivity;
+  final ActivityData networking;
+  final ActivityData quiz;
 
-/// Flutter/Freezed equivalent of Kotlin [Networking].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class Networking(
-///     @SerializedName("count")      var count: String? = null,
-///     @SerializedName("percentage") var percentage: String? = null
-/// )
-/// ```
-@freezed
-class Networking with _$Networking {
-  const factory Networking({
-    @JsonKey(name: 'count') String? count,
-    @JsonKey(name: 'percentage') String? percentage,
-  }) = _Networking;
+  const StrickData({
+    this.dailyActivity = const ActivityData(),
+    this.networking    = const ActivityData(),
+    this.quiz          = const ActivityData(),
+  });
 
-  factory Networking.fromJson(Map<String, dynamic> json) =>
-      _$NetworkingFromJson(json);
+  factory StrickData.fromJson(Map<String, dynamic> json, String key, String iv) =>
+      StrickData(
+        dailyActivity: ActivityData.fromJson(
+            (json['daily_activity'] as Map<String, dynamic>? ?? {}), key, iv),
+        networking:    ActivityData.fromJson(
+            (json['networking']     as Map<String, dynamic>? ?? {}), key, iv),
+        quiz:          ActivityData.fromJson(
+            (json['quiz']           as Map<String, dynamic>? ?? {}), key, iv),
+      );
 }
 
-// =============================================================================
-// Quiz
-// =============================================================================
-
-/// Flutter/Freezed equivalent of Kotlin [Quiz].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class Quiz(
-///     @SerializedName("count")      var count: String? = null,
-///     @SerializedName("percentage") var percentage: String? = null
-/// )
-/// ```
-@freezed
-class Quiz with _$Quiz {
-  const factory Quiz({
-    @JsonKey(name: 'count') String? count,
-    @JsonKey(name: 'percentage') String? percentage,
-  }) = _Quiz;
-
-  factory Quiz.fromJson(Map<String, dynamic> json) => _$QuizFromJson(json);
-}
-
-// =============================================================================
-// StrickData  (active version — commented-out version preserved below)
-// =============================================================================
-
-/// Flutter/Freezed equivalent of Kotlin [StrickData] (active version).
-///
-/// Commented-out Kotlin version (kept for reference):
-/// ```kotlin
-/// /*data class StrickData(
-///     @SerializedName("daily_activity") var dailyActivity: DailyActivity? = DailyActivity(),
-///     @SerializedName("networking")     var networking: Networking? = Networking(),
-///     @SerializedName("quiz")           var quiz: Quiz? = Quiz()
-/// )*/
-/// ```
-///
-/// Kotlin original (active):
-/// ```kotlin
-/// data class StrickData(
-///     @SerializedName("daily_activity") val dailyActivity: ActivityData,
-///     @SerializedName("networking")     val networking: ActivityData,
-///     @SerializedName("quiz")           val quiz: ActivityData
-/// )
-/// ```
-@freezed
-class StrickData with _$StrickData {
-  const factory StrickData({
-    @JsonKey(name: 'daily_activity') required ActivityData dailyActivity,
-    @JsonKey(name: 'networking') required ActivityData networking,
-    @JsonKey(name: 'quiz') required ActivityData quiz,
-  }) = _StrickData;
-
-  factory StrickData.fromJson(Map<String, dynamic> json) =>
-      _$StrickDataFromJson(json);
-}
-
-// =============================================================================
-// ActivityData
-// =============================================================================
-
-/// Flutter/Freezed equivalent of Kotlin [ActivityData].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class ActivityData(
-///     @SerializedName("count")      val count: String,
-///     @SerializedName("percentage") val percentage: String
-/// )
-/// ```
-@freezed
-class ActivityData with _$ActivityData {
-  const factory ActivityData({
-    @JsonKey(name: 'count') @Default('') String count,
-    @JsonKey(name: 'percentage') @Default('') String percentage,
-  }) = _ActivityData;
-
-  factory ActivityData.fromJson(Map<String, dynamic> json) =>
-      _$ActivityDataFromJson(json);
-}
-
-// =============================================================================
+// ═════════════════════════════════════════════════════════════════════════════
 // StreakMaster
-// =============================================================================
+// ═════════════════════════════════════════════════════════════════════════════
+class StreakMaster {
+  final String? id;
+  final String? type;
+  final String? taskName;
+  final String? strickValue;
+  final String? description;
 
-/// Flutter/Freezed equivalent of Kotlin [StreakMaster].
-///
-/// Kotlin original:
-/// ```kotlin
-/// data class StreakMaster(
-///     @SerializedName("id")           var id: String? = null,
-///     @SerializedName("type")         var type: String? = null,
-///     @SerializedName("task_name")    var taskName: String? = null,
-///     @SerializedName("strick_value") var strickValue: String? = null,
-///     @SerializedName("description")  var description: String? = null
-/// )
-/// ```
-@freezed
-class StreakMaster with _$StreakMaster {
-  const factory StreakMaster({
-    @JsonKey(name: 'id') String? id,
-    @JsonKey(name: 'type') String? type,
-    @JsonKey(name: 'task_name') String? taskName,
-    @JsonKey(name: 'strick_value') String? strickValue,
-    @JsonKey(name: 'description') String? description,
-  }) = _StreakMaster;
+  const StreakMaster({
+    this.id, this.type, this.taskName, this.strickValue, this.description,
+  });
 
-  factory StreakMaster.fromJson(Map<String, dynamic> json) =>
-      _$StreakMasterFromJson(json);
+  factory StreakMaster.fromJson(Map<String, dynamic> json, String key, String iv) =>
+      StreakMaster(
+        id:          _d(json['id'],           key, iv),
+        type:        _d(json['type'],         key, iv),
+        taskName:    _d(json['task_name'],    key, iv),
+        strickValue: _d(json['strick_value'], key, iv),
+        description: _d(json['description'],  key, iv),
+      );
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// TotalStrickResponse
+// ═════════════════════════════════════════════════════════════════════════════
+class TotalStrickResponse {
+  final bool               status;
+  final String             message;
+  final String             totalCount;
+  final String             totalStrickCount;   // decrypted e.g. "7"
+  final List<StrickData>   data;
+  final List<StreakMaster> streakMaster;
+
+  const TotalStrickResponse({
+    this.status           = false,
+    this.message          = '',
+    this.totalCount       = '0',
+    this.totalStrickCount = '0',
+    this.data             = const [],
+    this.streakMaster     = const [],
+  });
+
+  /// key + iv are the session AES credentials from AppPrefs —
+  /// required to decrypt every field in the response.
+  factory TotalStrickResponse.fromJson(
+      Map<String, dynamic> json, {
+        required String key,
+        required String iv,
+      }) {
+    final dataList = (json['data'] as List? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map((e) => StrickData.fromJson(e, key, iv))
+        .toList();
+
+    final masterList = (json['streak_master'] as List? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map((e) => StreakMaster.fromJson(e, key, iv))
+        .toList();
+
+    return TotalStrickResponse(
+      status:           json['status'] == true || json['status'] == 'true',
+      message:          (json['message'] ?? '').toString(),
+      totalCount:       _d(json['total_count'],        key, iv),
+      totalStrickCount: _d(json['total_strick_count'], key, iv),
+      data:             dataList,
+      streakMaster:     masterList,
+    );
+  }
 }

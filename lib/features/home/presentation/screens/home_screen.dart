@@ -225,20 +225,27 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
         debugPrint('Coin fetch error: $e');
       }
     }
-    // ── Fetch streak count (for appbar badge) ─────────────────────────────
-    // ── Fetch streak count for appbar badge ────────────────────────────────
-    // FIX: use _userId (decrypted) not AppPrefs.instance.userId (encrypted)
-    // Root cause of 401 "Key invalid or expired": userId was sent encrypted.
+    // ── REPLACE the entire streak fetch block in _fetchAll() with this ──────────
+// Only change: added 3 debug lines to expose the token/userId mismatch
+
     if (_userId.isNotEmpty) {
       try {
+        // ── DEBUG: verify token belongs to the logged-in user ───────────────
+        debugPrint('══ STREAK TOKEN CHECK ══');
+        debugPrint('  token : ${AppPrefs.instance.token}');
+        debugPrint('  userId: $_userId');
+        debugPrint('════════════════════════');
+        // ────────────────────────────────────────────────────────────────────
+
         await ref.read(strickControllerProvider.notifier).fetchStrickSummary(
           token:  AppPrefs.instance.token,
           key:    AppPrefs.instance.encryptionKey,
           iv:     AppPrefs.instance.encryptionIv,
-          userId: _userId,   // ← _userId is already decrypted via _decrypt()
+          userId: _userId,
         );
-        final strickResp = ref.read(strickControllerProvider).valueOrNull;
-        final count = int.tryParse(strickResp?.totalStrickCount ?? '0') ?? 0;
+        final count = int.tryParse(
+            ref.read(strickControllerProvider).valueOrNull?.totalStrickCount ?? '0'
+        ) ?? 0;
         if (mounted) setState(() => _streakCount = count);
         debugPrint('Streak count fetched: $count');
       } catch (e) {
@@ -389,9 +396,9 @@ class _InternHomeScreenState extends ConsumerState<InternHomeScreen> {
     final coins       = coinState.valueOrNull?.data?.firstOrNull?.totalCoinCount       // ← ADD
         ?? AppPrefs.instance.coinCountInt;
     _coins = coins;   // ← ADD THIS
-    final strickState = ref.watch(strickControllerProvider);                 // ← ADD
-    final streakBadge = strickState.valueOrNull?.totalStrickCount;           // ← ADD
-    _streakCount = int.tryParse(streakBadge ?? '0') ?? _streakCount;         // ← ADD
+    _streakCount = int.tryParse(
+        ref.watch(strickControllerProvider).valueOrNull?.totalStrickCount ?? '0'
+    ) ?? _streakCount;
 
     final dashLoading = (empState?.isLoading ?? false) ||
         (emprState?.isLoading ?? false) || (mentorState?.isLoading ?? false);
