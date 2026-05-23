@@ -25,9 +25,9 @@ Map<String, dynamic> _$$NetworkImplToJson(_$NetworkImpl instance) =>
 _$NetworkResponseImpl _$$NetworkResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$NetworkResponseImpl(
-  code: json['code'] as String? ?? '',
+  code: (json['code'] ?? '').toString(),
   status: json['status'] as String? ?? '',
-  count: json['count'] as String? ?? '',
+  count: (json['count'] ?? '').toString(),
   message: json['message'] as String? ?? '',
   position: (json['position'] as num?)?.toInt(),
   data:
@@ -79,6 +79,9 @@ _$NetworkDataImpl _$$NetworkDataImplFromJson(Map<String, dynamic> json) =>
       mentor_education: json['mentor_education'] as String? ?? '',
       mentor_specialization: json['mentor_specialization'] as String? ?? '',
       mentor_experience: json['mentor_experience'] as String? ?? '',
+      connected_user_profile_image:
+          json['connected_user_profile_image'] as String? ?? '',
+      category_id: json['category_id'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$NetworkDataImplToJson(_$NetworkDataImpl instance) =>
@@ -110,4 +113,6 @@ Map<String, dynamic> _$$NetworkDataImplToJson(_$NetworkDataImpl instance) =>
       'mentor_education': instance.mentor_education,
       'mentor_specialization': instance.mentor_specialization,
       'mentor_experience': instance.mentor_experience,
+      'connected_user_profile_image': instance.connected_user_profile_image,
+      'category_id': instance.category_id,
     };

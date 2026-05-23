@@ -1,48 +1,17 @@
 // lib/features/common/network/presentation/screen/intern_network.dart
-//
-// ══════════════════════════════════════════════════════════════════════════════
-// Navigation flow:
-//
-//  VIEW 0 — Friends / My Mentor  ← DEFAULT
-//    AppBar: "Network"
-//      • network icon → VIEW 1 (Connections)
-//      • chat icon    → VIEW 2 (Invitation)
-//    TabBar: FRIENDS | MY MENTOR
-//    Friends → fetchMyConnection()
-//
-//  VIEW 1 — Connections grid
-//    AppBar: "Connections"  •  network icon → VIEW 0
-//    Search bar (live keyword search)
-//    "Incoming Invitations →" banner → VIEW 2
-//    2-col grid → fetchNetworkConnection()
-//    Connect button → sendRequest()
-//
-//  VIEW 2 — Invitation
-//    AppBar: "Invitation"  •  chat icon → VIEW 0
-//    TabBar: RECEIVED INVITATIONS | SENT INVITATIONS
-//    Received → fetchInvitationList()   Accept → acceptRequest()
-//                                       Reject → rejectRequest()
-//    Sent     → fetchSendRequestList()  Cancel → fetchCancelRequest()
-// ══════════════════════════════════════════════════════════════════════════════
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upxgen/core/constants/assets.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/features/authentication/login/data/login_repository/login_repository.dart';
 import 'package:upxgen/features/common/network/data/models/network_response.dart';
 import 'package:upxgen/features/common/network/data/repository/network_repository.dart';
 import 'package:upxgen/features/common/network/presentation/controller/network_controller.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
-// ══════════════════════════════════════════════════════════════════════════════
-// EXTRA PROVIDER  —  a second independent controller for sent-requests tab
-// so received & sent can load simultaneously without overwriting each other.
-// ══════════════════════════════════════════════════════════════════════════════
-
-// We re-use NetworkListController logic but register a second family instance.
-// Because NetworkListController is an AutoDisposeNotifier we can just create
-// a plain provider that wraps it.
+// ── Extra provider for sent-requests tab ─────────────────────────────────────
 
 final networkSentControllerProvider =
     AutoDisposeNotifierProvider<
@@ -55,33 +24,29 @@ class NetworkSentController
   @override
   AsyncValue<NetworkResponse?> build() => const AsyncValue.data(null);
 
-  Future<void> fetchSendRequestList({
-    required String key,
-    required String iv,
-    required String userId,
-  }) async {
+  Future<void> fetchSendRequestList({required String userId}) async {
     state = const AsyncValue.loading();
+    final keyData = await ref.read(loginRepositoryProvider).getEncryptionKey();
     state = await AsyncValue.guard(
       () => ref
           .read(networkRepositoryProvider)
-          .getSendRequestList(key: key, iv: iv, userId: userId),
+          .getSendRequestList(key: keyData.key, iv: keyData.iv, userId: userId),
     );
   }
 
   Future<void> cancelRequest({
-    required String key,
-    required String iv,
     required String userId,
     required String networkId,
   }) async {
     state = const AsyncValue.loading();
+    final keyData = await ref.read(loginRepositoryProvider).getEncryptionKey();
     state = await AsyncValue.guard(
       () => ref
           .read(networkRepositoryProvider)
           .cancelRequest(
-            key: key,
-            iv: iv,
-            userId: userId,
+            key: keyData.key,
+            iv: keyData.iv,
+            userId: userId, // ✅ fixed: was `encryptedUserId`, now `userId`
             networkId: networkId,
           ),
     );
@@ -100,7 +65,7 @@ class NetworkPage extends ConsumerStatefulWidget {
 }
 
 class _NetworkPageState extends ConsumerState<NetworkPage> {
-  int _view = 0; // 0 = Friends, 1 = Connections, 2 = Invitation
+  int _view = 0;
 
   void _goTo(int v) => setState(() => _view = v);
   void _goHome() => setState(() => _view = 0);
@@ -162,12 +127,7 @@ class _FriendsViewState extends ConsumerState<_FriendsView>
     final p = AppPrefs.instance;
     ref
         .read(networkListControllerProvider.notifier)
-        .fetchMyConnection(
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
-          userId: p.userId,
-          keyword: '',
-        );
+        .fetchMyConnection(userId: p.userId, keyword: '');
   }
 
   @override
@@ -176,7 +136,6 @@ class _FriendsViewState extends ConsumerState<_FriendsView>
 
     return Column(
       children: [
-        // ── AppBar ──────────────────────────────────────────────────────────
         _AppBar(
           title: 'Network',
           trailing: Row(
@@ -191,16 +150,11 @@ class _FriendsViewState extends ConsumerState<_FriendsView>
             ],
           ),
         ),
-
-        // ── TabBar ──────────────────────────────────────────────────────────
         _TabBar(ctrl: _tab, labels: const ['FRIENDS', 'MY MENTOR']),
-
-        // ── Body ────────────────────────────────────────────────────────────
         Expanded(
           child: TabBarView(
             controller: _tab,
             children: [
-              // FRIENDS
               _AsyncBody(
                 state: state,
                 onRetry: _load,
@@ -217,8 +171,7 @@ class _FriendsViewState extends ConsumerState<_FriendsView>
                   itemBuilder: (_, i) => _FriendRow(data: items[i]),
                 ),
               ),
-              // MY MENTOR
-              _EmptyState(),
+              const _EmptyState(),
             ],
           ),
         ),
@@ -240,7 +193,11 @@ class _FriendRow extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
-    final profileUrl = d.profile_image.isNotEmpty ? d.profile_image : null;
+    final profileUrl = d.profile_image.isNotEmpty
+        ? d.profile_image
+        : d.connected_user_profile_image.isNotEmpty
+        ? d.connected_user_profile_image
+        : null;
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -313,12 +270,7 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
     final p = AppPrefs.instance;
     ref
         .read(networkListControllerProvider.notifier)
-        .fetchNetworkConnection(
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
-          userId: p.userId,
-          keyword: _keyword,
-        );
+        .fetchNetworkConnection(userId: p.userId, keyword: _keyword);
   }
 
   void _sendRequest(NetworkData d) {
@@ -330,8 +282,6 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
         .read(networkActionControllerProvider.notifier)
         .sendRequest(
           token: p.token,
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
           senderId: p.userId,
           receiverId: receiverId,
         );
@@ -342,7 +292,6 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
     final listState = ref.watch(networkListControllerProvider);
     final actionState = ref.watch(networkActionControllerProvider);
 
-    // ── Snackbar listener ──────────────────────────────────────────────────
     ref.listen<AsyncValue<NetworkResponse?>>(
       networkActionControllerProvider,
       (_, next) => _handleActionResult(next),
@@ -350,7 +299,6 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
 
     return Column(
       children: [
-        // ── AppBar ──────────────────────────────────────────────────────────
         _AppBar(
           title: 'Connections',
           trailing: _IconBtn(
@@ -358,11 +306,7 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
             onTap: widget.onNetworkIconTap,
           ),
         ),
-
-        // ── Search bar ──────────────────────────────────────────────────────
         _SearchBar(ctrl: _searchCtrl),
-
-        // ── Incoming Invitations banner ─────────────────────────────────────
         GestureDetector(
           onTap: widget.onInvitationTap,
           child: Container(
@@ -383,8 +327,6 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
             ),
           ),
         ),
-
-        // ── Grid ────────────────────────────────────────────────────────────
         Expanded(
           child: _AsyncBody(
             state: listState,
@@ -417,7 +359,7 @@ class _ConnectionsViewState extends ConsumerState<_ConnectionsView> {
       data: (r) {
         if (r == null) return;
         _showSnack(r.message.isNotEmpty ? r.message : 'Request sent!');
-        if (r.status == '1') _load(); // refresh grid
+        if (r.status == '1') _load();
       },
       error: (e, _) => _showSnack('Error: $e', isError: true),
     );
@@ -453,7 +395,11 @@ class _ConnectionCard extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
-    final profileUrl = d.profile_image.isNotEmpty ? d.profile_image : null;
+    final profileUrl = d.profile_image.isNotEmpty
+        ? d.profile_image
+        : d.connected_user_profile_image.isNotEmpty
+        ? d.connected_user_profile_image
+        : null;
     final isConnected = d.request_status == 'connected';
     final isPending = d.request_status == 'pending';
 
@@ -466,10 +412,7 @@ class _ConnectionCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          // Avatar
           _Avatar(url: profileUrl, radius: 34, iconColor: Colors.white),
-
-          // Name
           Text(
             name,
             textAlign: TextAlign.center,
@@ -479,8 +422,6 @@ class _ConnectionCard extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-
-          // Designation
           if (d.designation.isNotEmpty)
             Text(
               d.designation,
@@ -491,8 +432,6 @@ class _ConnectionCard extends StatelessWidget {
                 color: scheme.onSurface.withOpacity(0.55),
               ),
             ),
-
-          // Connect button
           GestureDetector(
             onTap: (isActionLoading || isConnected || isPending)
                 ? null
@@ -583,25 +522,16 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
     final p = AppPrefs.instance;
     ref
         .read(networkListControllerProvider.notifier)
-        .fetchInvitationList(
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
-          userId: p.userId,
-        );
+        .fetchInvitationList(userId: p.userId);
   }
 
   void _loadSent() {
     final p = AppPrefs.instance;
     ref
         .read(networkSentControllerProvider.notifier)
-        .fetchSendRequestList(
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
-          userId: p.userId,
-        );
+        .fetchSendRequestList(userId: p.userId);
   }
 
-  // ── Accept ────────────────────────────────────────────────────────────────
   void _accept(NetworkData d) {
     final p = AppPrefs.instance;
     final networkId = d.network_id.isNotEmpty
@@ -611,14 +541,11 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
         .read(networkActionControllerProvider.notifier)
         .acceptRequest(
           token: p.token,
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
           networkId: networkId,
           receiverId: p.userId,
         );
   }
 
-  // ── Reject ────────────────────────────────────────────────────────────────
   void _reject(NetworkData d) {
     final p = AppPrefs.instance;
     final networkId = d.network_id.isNotEmpty
@@ -628,14 +555,11 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
         .read(networkActionControllerProvider.notifier)
         .rejectRequest(
           token: p.token,
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
           networkId: networkId,
           receiverId: p.userId,
         );
   }
 
-  // ── Cancel sent request ───────────────────────────────────────────────────
   void _cancel(NetworkData d) {
     final p = AppPrefs.instance;
     final networkId = d.network_id.isNotEmpty
@@ -644,9 +568,7 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
     ref
         .read(networkSentControllerProvider.notifier)
         .cancelRequest(
-          key: p.encryptionKey,
-          iv: p.encryptionIv,
-          userId: p.userId,
+          userId: p.userId, // ✅ fixed: was `encryptedUserId`, now `userId`
           networkId: networkId,
         );
   }
@@ -657,7 +579,6 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
     final sentState = ref.watch(networkSentControllerProvider);
     final actionState = ref.watch(networkActionControllerProvider);
 
-    // ── Action snackbar ───────────────────────────────────────────────────
     ref.listen<AsyncValue<NetworkResponse?>>(networkActionControllerProvider, (
       _,
       next,
@@ -666,13 +587,12 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
         data: (r) {
           if (r == null) return;
           _showSnack(r.message.isNotEmpty ? r.message : 'Done!');
-          if (r.status == '1') _loadReceived(); // refresh received list
+          if (r.status == '1') _loadReceived();
         },
         error: (e, _) => _showSnack('Error: $e', isError: true),
       );
     });
 
-    // ── Cancel snackbar ───────────────────────────────────────────────────
     ref.listen<AsyncValue<NetworkResponse?>>(networkSentControllerProvider, (
       _,
       next,
@@ -681,7 +601,7 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
         data: (r) {
           if (r != null && r.status == '1') {
             _showSnack(r.message.isNotEmpty ? r.message : 'Cancelled!');
-            _loadSent(); // refresh sent list
+            _loadSent();
           }
         },
         error: (e, _) => _showSnack('Error: $e', isError: true),
@@ -690,7 +610,6 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
 
     return Column(
       children: [
-        // ── AppBar ──────────────────────────────────────────────────────────
         _AppBar(
           title: 'Invitation',
           trailing: _IconBtn(
@@ -698,19 +617,14 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
             onTap: widget.onChatIconTap,
           ),
         ),
-
-        // ── TabBar ──────────────────────────────────────────────────────────
         _TabBar(
           ctrl: _tab,
           labels: const ['RECEIVED INVITATIONS', 'SENT INVITATIONS'],
         ),
-
-        // ── Body ────────────────────────────────────────────────────────────
         Expanded(
           child: TabBarView(
             controller: _tab,
             children: [
-              // RECEIVED INVITATIONS
               _AsyncBody(
                 state: receivedState,
                 onRetry: _loadReceived,
@@ -732,8 +646,6 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
                   ),
                 ),
               ),
-
-              // SENT INVITATIONS
               _AsyncBody(
                 state: sentState,
                 onRetry: _loadSent,
@@ -792,7 +704,11 @@ class _InvitationRow extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
-    final profileUrl = d.profile_image.isNotEmpty ? d.profile_image : null;
+    final profileUrl = d.profile_image.isNotEmpty
+        ? d.profile_image
+        : d.connected_user_profile_image.isNotEmpty
+        ? d.connected_user_profile_image
+        : null;
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -848,7 +764,11 @@ class _SentRow extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
-    final profileUrl = d.profile_image.isNotEmpty ? d.profile_image : null;
+    final profileUrl = d.profile_image.isNotEmpty
+        ? d.profile_image
+        : d.connected_user_profile_image.isNotEmpty
+        ? d.connected_user_profile_image
+        : null;
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -876,8 +796,6 @@ class _SentRow extends StatelessWidget {
 // ══════════════════════════════════════════════════════════════════════════════
 // REUSABLE WIDGETS
 // ══════════════════════════════════════════════════════════════════════════════
-
-// ── Custom AppBar ─────────────────────────────────────────────────────────────
 
 class _AppBar extends StatelessWidget {
   final String title;
@@ -925,8 +843,6 @@ class _AppBar extends StatelessWidget {
   }
 }
 
-// ── Icon button (asset image) ─────────────────────────────────────────────────
-
 class _IconBtn extends StatelessWidget {
   final String asset;
   final VoidCallback onTap;
@@ -945,8 +861,6 @@ class _IconBtn extends StatelessWidget {
     );
   }
 }
-
-// ── Search bar ────────────────────────────────────────────────────────────────
 
 class _SearchBar extends StatelessWidget {
   final TextEditingController ctrl;
@@ -1008,8 +922,6 @@ class _SearchBar extends StatelessWidget {
   }
 }
 
-// ── Tab bar ───────────────────────────────────────────────────────────────────
-
 class _TabBar extends StatelessWidget {
   final TabController ctrl;
   final List<String> labels;
@@ -1044,8 +956,6 @@ class _TabBar extends StatelessWidget {
   }
 }
 
-// ── Avatar ────────────────────────────────────────────────────────────────────
-
 class _Avatar extends StatelessWidget {
   final String? url;
   final double radius;
@@ -1071,8 +981,6 @@ class _Avatar extends StatelessWidget {
     );
   }
 }
-
-// ── Pill button ───────────────────────────────────────────────────────────────
 
 class _PillBtn extends StatelessWidget {
   final String label;
@@ -1121,9 +1029,6 @@ class _PillBtn extends StatelessWidget {
   }
 }
 
-// ── Async body wrapper ────────────────────────────────────────────────────────
-// Handles loading / error / empty / data states uniformly.
-
 class _AsyncBody extends StatelessWidget {
   final AsyncValue<NetworkResponse?> state;
   final VoidCallback onRetry;
@@ -1154,8 +1059,6 @@ class _AsyncBody extends StatelessWidget {
   }
 }
 
-// ── Empty state ───────────────────────────────────────────────────────────────
-
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 
@@ -1170,8 +1073,6 @@ class _EmptyState extends StatelessWidget {
     );
   }
 }
-
-// ── Error state ───────────────────────────────────────────────────────────────
 
 class _ErrorState extends StatelessWidget {
   final String message;

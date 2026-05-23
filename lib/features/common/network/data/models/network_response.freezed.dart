@@ -250,12 +250,11 @@ NetworkResponse _$NetworkResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NetworkResponse {
-  String get code => throw _privateConstructorUsedError; // String — not Int
+  String get code => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
-  String get count => throw _privateConstructorUsedError; // String — not Int
+  String get count => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
-  int? get position =>
-      throw _privateConstructorUsedError; // var Int? = null — mutable, nullable
+  int? get position => throw _privateConstructorUsedError;
   List<NetworkData> get data => throw _privateConstructorUsedError;
 
   /// Serializes this NetworkResponse to a JSON map.
@@ -428,22 +427,18 @@ class _$NetworkResponseImpl implements _NetworkResponse {
   @override
   @JsonKey()
   final String code;
-  // String — not Int
   @override
   @JsonKey()
   final String status;
   @override
   @JsonKey()
   final String count;
-  // String — not Int
   @override
   @JsonKey()
   final String message;
   @override
   final int? position;
-  // var Int? = null — mutable, nullable
   final List<NetworkData> _data;
-  // var Int? = null — mutable, nullable
   @override
   @JsonKey()
   List<NetworkData> get data {
@@ -514,15 +509,15 @@ abstract class _NetworkResponse implements NetworkResponse {
       _$NetworkResponseImpl.fromJson;
 
   @override
-  String get code; // String — not Int
+  String get code;
   @override
   String get status;
   @override
-  String get count; // String — not Int
+  String get count;
   @override
   String get message;
   @override
-  int? get position; // var Int? = null — mutable, nullable
+  int? get position;
   @override
   List<NetworkData> get data;
 
@@ -540,8 +535,8 @@ NetworkData _$NetworkDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NetworkData {
-  String get id => throw _privateConstructorUsedError; // var in Kotlin
-  String get role_id => throw _privateConstructorUsedError; // var in Kotlin
+  String get id => throw _privateConstructorUsedError;
+  String get role_id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get profile_image => throw _privateConstructorUsedError;
   String get designation => throw _privateConstructorUsedError;
@@ -553,10 +548,9 @@ mixin _$NetworkData {
   String get skill => throw _privateConstructorUsedError;
   String get company_name => throw _privateConstructorUsedError;
   String get connected_user_company_name => throw _privateConstructorUsedError;
-  String get request_status =>
-      throw _privateConstructorUsedError; // var in Kotlin
+  String get request_status => throw _privateConstructorUsedError;
   String get network_connection_id => throw _privateConstructorUsedError;
-  String get network_id => throw _privateConstructorUsedError; // var in Kotlin
+  String get network_id => throw _privateConstructorUsedError;
   String get connected_user_id => throw _privateConstructorUsedError;
   String get connected_user_name => throw _privateConstructorUsedError;
   String get block_status => throw _privateConstructorUsedError;
@@ -567,7 +561,10 @@ mixin _$NetworkData {
   String get mentor_skill => throw _privateConstructorUsedError;
   String get mentor_education => throw _privateConstructorUsedError;
   String get mentor_specialization => throw _privateConstructorUsedError;
-  String get mentor_experience => throw _privateConstructorUsedError;
+  String get mentor_experience =>
+      throw _privateConstructorUsedError; // ── extra fields seen in API responses ───────────────────────────────────
+  String get connected_user_profile_image => throw _privateConstructorUsedError;
+  String get category_id => throw _privateConstructorUsedError;
 
   /// Serializes this NetworkData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -614,6 +611,8 @@ abstract class $NetworkDataCopyWith<$Res> {
     String mentor_education,
     String mentor_specialization,
     String mentor_experience,
+    String connected_user_profile_image,
+    String category_id,
   });
 }
 
@@ -659,6 +658,8 @@ class _$NetworkDataCopyWithImpl<$Res, $Val extends NetworkData>
     Object? mentor_education = null,
     Object? mentor_specialization = null,
     Object? mentor_experience = null,
+    Object? connected_user_profile_image = null,
+    Object? category_id = null,
   }) {
     return _then(
       _value.copyWith(
@@ -770,6 +771,14 @@ class _$NetworkDataCopyWithImpl<$Res, $Val extends NetworkData>
                 ? _value.mentor_experience
                 : mentor_experience // ignore: cast_nullable_to_non_nullable
                       as String,
+            connected_user_profile_image: null == connected_user_profile_image
+                ? _value.connected_user_profile_image
+                : connected_user_profile_image // ignore: cast_nullable_to_non_nullable
+                      as String,
+            category_id: null == category_id
+                ? _value.category_id
+                : category_id // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -813,6 +822,8 @@ abstract class _$$NetworkDataImplCopyWith<$Res>
     String mentor_education,
     String mentor_specialization,
     String mentor_experience,
+    String connected_user_profile_image,
+    String category_id,
   });
 }
 
@@ -857,6 +868,8 @@ class __$$NetworkDataImplCopyWithImpl<$Res>
     Object? mentor_education = null,
     Object? mentor_specialization = null,
     Object? mentor_experience = null,
+    Object? connected_user_profile_image = null,
+    Object? category_id = null,
   }) {
     return _then(
       _$NetworkDataImpl(
@@ -968,6 +981,14 @@ class __$$NetworkDataImplCopyWithImpl<$Res>
             ? _value.mentor_experience
             : mentor_experience // ignore: cast_nullable_to_non_nullable
                   as String,
+        connected_user_profile_image: null == connected_user_profile_image
+            ? _value.connected_user_profile_image
+            : connected_user_profile_image // ignore: cast_nullable_to_non_nullable
+                  as String,
+        category_id: null == category_id
+            ? _value.category_id
+            : category_id // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -1004,6 +1025,8 @@ class _$NetworkDataImpl implements _NetworkData {
     this.mentor_education = '',
     this.mentor_specialization = '',
     this.mentor_experience = '',
+    this.connected_user_profile_image = '',
+    this.category_id = '',
   });
 
   factory _$NetworkDataImpl.fromJson(Map<String, dynamic> json) =>
@@ -1012,11 +1035,9 @@ class _$NetworkDataImpl implements _NetworkData {
   @override
   @JsonKey()
   final String id;
-  // var in Kotlin
   @override
   @JsonKey()
   final String role_id;
-  // var in Kotlin
   @override
   @JsonKey()
   final String name;
@@ -1053,14 +1074,12 @@ class _$NetworkDataImpl implements _NetworkData {
   @override
   @JsonKey()
   final String request_status;
-  // var in Kotlin
   @override
   @JsonKey()
   final String network_connection_id;
   @override
   @JsonKey()
   final String network_id;
-  // var in Kotlin
   @override
   @JsonKey()
   final String connected_user_id;
@@ -1094,10 +1113,17 @@ class _$NetworkDataImpl implements _NetworkData {
   @override
   @JsonKey()
   final String mentor_experience;
+  // ── extra fields seen in API responses ───────────────────────────────────
+  @override
+  @JsonKey()
+  final String connected_user_profile_image;
+  @override
+  @JsonKey()
+  final String category_id;
 
   @override
   String toString() {
-    return 'NetworkData(id: $id, role_id: $role_id, name: $name, profile_image: $profile_image, designation: $designation, connected_user_designation: $connected_user_designation, email: $email, address: $address, college_name: $college_name, emp_company_name: $emp_company_name, skill: $skill, company_name: $company_name, connected_user_company_name: $connected_user_company_name, request_status: $request_status, network_connection_id: $network_connection_id, network_id: $network_id, connected_user_id: $connected_user_id, connected_user_name: $connected_user_name, block_status: $block_status, pincode: $pincode, aadhar_image: $aadhar_image, state_name: $state_name, district_name: $district_name, mentor_skill: $mentor_skill, mentor_education: $mentor_education, mentor_specialization: $mentor_specialization, mentor_experience: $mentor_experience)';
+    return 'NetworkData(id: $id, role_id: $role_id, name: $name, profile_image: $profile_image, designation: $designation, connected_user_designation: $connected_user_designation, email: $email, address: $address, college_name: $college_name, emp_company_name: $emp_company_name, skill: $skill, company_name: $company_name, connected_user_company_name: $connected_user_company_name, request_status: $request_status, network_connection_id: $network_connection_id, network_id: $network_id, connected_user_id: $connected_user_id, connected_user_name: $connected_user_name, block_status: $block_status, pincode: $pincode, aadhar_image: $aadhar_image, state_name: $state_name, district_name: $district_name, mentor_skill: $mentor_skill, mentor_education: $mentor_education, mentor_specialization: $mentor_specialization, mentor_experience: $mentor_experience, connected_user_profile_image: $connected_user_profile_image, category_id: $category_id)';
   }
 
   @override
@@ -1159,7 +1185,15 @@ class _$NetworkDataImpl implements _NetworkData {
             (identical(other.mentor_specialization, mentor_specialization) ||
                 other.mentor_specialization == mentor_specialization) &&
             (identical(other.mentor_experience, mentor_experience) ||
-                other.mentor_experience == mentor_experience));
+                other.mentor_experience == mentor_experience) &&
+            (identical(
+                  other.connected_user_profile_image,
+                  connected_user_profile_image,
+                ) ||
+                other.connected_user_profile_image ==
+                    connected_user_profile_image) &&
+            (identical(other.category_id, category_id) ||
+                other.category_id == category_id));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1193,6 +1227,8 @@ class _$NetworkDataImpl implements _NetworkData {
     mentor_education,
     mentor_specialization,
     mentor_experience,
+    connected_user_profile_image,
+    category_id,
   ]);
 
   /// Create a copy of NetworkData
@@ -1238,15 +1274,17 @@ abstract class _NetworkData implements NetworkData {
     final String mentor_education,
     final String mentor_specialization,
     final String mentor_experience,
+    final String connected_user_profile_image,
+    final String category_id,
   }) = _$NetworkDataImpl;
 
   factory _NetworkData.fromJson(Map<String, dynamic> json) =
       _$NetworkDataImpl.fromJson;
 
   @override
-  String get id; // var in Kotlin
+  String get id;
   @override
-  String get role_id; // var in Kotlin
+  String get role_id;
   @override
   String get name;
   @override
@@ -1270,11 +1308,11 @@ abstract class _NetworkData implements NetworkData {
   @override
   String get connected_user_company_name;
   @override
-  String get request_status; // var in Kotlin
+  String get request_status;
   @override
   String get network_connection_id;
   @override
-  String get network_id; // var in Kotlin
+  String get network_id;
   @override
   String get connected_user_id;
   @override
@@ -1296,7 +1334,11 @@ abstract class _NetworkData implements NetworkData {
   @override
   String get mentor_specialization;
   @override
-  String get mentor_experience;
+  String get mentor_experience; // ── extra fields seen in API responses ───────────────────────────────────
+  @override
+  String get connected_user_profile_image;
+  @override
+  String get category_id;
 
   /// Create a copy of NetworkData
   /// with the given fields replaced by the non-null parameter values.

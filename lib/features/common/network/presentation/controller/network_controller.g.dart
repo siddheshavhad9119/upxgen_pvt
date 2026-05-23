@@ -7,19 +7,9 @@ part of 'network_controller.dart';
 // **************************************************************************
 
 String _$networkListControllerHash() =>
-    r'a792f987e7be072e13e5b0c4963b10b96c33a445';
+    r'a206e61a9b0f56e361d78ba489a6913f536d717c';
 
-/// State controller for Network read/fetch APIs.
-///
-/// Covers:
-///   - [fetchNetworkConnection]  → GET SocialGraphController/new_connection_list
-///   - [fetchMyConnection]       → GET SocialGraphController/new_my_connection_list
-///   - [fetchSendRequestList]    → GET SocialGraphController/new_get_send_request_list
-///   - [fetchInvitationList]     → GET SocialGraphController/new_invitation_list
-///   - [fetchCancelRequest]      → GET SocialGraphController/new_cancel_connection_request
-///   - [fetchRemoveConnection]   → GET SocialGraphController/new_remove_user
-///
-/// Copied from [NetworkListController].
+/// See also [NetworkListController].
 @ProviderFor(NetworkListController)
 final networkListControllerProvider =
     AutoDisposeNotifierProvider<
@@ -38,18 +28,9 @@ final networkListControllerProvider =
 typedef _$NetworkListController =
     AutoDisposeNotifier<AsyncValue<NetworkResponse?>>;
 String _$networkActionControllerHash() =>
-    r'e08710e6fb704783bc161eee00a8844b4d315471';
+    r'c3983833b4877bcf99a7a0a03b4764d64795ba19';
 
-/// State controller for Network action POST APIs.
-///
-/// Covers:
-///   - [sendRequest]       → POST SocialGraphController/new_send_request       (@FormUrlEncoded)
-///   - [acceptRequest]     → POST SocialGraphController/new_accept_request     (@FormUrlEncoded)
-///   - [rejectRequest]     → POST SocialGraphController/new_reject_request     (@FormUrlEncoded)
-///   - [connectionDetails] → POST SocialGraphController/connection_list_details (@FormUrlEncoded)
-///   - [blockConnection]   → POST SocialGraphController/new_user_block         (@FormUrlEncoded)
-///
-/// Copied from [NetworkActionController].
+/// See also [NetworkActionController].
 @ProviderFor(NetworkActionController)
 final networkActionControllerProvider =
     AutoDisposeNotifierProvider<
