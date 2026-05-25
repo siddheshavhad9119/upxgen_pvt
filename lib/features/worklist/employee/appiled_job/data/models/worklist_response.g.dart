@@ -9,8 +9,8 @@ part of 'worklist_response.dart';
 _$WorklistResponseImpl _$$WorklistResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$WorklistResponseImpl(
-  code: json['code'] as String? ?? '',
-  status: json['status'] as String? ?? '',
+  code: _parseSafeString(json['code']),
+  status: _parseSafeString(json['status']),
   data:
       (json['data'] as List<dynamic>?)
           ?.map((e) => WorklistData.fromJson(e as Map<String, dynamic>))
@@ -21,7 +21,7 @@ _$WorklistResponseImpl _$$WorklistResponseImplFromJson(
           ?.map((e) => Category.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
-  message: json['message'] as String? ?? '',
+  message: _parseSafeString(json['message']),
 );
 
 Map<String, dynamic> _$$WorklistResponseImplToJson(
@@ -36,50 +36,50 @@ Map<String, dynamic> _$$WorklistResponseImplToJson(
 
 _$WorklistDataImpl _$$WorklistDataImplFromJson(Map<String, dynamic> json) =>
     _$WorklistDataImpl(
-      id: json['id'] as String? ?? '',
-      user_id: json['user_id'] as String? ?? '',
-      user_name: json['user_name'] as String? ?? '',
-      name: json['name'] as String? ?? '',
-      profile_image: json['profile_image'] as String? ?? '',
-      save_job_id: json['save_job_id'] as String? ?? '',
-      title: json['title'] as String? ?? '',
-      description: json['description'] as String? ?? '',
-      location: json['location'] as String? ?? '',
-      employer_select_status: json['employer_select_status'] as String? ?? '',
-      created_date: json['created_date'] as String? ?? '',
-      aadhar_no: json['aadhar_no'] as String? ?? '',
-      mobile_no: json['mobile_no'] as String? ?? '',
-      company_name: json['company_name'] as String? ?? '',
-      gender: json['gender'] as String? ?? '',
-      education: json['education'] as String? ?? '',
-      experience: json['experience'] as String? ?? '',
-      image: json['image'] as String? ?? '',
-      salary_range: json['salary_range'] as String? ?? '',
-      salary_range_id: json['salary_range_id'] as String? ?? '',
-      salary: json['salary'] as String? ?? '',
-      salary_amount: json['salary_amount'] as String? ?? '',
-      salary_type_id: json['salary_type_id'] as String? ?? '',
-      salary_type: json['salary_type'] as String? ?? '',
-      key_responsibilities: json['key_responsibilities'] as String? ?? '',
-      qualification: json['qualification'] as String? ?? '',
-      company_description: json['company_description'] as String? ?? '',
-      main_category_name: json['main_category_name'] as String? ?? '',
-      apply_status: json['apply_status'] as String? ?? '',
-      save_status: json['save_status'] as String?,
-      job_request_status: json['job_request_status'] as String? ?? '',
-      job_request_date: json['job_request_date'] as String? ?? '',
-      jab_request_id: json['jab_request_id'] as String? ?? '',
-      job_expiry_date: json['job_expiry_date'] as String? ?? '',
-      job_id: json['job_id'] as String? ?? '',
-      state_id: json['state_id'] as String? ?? '',
-      district_id: json['district_id'] as String? ?? '',
-      gender_id: json['gender_id'] as String? ?? '',
-      education_id: json['education_id'] as String? ?? '',
-      main_category_id: json['main_category_id'] as String? ?? '',
-      state_name: json['state_name'] as String? ?? '',
-      district_name: json['district_name'] as String? ?? '',
-      save_date: json['save_date'] as String? ?? '',
-      apply_date: json['apply_date'] as String? ?? '',
+      id: _parseSafeString(json['id']),
+      user_id: _parseSafeString(json['user_id']),
+      user_name: _parseSafeString(json['user_name']),
+      name: _parseSafeString(json['name']),
+      profile_image: _parseSafeString(json['profile_image']),
+      save_job_id: _parseSafeString(json['save_job_id']),
+      title: _parseSafeString(json['title']),
+      description: _parseSafeString(json['description']),
+      location: _parseSafeString(json['location']),
+      employer_select_status: _parseSafeString(json['employer_select_status']),
+      created_date: _parseSafeString(json['created_date']),
+      aadhar_no: _parseSafeString(json['aadhar_no']),
+      mobile_no: _parseSafeString(json['mobile_no']),
+      company_name: _parseSafeString(json['company_name']),
+      gender: _parseSafeString(json['gender']),
+      education: _parseSafeString(json['education']),
+      experience: _parseSafeString(json['experience']),
+      image: _parseSafeString(json['image']),
+      salary_range: _parseSafeString(json['salary_range']),
+      salary_range_id: _parseSafeString(json['salary_range_id']),
+      salary: _parseSafeString(json['salary']),
+      salary_amount: _parseSafeString(json['salary_amount']),
+      salary_type_id: _parseSafeString(json['salary_type_id']),
+      salary_type: _parseSafeString(json['salary_type']),
+      key_responsibilities: _parseSafeString(json['key_responsibilities']),
+      qualification: _parseSafeString(json['qualification']),
+      company_description: _parseSafeString(json['company_description']),
+      main_category_name: _parseSafeString(json['main_category_name']),
+      apply_status: _parseSafeString(json['apply_status']),
+      save_status: _parseSafeString(json['save_status']),
+      job_request_status: _parseSafeString(json['job_request_status']),
+      job_request_date: _parseSafeString(json['job_request_date']),
+      jab_request_id: _parseSafeString(json['jab_request_id']),
+      job_expiry_date: _parseSafeString(json['job_expiry_date']),
+      job_id: _parseSafeString(json['job_id']),
+      state_id: _parseSafeString(json['state_id']),
+      district_id: _parseSafeString(json['district_id']),
+      gender_id: _parseSafeString(json['gender_id']),
+      education_id: _parseSafeString(json['education_id']),
+      main_category_id: _parseSafeString(json['main_category_id']),
+      state_name: _parseSafeString(json['state_name']),
+      district_name: _parseSafeString(json['district_name']),
+      save_date: _parseSafeString(json['save_date']),
+      apply_date: _parseSafeString(json['apply_date']),
       job_types:
           (json['job_types'] as List<dynamic>?)
               ?.map((e) => JobType.fromJson(e as Map<String, dynamic>))
@@ -150,10 +150,10 @@ Map<String, dynamic> _$$WorklistDataImplToJson(_$WorklistDataImpl instance) =>
 
 _$JobTypeImpl _$$JobTypeImplFromJson(Map<String, dynamic> json) =>
     _$JobTypeImpl(
-      job_type_ids: json['job_type_ids'] as String? ?? '',
-      id: json['id'] as String? ?? '',
-      job_type_names: json['job_type_names'] as String? ?? '',
-      job_type: json['job_type'] as String? ?? '',
+      job_type_ids: _parseSafeString(json['job_type_ids']),
+      id: _parseSafeString(json['id']),
+      job_type_names: _parseSafeString(json['job_type_names']),
+      job_type: _parseSafeString(json['job_type']),
     );
 
 Map<String, dynamic> _$$JobTypeImplToJson(_$JobTypeImpl instance) =>
@@ -166,11 +166,15 @@ Map<String, dynamic> _$$JobTypeImplToJson(_$JobTypeImpl instance) =>
 
 _$CategoryImpl _$$CategoryImplFromJson(Map<String, dynamic> json) =>
     _$CategoryImpl(
-      category_ids: json['category_ids'] as String? ?? '',
-      vacancies: json['vacancies'] as String? ?? '',
-      category_names: json['category_names'] as String? ?? '',
-      isSelected: json['isSelected'] as bool? ?? false,
-      category_applied: json['category_applied'] as bool? ?? false,
+      category_ids: _parseSafeString(json['category_ids']),
+      vacancies: _parseSafeString(json['vacancies']),
+      category_names: _parseSafeString(json['category_names']),
+      isSelected: json['isSelected'] == null
+          ? false
+          : _parseSafeBool(json['isSelected']),
+      category_applied: json['category_applied'] == null
+          ? false
+          : _parseSafeBool(json['category_applied']),
     );
 
 Map<String, dynamic> _$$CategoryImplToJson(_$CategoryImpl instance) =>
@@ -184,9 +188,9 @@ Map<String, dynamic> _$$CategoryImplToJson(_$CategoryImpl instance) =>
 
 _$SubCategoryImpl _$$SubCategoryImplFromJson(Map<String, dynamic> json) =>
     _$SubCategoryImpl(
-      vacancies: json['vacancies'] as String? ?? '',
-      sub_category_ids: json['sub_category_ids'] as String? ?? '',
-      sub_category_names: json['sub_category_names'] as String? ?? '',
+      vacancies: _parseSafeString(json['vacancies']),
+      sub_category_ids: _parseSafeString(json['sub_category_ids']),
+      sub_category_names: _parseSafeString(json['sub_category_names']),
     );
 
 Map<String, dynamic> _$$SubCategoryImplToJson(_$SubCategoryImpl instance) =>
@@ -199,8 +203,8 @@ Map<String, dynamic> _$$SubCategoryImplToJson(_$SubCategoryImpl instance) =>
 _$ApplyVacancyRequestImpl _$$ApplyVacancyRequestImplFromJson(
   Map<String, dynamic> json,
 ) => _$ApplyVacancyRequestImpl(
-  user_id: json['user_id'] as String? ?? '',
-  job_id: json['job_id'] as String? ?? '',
+  user_id: _parseSafeString(json['user_id']),
+  job_id: _parseSafeString(json['job_id']),
   category_id:
       (json['category_id'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -219,9 +223,9 @@ Map<String, dynamic> _$$ApplyVacancyRequestImplToJson(
 _$ApplyVacancyResponseImpl _$$ApplyVacancyResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$ApplyVacancyResponseImpl(
-  code: json['code'] as String? ?? '',
-  status: json['status'] as String? ?? '',
-  message: json['message'] as String? ?? '',
+  code: _parseSafeString(json['code']),
+  status: _parseSafeString(json['status']),
+  message: _parseSafeString(json['message']),
 );
 
 Map<String, dynamic> _$$ApplyVacancyResponseImplToJson(
