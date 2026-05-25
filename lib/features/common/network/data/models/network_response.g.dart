@@ -25,9 +25,9 @@ Map<String, dynamic> _$$NetworkImplToJson(_$NetworkImpl instance) =>
 _$NetworkResponseImpl _$$NetworkResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$NetworkResponseImpl(
-  code: (json['code'] ?? '').toString(),
+  code: json['code'] as String? ?? '',
   status: json['status'] as String? ?? '',
-  count: (json['count'] ?? '').toString(),
+  count: json['count'] as String? ?? '',
   message: json['message'] as String? ?? '',
   position: (json['position'] as num?)?.toInt(),
   data:

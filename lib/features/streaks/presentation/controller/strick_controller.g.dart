@@ -6,7 +6,7 @@ part of 'strick_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$strickControllerHash() => r'c0ecc4b8f7665180d35e9d04c782e39a5d960641';
+String _$strickControllerHash() => r'013ac26f8d5da5750b96a264595fc52e8032bdd2';
 
 /// State controller for the Streak Summary API.
 ///
