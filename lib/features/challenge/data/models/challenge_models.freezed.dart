@@ -21,9 +21,10 @@ ChallengeResponse _$ChallengeResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChallengeResponse {
-  int get code => throw _privateConstructorUsedError;
-  String get status => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeInt)
+  int? get code => throw _privateConstructorUsedError;
+  String? get status => throw _privateConstructorUsedError;
+  String? get message => throw _privateConstructorUsedError;
   List<ChallengeData> get data => throw _privateConstructorUsedError;
 
   /// Serializes this ChallengeResponse to a JSON map.
@@ -44,9 +45,9 @@ abstract class $ChallengeResponseCopyWith<$Res> {
   ) = _$ChallengeResponseCopyWithImpl<$Res, ChallengeResponse>;
   @useResult
   $Res call({
-    int code,
-    String status,
-    String message,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
+    String? status,
+    String? message,
     List<ChallengeData> data,
   });
 }
@@ -66,25 +67,25 @@ class _$ChallengeResponseCopyWithImpl<$Res, $Val extends ChallengeResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? status = null,
-    Object? message = null,
+    Object? code = freezed,
+    Object? status = freezed,
+    Object? message = freezed,
     Object? data = null,
   }) {
     return _then(
       _value.copyWith(
-            code: null == code
+            code: freezed == code
                 ? _value.code
                 : code // ignore: cast_nullable_to_non_nullable
-                      as int,
-            status: null == status
+                      as int?,
+            status: freezed == status
                 ? _value.status
                 : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            message: null == message
+                      as String?,
+            message: freezed == message
                 ? _value.message
                 : message // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             data: null == data
                 ? _value.data
                 : data // ignore: cast_nullable_to_non_nullable
@@ -105,9 +106,9 @@ abstract class _$$ChallengeResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int code,
-    String status,
-    String message,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
+    String? status,
+    String? message,
     List<ChallengeData> data,
   });
 }
@@ -126,25 +127,25 @@ class __$$ChallengeResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? status = null,
-    Object? message = null,
+    Object? code = freezed,
+    Object? status = freezed,
+    Object? message = freezed,
     Object? data = null,
   }) {
     return _then(
       _$ChallengeResponseImpl(
-        code: null == code
+        code: freezed == code
             ? _value.code
             : code // ignore: cast_nullable_to_non_nullable
-                  as int,
-        status: null == status
+                  as int?,
+        status: freezed == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        message: null == message
+                  as String?,
+        message: freezed == message
             ? _value.message
             : message // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         data: null == data
             ? _value._data
             : data // ignore: cast_nullable_to_non_nullable
@@ -158,9 +159,9 @@ class __$$ChallengeResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeResponseImpl implements _ChallengeResponse {
   const _$ChallengeResponseImpl({
-    required this.code,
-    required this.status,
-    required this.message,
+    @JsonKey(fromJson: _parseSafeInt) this.code,
+    this.status,
+    this.message,
     final List<ChallengeData> data = const [],
   }) : _data = data;
 
@@ -168,11 +169,12 @@ class _$ChallengeResponseImpl implements _ChallengeResponse {
       _$$ChallengeResponseImplFromJson(json);
 
   @override
-  final int code;
+  @JsonKey(fromJson: _parseSafeInt)
+  final int? code;
   @override
-  final String status;
+  final String? status;
   @override
-  final String message;
+  final String? message;
   final List<ChallengeData> _data;
   @override
   @JsonKey()
@@ -227,9 +229,9 @@ class _$ChallengeResponseImpl implements _ChallengeResponse {
 
 abstract class _ChallengeResponse implements ChallengeResponse {
   const factory _ChallengeResponse({
-    required final int code,
-    required final String status,
-    required final String message,
+    @JsonKey(fromJson: _parseSafeInt) final int? code,
+    final String? status,
+    final String? message,
     final List<ChallengeData> data,
   }) = _$ChallengeResponseImpl;
 
@@ -237,11 +239,12 @@ abstract class _ChallengeResponse implements ChallengeResponse {
       _$ChallengeResponseImpl.fromJson;
 
   @override
-  int get code;
+  @JsonKey(fromJson: _parseSafeInt)
+  int? get code;
   @override
-  String get status;
+  String? get status;
   @override
-  String get message;
+  String? get message;
   @override
   List<ChallengeData> get data;
 
@@ -259,10 +262,12 @@ ChallengeData _$ChallengeDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChallengeData {
-  int get id => throw _privateConstructorUsedError;
-  String get typeName => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  String get image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'type_name')
+  String? get typeName => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  String? get image => throw _privateConstructorUsedError;
 
   /// Serializes this ChallengeData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -281,7 +286,12 @@ abstract class $ChallengeDataCopyWith<$Res> {
     $Res Function(ChallengeData) then,
   ) = _$ChallengeDataCopyWithImpl<$Res, ChallengeData>;
   @useResult
-  $Res call({int id, String typeName, String description, String image});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(name: 'type_name') String? typeName,
+    String? description,
+    String? image,
+  });
 }
 
 /// @nodoc
@@ -299,29 +309,29 @@ class _$ChallengeDataCopyWithImpl<$Res, $Val extends ChallengeData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? typeName = null,
-    Object? description = null,
-    Object? image = null,
+    Object? id = freezed,
+    Object? typeName = freezed,
+    Object? description = freezed,
+    Object? image = freezed,
   }) {
     return _then(
       _value.copyWith(
-            id: null == id
+            id: freezed == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            typeName: null == typeName
+                      as String?,
+            typeName: freezed == typeName
                 ? _value.typeName
                 : typeName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: null == description
+                      as String?,
+            description: freezed == description
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            image: null == image
+                      as String?,
+            image: freezed == image
                 ? _value.image
                 : image // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
           )
           as $Val,
     );
@@ -337,7 +347,12 @@ abstract class _$$ChallengeDataImplCopyWith<$Res>
   ) = __$$ChallengeDataImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String typeName, String description, String image});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(name: 'type_name') String? typeName,
+    String? description,
+    String? image,
+  });
 }
 
 /// @nodoc
@@ -354,29 +369,29 @@ class __$$ChallengeDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? typeName = null,
-    Object? description = null,
-    Object? image = null,
+    Object? id = freezed,
+    Object? typeName = freezed,
+    Object? description = freezed,
+    Object? image = freezed,
   }) {
     return _then(
       _$ChallengeDataImpl(
-        id: null == id
+        id: freezed == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        typeName: null == typeName
+                  as String?,
+        typeName: freezed == typeName
             ? _value.typeName
             : typeName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: null == description
+                  as String?,
+        description: freezed == description
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        image: null == image
+                  as String?,
+        image: freezed == image
             ? _value.image
             : image // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
       ),
     );
   }
@@ -386,23 +401,25 @@ class __$$ChallengeDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeDataImpl implements _ChallengeData {
   const _$ChallengeDataImpl({
-    required this.id,
-    required this.typeName,
-    required this.description,
-    required this.image,
+    @JsonKey(fromJson: _parseSafeString) this.id,
+    @JsonKey(name: 'type_name') this.typeName,
+    this.description,
+    this.image,
   });
 
   factory _$ChallengeDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$ChallengeDataImplFromJson(json);
 
   @override
-  final int id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? id;
   @override
-  final String typeName;
+  @JsonKey(name: 'type_name')
+  final String? typeName;
   @override
-  final String description;
+  final String? description;
   @override
-  final String image;
+  final String? image;
 
   @override
   String toString() {
@@ -443,23 +460,25 @@ class _$ChallengeDataImpl implements _ChallengeData {
 
 abstract class _ChallengeData implements ChallengeData {
   const factory _ChallengeData({
-    required final int id,
-    required final String typeName,
-    required final String description,
-    required final String image,
+    @JsonKey(fromJson: _parseSafeString) final String? id,
+    @JsonKey(name: 'type_name') final String? typeName,
+    final String? description,
+    final String? image,
   }) = _$ChallengeDataImpl;
 
   factory _ChallengeData.fromJson(Map<String, dynamic> json) =
       _$ChallengeDataImpl.fromJson;
 
   @override
-  int get id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get id;
   @override
-  String get typeName;
+  @JsonKey(name: 'type_name')
+  String? get typeName;
   @override
-  String get description;
+  String? get description;
   @override
-  String get image;
+  String? get image;
 
   /// Create a copy of ChallengeData
   /// with the given fields replaced by the non-null parameter values.

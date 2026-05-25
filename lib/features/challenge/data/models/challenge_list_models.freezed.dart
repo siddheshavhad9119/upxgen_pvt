@@ -266,7 +266,7 @@ ChallengeListData _$ChallengeListDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChallengeListData {
-  @JsonKey(name: 'type_id')
+  @JsonKey(name: 'type_id', fromJson: _parseSafeString)
   String? get typeId => throw _privateConstructorUsedError;
   @JsonKey(name: 'type_name')
   String? get typeName => throw _privateConstructorUsedError;
@@ -291,7 +291,7 @@ abstract class $ChallengeListDataCopyWith<$Res> {
   ) = _$ChallengeListDataCopyWithImpl<$Res, ChallengeListData>;
   @useResult
   $Res call({
-    @JsonKey(name: 'type_id') String? typeId,
+    @JsonKey(name: 'type_id', fromJson: _parseSafeString) String? typeId,
     @JsonKey(name: 'type_name') String? typeName,
     String? image,
     List<ChallengeItem> challenges,
@@ -352,7 +352,7 @@ abstract class _$$ChallengeListDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'type_id') String? typeId,
+    @JsonKey(name: 'type_id', fromJson: _parseSafeString) String? typeId,
     @JsonKey(name: 'type_name') String? typeName,
     String? image,
     List<ChallengeItem> challenges,
@@ -405,7 +405,7 @@ class __$$ChallengeListDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeListDataImpl implements _ChallengeListData {
   const _$ChallengeListDataImpl({
-    @JsonKey(name: 'type_id') this.typeId,
+    @JsonKey(name: 'type_id', fromJson: _parseSafeString) this.typeId,
     @JsonKey(name: 'type_name') this.typeName,
     this.image,
     final List<ChallengeItem> challenges = const [],
@@ -415,7 +415,7 @@ class _$ChallengeListDataImpl implements _ChallengeListData {
       _$$ChallengeListDataImplFromJson(json);
 
   @override
-  @JsonKey(name: 'type_id')
+  @JsonKey(name: 'type_id', fromJson: _parseSafeString)
   final String? typeId;
   @override
   @JsonKey(name: 'type_name')
@@ -480,7 +480,7 @@ class _$ChallengeListDataImpl implements _ChallengeListData {
 
 abstract class _ChallengeListData implements ChallengeListData {
   const factory _ChallengeListData({
-    @JsonKey(name: 'type_id') final String? typeId,
+    @JsonKey(name: 'type_id', fromJson: _parseSafeString) final String? typeId,
     @JsonKey(name: 'type_name') final String? typeName,
     final String? image,
     final List<ChallengeItem> challenges,
@@ -490,7 +490,7 @@ abstract class _ChallengeListData implements ChallengeListData {
       _$ChallengeListDataImpl.fromJson;
 
   @override
-  @JsonKey(name: 'type_id')
+  @JsonKey(name: 'type_id', fromJson: _parseSafeString)
   String? get typeId;
   @override
   @JsonKey(name: 'type_name')
@@ -514,16 +514,17 @@ ChallengeItem _$ChallengeItemFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChallengeItem {
+  @JsonKey(fromJson: _parseSafeString)
   String? get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   String? get userId => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_name')
   String? get userName => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_image')
   String? get userImage => throw _privateConstructorUsedError;
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   String? get averageRating => throw _privateConstructorUsedError;
-  @JsonKey(name: 'challenge_type_id')
+  @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
   String? get challengeTypeId => throw _privateConstructorUsedError;
   String? get title => throw _privateConstructorUsedError;
   @JsonKey(name: 'applied_status')
@@ -541,7 +542,7 @@ mixin _$ChallengeItem {
   String? get endDate => throw _privateConstructorUsedError;
   String? get duration => throw _privateConstructorUsedError;
   String? get status => throw _privateConstructorUsedError;
-  @JsonKey(name: 'applied_users_count')
+  @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
   String? get appliedUsersCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'live_status')
   String? get liveStatus => throw _privateConstructorUsedError;
@@ -565,12 +566,14 @@ abstract class $ChallengeItemCopyWith<$Res> {
   ) = _$ChallengeItemCopyWithImpl<$Res, ChallengeItem>;
   @useResult
   $Res call({
-    String? id,
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_image') String? userImage,
-    @JsonKey(name: 'average_rating') String? averageRating,
-    @JsonKey(name: 'challenge_type_id') String? challengeTypeId,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    String? averageRating,
+    @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
+    String? challengeTypeId,
     String? title,
     @JsonKey(name: 'applied_status') String? appliedStatus,
     @JsonKey(name: 'edit_status') bool? editStatus,
@@ -583,7 +586,8 @@ abstract class $ChallengeItemCopyWith<$Res> {
     @JsonKey(name: 'end_date') String? endDate,
     String? duration,
     String? status,
-    @JsonKey(name: 'applied_users_count') String? appliedUsersCount,
+    @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
+    String? appliedUsersCount,
     @JsonKey(name: 'live_status') String? liveStatus,
     List<ChallengeDocument> documents,
   });
@@ -718,12 +722,14 @@ abstract class _$$ChallengeItemImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String? id,
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_image') String? userImage,
-    @JsonKey(name: 'average_rating') String? averageRating,
-    @JsonKey(name: 'challenge_type_id') String? challengeTypeId,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    String? averageRating,
+    @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
+    String? challengeTypeId,
     String? title,
     @JsonKey(name: 'applied_status') String? appliedStatus,
     @JsonKey(name: 'edit_status') bool? editStatus,
@@ -736,7 +742,8 @@ abstract class _$$ChallengeItemImplCopyWith<$Res>
     @JsonKey(name: 'end_date') String? endDate,
     String? duration,
     String? status,
-    @JsonKey(name: 'applied_users_count') String? appliedUsersCount,
+    @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
+    String? appliedUsersCount,
     @JsonKey(name: 'live_status') String? liveStatus,
     List<ChallengeDocument> documents,
   });
@@ -863,12 +870,14 @@ class __$$ChallengeItemImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeItemImpl implements _ChallengeItem {
   const _$ChallengeItemImpl({
-    this.id,
-    @JsonKey(name: 'user_id') this.userId,
+    @JsonKey(fromJson: _parseSafeString) this.id,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) this.userId,
     @JsonKey(name: 'user_name') this.userName,
     @JsonKey(name: 'user_image') this.userImage,
-    @JsonKey(name: 'average_rating') this.averageRating,
-    @JsonKey(name: 'challenge_type_id') this.challengeTypeId,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    this.averageRating,
+    @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
+    this.challengeTypeId,
     this.title,
     @JsonKey(name: 'applied_status') this.appliedStatus,
     @JsonKey(name: 'edit_status') this.editStatus,
@@ -880,7 +889,8 @@ class _$ChallengeItemImpl implements _ChallengeItem {
     @JsonKey(name: 'end_date') this.endDate,
     this.duration,
     this.status,
-    @JsonKey(name: 'applied_users_count') this.appliedUsersCount,
+    @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
+    this.appliedUsersCount,
     @JsonKey(name: 'live_status') this.liveStatus,
     final List<ChallengeDocument> documents = const [],
   }) : _documents = documents;
@@ -889,9 +899,10 @@ class _$ChallengeItemImpl implements _ChallengeItem {
       _$$ChallengeItemImplFromJson(json);
 
   @override
+  @JsonKey(fromJson: _parseSafeString)
   final String? id;
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   final String? userId;
   @override
   @JsonKey(name: 'user_name')
@@ -900,10 +911,10 @@ class _$ChallengeItemImpl implements _ChallengeItem {
   @JsonKey(name: 'user_image')
   final String? userImage;
   @override
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   final String? averageRating;
   @override
-  @JsonKey(name: 'challenge_type_id')
+  @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
   final String? challengeTypeId;
   @override
   final String? title;
@@ -932,7 +943,7 @@ class _$ChallengeItemImpl implements _ChallengeItem {
   @override
   final String? status;
   @override
-  @JsonKey(name: 'applied_users_count')
+  @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
   final String? appliedUsersCount;
   @override
   @JsonKey(name: 'live_status')
@@ -1040,12 +1051,14 @@ class _$ChallengeItemImpl implements _ChallengeItem {
 
 abstract class _ChallengeItem implements ChallengeItem {
   const factory _ChallengeItem({
-    final String? id,
-    @JsonKey(name: 'user_id') final String? userId,
+    @JsonKey(fromJson: _parseSafeString) final String? id,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) final String? userId,
     @JsonKey(name: 'user_name') final String? userName,
     @JsonKey(name: 'user_image') final String? userImage,
-    @JsonKey(name: 'average_rating') final String? averageRating,
-    @JsonKey(name: 'challenge_type_id') final String? challengeTypeId,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    final String? averageRating,
+    @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
+    final String? challengeTypeId,
     final String? title,
     @JsonKey(name: 'applied_status') final String? appliedStatus,
     @JsonKey(name: 'edit_status') final bool? editStatus,
@@ -1058,7 +1071,8 @@ abstract class _ChallengeItem implements ChallengeItem {
     @JsonKey(name: 'end_date') final String? endDate,
     final String? duration,
     final String? status,
-    @JsonKey(name: 'applied_users_count') final String? appliedUsersCount,
+    @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
+    final String? appliedUsersCount,
     @JsonKey(name: 'live_status') final String? liveStatus,
     final List<ChallengeDocument> documents,
   }) = _$ChallengeItemImpl;
@@ -1067,9 +1081,10 @@ abstract class _ChallengeItem implements ChallengeItem {
       _$ChallengeItemImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _parseSafeString)
   String? get id;
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   String? get userId;
   @override
   @JsonKey(name: 'user_name')
@@ -1078,10 +1093,10 @@ abstract class _ChallengeItem implements ChallengeItem {
   @JsonKey(name: 'user_image')
   String? get userImage;
   @override
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   String? get averageRating;
   @override
-  @JsonKey(name: 'challenge_type_id')
+  @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString)
   String? get challengeTypeId;
   @override
   String? get title;
@@ -1110,7 +1125,7 @@ abstract class _ChallengeItem implements ChallengeItem {
   @override
   String? get status;
   @override
-  @JsonKey(name: 'applied_users_count')
+  @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString)
   String? get appliedUsersCount;
   @override
   @JsonKey(name: 'live_status')

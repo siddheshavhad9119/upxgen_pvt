@@ -3,6 +3,19 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'challenge_details_models.freezed.dart';
 part 'challenge_details_models.g.dart';
 
+int? _parseSafeInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is double) return value.toInt();
+  if (value is String) return int.tryParse(value);
+  return null;
+}
+
+String? _parseSafeString(dynamic value) {
+  if (value == null) return null;
+  return value.toString();
+}
+
 // ---------------------------------------------------------------------------
 // ChallengeDetailsResponse
 // ---------------------------------------------------------------------------
@@ -10,7 +23,7 @@ part 'challenge_details_models.g.dart';
 @freezed
 class ChallengeDetailsResponse with _$ChallengeDetailsResponse {
   const factory ChallengeDetailsResponse({
-    int? code,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
     String? status,
     String? message,
     @Default([]) List<ChallengeDetailsData> data,
@@ -23,7 +36,7 @@ class ChallengeDetailsResponse with _$ChallengeDetailsResponse {
 @freezed
 class ChallengeDetailsData with _$ChallengeDetailsData {
   const factory ChallengeDetailsData({
-    @JsonKey(name: 'challenge_id') String? challengeId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString) String? challengeId,
     @JsonKey(name: 'challenge_type') ChallengeType? challengeType,
     String? title,
     @JsonKey(name: 'proposed_problem_statement') String? proposedProblemStatement,
@@ -50,7 +63,7 @@ class ChallengeDetailsData with _$ChallengeDetailsData {
 @freezed
 class ChallengeType with _$ChallengeType {
   const factory ChallengeType({
-    int? id,
+    @JsonKey(fromJson: _parseSafeInt) int? id,
     String? name,
     String? image,
   }) = _ChallengeType;
@@ -62,7 +75,7 @@ class ChallengeType with _$ChallengeType {
 @freezed
 class ChallengeDocumentDetail with _$ChallengeDocumentDetail {
   const factory ChallengeDocumentDetail({
-    @JsonKey(name: 'document_id') String? documentId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString) String? documentId,
     @JsonKey(name: 'file_name') String? fileName,
     @JsonKey(name: 'file_url') String? fileUrl,
   }) = _ChallengeDocumentDetail;
@@ -74,14 +87,14 @@ class ChallengeDocumentDetail with _$ChallengeDocumentDetail {
 @freezed
 class AppliedUser with _$AppliedUser {
   const factory AppliedUser({
-    @JsonKey(name: 'apply_id') String? applyId,
-    @JsonKey(name: 'applicant_user_id') String? applicantUserId,
-    @JsonKey(name: 'challenge_id') String? challengeId,
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) String? applyId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString) String? applicantUserId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString) String? challengeId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_email') String? userEmail,
     String? designation,
-    @JsonKey(name: 'user_mobile') String? userMobile,
+    @JsonKey(name: 'user_mobile', fromJson: _parseSafeString) String? userMobile,
     @JsonKey(name: 'user_image') String? userImage,
     @JsonKey(name: 'apply_date') String? applyDate,
     @JsonKey(name: 'applied_status') String? appliedStatus,
@@ -99,12 +112,12 @@ class AppliedUser with _$AppliedUser {
 @freezed
 class PostedBy with _$PostedBy {
   const factory PostedBy({
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     String? name,
     String? email,
     String? mobile,
     String? image,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString) String? averageRating,
   }) = _PostedBy;
 
   factory PostedBy.fromJson(Map<String, dynamic> json) =>
@@ -118,7 +131,7 @@ class PostedBy with _$PostedBy {
 @freezed
 class ApplicantResponse with _$ApplicantResponse {
   const factory ApplicantResponse({
-    int? code,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
     String? status,
     String? message,
     @Default([]) List<ApplicantData> data,
@@ -131,13 +144,13 @@ class ApplicantResponse with _$ApplicantResponse {
 @freezed
 class ApplicantData with _$ApplicantData {
   const factory ApplicantData({
-    @JsonKey(name: 'apply_id') String? applyId,
-    @JsonKey(name: 'challenge_id') String? challengeId,
-    @JsonKey(name: 'applicant_user_id') String? applicantUserId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) String? applyId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString) String? challengeId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString) String? applicantUserId,
     @JsonKey(name: 'applicant_name') String? applicantName,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString) String? averageRating,
     @JsonKey(name: 'applicant_email') String? applicantEmail,
-    @JsonKey(name: 'applicant_mobile') String? applicantMobile,
+    @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString) String? applicantMobile,
     @JsonKey(name: 'user_image') String? userImage,
     @JsonKey(name: 'applicant_profile_image') String? applicantProfileImage,
     @JsonKey(name: 'apply_date') String? applyDate,
@@ -154,7 +167,7 @@ class ApplicantData with _$ApplicantData {
 @freezed
 class ApplicantDocument with _$ApplicantDocument {
   const factory ApplicantDocument({
-    @JsonKey(name: 'document_id') String? docId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString) String? docId,
     @JsonKey(name: 'file_name') String? fileName,
     @JsonKey(name: 'file_url') String? fileUrl,
   }) = _ApplicantDocument;

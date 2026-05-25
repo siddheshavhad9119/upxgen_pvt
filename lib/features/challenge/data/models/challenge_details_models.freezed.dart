@@ -23,6 +23,7 @@ ChallengeDetailsResponse _$ChallengeDetailsResponseFromJson(
 
 /// @nodoc
 mixin _$ChallengeDetailsResponse {
+  @JsonKey(fromJson: _parseSafeInt)
   int? get code => throw _privateConstructorUsedError;
   String? get status => throw _privateConstructorUsedError;
   String? get message => throw _privateConstructorUsedError;
@@ -46,7 +47,7 @@ abstract class $ChallengeDetailsResponseCopyWith<$Res> {
   ) = _$ChallengeDetailsResponseCopyWithImpl<$Res, ChallengeDetailsResponse>;
   @useResult
   $Res call({
-    int? code,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
     String? status,
     String? message,
     List<ChallengeDetailsData> data,
@@ -110,7 +111,7 @@ abstract class _$$ChallengeDetailsResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int? code,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
     String? status,
     String? message,
     List<ChallengeDetailsData> data,
@@ -167,7 +168,7 @@ class __$$ChallengeDetailsResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeDetailsResponseImpl implements _ChallengeDetailsResponse {
   const _$ChallengeDetailsResponseImpl({
-    this.code,
+    @JsonKey(fromJson: _parseSafeInt) this.code,
     this.status,
     this.message,
     final List<ChallengeDetailsData> data = const [],
@@ -177,6 +178,7 @@ class _$ChallengeDetailsResponseImpl implements _ChallengeDetailsResponse {
       _$$ChallengeDetailsResponseImplFromJson(json);
 
   @override
+  @JsonKey(fromJson: _parseSafeInt)
   final int? code;
   @override
   final String? status;
@@ -236,7 +238,7 @@ class _$ChallengeDetailsResponseImpl implements _ChallengeDetailsResponse {
 
 abstract class _ChallengeDetailsResponse implements ChallengeDetailsResponse {
   const factory _ChallengeDetailsResponse({
-    final int? code,
+    @JsonKey(fromJson: _parseSafeInt) final int? code,
     final String? status,
     final String? message,
     final List<ChallengeDetailsData> data,
@@ -246,6 +248,7 @@ abstract class _ChallengeDetailsResponse implements ChallengeDetailsResponse {
       _$ChallengeDetailsResponseImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _parseSafeInt)
   int? get code;
   @override
   String? get status;
@@ -268,7 +271,7 @@ ChallengeDetailsData _$ChallengeDetailsDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChallengeDetailsData {
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   String? get challengeId => throw _privateConstructorUsedError;
   @JsonKey(name: 'challenge_type')
   ChallengeType? get challengeType => throw _privateConstructorUsedError;
@@ -311,7 +314,8 @@ abstract class $ChallengeDetailsDataCopyWith<$Res> {
   ) = _$ChallengeDetailsDataCopyWithImpl<$Res, ChallengeDetailsData>;
   @useResult
   $Res call({
-    @JsonKey(name: 'challenge_id') String? challengeId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    String? challengeId,
     @JsonKey(name: 'challenge_type') ChallengeType? challengeType,
     String? title,
     @JsonKey(name: 'proposed_problem_statement')
@@ -453,7 +457,8 @@ abstract class _$$ChallengeDetailsDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'challenge_id') String? challengeId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    String? challengeId,
     @JsonKey(name: 'challenge_type') ChallengeType? challengeType,
     String? title,
     @JsonKey(name: 'proposed_problem_statement')
@@ -571,7 +576,7 @@ class __$$ChallengeDetailsDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeDetailsDataImpl implements _ChallengeDetailsData {
   const _$ChallengeDetailsDataImpl({
-    @JsonKey(name: 'challenge_id') this.challengeId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString) this.challengeId,
     @JsonKey(name: 'challenge_type') this.challengeType,
     this.title,
     @JsonKey(name: 'proposed_problem_statement') this.proposedProblemStatement,
@@ -595,7 +600,7 @@ class _$ChallengeDetailsDataImpl implements _ChallengeDetailsData {
       _$$ChallengeDetailsDataImplFromJson(json);
 
   @override
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   final String? challengeId;
   @override
   @JsonKey(name: 'challenge_type')
@@ -736,7 +741,8 @@ class _$ChallengeDetailsDataImpl implements _ChallengeDetailsData {
 
 abstract class _ChallengeDetailsData implements ChallengeDetailsData {
   const factory _ChallengeDetailsData({
-    @JsonKey(name: 'challenge_id') final String? challengeId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    final String? challengeId,
     @JsonKey(name: 'challenge_type') final ChallengeType? challengeType,
     final String? title,
     @JsonKey(name: 'proposed_problem_statement')
@@ -758,7 +764,7 @@ abstract class _ChallengeDetailsData implements ChallengeDetailsData {
       _$ChallengeDetailsDataImpl.fromJson;
 
   @override
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   String? get challengeId;
   @override
   @JsonKey(name: 'challenge_type')
@@ -809,6 +815,7 @@ ChallengeType _$ChallengeTypeFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChallengeType {
+  @JsonKey(fromJson: _parseSafeInt)
   int? get id => throw _privateConstructorUsedError;
   String? get name => throw _privateConstructorUsedError;
   String? get image => throw _privateConstructorUsedError;
@@ -830,7 +837,11 @@ abstract class $ChallengeTypeCopyWith<$Res> {
     $Res Function(ChallengeType) then,
   ) = _$ChallengeTypeCopyWithImpl<$Res, ChallengeType>;
   @useResult
-  $Res call({int? id, String? name, String? image});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeInt) int? id,
+    String? name,
+    String? image,
+  });
 }
 
 /// @nodoc
@@ -881,7 +892,11 @@ abstract class _$$ChallengeTypeImplCopyWith<$Res>
   ) = __$$ChallengeTypeImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int? id, String? name, String? image});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeInt) int? id,
+    String? name,
+    String? image,
+  });
 }
 
 /// @nodoc
@@ -924,12 +939,17 @@ class __$$ChallengeTypeImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$ChallengeTypeImpl implements _ChallengeType {
-  const _$ChallengeTypeImpl({this.id, this.name, this.image});
+  const _$ChallengeTypeImpl({
+    @JsonKey(fromJson: _parseSafeInt) this.id,
+    this.name,
+    this.image,
+  });
 
   factory _$ChallengeTypeImpl.fromJson(Map<String, dynamic> json) =>
       _$$ChallengeTypeImplFromJson(json);
 
   @override
+  @JsonKey(fromJson: _parseSafeInt)
   final int? id;
   @override
   final String? name;
@@ -971,7 +991,7 @@ class _$ChallengeTypeImpl implements _ChallengeType {
 
 abstract class _ChallengeType implements ChallengeType {
   const factory _ChallengeType({
-    final int? id,
+    @JsonKey(fromJson: _parseSafeInt) final int? id,
     final String? name,
     final String? image,
   }) = _$ChallengeTypeImpl;
@@ -980,6 +1000,7 @@ abstract class _ChallengeType implements ChallengeType {
       _$ChallengeTypeImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _parseSafeInt)
   int? get id;
   @override
   String? get name;
@@ -1002,7 +1023,7 @@ ChallengeDocumentDetail _$ChallengeDocumentDetailFromJson(
 
 /// @nodoc
 mixin _$ChallengeDocumentDetail {
-  @JsonKey(name: 'document_id')
+  @JsonKey(name: 'document_id', fromJson: _parseSafeString)
   String? get documentId => throw _privateConstructorUsedError;
   @JsonKey(name: 'file_name')
   String? get fileName => throw _privateConstructorUsedError;
@@ -1027,7 +1048,8 @@ abstract class $ChallengeDocumentDetailCopyWith<$Res> {
   ) = _$ChallengeDocumentDetailCopyWithImpl<$Res, ChallengeDocumentDetail>;
   @useResult
   $Res call({
-    @JsonKey(name: 'document_id') String? documentId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString)
+    String? documentId,
     @JsonKey(name: 'file_name') String? fileName,
     @JsonKey(name: 'file_url') String? fileUrl,
   });
@@ -1085,7 +1107,8 @@ abstract class _$$ChallengeDocumentDetailImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'document_id') String? documentId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString)
+    String? documentId,
     @JsonKey(name: 'file_name') String? fileName,
     @JsonKey(name: 'file_url') String? fileUrl,
   });
@@ -1136,7 +1159,7 @@ class __$$ChallengeDocumentDetailImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChallengeDocumentDetailImpl implements _ChallengeDocumentDetail {
   const _$ChallengeDocumentDetailImpl({
-    @JsonKey(name: 'document_id') this.documentId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString) this.documentId,
     @JsonKey(name: 'file_name') this.fileName,
     @JsonKey(name: 'file_url') this.fileUrl,
   });
@@ -1145,7 +1168,7 @@ class _$ChallengeDocumentDetailImpl implements _ChallengeDocumentDetail {
       _$$ChallengeDocumentDetailImplFromJson(json);
 
   @override
-  @JsonKey(name: 'document_id')
+  @JsonKey(name: 'document_id', fromJson: _parseSafeString)
   final String? documentId;
   @override
   @JsonKey(name: 'file_name')
@@ -1194,7 +1217,8 @@ class _$ChallengeDocumentDetailImpl implements _ChallengeDocumentDetail {
 
 abstract class _ChallengeDocumentDetail implements ChallengeDocumentDetail {
   const factory _ChallengeDocumentDetail({
-    @JsonKey(name: 'document_id') final String? documentId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString)
+    final String? documentId,
     @JsonKey(name: 'file_name') final String? fileName,
     @JsonKey(name: 'file_url') final String? fileUrl,
   }) = _$ChallengeDocumentDetailImpl;
@@ -1203,7 +1227,7 @@ abstract class _ChallengeDocumentDetail implements ChallengeDocumentDetail {
       _$ChallengeDocumentDetailImpl.fromJson;
 
   @override
-  @JsonKey(name: 'document_id')
+  @JsonKey(name: 'document_id', fromJson: _parseSafeString)
   String? get documentId;
   @override
   @JsonKey(name: 'file_name')
@@ -1226,20 +1250,20 @@ AppliedUser _$AppliedUserFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AppliedUser {
-  @JsonKey(name: 'apply_id')
+  @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
   String? get applyId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'applicant_user_id')
+  @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
   String? get applicantUserId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   String? get challengeId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   String? get userId => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_name')
   String? get userName => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_email')
   String? get userEmail => throw _privateConstructorUsedError;
   String? get designation => throw _privateConstructorUsedError;
-  @JsonKey(name: 'user_mobile')
+  @JsonKey(name: 'user_mobile', fromJson: _parseSafeString)
   String? get userMobile => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_image')
   String? get userImage => throw _privateConstructorUsedError;
@@ -1278,14 +1302,17 @@ abstract class $AppliedUserCopyWith<$Res> {
   ) = _$AppliedUserCopyWithImpl<$Res, AppliedUser>;
   @useResult
   $Res call({
-    @JsonKey(name: 'apply_id') String? applyId,
-    @JsonKey(name: 'applicant_user_id') String? applicantUserId,
-    @JsonKey(name: 'challenge_id') String? challengeId,
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) String? applyId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    String? applicantUserId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    String? challengeId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_email') String? userEmail,
     String? designation,
-    @JsonKey(name: 'user_mobile') String? userMobile,
+    @JsonKey(name: 'user_mobile', fromJson: _parseSafeString)
+    String? userMobile,
     @JsonKey(name: 'user_image') String? userImage,
     @JsonKey(name: 'apply_date') String? applyDate,
     @JsonKey(name: 'applied_status') String? appliedStatus,
@@ -1414,14 +1441,17 @@ abstract class _$$AppliedUserImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'apply_id') String? applyId,
-    @JsonKey(name: 'applicant_user_id') String? applicantUserId,
-    @JsonKey(name: 'challenge_id') String? challengeId,
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) String? applyId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    String? applicantUserId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    String? challengeId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_email') String? userEmail,
     String? designation,
-    @JsonKey(name: 'user_mobile') String? userMobile,
+    @JsonKey(name: 'user_mobile', fromJson: _parseSafeString)
+    String? userMobile,
     @JsonKey(name: 'user_image') String? userImage,
     @JsonKey(name: 'apply_date') String? applyDate,
     @JsonKey(name: 'applied_status') String? appliedStatus,
@@ -1542,14 +1572,15 @@ class __$$AppliedUserImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AppliedUserImpl implements _AppliedUser {
   const _$AppliedUserImpl({
-    @JsonKey(name: 'apply_id') this.applyId,
-    @JsonKey(name: 'applicant_user_id') this.applicantUserId,
-    @JsonKey(name: 'challenge_id') this.challengeId,
-    @JsonKey(name: 'user_id') this.userId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) this.applyId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    this.applicantUserId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString) this.challengeId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) this.userId,
     @JsonKey(name: 'user_name') this.userName,
     @JsonKey(name: 'user_email') this.userEmail,
     this.designation,
-    @JsonKey(name: 'user_mobile') this.userMobile,
+    @JsonKey(name: 'user_mobile', fromJson: _parseSafeString) this.userMobile,
     @JsonKey(name: 'user_image') this.userImage,
     @JsonKey(name: 'apply_date') this.applyDate,
     @JsonKey(name: 'applied_status') this.appliedStatus,
@@ -1568,16 +1599,16 @@ class _$AppliedUserImpl implements _AppliedUser {
       _$$AppliedUserImplFromJson(json);
 
   @override
-  @JsonKey(name: 'apply_id')
+  @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
   final String? applyId;
   @override
-  @JsonKey(name: 'applicant_user_id')
+  @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
   final String? applicantUserId;
   @override
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   final String? challengeId;
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   final String? userId;
   @override
   @JsonKey(name: 'user_name')
@@ -1588,7 +1619,7 @@ class _$AppliedUserImpl implements _AppliedUser {
   @override
   final String? designation;
   @override
-  @JsonKey(name: 'user_mobile')
+  @JsonKey(name: 'user_mobile', fromJson: _parseSafeString)
   final String? userMobile;
   @override
   @JsonKey(name: 'user_image')
@@ -1719,14 +1750,18 @@ class _$AppliedUserImpl implements _AppliedUser {
 
 abstract class _AppliedUser implements AppliedUser {
   const factory _AppliedUser({
-    @JsonKey(name: 'apply_id') final String? applyId,
-    @JsonKey(name: 'applicant_user_id') final String? applicantUserId,
-    @JsonKey(name: 'challenge_id') final String? challengeId,
-    @JsonKey(name: 'user_id') final String? userId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
+    final String? applyId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    final String? applicantUserId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    final String? challengeId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) final String? userId,
     @JsonKey(name: 'user_name') final String? userName,
     @JsonKey(name: 'user_email') final String? userEmail,
     final String? designation,
-    @JsonKey(name: 'user_mobile') final String? userMobile,
+    @JsonKey(name: 'user_mobile', fromJson: _parseSafeString)
+    final String? userMobile,
     @JsonKey(name: 'user_image') final String? userImage,
     @JsonKey(name: 'apply_date') final String? applyDate,
     @JsonKey(name: 'applied_status') final String? appliedStatus,
@@ -1745,16 +1780,16 @@ abstract class _AppliedUser implements AppliedUser {
       _$AppliedUserImpl.fromJson;
 
   @override
-  @JsonKey(name: 'apply_id')
+  @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
   String? get applyId;
   @override
-  @JsonKey(name: 'applicant_user_id')
+  @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
   String? get applicantUserId;
   @override
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   String? get challengeId;
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   String? get userId;
   @override
   @JsonKey(name: 'user_name')
@@ -1765,7 +1800,7 @@ abstract class _AppliedUser implements AppliedUser {
   @override
   String? get designation;
   @override
-  @JsonKey(name: 'user_mobile')
+  @JsonKey(name: 'user_mobile', fromJson: _parseSafeString)
   String? get userMobile;
   @override
   @JsonKey(name: 'user_image')
@@ -1806,13 +1841,13 @@ PostedBy _$PostedByFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$PostedBy {
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   String? get userId => throw _privateConstructorUsedError;
   String? get name => throw _privateConstructorUsedError;
   String? get email => throw _privateConstructorUsedError;
   String? get mobile => throw _privateConstructorUsedError;
   String? get image => throw _privateConstructorUsedError;
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   String? get averageRating => throw _privateConstructorUsedError;
 
   /// Serializes this PostedBy to a JSON map.
@@ -1831,12 +1866,13 @@ abstract class $PostedByCopyWith<$Res> {
       _$PostedByCopyWithImpl<$Res, PostedBy>;
   @useResult
   $Res call({
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     String? name,
     String? email,
     String? mobile,
     String? image,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    String? averageRating,
   });
 }
 
@@ -1904,12 +1940,13 @@ abstract class _$$PostedByImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     String? name,
     String? email,
     String? mobile,
     String? image,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    String? averageRating,
   });
 }
 
@@ -1969,19 +2006,20 @@ class __$$PostedByImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$PostedByImpl implements _PostedBy {
   const _$PostedByImpl({
-    @JsonKey(name: 'user_id') this.userId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) this.userId,
     this.name,
     this.email,
     this.mobile,
     this.image,
-    @JsonKey(name: 'average_rating') this.averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    this.averageRating,
   });
 
   factory _$PostedByImpl.fromJson(Map<String, dynamic> json) =>
       _$$PostedByImplFromJson(json);
 
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   final String? userId;
   @override
   final String? name;
@@ -1992,7 +2030,7 @@ class _$PostedByImpl implements _PostedBy {
   @override
   final String? image;
   @override
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   final String? averageRating;
 
   @override
@@ -2042,19 +2080,20 @@ class _$PostedByImpl implements _PostedBy {
 
 abstract class _PostedBy implements PostedBy {
   const factory _PostedBy({
-    @JsonKey(name: 'user_id') final String? userId,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) final String? userId,
     final String? name,
     final String? email,
     final String? mobile,
     final String? image,
-    @JsonKey(name: 'average_rating') final String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    final String? averageRating,
   }) = _$PostedByImpl;
 
   factory _PostedBy.fromJson(Map<String, dynamic> json) =
       _$PostedByImpl.fromJson;
 
   @override
-  @JsonKey(name: 'user_id')
+  @JsonKey(name: 'user_id', fromJson: _parseSafeString)
   String? get userId;
   @override
   String? get name;
@@ -2065,7 +2104,7 @@ abstract class _PostedBy implements PostedBy {
   @override
   String? get image;
   @override
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   String? get averageRating;
 
   /// Create a copy of PostedBy
@@ -2082,6 +2121,7 @@ ApplicantResponse _$ApplicantResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ApplicantResponse {
+  @JsonKey(fromJson: _parseSafeInt)
   int? get code => throw _privateConstructorUsedError;
   String? get status => throw _privateConstructorUsedError;
   String? get message => throw _privateConstructorUsedError;
@@ -2105,7 +2145,7 @@ abstract class $ApplicantResponseCopyWith<$Res> {
   ) = _$ApplicantResponseCopyWithImpl<$Res, ApplicantResponse>;
   @useResult
   $Res call({
-    int? code,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
     String? status,
     String? message,
     List<ApplicantData> data,
@@ -2166,7 +2206,7 @@ abstract class _$$ApplicantResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int? code,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
     String? status,
     String? message,
     List<ApplicantData> data,
@@ -2219,7 +2259,7 @@ class __$$ApplicantResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ApplicantResponseImpl implements _ApplicantResponse {
   const _$ApplicantResponseImpl({
-    this.code,
+    @JsonKey(fromJson: _parseSafeInt) this.code,
     this.status,
     this.message,
     final List<ApplicantData> data = const [],
@@ -2229,6 +2269,7 @@ class _$ApplicantResponseImpl implements _ApplicantResponse {
       _$$ApplicantResponseImplFromJson(json);
 
   @override
+  @JsonKey(fromJson: _parseSafeInt)
   final int? code;
   @override
   final String? status;
@@ -2288,7 +2329,7 @@ class _$ApplicantResponseImpl implements _ApplicantResponse {
 
 abstract class _ApplicantResponse implements ApplicantResponse {
   const factory _ApplicantResponse({
-    final int? code,
+    @JsonKey(fromJson: _parseSafeInt) final int? code,
     final String? status,
     final String? message,
     final List<ApplicantData> data,
@@ -2298,6 +2339,7 @@ abstract class _ApplicantResponse implements ApplicantResponse {
       _$ApplicantResponseImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _parseSafeInt)
   int? get code;
   @override
   String? get status;
@@ -2320,19 +2362,19 @@ ApplicantData _$ApplicantDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ApplicantData {
-  @JsonKey(name: 'apply_id')
+  @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
   String? get applyId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   String? get challengeId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'applicant_user_id')
+  @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
   String? get applicantUserId => throw _privateConstructorUsedError;
   @JsonKey(name: 'applicant_name')
   String? get applicantName => throw _privateConstructorUsedError;
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   String? get averageRating => throw _privateConstructorUsedError;
   @JsonKey(name: 'applicant_email')
   String? get applicantEmail => throw _privateConstructorUsedError;
-  @JsonKey(name: 'applicant_mobile')
+  @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
   String? get applicantMobile => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_image')
   String? get userImage => throw _privateConstructorUsedError;
@@ -2368,13 +2410,17 @@ abstract class $ApplicantDataCopyWith<$Res> {
   ) = _$ApplicantDataCopyWithImpl<$Res, ApplicantData>;
   @useResult
   $Res call({
-    @JsonKey(name: 'apply_id') String? applyId,
-    @JsonKey(name: 'challenge_id') String? challengeId,
-    @JsonKey(name: 'applicant_user_id') String? applicantUserId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) String? applyId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    String? challengeId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    String? applicantUserId,
     @JsonKey(name: 'applicant_name') String? applicantName,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    String? averageRating,
     @JsonKey(name: 'applicant_email') String? applicantEmail,
-    @JsonKey(name: 'applicant_mobile') String? applicantMobile,
+    @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
+    String? applicantMobile,
     @JsonKey(name: 'user_image') String? userImage,
     @JsonKey(name: 'applicant_profile_image') String? applicantProfileImage,
     @JsonKey(name: 'apply_date') String? applyDate,
@@ -2491,13 +2537,17 @@ abstract class _$$ApplicantDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'apply_id') String? applyId,
-    @JsonKey(name: 'challenge_id') String? challengeId,
-    @JsonKey(name: 'applicant_user_id') String? applicantUserId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) String? applyId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    String? challengeId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    String? applicantUserId,
     @JsonKey(name: 'applicant_name') String? applicantName,
-    @JsonKey(name: 'average_rating') String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    String? averageRating,
     @JsonKey(name: 'applicant_email') String? applicantEmail,
-    @JsonKey(name: 'applicant_mobile') String? applicantMobile,
+    @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
+    String? applicantMobile,
     @JsonKey(name: 'user_image') String? userImage,
     @JsonKey(name: 'applicant_profile_image') String? applicantProfileImage,
     @JsonKey(name: 'apply_date') String? applyDate,
@@ -2606,13 +2656,16 @@ class __$$ApplicantDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ApplicantDataImpl implements _ApplicantData {
   const _$ApplicantDataImpl({
-    @JsonKey(name: 'apply_id') this.applyId,
-    @JsonKey(name: 'challenge_id') this.challengeId,
-    @JsonKey(name: 'applicant_user_id') this.applicantUserId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString) this.applyId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString) this.challengeId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    this.applicantUserId,
     @JsonKey(name: 'applicant_name') this.applicantName,
-    @JsonKey(name: 'average_rating') this.averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    this.averageRating,
     @JsonKey(name: 'applicant_email') this.applicantEmail,
-    @JsonKey(name: 'applicant_mobile') this.applicantMobile,
+    @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
+    this.applicantMobile,
     @JsonKey(name: 'user_image') this.userImage,
     @JsonKey(name: 'applicant_profile_image') this.applicantProfileImage,
     @JsonKey(name: 'apply_date') this.applyDate,
@@ -2628,25 +2681,25 @@ class _$ApplicantDataImpl implements _ApplicantData {
       _$$ApplicantDataImplFromJson(json);
 
   @override
-  @JsonKey(name: 'apply_id')
+  @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
   final String? applyId;
   @override
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   final String? challengeId;
   @override
-  @JsonKey(name: 'applicant_user_id')
+  @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
   final String? applicantUserId;
   @override
   @JsonKey(name: 'applicant_name')
   final String? applicantName;
   @override
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   final String? averageRating;
   @override
   @JsonKey(name: 'applicant_email')
   final String? applicantEmail;
   @override
-  @JsonKey(name: 'applicant_mobile')
+  @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
   final String? applicantMobile;
   @override
   @JsonKey(name: 'user_image')
@@ -2760,13 +2813,18 @@ class _$ApplicantDataImpl implements _ApplicantData {
 
 abstract class _ApplicantData implements ApplicantData {
   const factory _ApplicantData({
-    @JsonKey(name: 'apply_id') final String? applyId,
-    @JsonKey(name: 'challenge_id') final String? challengeId,
-    @JsonKey(name: 'applicant_user_id') final String? applicantUserId,
+    @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
+    final String? applyId,
+    @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
+    final String? challengeId,
+    @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
+    final String? applicantUserId,
     @JsonKey(name: 'applicant_name') final String? applicantName,
-    @JsonKey(name: 'average_rating') final String? averageRating,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
+    final String? averageRating,
     @JsonKey(name: 'applicant_email') final String? applicantEmail,
-    @JsonKey(name: 'applicant_mobile') final String? applicantMobile,
+    @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
+    final String? applicantMobile,
     @JsonKey(name: 'user_image') final String? userImage,
     @JsonKey(name: 'applicant_profile_image')
     final String? applicantProfileImage,
@@ -2784,25 +2842,25 @@ abstract class _ApplicantData implements ApplicantData {
       _$ApplicantDataImpl.fromJson;
 
   @override
-  @JsonKey(name: 'apply_id')
+  @JsonKey(name: 'apply_id', fromJson: _parseSafeString)
   String? get applyId;
   @override
-  @JsonKey(name: 'challenge_id')
+  @JsonKey(name: 'challenge_id', fromJson: _parseSafeString)
   String? get challengeId;
   @override
-  @JsonKey(name: 'applicant_user_id')
+  @JsonKey(name: 'applicant_user_id', fromJson: _parseSafeString)
   String? get applicantUserId;
   @override
   @JsonKey(name: 'applicant_name')
   String? get applicantName;
   @override
-  @JsonKey(name: 'average_rating')
+  @JsonKey(name: 'average_rating', fromJson: _parseSafeString)
   String? get averageRating;
   @override
   @JsonKey(name: 'applicant_email')
   String? get applicantEmail;
   @override
-  @JsonKey(name: 'applicant_mobile')
+  @JsonKey(name: 'applicant_mobile', fromJson: _parseSafeString)
   String? get applicantMobile;
   @override
   @JsonKey(name: 'user_image')
@@ -2840,7 +2898,7 @@ ApplicantDocument _$ApplicantDocumentFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ApplicantDocument {
-  @JsonKey(name: 'document_id')
+  @JsonKey(name: 'document_id', fromJson: _parseSafeString)
   String? get docId => throw _privateConstructorUsedError;
   @JsonKey(name: 'file_name')
   String? get fileName => throw _privateConstructorUsedError;
@@ -2865,7 +2923,7 @@ abstract class $ApplicantDocumentCopyWith<$Res> {
   ) = _$ApplicantDocumentCopyWithImpl<$Res, ApplicantDocument>;
   @useResult
   $Res call({
-    @JsonKey(name: 'document_id') String? docId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString) String? docId,
     @JsonKey(name: 'file_name') String? fileName,
     @JsonKey(name: 'file_url') String? fileUrl,
   });
@@ -2920,7 +2978,7 @@ abstract class _$$ApplicantDocumentImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'document_id') String? docId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString) String? docId,
     @JsonKey(name: 'file_name') String? fileName,
     @JsonKey(name: 'file_url') String? fileUrl,
   });
@@ -2967,7 +3025,7 @@ class __$$ApplicantDocumentImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ApplicantDocumentImpl implements _ApplicantDocument {
   const _$ApplicantDocumentImpl({
-    @JsonKey(name: 'document_id') this.docId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString) this.docId,
     @JsonKey(name: 'file_name') this.fileName,
     @JsonKey(name: 'file_url') this.fileUrl,
   });
@@ -2976,7 +3034,7 @@ class _$ApplicantDocumentImpl implements _ApplicantDocument {
       _$$ApplicantDocumentImplFromJson(json);
 
   @override
-  @JsonKey(name: 'document_id')
+  @JsonKey(name: 'document_id', fromJson: _parseSafeString)
   final String? docId;
   @override
   @JsonKey(name: 'file_name')
@@ -3024,7 +3082,8 @@ class _$ApplicantDocumentImpl implements _ApplicantDocument {
 
 abstract class _ApplicantDocument implements ApplicantDocument {
   const factory _ApplicantDocument({
-    @JsonKey(name: 'document_id') final String? docId,
+    @JsonKey(name: 'document_id', fromJson: _parseSafeString)
+    final String? docId,
     @JsonKey(name: 'file_name') final String? fileName,
     @JsonKey(name: 'file_url') final String? fileUrl,
   }) = _$ApplicantDocumentImpl;
@@ -3033,7 +3092,7 @@ abstract class _ApplicantDocument implements ApplicantDocument {
       _$ApplicantDocumentImpl.fromJson;
 
   @override
-  @JsonKey(name: 'document_id')
+  @JsonKey(name: 'document_id', fromJson: _parseSafeString)
   String? get docId;
   @override
   @JsonKey(name: 'file_name')
