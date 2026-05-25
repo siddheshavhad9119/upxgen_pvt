@@ -9,6 +9,12 @@ String _toString(dynamic value) {
   return value.toString();
 }
 
+List<String> _toStringList(dynamic value) {
+  if (value == null) return [];
+  return (value as List).map((e) => e?.toString() ?? '').toList();
+}
+
+
 class _StringConverter implements JsonConverter<String, dynamic> {
   const _StringConverter();
 
@@ -197,7 +203,8 @@ class MenteesData with _$MenteesData {
     @JsonKey(name: 'mentor_main_category')
     @Default([])
     List<MentorMainCategory> mentorMainCategory,
-    @JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
+    //@JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
+    @JsonKey(name: 'category_id', fromJson: _toStringList) @Default([]) List<String> categoryId,
     // ArrayList<String> in Kotlin (not String? like employer version)
     @JsonKey(name: 'sub_category_id') @Default([]) List<String> subCategoryId,
     //@JsonKey(name: 'gender_id') String? genderId,
@@ -313,7 +320,8 @@ class MentorData with _$MentorData {
     @JsonKey(name: 'mentor_main_category')
     @Default([])
     List<MentorMainCategory> mentorMainCategory,
-    @JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
+    //@JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
+    @JsonKey(name: 'category_id', fromJson: _toStringList) @Default([]) List<String> categoryId,
     // ArrayList<String> in Kotlin (not String? like employer version)
     @JsonKey(name: 'sub_category_id') @Default([]) List<String> subCategoryId,
     //@JsonKey(name: 'gender_id') String? genderId,
