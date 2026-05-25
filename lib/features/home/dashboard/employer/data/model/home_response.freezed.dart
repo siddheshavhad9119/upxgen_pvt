@@ -7986,8 +7986,8 @@ mixin _$MentorData {
   String? get mentorDocument => throw _privateConstructorUsedError;
   @JsonKey(name: 'mentor_main_category')
   List<MentorMainCategory> get mentorMainCategory =>
-      throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
+      throw _privateConstructorUsedError; //@JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
+  @JsonKey(name: 'category_id', fromJson: _toStringList)
   List<String> get categoryId => throw _privateConstructorUsedError; //@JsonKey(name: 'sub_category_id') String? subCategoryId,
   @JsonKey(name: 'sub_category_id')
   @_StringConverter()
@@ -8040,7 +8040,8 @@ abstract class $MentorDataCopyWith<$Res> {
     @JsonKey(name: 'mentor_document') String? mentorDocument,
     @JsonKey(name: 'mentor_main_category')
     List<MentorMainCategory> mentorMainCategory,
-    @JsonKey(name: 'category_id') List<String> categoryId,
+    @JsonKey(name: 'category_id', fromJson: _toStringList)
+    List<String> categoryId,
     @JsonKey(name: 'sub_category_id') @_StringConverter() String subCategoryId,
     @JsonKey(name: 'gender_id') @_StringConverter() String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
@@ -8234,7 +8235,8 @@ abstract class _$$MentorDataImplCopyWith<$Res>
     @JsonKey(name: 'mentor_document') String? mentorDocument,
     @JsonKey(name: 'mentor_main_category')
     List<MentorMainCategory> mentorMainCategory,
-    @JsonKey(name: 'category_id') List<String> categoryId,
+    @JsonKey(name: 'category_id', fromJson: _toStringList)
+    List<String> categoryId,
     @JsonKey(name: 'sub_category_id') @_StringConverter() String subCategoryId,
     @JsonKey(name: 'gender_id') @_StringConverter() String genderId,
     @JsonKey(name: 'created_at') String? createdAt,
@@ -8420,7 +8422,8 @@ class _$MentorDataImpl implements _MentorData {
     @JsonKey(name: 'mentor_document') this.mentorDocument,
     @JsonKey(name: 'mentor_main_category')
     final List<MentorMainCategory> mentorMainCategory = const [],
-    @JsonKey(name: 'category_id') final List<String> categoryId = const [],
+    @JsonKey(name: 'category_id', fromJson: _toStringList)
+    final List<String> categoryId = const [],
     @JsonKey(name: 'sub_category_id')
     @_StringConverter()
     this.subCategoryId = '',
@@ -8513,9 +8516,11 @@ class _$MentorDataImpl implements _MentorData {
     return EqualUnmodifiableListView(_mentorMainCategory);
   }
 
+  //@JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
   final List<String> _categoryId;
+  //@JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'category_id', fromJson: _toStringList)
   List<String> get categoryId {
     if (_categoryId is EqualUnmodifiableListView) return _categoryId;
     // ignore: implicit_dynamic_type
@@ -8669,7 +8674,8 @@ abstract class _MentorData implements MentorData {
     @JsonKey(name: 'mentor_document') final String? mentorDocument,
     @JsonKey(name: 'mentor_main_category')
     final List<MentorMainCategory> mentorMainCategory,
-    @JsonKey(name: 'category_id') final List<String> categoryId,
+    @JsonKey(name: 'category_id', fromJson: _toStringList)
+    final List<String> categoryId,
     @JsonKey(name: 'sub_category_id')
     @_StringConverter()
     final String subCategoryId,
@@ -8749,9 +8755,9 @@ abstract class _MentorData implements MentorData {
   String? get mentorDocument;
   @override
   @JsonKey(name: 'mentor_main_category')
-  List<MentorMainCategory> get mentorMainCategory;
+  List<MentorMainCategory> get mentorMainCategory; //@JsonKey(name: 'category_id') @Default([]) List<String> categoryId,
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'category_id', fromJson: _toStringList)
   List<String> get categoryId; //@JsonKey(name: 'sub_category_id') String? subCategoryId,
   @override
   @JsonKey(name: 'sub_category_id')

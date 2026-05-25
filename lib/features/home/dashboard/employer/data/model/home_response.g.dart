@@ -759,11 +759,9 @@ _$MentorDataImpl _$$MentorDataImplFromJson(
           ?.map((e) => MentorMainCategory.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
-  categoryId:
-      (json['category_id'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
+  categoryId: json['category_id'] == null
+      ? const []
+      : _toStringList(json['category_id']),
   subCategoryId: json['sub_category_id'] == null
       ? ''
       : const _StringConverter().fromJson(json['sub_category_id']),
