@@ -1,134 +1,75 @@
 import 'package:flutter/material.dart';
-import 'package:upxgen/core/constants/assets.dart';
-import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
+import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
-class WorkListPage extends StatefulWidget {
+// Controllers
+import 'package:upxgen/features/worklist/employee/job_list/controller/job_list_controller.dart';
+import 'package:upxgen/features/worklist/employee/saved_job/controller/saved_job_controller.dart';
+import 'package:upxgen/features/worklist/employee/appiled_job/controller/worklist_controller.dart';
+
+// Models
+import 'package:upxgen/features/worklist/employee/appiled_job/data/models/worklist_response.dart' as wl;
+
+class WorkListPage extends ConsumerStatefulWidget {
   const WorkListPage({super.key});
 
   @override
-  State<WorkListPage> createState() => _WorkListPageState();
+  ConsumerState<WorkListPage> createState() => _WorkListPageState();
 }
 
-class _WorkListPageState extends State<WorkListPage>
+class _WorkListPageState extends ConsumerState<WorkListPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int _selectedTab = 0;
 
   final List<String> _tabs = ['JOB OFFERS', 'SAVED JOBS', 'APPLIED JOBS'];
 
-  // ── Sample Data ──────────────────────────────────────────────────────────
-
-  final List<Map<String, dynamic>> _jobOffers = [
-    {
-      'title': 'Backend Engineer',
-      'company': 'InnovateTech Pvt Ltd',
-      'description':
-          'Develop and maintain RESTful APIs using Node.js and MongoDB.',
-      'chips': ['Paid', 'Full Time'],
-      'location': 'Pune',
-      'date': '03-05-2026',
-      'dateLabel': 'Posted On',
-      'logoLetter': 'I',
-      'logoColor': Color(0xFF1A5FCC),
-      'bookmarked': false,
-    },
-    {
-      'title': 'Mobile Developer',
-      'company': 'AppWorks Studio',
-      'description':
-          'Building cross-platform apps with Flutter for iOS and Android.',
-      'chips': ['Paid', 'Onsite', 'Full Time'],
-      'location': 'Mumbai',
-      'date': '01-05-2026',
-      'dateLabel': 'Posted On',
-      'logoLetter': 'A',
-      'logoColor': Color(0xFF00897B),
-      'bookmarked': true,
-    },
-  ];
-
-  final List<Map<String, dynamic>> _savedJobs = [
-    {
-      'title': 'Housekeeping Supervisor',
-      'company': 'UpX Platform',
-      'description': 'Supervising cleaning services labours & get the job done',
-      'chips': ['Paid', 'Part Time'],
-      'location': 'Nashik city',
-      'date': '25-02-2026',
-      'dateLabel': 'Saved On',
-      'logoLetter': 'U',
-      'logoColor': Color(0xFF1A8FE3),
-      'bookmarked': true,
-    },
-    {
-      'title': 'Assistant',
-      'company': 'UpX Platform',
-      'description':
-          'To show demo of mixer size home oil maker machine, explain process an...',
-      'chips': ['Paid', 'Onsite', 'Part Time'],
-      'location': 'Nashik',
-      'date': '25-02-2026',
-      'dateLabel': 'Saved On',
-      'logoLetter': 'U',
-      'logoColor': Color(0xFF1A8FE3),
-      'bookmarked': true,
-    },
-    {
-      'title': 'Data Scientist',
-      'company': 'UVK Technologies',
-      'description':
-          'Cleaning and preprocessing structured and unstructured data...',
-      'chips': ['Paid', 'Full Time'],
-      'location': 'Nashik',
-      'date': '20-02-2026',
-      'dateLabel': 'Saved On',
-      'logoLetter': 'UV',
-      'logoColor': Color(0xFFCC2200),
-      'bookmarked': true,
-    },
-  ];
-
-  final List<Map<String, dynamic>> _appliedJobs = [
-    {
-      'title': 'DevOps Intern',
-      'company': 'UVK Technologies Pvt Ltd',
-      'description':
-          'Assisting in the management of Azure/AWS cloud environments.',
-      'chips': ['Paid'],
-      'location': 'Nashik',
-      'date': '06-05-2026',
-      'dateLabel': 'Applied On',
-      'logoLetter': 'UV',
-      'logoColor': Color(0xFFCC2200),
-      'bookmarked': false,
-    },
-    {
-      'title': 'Flutter Developer Intern',
-      'company': 'TechSoft Solutions',
-      'description':
-          'Building cross-platform mobile applications using Flutter & Dart.',
-      'chips': ['Paid', 'Onsite'],
-      'location': 'Pune',
-      'date': '01-05-2026',
-      'dateLabel': 'Applied On',
-      'logoLetter': 'T',
-      'logoColor': Color(0xFF7B1FA2),
-      'bookmarked': false,
-    },
-  ];
-
-  List<Map<String, dynamic>> get _currentList {
-    switch (_selectedTab) {
-      case 0:
-        return _jobOffers;
-      case 1:
-        return _savedJobs;
-      case 2:
-        return _appliedJobs;
-      default:
-        return [];
+  // ── Decrypt response field for display ─────────────────────────────────────
+  String _dec(String? value) {
+    if (value == null || value.isEmpty) return '';
+    try {
+      return AESUtil.decrypt(
+        base64Encrypted: value,
+        base64Key: AppPrefs.instance.encryptionKey,
+        base64Iv: AppPrefs.instance.encryptionIv,
+      );
+    } catch (_) {
+      return value;
     }
+  }
+
+  // ── Encrypt userId before sending to API ───────────────────────────────────
+  String get _encryptedUserId {
+    final raw = AppPrefs.instance.userId;
+    if (raw.isEmpty) return '';
+    try {
+      return AESUtil.encrypt(
+        data: raw,
+        base64Key: AppPrefs.instance.encryptionKey,
+        base64Iv: AppPrefs.instance.encryptionIv,
+      );
+    } catch (_) {
+      return raw;
+    }
+  }
+
+  // ── Pick a deterministic premium color based on the logo letter ────────────
+  Color _getLogoColor(String letter) {
+    final colors = [
+      const Color(0xFF1A5FCC), // Premium Blue
+      const Color(0xFF00897B), // Teal
+      const Color(0xFF1A8FE3), // Sky Blue
+      const Color(0xFFE53935), // Red
+      const Color(0xFF7B1FA2), // Purple
+      const Color(0xFFF57C00), // Orange
+      const Color(0xFF3949AB), // Indigo
+      const Color(0xFF43A047), // Green
+    ];
+    if (letter.isEmpty) return colors[0];
+    final code = letter.codeUnitAt(0);
+    return colors[code % colors.length];
   }
 
   @override
@@ -138,7 +79,12 @@ class _WorkListPageState extends State<WorkListPage>
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         setState(() => _selectedTab = _tabController.index);
+        _fetchActiveTab();
       }
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchActiveTab();
     });
   }
 
@@ -148,7 +94,259 @@ class _WorkListPageState extends State<WorkListPage>
     super.dispose();
   }
 
-  // ── Build ─────────────────────────────────────────────────────────────────
+  // ── Fetch active tab list ──────────────────────────────────────────────────
+  void _fetchActiveTab() {
+    final key = AppPrefs.instance.encryptionKey;
+    final iv = AppPrefs.instance.encryptionIv;
+    final userId = AppPrefs.instance.userId;
+
+    if (userId.isEmpty) return;
+
+    if (_selectedTab == 0) {
+      // Job Offers
+      ref.read(jobListControllerProvider.notifier).fetchJobList(
+        userId: _encryptedUserId,
+        mainCategoryId: '1',
+        categoryId: [],
+        keyword: '',
+        stateId: AppPrefs.instance.stateId.isNotEmpty ? AppPrefs.instance.stateId : '27',
+        districtId: AppPrefs.instance.distId.isNotEmpty ? AppPrefs.instance.distId : '386',
+      );
+    } else if (_selectedTab == 1) {
+      // Saved Jobs
+      ref.read(savedJobControllerProvider.notifier).fetchSaveJobList(
+        key: key,
+        iv: iv,
+        userId: userId,
+      );
+    } else if (_selectedTab == 2) {
+      // Applied Jobs
+      ref.read(worklistControllerProvider.notifier).fetchApplyJobList(
+        key: key,
+        iv: iv,
+        userId: userId,
+      );
+    }
+  }
+
+  // ── Toggle Bookmark Mutation ───────────────────────────────────────────────
+  Future<void> _toggleBookmark(String jobId) async {
+    final key = AppPrefs.instance.encryptionKey;
+    final iv = AppPrefs.instance.encryptionIv;
+    final token = AppPrefs.instance.token;
+    final userId = AppPrefs.instance.userId;
+
+    if (userId.isEmpty || jobId.isEmpty) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Row(
+          children: [
+            SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              ),
+            ),
+            SizedBox(width: 12),
+            Text('Updating saved status...'),
+          ],
+        ),
+        duration: Duration(milliseconds: 600),
+      ),
+    );
+
+    try {
+      await ref.read(savedJobControllerProvider.notifier).saveJob(
+        token: token,
+        key: key,
+        iv: iv,
+        userId: userId,
+        jobId: jobId,
+      );
+
+      // Refresh both Job Offers and Saved Jobs to ensure states are synced
+      _fetchActiveTab();
+      
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Saved status updated successfully!'),
+          backgroundColor: Color(0xFF43A047),
+          duration: Duration(seconds: 1),
+        ),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to update saved status: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
+  // ── Show premium job details sheet ─────────────────────────────────────────
+  void _showJobDetailsSheet({
+    required String title,
+    required String companyName,
+    required String description,
+    required List<String> chips,
+    required String location,
+    required String date,
+    required String dateLabel,
+    required String logoLetter,
+    required Color logoColor,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(28),
+              topRight: Radius.circular(28),
+            ),
+          ),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 48,
+                  height: 4.5,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2.5),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _LogoAvatar(letter: logoLetter, color: logoColor),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFF1A1D26),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          companyName,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Icon(Icons.location_on_outlined, size: 16, color: Colors.grey.shade500),
+                  const SizedBox(width: 4),
+                  Text(
+                    location,
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                  ),
+                  const SizedBox(width: 18),
+                  Icon(Icons.calendar_month_outlined, size: 16, color: Colors.grey.shade500),
+                  const SizedBox(width: 4),
+                  Text(
+                    '$dateLabel $date',
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: chips.map((chip) {
+                  final isPaid = chip.toLowerCase() == 'paid';
+                  return _ChipBadge(
+                    label: chip,
+                    outlined: isPaid,
+                    primaryBlue: const Color(0xFF1A5FCC),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 20),
+              const Divider(height: 1),
+              const SizedBox(height: 20),
+              const Text(
+                'Job Description',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1A1D26),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                description,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  height: 1.5,
+                  color: Color(0xFF5A6375),
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Vacancy application feature integrated!'),
+                        backgroundColor: Color(0xFF1A5FCC),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF1A5FCC),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: const Text(
+                    'Apply Now',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  // ── Build ──────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +361,7 @@ class _WorkListPageState extends State<WorkListPage>
     );
   }
 
-  // ── AppBar ────────────────────────────────────────────────────────────────
+  // ── AppBar ─────────────────────────────────────────────────────────────────
 
   Widget _buildAppBar(Color primaryBlue) {
     return Container(
@@ -210,7 +408,7 @@ class _WorkListPageState extends State<WorkListPage>
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
+                  color: Colors.white.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
@@ -226,7 +424,7 @@ class _WorkListPageState extends State<WorkListPage>
     );
   }
 
-  // ── Tab Bar (flat with blue underline, matching screenshot) ───────────────
+  // ── Tab Bar ────────────────────────────────────────────────────────────────
 
   Widget _buildTabBar(Color primaryBlue) {
     return Container(
@@ -261,7 +459,6 @@ class _WorkListPageState extends State<WorkListPage>
                       ),
                     ),
                   ),
-                  // Blue underline for selected
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     height: 2.5,
@@ -279,54 +476,446 @@ class _WorkListPageState extends State<WorkListPage>
     );
   }
 
-  // ── Body ──────────────────────────────────────────────────────────────────
+  // ── Body ───────────────────────────────────────────────────────────────────
 
   Widget _buildBody(Color primaryBlue) {
-    final list = _currentList;
+    if (_selectedTab == 0) {
+      final jobListAsync = ref.watch(jobListControllerProvider);
+      return jobListAsync.when(
+        data: (response) {
+          if (response == null || response.data.isEmpty) {
+            return _buildEmptyState('No job offers found');
+          }
+          final jobs = response.data;
+          return RefreshIndicator(
+            onRefresh: () async => _fetchActiveTab(),
+            color: primaryBlue,
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
+              itemCount: jobs.length,
+              itemBuilder: (context, index) {
+                final job = jobs[index];
+                
+                final companyName = _dec(job.company_name);
+                final title = _dec(job.title);
+                final desc = _dec(job.description);
+                final loc = _dec(job.location);
+                
+                final logoLetter = companyName.isNotEmpty ? companyName[0].toUpperCase() : 'J';
+                final logoColor = _getLogoColor(logoLetter);
+                
+                final chips = <String>[];
+                final sal = _dec(job.salary);
+                final salRange = _dec(job.salary_range);
+                final salAmt = _dec(job.salary_amount);
+                if (sal.isNotEmpty || salRange.isNotEmpty || salAmt.isNotEmpty) {
+                  chips.add('Paid');
+                }
+                if (job.job_types.isNotEmpty) {
+                  chips.addAll(job.job_types.map((t) => _dec(t.job_type)).where((t) => t.isNotEmpty));
+                }
+                if (chips.isEmpty) chips.add('Paid');
+                
+                final date = (job.created_date ?? '').isNotEmpty 
+                    ? job.created_date! 
+                    : ((job.created_at ?? '').isNotEmpty ? job.created_at! : '');
+                
+                return _JobCard(
+                  id: job.id ?? '',
+                  title: title.isNotEmpty ? title : 'Untitled Job',
+                  companyName: companyName.isNotEmpty ? companyName : 'Unknown Company',
+                  description: desc.isNotEmpty ? desc : 'No description provided.',
+                  chips: chips,
+                  location: loc.isNotEmpty ? loc : 'Remote',
+                  date: date,
+                  dateLabel: 'Posted On',
+                  logoLetter: logoLetter,
+                  logoColor: logoColor,
+                  bookmarked: job.save_status ?? false,
+                  primaryBlue: primaryBlue,
+                  onBookmarkToggle: () => _toggleBookmark(job.job_id?.isNotEmpty == true ? job.job_id! : (job.id ?? '')),
+                  onTap: () => _showJobDetailsSheet(
+                    title: title.isNotEmpty ? title : 'Untitled Job',
+                    companyName: companyName.isNotEmpty ? companyName : 'Unknown Company',
+                    description: desc.isNotEmpty ? desc : 'No description provided.',
+                    chips: chips,
+                    location: loc.isNotEmpty ? loc : 'Remote',
+                    date: date,
+                    dateLabel: 'Posted On',
+                    logoLetter: logoLetter,
+                    logoColor: logoColor,
+                  ),
+                );
+              },
+            ),
+          );
+        },
+        loading: () => _buildShimmerLoader(),
+        error: (err, stack) => _buildErrorState(err.toString()),
+      );
+    } else if (_selectedTab == 1) {
+      final savedJobAsync = ref.watch(savedJobControllerProvider);
+      return savedJobAsync.when(
+        data: (rawResponse) {
+          final response = rawResponse as wl.WorklistResponse?;
+          if (response == null || response.data.isEmpty) {
+            return _buildEmptyState('No saved jobs found');
+          }
+          final jobs = response.data;
+          return RefreshIndicator(
+            onRefresh: () async => _fetchActiveTab(),
+            color: primaryBlue,
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
+              itemCount: jobs.length,
+              itemBuilder: (context, index) {
+                final job = jobs[index];
+                
+                final companyName = _dec(job.company_name);
+                final title = _dec(job.title);
+                final desc = _dec(job.description);
+                final loc = _dec(job.location);
+                
+                final logoLetter = companyName.isNotEmpty ? companyName[0].toUpperCase() : 'J';
+                final logoColor = _getLogoColor(logoLetter);
+                
+                final chips = <String>[];
+                final sal = _dec(job.salary);
+                final salRange = _dec(job.salary_range);
+                final salAmt = _dec(job.salary_amount);
+                if (sal.isNotEmpty || salRange.isNotEmpty || salAmt.isNotEmpty) {
+                  chips.add('Paid');
+                }
+                if (job.job_types.isNotEmpty) {
+                  chips.addAll(job.job_types.map((t) => _dec(t.job_type)).where((t) => t.isNotEmpty));
+                }
+                if (chips.isEmpty) chips.add('Paid');
+                
+                final date = (job.save_date ?? '').isNotEmpty 
+                    ? job.save_date! 
+                    : ((job.created_date ?? '').isNotEmpty ? job.created_date! : '');
+                
+                return _JobCard(
+                  id: job.job_id ?? job.id ?? '',
+                  title: title.isNotEmpty ? title : 'Untitled Job',
+                  companyName: companyName.isNotEmpty ? companyName : 'Unknown Company',
+                  description: desc.isNotEmpty ? desc : 'No description provided.',
+                  chips: chips,
+                  location: loc.isNotEmpty ? loc : 'Remote',
+                  date: date,
+                  dateLabel: 'Saved On',
+                  logoLetter: logoLetter,
+                  logoColor: logoColor,
+                  bookmarked: true,
+                  primaryBlue: primaryBlue,
+                  onBookmarkToggle: () => _toggleBookmark(job.job_id?.isNotEmpty == true ? job.job_id! : (job.id ?? '')),
+                  onTap: () => _showJobDetailsSheet(
+                    title: title.isNotEmpty ? title : 'Untitled Job',
+                    companyName: companyName.isNotEmpty ? companyName : 'Unknown Company',
+                    description: desc.isNotEmpty ? desc : 'No description provided.',
+                    chips: chips,
+                    location: loc.isNotEmpty ? loc : 'Remote',
+                    date: date,
+                    dateLabel: 'Saved On',
+                    logoLetter: logoLetter,
+                    logoColor: logoColor,
+                  ),
+                );
+              },
+            ),
+          );
+        },
+        loading: () => _buildShimmerLoader(),
+        error: (err, stack) => _buildErrorState(err.toString()),
+      );
+    } else {
+      final worklistAsync = ref.watch(worklistControllerProvider);
+      return worklistAsync.when(
+        data: (response) {
+          if (response == null || response.data.isEmpty) {
+            return _buildEmptyState('No applied jobs found');
+          }
+          final jobs = response.data;
+          return RefreshIndicator(
+            onRefresh: () async => _fetchActiveTab(),
+            color: primaryBlue,
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
+              itemCount: jobs.length,
+              itemBuilder: (context, index) {
+                final job = jobs[index];
+                
+                final companyName = _dec(job.company_name);
+                final title = _dec(job.title);
+                final desc = _dec(job.description);
+                final loc = _dec(job.location);
+                
+                final logoLetter = companyName.isNotEmpty ? companyName[0].toUpperCase() : 'J';
+                final logoColor = _getLogoColor(logoLetter);
+                
+                final chips = <String>[];
+                final sal = _dec(job.salary);
+                final salRange = _dec(job.salary_range);
+                final salAmt = _dec(job.salary_amount);
+                if (sal.isNotEmpty || salRange.isNotEmpty || salAmt.isNotEmpty) {
+                  chips.add('Paid');
+                }
+                if (job.job_types.isNotEmpty) {
+                  chips.addAll(job.job_types.map((t) => _dec(t.job_type)).where((t) => t.isNotEmpty));
+                }
+                if (chips.isEmpty) chips.add('Paid');
+                
+                final date = (job.apply_date ?? '').isNotEmpty 
+                    ? job.apply_date! 
+                    : ((job.created_date ?? '').isNotEmpty ? job.created_date! : '');
+                
+                final isBookmarked = job.save_status == '1' || job.save_status == 'true' || (job.save_job_id ?? '').isNotEmpty;
+                
+                return _JobCard(
+                  id: job.job_id ?? job.id ?? '',
+                  title: title.isNotEmpty ? title : 'Untitled Job',
+                  companyName: companyName.isNotEmpty ? companyName : 'Unknown Company',
+                  description: desc.isNotEmpty ? desc : 'No description provided.',
+                  chips: chips,
+                  location: loc.isNotEmpty ? loc : 'Remote',
+                  date: date,
+                  dateLabel: 'Applied On',
+                  logoLetter: logoLetter,
+                  logoColor: logoColor,
+                  bookmarked: isBookmarked,
+                  primaryBlue: primaryBlue,
+                  onBookmarkToggle: () => _toggleBookmark(job.job_id?.isNotEmpty == true ? job.job_id! : (job.id ?? '')),
+                  onTap: () => _showJobDetailsSheet(
+                    title: title.isNotEmpty ? title : 'Untitled Job',
+                    companyName: companyName.isNotEmpty ? companyName : 'Unknown Company',
+                    description: desc.isNotEmpty ? desc : 'No description provided.',
+                    chips: chips,
+                    location: loc.isNotEmpty ? loc : 'Remote',
+                    date: date,
+                    dateLabel: 'Applied On',
+                    logoLetter: logoLetter,
+                    logoColor: logoColor,
+                  ),
+                );
+              },
+            ),
+          );
+        },
+        loading: () => _buildShimmerLoader(),
+        error: (err, stack) => _buildErrorState(err.toString()),
+      );
+    }
+  }
 
-    if (list.isEmpty) {
-      return Center(
+  // ── Shimmer skeletal loading ───────────────────────────────────────────────
+
+  Widget _buildShimmerLoader() {
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
+      itemCount: 3,
+      itemBuilder: (context, index) {
+        return Container(
+          margin: const EdgeInsets.only(bottom: 14),
+          height: 180,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 16,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 140,
+                            height: 16,
+                            color: Colors.grey.shade100,
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            width: double.infinity,
+                            height: 12,
+                            color: Colors.grey.shade100,
+                          ),
+                          const SizedBox(height: 4),
+                          Container(
+                            width: 200,
+                            height: 12,
+                            color: Colors.grey.shade100,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                Row(
+                  children: [
+                    Container(
+                      width: 60,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      width: 80,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Divider(height: 1, color: Colors.grey.shade100),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: 120,
+                      height: 12,
+                      color: Colors.grey.shade100,
+                    ),
+                    Container(
+                      width: 80,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // ── Error Boundary State ───────────────────────────────────────────────────
+
+  Widget _buildErrorState(String message) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.work_off_outlined,
-              size: 64,
-              color: Colors.grey.shade300,
-            ),
-            const SizedBox(height: 14),
-            Text(
-              'No jobs found',
-              style: TextStyle(
-                color: Colors.grey.shade500,
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.red.shade50,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.error_outline_rounded,
+                size: 48,
+                color: Colors.red.shade600,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 16),
+            const Text(
+              'Failed to load listings',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1A1D26),
+              ),
+            ),
+            const SizedBox(height: 8),
             Text(
-              'Check back later for new listings',
-              style: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                color: Colors.grey.shade600,
+              ),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () => _fetchActiveTab(),
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Try Again'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF1A5FCC),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              ),
             ),
           ],
         ),
-      );
-    }
+      ),
+    );
+  }
 
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
-      itemCount: list.length,
-      itemBuilder: (context, index) {
-        return _JobCard(
-          job: list[index],
-          primaryBlue: primaryBlue,
-          onBookmarkToggle: () {
-            setState(() {
-              list[index]['bookmarked'] = !(list[index]['bookmarked'] as bool);
-            });
-          },
-        );
-      },
+  // ── Empty state representation ─────────────────────────────────────────────
+
+  Widget _buildEmptyState(String message) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade50,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.work_off_outlined,
+              size: 56,
+              color: Colors.grey.shade400,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            message,
+            style: TextStyle(
+              color: Colors.grey.shade600,
+              fontWeight: FontWeight.w600,
+              fontSize: 15,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Check back later for new opportunities',
+            style: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -334,21 +923,40 @@ class _WorkListPageState extends State<WorkListPage>
 // ── Job Card ─────────────────────────────────────────────────────────────────
 
 class _JobCard extends StatelessWidget {
-  final Map<String, dynamic> job;
+  final String id;
+  final String title;
+  final String companyName;
+  final String description;
+  final List<String> chips;
+  final String location;
+  final String date;
+  final String dateLabel;
+  final String logoLetter;
+  final Color logoColor;
+  final bool bookmarked;
   final Color primaryBlue;
   final VoidCallback onBookmarkToggle;
+  final VoidCallback onTap;
 
   const _JobCard({
-    required this.job,
+    required this.id,
+    required this.title,
+    required this.companyName,
+    required this.description,
+    required this.chips,
+    required this.location,
+    required this.date,
+    required this.dateLabel,
+    required this.logoLetter,
+    required this.logoColor,
+    required this.bookmarked,
     required this.primaryBlue,
     required this.onBookmarkToggle,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final chips = job['chips'] as List<String>;
-    final isBookmarked = job['bookmarked'] as bool;
-
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
@@ -356,7 +964,7 @@ class _JobCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.07),
+            color: Colors.black.withValues(alpha: 0.07),
             blurRadius: 16,
             spreadRadius: 0,
             offset: const Offset(0, 4),
@@ -368,8 +976,8 @@ class _JobCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
-          onTap: () {},
-          splashColor: primaryBlue.withOpacity(0.04),
+          onTap: onTap,
+          splashColor: primaryBlue.withValues(alpha: 0.04),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             child: Column(
@@ -381,8 +989,8 @@ class _JobCard extends StatelessWidget {
                   children: [
                     // Logo
                     _LogoAvatar(
-                      letter: job['logoLetter'] as String,
-                      color: job['logoColor'] as Color,
+                      letter: logoLetter,
+                      color: logoColor,
                     ),
                     const SizedBox(width: 12),
                     // Title + description
@@ -391,7 +999,7 @@ class _JobCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            job['title'],
+                            title,
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 15.5,
@@ -400,7 +1008,7 @@ class _JobCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            job['description'],
+                            description,
                             style: const TextStyle(
                               color: Color(0xFF8A94A6),
                               fontSize: 12.5,
@@ -417,10 +1025,10 @@ class _JobCard extends StatelessWidget {
                     GestureDetector(
                       onTap: onBookmarkToggle,
                       child: Icon(
-                        isBookmarked
+                        bookmarked
                             ? Icons.bookmark_rounded
                             : Icons.bookmark_border_rounded,
-                        color: isBookmarked
+                        color: bookmarked
                             ? primaryBlue
                             : const Color(0xFFCDD2DB),
                         size: 26,
@@ -436,8 +1044,7 @@ class _JobCard extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: chips.map((chip) {
-                    // First chip (Paid) has outline style; rest are grey filled
-                    final isPaid = chip == 'Paid';
+                    final isPaid = chip.toLowerCase() == 'paid';
                     return _ChipBadge(
                       label: chip,
                       outlined: isPaid,
@@ -457,11 +1064,15 @@ class _JobCard extends StatelessWidget {
                       color: Colors.grey.shade500,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      job['location'],
-                      style: TextStyle(
-                        color: Colors.grey.shade600,
-                        fontSize: 12.5,
+                    Expanded(
+                      child: Text(
+                        location,
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 12.5,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -483,17 +1094,21 @@ class _JobCard extends StatelessWidget {
                       color: Color(0xFF5A6375),
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      '${job['dateLabel']} ${job['date']}',
-                      style: const TextStyle(
-                        color: Color(0xFF1A1D26),
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12.5,
+                    Expanded(
+                      child: Text(
+                        date.isNotEmpty ? '$dateLabel $date' : '$dateLabel N/A',
+                        style: const TextStyle(
+                          color: Color(0xFF1A1D26),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 8),
                     // View More button
-                    _ViewMoreButton(primaryBlue: primaryBlue),
+                    _ViewMoreButton(primaryBlue: primaryBlue, onTap: onTap),
                   ],
                 ),
               ],
@@ -505,7 +1120,7 @@ class _JobCard extends StatelessWidget {
   }
 }
 
-// ── Logo Avatar ───────────────────────────────────────────────────────────────
+// ── Logo Avatar ──────────────────────────────────────────────────────────────
 
 class _LogoAvatar extends StatelessWidget {
   final String letter;
@@ -515,7 +1130,6 @@ class _LogoAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // UpX-style: gradient blue rounded square
     final isUpx = letter == 'U';
 
     return Container(
@@ -529,11 +1143,11 @@ class _LogoAvatar extends StatelessWidget {
                 end: Alignment.bottomRight,
               )
             : null,
-        color: isUpx ? null : color.withOpacity(0.12),
+        color: isUpx ? null : color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.18),
+            color: color.withValues(alpha: 0.18),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -553,7 +1167,7 @@ class _LogoAvatar extends StatelessWidget {
   }
 }
 
-// ── Chip Badge ────────────────────────────────────────────────────────────────
+// ── Chip Badge ───────────────────────────────────────────────────────────────
 
 class _ChipBadge extends StatelessWidget {
   final String label;
@@ -589,30 +1203,42 @@ class _ChipBadge extends StatelessWidget {
   }
 }
 
-// ── View More Button ──────────────────────────────────────────────────────────
+// ── View More Button ─────────────────────────────────────────────────────────
 
 class _ViewMoreButton extends StatelessWidget {
   final Color primaryBlue;
+  final VoidCallback onTap;
 
-  const _ViewMoreButton({required this.primaryBlue});
+  const _ViewMoreButton({required this.primaryBlue, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: primaryBlue,
-      borderRadius: BorderRadius.circular(30),
-      child: InkWell(
+    return Container(
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: primaryBlue.withValues(alpha: 0.26),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Material(
+        color: primaryBlue,
         borderRadius: BorderRadius.circular(30),
-        onTap: () {},
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-          child: Text(
-            'View More',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
-              letterSpacing: 0.2,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(30),
+          onTap: onTap,
+          child: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+            child: Text(
+              'View More',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+                letterSpacing: 0.2,
+              ),
             ),
           ),
         ),

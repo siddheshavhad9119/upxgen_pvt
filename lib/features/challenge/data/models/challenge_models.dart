@@ -7,12 +7,25 @@ part 'challenge_models.g.dart';
 // Response models
 // ---------------------------------------------------------------------------
 
+int? _parseSafeInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is double) return value.toInt();
+  if (value is String) return int.tryParse(value);
+  return null;
+}
+
+String? _parseSafeString(dynamic value) {
+  if (value == null) return null;
+  return value.toString();
+}
+
 @freezed
 class ChallengeResponse with _$ChallengeResponse {
   const factory ChallengeResponse({
-    required int code,
-    required String status,
-    required String message,
+    @JsonKey(fromJson: _parseSafeInt) int? code,
+    String? status,
+    String? message,
     @Default([]) List<ChallengeData> data,
   }) = _ChallengeResponse;
 
@@ -23,10 +36,10 @@ class ChallengeResponse with _$ChallengeResponse {
 @freezed
 class ChallengeData with _$ChallengeData {
   const factory ChallengeData({
-    required int id,
-    required String typeName,
-    required String description,
-    required String image,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(name: 'type_name') String? typeName,
+    String? description,
+    String? image,
   }) = _ChallengeData;
 
   factory ChallengeData.fromJson(Map<String, dynamic> json) =>

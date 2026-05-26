@@ -174,14 +174,22 @@ GoRouter appRouter(AppRouterRef ref) {
         path: AppRoutes.challengeList,
         builder: (c, s) {
           final type = s.uri.queryParameters['type'] ?? '';
-          return ChallengeListScreen(challengeType: type);
+          final typeId = s.uri.queryParameters['typeId'] ?? '';
+          return ChallengeListScreen(
+            challengeType: type,
+            challengeTypeId: typeId,
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.challengeDetail,
         builder: (c, s) {
           final title = s.uri.queryParameters['title'] ?? '';
-          return ChallengeDetailScreen(challengeTitle: title);
+          final id = s.uri.queryParameters['id'] ?? '';
+          return ChallengeDetailScreen(
+            challengeTitle: title,
+            challengeId: id,
+          );
         },
       ),
       GoRoute(

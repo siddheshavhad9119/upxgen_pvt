@@ -3,6 +3,11 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'challenge_list_models.freezed.dart';
 part 'challenge_list_models.g.dart';
 
+String? _parseSafeString(dynamic value) {
+  if (value == null) return null;
+  return value.toString();
+}
+
 // ---------------------------------------------------------------------------
 // ChallengeListResponse
 // ---------------------------------------------------------------------------
@@ -23,7 +28,7 @@ class ChallengeListResponse with _$ChallengeListResponse {
 @freezed
 class ChallengeListData with _$ChallengeListData {
   const factory ChallengeListData({
-    @JsonKey(name: 'type_id') String? typeId,
+    @JsonKey(name: 'type_id', fromJson: _parseSafeString) String? typeId,
     @JsonKey(name: 'type_name') String? typeName,
     String? image,
     @Default([]) List<ChallengeItem> challenges,
@@ -36,12 +41,12 @@ class ChallengeListData with _$ChallengeListData {
 @freezed
 class ChallengeItem with _$ChallengeItem {
   const factory ChallengeItem({
-    String? id,
-    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(name: 'user_id', fromJson: _parseSafeString) String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_image') String? userImage,
-    @JsonKey(name: 'average_rating') String? averageRating,
-    @JsonKey(name: 'challenge_type_id') String? challengeTypeId,
+    @JsonKey(name: 'average_rating', fromJson: _parseSafeString) String? averageRating,
+    @JsonKey(name: 'challenge_type_id', fromJson: _parseSafeString) String? challengeTypeId,
     String? title,
     @JsonKey(name: 'applied_status') String? appliedStatus,
     @JsonKey(name: 'edit_status') bool? editStatus,
@@ -52,7 +57,7 @@ class ChallengeItem with _$ChallengeItem {
     @JsonKey(name: 'end_date') String? endDate,
     String? duration,
     String? status,
-    @JsonKey(name: 'applied_users_count') String? appliedUsersCount,
+    @JsonKey(name: 'applied_users_count', fromJson: _parseSafeString) String? appliedUsersCount,
     @JsonKey(name: 'live_status') String? liveStatus,
     @Default([]) List<ChallengeDocument> documents,
   }) = _ChallengeItem;
