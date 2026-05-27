@@ -250,9 +250,13 @@ NetworkResponse _$NetworkResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NetworkResponse {
+  @JsonKey(fromJson: _strFromJson)
   String get code => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get count => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get message => throw _privateConstructorUsedError;
   int? get position => throw _privateConstructorUsedError;
   List<NetworkData> get data => throw _privateConstructorUsedError;
@@ -275,10 +279,10 @@ abstract class $NetworkResponseCopyWith<$Res> {
   ) = _$NetworkResponseCopyWithImpl<$Res, NetworkResponse>;
   @useResult
   $Res call({
-    String code,
-    String status,
-    String count,
-    String message,
+    @JsonKey(fromJson: _strFromJson) String code,
+    @JsonKey(fromJson: _strFromJson) String status,
+    @JsonKey(fromJson: _strFromJson) String count,
+    @JsonKey(fromJson: _strFromJson) String message,
     int? position,
     List<NetworkData> data,
   });
@@ -348,10 +352,10 @@ abstract class _$$NetworkResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
-    String status,
-    String count,
-    String message,
+    @JsonKey(fromJson: _strFromJson) String code,
+    @JsonKey(fromJson: _strFromJson) String status,
+    @JsonKey(fromJson: _strFromJson) String count,
+    @JsonKey(fromJson: _strFromJson) String message,
     int? position,
     List<NetworkData> data,
   });
@@ -413,10 +417,10 @@ class __$$NetworkResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$NetworkResponseImpl implements _NetworkResponse {
   const _$NetworkResponseImpl({
-    this.code = '',
-    this.status = '',
-    this.count = '',
-    this.message = '',
+    @JsonKey(fromJson: _strFromJson) this.code = '',
+    @JsonKey(fromJson: _strFromJson) this.status = '',
+    @JsonKey(fromJson: _strFromJson) this.count = '',
+    @JsonKey(fromJson: _strFromJson) this.message = '',
     this.position,
     final List<NetworkData> data = const [],
   }) : _data = data;
@@ -425,16 +429,16 @@ class _$NetworkResponseImpl implements _NetworkResponse {
       _$$NetworkResponseImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String code;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String count;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String message;
   @override
   final int? position;
@@ -497,10 +501,10 @@ class _$NetworkResponseImpl implements _NetworkResponse {
 
 abstract class _NetworkResponse implements NetworkResponse {
   const factory _NetworkResponse({
-    final String code,
-    final String status,
-    final String count,
-    final String message,
+    @JsonKey(fromJson: _strFromJson) final String code,
+    @JsonKey(fromJson: _strFromJson) final String status,
+    @JsonKey(fromJson: _strFromJson) final String count,
+    @JsonKey(fromJson: _strFromJson) final String message,
     final int? position,
     final List<NetworkData> data,
   }) = _$NetworkResponseImpl;
@@ -509,12 +513,16 @@ abstract class _NetworkResponse implements NetworkResponse {
       _$NetworkResponseImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get code;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get status;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get count;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get message;
   @override
   int? get position;
@@ -535,35 +543,63 @@ NetworkData _$NetworkDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NetworkData {
+  @JsonKey(fromJson: _strFromJson)
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get role_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get profile_image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get designation => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_designation => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get email => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get address => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get college_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get emp_company_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get skill => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get company_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_company_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get request_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get network_connection_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get network_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get block_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get pincode => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get aadhar_image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get state_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get district_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get mentor_skill => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get mentor_education => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get mentor_specialization => throw _privateConstructorUsedError;
-  String get mentor_experience =>
-      throw _privateConstructorUsedError; // ── extra fields seen in API responses ───────────────────────────────────
+  @JsonKey(fromJson: _strFromJson)
+  String get mentor_experience => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_profile_image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get category_id => throw _privateConstructorUsedError;
 
   /// Serializes this NetworkData to a JSON map.
@@ -584,35 +620,35 @@ abstract class $NetworkDataCopyWith<$Res> {
   ) = _$NetworkDataCopyWithImpl<$Res, NetworkData>;
   @useResult
   $Res call({
-    String id,
-    String role_id,
-    String name,
-    String profile_image,
-    String designation,
-    String connected_user_designation,
-    String email,
-    String address,
-    String college_name,
-    String emp_company_name,
-    String skill,
-    String company_name,
-    String connected_user_company_name,
-    String request_status,
-    String network_connection_id,
-    String network_id,
-    String connected_user_id,
-    String connected_user_name,
-    String block_status,
-    String pincode,
-    String aadhar_image,
-    String state_name,
-    String district_name,
-    String mentor_skill,
-    String mentor_education,
-    String mentor_specialization,
-    String mentor_experience,
-    String connected_user_profile_image,
-    String category_id,
+    @JsonKey(fromJson: _strFromJson) String id,
+    @JsonKey(fromJson: _strFromJson) String role_id,
+    @JsonKey(fromJson: _strFromJson) String name,
+    @JsonKey(fromJson: _strFromJson) String profile_image,
+    @JsonKey(fromJson: _strFromJson) String designation,
+    @JsonKey(fromJson: _strFromJson) String connected_user_designation,
+    @JsonKey(fromJson: _strFromJson) String email,
+    @JsonKey(fromJson: _strFromJson) String address,
+    @JsonKey(fromJson: _strFromJson) String college_name,
+    @JsonKey(fromJson: _strFromJson) String emp_company_name,
+    @JsonKey(fromJson: _strFromJson) String skill,
+    @JsonKey(fromJson: _strFromJson) String company_name,
+    @JsonKey(fromJson: _strFromJson) String connected_user_company_name,
+    @JsonKey(fromJson: _strFromJson) String request_status,
+    @JsonKey(fromJson: _strFromJson) String network_connection_id,
+    @JsonKey(fromJson: _strFromJson) String network_id,
+    @JsonKey(fromJson: _strFromJson) String connected_user_id,
+    @JsonKey(fromJson: _strFromJson) String connected_user_name,
+    @JsonKey(fromJson: _strFromJson) String block_status,
+    @JsonKey(fromJson: _strFromJson) String pincode,
+    @JsonKey(fromJson: _strFromJson) String aadhar_image,
+    @JsonKey(fromJson: _strFromJson) String state_name,
+    @JsonKey(fromJson: _strFromJson) String district_name,
+    @JsonKey(fromJson: _strFromJson) String mentor_skill,
+    @JsonKey(fromJson: _strFromJson) String mentor_education,
+    @JsonKey(fromJson: _strFromJson) String mentor_specialization,
+    @JsonKey(fromJson: _strFromJson) String mentor_experience,
+    @JsonKey(fromJson: _strFromJson) String connected_user_profile_image,
+    @JsonKey(fromJson: _strFromJson) String category_id,
   });
 }
 
@@ -795,35 +831,35 @@ abstract class _$$NetworkDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String role_id,
-    String name,
-    String profile_image,
-    String designation,
-    String connected_user_designation,
-    String email,
-    String address,
-    String college_name,
-    String emp_company_name,
-    String skill,
-    String company_name,
-    String connected_user_company_name,
-    String request_status,
-    String network_connection_id,
-    String network_id,
-    String connected_user_id,
-    String connected_user_name,
-    String block_status,
-    String pincode,
-    String aadhar_image,
-    String state_name,
-    String district_name,
-    String mentor_skill,
-    String mentor_education,
-    String mentor_specialization,
-    String mentor_experience,
-    String connected_user_profile_image,
-    String category_id,
+    @JsonKey(fromJson: _strFromJson) String id,
+    @JsonKey(fromJson: _strFromJson) String role_id,
+    @JsonKey(fromJson: _strFromJson) String name,
+    @JsonKey(fromJson: _strFromJson) String profile_image,
+    @JsonKey(fromJson: _strFromJson) String designation,
+    @JsonKey(fromJson: _strFromJson) String connected_user_designation,
+    @JsonKey(fromJson: _strFromJson) String email,
+    @JsonKey(fromJson: _strFromJson) String address,
+    @JsonKey(fromJson: _strFromJson) String college_name,
+    @JsonKey(fromJson: _strFromJson) String emp_company_name,
+    @JsonKey(fromJson: _strFromJson) String skill,
+    @JsonKey(fromJson: _strFromJson) String company_name,
+    @JsonKey(fromJson: _strFromJson) String connected_user_company_name,
+    @JsonKey(fromJson: _strFromJson) String request_status,
+    @JsonKey(fromJson: _strFromJson) String network_connection_id,
+    @JsonKey(fromJson: _strFromJson) String network_id,
+    @JsonKey(fromJson: _strFromJson) String connected_user_id,
+    @JsonKey(fromJson: _strFromJson) String connected_user_name,
+    @JsonKey(fromJson: _strFromJson) String block_status,
+    @JsonKey(fromJson: _strFromJson) String pincode,
+    @JsonKey(fromJson: _strFromJson) String aadhar_image,
+    @JsonKey(fromJson: _strFromJson) String state_name,
+    @JsonKey(fromJson: _strFromJson) String district_name,
+    @JsonKey(fromJson: _strFromJson) String mentor_skill,
+    @JsonKey(fromJson: _strFromJson) String mentor_education,
+    @JsonKey(fromJson: _strFromJson) String mentor_specialization,
+    @JsonKey(fromJson: _strFromJson) String mentor_experience,
+    @JsonKey(fromJson: _strFromJson) String connected_user_profile_image,
+    @JsonKey(fromJson: _strFromJson) String category_id,
   });
 }
 
@@ -998,127 +1034,126 @@ class __$$NetworkDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$NetworkDataImpl implements _NetworkData {
   const _$NetworkDataImpl({
-    this.id = '',
-    this.role_id = '',
-    this.name = '',
-    this.profile_image = '',
-    this.designation = '',
-    this.connected_user_designation = '',
-    this.email = '',
-    this.address = '',
-    this.college_name = '',
-    this.emp_company_name = '',
-    this.skill = '',
-    this.company_name = '',
-    this.connected_user_company_name = '',
-    this.request_status = '',
-    this.network_connection_id = '',
-    this.network_id = '',
-    this.connected_user_id = '',
-    this.connected_user_name = '',
-    this.block_status = '',
-    this.pincode = '',
-    this.aadhar_image = '',
-    this.state_name = '',
-    this.district_name = '',
-    this.mentor_skill = '',
-    this.mentor_education = '',
-    this.mentor_specialization = '',
-    this.mentor_experience = '',
-    this.connected_user_profile_image = '',
-    this.category_id = '',
+    @JsonKey(fromJson: _strFromJson) this.id = '',
+    @JsonKey(fromJson: _strFromJson) this.role_id = '',
+    @JsonKey(fromJson: _strFromJson) this.name = '',
+    @JsonKey(fromJson: _strFromJson) this.profile_image = '',
+    @JsonKey(fromJson: _strFromJson) this.designation = '',
+    @JsonKey(fromJson: _strFromJson) this.connected_user_designation = '',
+    @JsonKey(fromJson: _strFromJson) this.email = '',
+    @JsonKey(fromJson: _strFromJson) this.address = '',
+    @JsonKey(fromJson: _strFromJson) this.college_name = '',
+    @JsonKey(fromJson: _strFromJson) this.emp_company_name = '',
+    @JsonKey(fromJson: _strFromJson) this.skill = '',
+    @JsonKey(fromJson: _strFromJson) this.company_name = '',
+    @JsonKey(fromJson: _strFromJson) this.connected_user_company_name = '',
+    @JsonKey(fromJson: _strFromJson) this.request_status = '',
+    @JsonKey(fromJson: _strFromJson) this.network_connection_id = '',
+    @JsonKey(fromJson: _strFromJson) this.network_id = '',
+    @JsonKey(fromJson: _strFromJson) this.connected_user_id = '',
+    @JsonKey(fromJson: _strFromJson) this.connected_user_name = '',
+    @JsonKey(fromJson: _strFromJson) this.block_status = '',
+    @JsonKey(fromJson: _strFromJson) this.pincode = '',
+    @JsonKey(fromJson: _strFromJson) this.aadhar_image = '',
+    @JsonKey(fromJson: _strFromJson) this.state_name = '',
+    @JsonKey(fromJson: _strFromJson) this.district_name = '',
+    @JsonKey(fromJson: _strFromJson) this.mentor_skill = '',
+    @JsonKey(fromJson: _strFromJson) this.mentor_education = '',
+    @JsonKey(fromJson: _strFromJson) this.mentor_specialization = '',
+    @JsonKey(fromJson: _strFromJson) this.mentor_experience = '',
+    @JsonKey(fromJson: _strFromJson) this.connected_user_profile_image = '',
+    @JsonKey(fromJson: _strFromJson) this.category_id = '',
   });
 
   factory _$NetworkDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$NetworkDataImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String role_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String profile_image;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String designation;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String connected_user_designation;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String email;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String address;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String college_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String emp_company_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String skill;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String company_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String connected_user_company_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String request_status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String network_connection_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String network_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String connected_user_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String connected_user_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String block_status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String pincode;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String aadhar_image;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String state_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String district_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String mentor_skill;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String mentor_education;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String mentor_specialization;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String mentor_experience;
-  // ── extra fields seen in API responses ───────────────────────────────────
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String connected_user_profile_image;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
   final String category_id;
 
   @override
@@ -1247,97 +1282,126 @@ class _$NetworkDataImpl implements _NetworkData {
 
 abstract class _NetworkData implements NetworkData {
   const factory _NetworkData({
-    final String id,
-    final String role_id,
-    final String name,
-    final String profile_image,
-    final String designation,
-    final String connected_user_designation,
-    final String email,
-    final String address,
-    final String college_name,
-    final String emp_company_name,
-    final String skill,
-    final String company_name,
-    final String connected_user_company_name,
-    final String request_status,
-    final String network_connection_id,
-    final String network_id,
-    final String connected_user_id,
-    final String connected_user_name,
-    final String block_status,
-    final String pincode,
-    final String aadhar_image,
-    final String state_name,
-    final String district_name,
-    final String mentor_skill,
-    final String mentor_education,
-    final String mentor_specialization,
-    final String mentor_experience,
-    final String connected_user_profile_image,
-    final String category_id,
+    @JsonKey(fromJson: _strFromJson) final String id,
+    @JsonKey(fromJson: _strFromJson) final String role_id,
+    @JsonKey(fromJson: _strFromJson) final String name,
+    @JsonKey(fromJson: _strFromJson) final String profile_image,
+    @JsonKey(fromJson: _strFromJson) final String designation,
+    @JsonKey(fromJson: _strFromJson) final String connected_user_designation,
+    @JsonKey(fromJson: _strFromJson) final String email,
+    @JsonKey(fromJson: _strFromJson) final String address,
+    @JsonKey(fromJson: _strFromJson) final String college_name,
+    @JsonKey(fromJson: _strFromJson) final String emp_company_name,
+    @JsonKey(fromJson: _strFromJson) final String skill,
+    @JsonKey(fromJson: _strFromJson) final String company_name,
+    @JsonKey(fromJson: _strFromJson) final String connected_user_company_name,
+    @JsonKey(fromJson: _strFromJson) final String request_status,
+    @JsonKey(fromJson: _strFromJson) final String network_connection_id,
+    @JsonKey(fromJson: _strFromJson) final String network_id,
+    @JsonKey(fromJson: _strFromJson) final String connected_user_id,
+    @JsonKey(fromJson: _strFromJson) final String connected_user_name,
+    @JsonKey(fromJson: _strFromJson) final String block_status,
+    @JsonKey(fromJson: _strFromJson) final String pincode,
+    @JsonKey(fromJson: _strFromJson) final String aadhar_image,
+    @JsonKey(fromJson: _strFromJson) final String state_name,
+    @JsonKey(fromJson: _strFromJson) final String district_name,
+    @JsonKey(fromJson: _strFromJson) final String mentor_skill,
+    @JsonKey(fromJson: _strFromJson) final String mentor_education,
+    @JsonKey(fromJson: _strFromJson) final String mentor_specialization,
+    @JsonKey(fromJson: _strFromJson) final String mentor_experience,
+    @JsonKey(fromJson: _strFromJson) final String connected_user_profile_image,
+    @JsonKey(fromJson: _strFromJson) final String category_id,
   }) = _$NetworkDataImpl;
 
   factory _NetworkData.fromJson(Map<String, dynamic> json) =
       _$NetworkDataImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get role_id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get profile_image;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get designation;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_designation;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get email;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get address;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get college_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get emp_company_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get skill;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get company_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_company_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get request_status;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get network_connection_id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get network_id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get block_status;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get pincode;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get aadhar_image;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get state_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get district_name;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get mentor_skill;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get mentor_education;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get mentor_specialization;
   @override
-  String get mentor_experience; // ── extra fields seen in API responses ───────────────────────────────────
+  @JsonKey(fromJson: _strFromJson)
+  String get mentor_experience;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get connected_user_profile_image;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get category_id;
 
   /// Create a copy of NetworkData

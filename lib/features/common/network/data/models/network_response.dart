@@ -3,6 +3,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'network_response.freezed.dart';
 part 'network_response.g.dart';
 
+// ── JSON converters ───────────────────────────────────────────────────────────
+
+String _strFromJson(dynamic v) => v?.toString() ?? '';
+
 // =============================================================================
 // Network
 // =============================================================================
@@ -27,10 +31,10 @@ class Network with _$Network {
 @freezed
 class NetworkResponse with _$NetworkResponse {
   const factory NetworkResponse({
-    @Default('') String code,
-    @Default('') String status,
-    @Default('') String count,
-    @Default('') String message,
+    @Default('') @JsonKey(fromJson: _strFromJson) String code,
+    @Default('') @JsonKey(fromJson: _strFromJson) String status,
+    @Default('') @JsonKey(fromJson: _strFromJson) String count,
+    @Default('') @JsonKey(fromJson: _strFromJson) String message,
     int? position,
     @Default([]) List<NetworkData> data,
   }) = _NetworkResponse;
@@ -46,36 +50,41 @@ class NetworkResponse with _$NetworkResponse {
 @freezed
 class NetworkData with _$NetworkData {
   const factory NetworkData({
-    @Default('') String id,
-    @Default('') String role_id,
-    @Default('') String name,
-    @Default('') String profile_image,
-    @Default('') String designation,
-    @Default('') String connected_user_designation,
-    @Default('') String email,
-    @Default('') String address,
-    @Default('') String college_name,
-    @Default('') String emp_company_name,
-    @Default('') String skill,
-    @Default('') String company_name,
-    @Default('') String connected_user_company_name,
-    @Default('') String request_status,
-    @Default('') String network_connection_id,
-    @Default('') String network_id,
-    @Default('') String connected_user_id,
-    @Default('') String connected_user_name,
-    @Default('') String block_status,
-    @Default('') String pincode,
-    @Default('') String aadhar_image,
-    @Default('') String state_name,
-    @Default('') String district_name,
-    @Default('') String mentor_skill,
-    @Default('') String mentor_education,
-    @Default('') String mentor_specialization,
-    @Default('') String mentor_experience,
-    // ── extra fields seen in API responses ───────────────────────────────────
-    @Default('') String connected_user_profile_image,
-    @Default('') String category_id,
+    @Default('') @JsonKey(fromJson: _strFromJson) String id,
+    @Default('') @JsonKey(fromJson: _strFromJson) String role_id,
+    @Default('') @JsonKey(fromJson: _strFromJson) String name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String profile_image,
+    @Default('') @JsonKey(fromJson: _strFromJson) String designation,
+    @Default('')
+    @JsonKey(fromJson: _strFromJson)
+    String connected_user_designation,
+    @Default('') @JsonKey(fromJson: _strFromJson) String email,
+    @Default('') @JsonKey(fromJson: _strFromJson) String address,
+    @Default('') @JsonKey(fromJson: _strFromJson) String college_name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String emp_company_name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String skill,
+    @Default('') @JsonKey(fromJson: _strFromJson) String company_name,
+    @Default('')
+    @JsonKey(fromJson: _strFromJson)
+    String connected_user_company_name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String request_status,
+    @Default('') @JsonKey(fromJson: _strFromJson) String network_connection_id,
+    @Default('') @JsonKey(fromJson: _strFromJson) String network_id,
+    @Default('') @JsonKey(fromJson: _strFromJson) String connected_user_id,
+    @Default('') @JsonKey(fromJson: _strFromJson) String connected_user_name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String block_status,
+    @Default('') @JsonKey(fromJson: _strFromJson) String pincode,
+    @Default('') @JsonKey(fromJson: _strFromJson) String aadhar_image,
+    @Default('') @JsonKey(fromJson: _strFromJson) String state_name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String district_name,
+    @Default('') @JsonKey(fromJson: _strFromJson) String mentor_skill,
+    @Default('') @JsonKey(fromJson: _strFromJson) String mentor_education,
+    @Default('') @JsonKey(fromJson: _strFromJson) String mentor_specialization,
+    @Default('') @JsonKey(fromJson: _strFromJson) String mentor_experience,
+    @Default('')
+    @JsonKey(fromJson: _strFromJson)
+    String connected_user_profile_image,
+    @Default('') @JsonKey(fromJson: _strFromJson) String category_id,
   }) = _NetworkData;
 
   factory NetworkData.fromJson(Map<String, dynamic> json) =>
