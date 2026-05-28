@@ -5,13 +5,55 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upxgen/core/constants/assets.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/features/authentication/login/data/login_repository/login_repository.dart';
+import 'package:upxgen/features/common/chat/presentation/chat.dart';
 import 'package:upxgen/features/common/network/data/models/network_response.dart';
 import 'package:upxgen/features/common/network/data/repository/network_repository.dart';
 import 'package:upxgen/features/common/network/presentation/controller/network_controller.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
-// ── Extra provider for sent-requests tab ─────────────────────────────────────
+// ── Decryption helpers ────────────────────────────────────────────────────────
+
+NetworkData _decryptNetworkData(NetworkData d, String key, String iv) {
+  String dec(String v) {
+    if (v.isEmpty) return '';
+    try {
+      return AESUtil.decrypt(base64Encrypted: v, base64Key: key, base64Iv: iv);
+    } catch (_) {
+      return v;
+    }
+  }
+
+  return d.copyWith(
+    name: dec(d.name),
+    profile_image: dec(d.profile_image),
+    designation: dec(d.designation),
+    connected_user_designation: dec(d.connected_user_designation),
+    email: dec(d.email),
+    address: dec(d.address),
+    college_name: dec(d.college_name),
+    emp_company_name: dec(d.emp_company_name),
+    skill: dec(d.skill),
+    company_name: dec(d.company_name),
+    connected_user_company_name: dec(d.connected_user_company_name),
+    request_status: dec(d.request_status),
+    network_connection_id: dec(d.network_connection_id),
+    network_id: dec(d.network_id),
+    connected_user_id: dec(d.connected_user_id),
+    connected_user_name: dec(d.connected_user_name),
+    block_status: dec(d.block_status),
+    connected_user_profile_image: dec(d.connected_user_profile_image),
+  );
+}
+
+NetworkResponse _decryptResponse(NetworkResponse r, String key, String iv) {
+  return r.copyWith(
+    data: r.data.map((d) => _decryptNetworkData(d, key, iv)).toList(),
+  );
+}
+
+// ── Sent-requests provider ────────────────────────────────────────────────────
 
 final networkSentControllerProvider =
     AutoDisposeNotifierProvider<
@@ -27,11 +69,12 @@ class NetworkSentController
   Future<void> fetchSendRequestList({required String userId}) async {
     state = const AsyncValue.loading();
     final keyData = await ref.read(loginRepositoryProvider).getEncryptionKey();
-    state = await AsyncValue.guard(
-      () => ref
+    state = await AsyncValue.guard(() async {
+      final r = await ref
           .read(networkRepositoryProvider)
-          .getSendRequestList(key: keyData.key, iv: keyData.iv, userId: userId),
-    );
+          .getSendRequestList(key: keyData.key, iv: keyData.iv, userId: userId);
+      return r == null ? null : _decryptResponse(r, keyData.key, keyData.iv);
+    });
   }
 
   Future<void> cancelRequest({
@@ -46,7 +89,7 @@ class NetworkSentController
           .cancelRequest(
             key: keyData.key,
             iv: keyData.iv,
-            userId: userId, // ✅ fixed: was `encryptedUserId`, now `userId`
+            userId: userId,
             networkId: networkId,
           ),
     );
@@ -193,6 +236,12 @@ class _FriendRow extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
+    final designation = d.connected_user_designation.isNotEmpty
+        ? d.connected_user_designation
+        : d.designation;
+    final company = d.connected_user_company_name.isNotEmpty
+        ? d.connected_user_company_name
+        : d.company_name;
     final profileUrl = d.profile_image.isNotEmpty
         ? d.profile_image
         : d.connected_user_profile_image.isNotEmpty
@@ -209,19 +258,31 @@ class _FriendRow extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      subtitle: d.designation.isNotEmpty
-          ? Text(d.designation, style: context.textTheme.bodySmall)
+      subtitle: designation.isNotEmpty
+          ? Text(designation, style: context.textTheme.bodySmall)
           : null,
-      trailing: d.company_name.isNotEmpty
+      trailing: company.isNotEmpty
           ? Text(
-              d.company_name,
+              company,
               style: context.textTheme.bodySmall?.copyWith(
                 color: scheme.onBackground.withOpacity(0.5),
               ),
               overflow: TextOverflow.ellipsis,
             )
           : null,
-      onTap: () {},
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ChatScreen(
+            receiverId: d.connected_user_id.isNotEmpty
+                ? d.connected_user_id
+                : d.id,
+            receiverName: name,
+            receiverImage: profileUrl ?? '',
+            currentUserId: AppPrefs.instance.userId,
+          ),
+        ),
+      ),
     );
   }
 }
@@ -395,6 +456,9 @@ class _ConnectionCard extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
+    final designation = d.connected_user_designation.isNotEmpty
+        ? d.connected_user_designation
+        : d.designation;
     final profileUrl = d.profile_image.isNotEmpty
         ? d.profile_image
         : d.connected_user_profile_image.isNotEmpty
@@ -422,9 +486,9 @@ class _ConnectionCard extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          if (d.designation.isNotEmpty)
+          if (designation.isNotEmpty)
             Text(
-              d.designation,
+              designation,
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -567,10 +631,7 @@ class _InvitationViewState extends ConsumerState<_InvitationView>
         : d.network_connection_id;
     ref
         .read(networkSentControllerProvider.notifier)
-        .cancelRequest(
-          userId: p.userId, // ✅ fixed: was `encryptedUserId`, now `userId`
-          networkId: networkId,
-        );
+        .cancelRequest(userId: p.userId, networkId: networkId);
   }
 
   @override
@@ -704,6 +765,9 @@ class _InvitationRow extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
+    final designation = d.connected_user_designation.isNotEmpty
+        ? d.connected_user_designation
+        : d.designation;
     final profileUrl = d.profile_image.isNotEmpty
         ? d.profile_image
         : d.connected_user_profile_image.isNotEmpty
@@ -719,8 +783,8 @@ class _InvitationRow extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      subtitle: d.designation.isNotEmpty
-          ? Text(d.designation, style: context.textTheme.bodySmall)
+      subtitle: designation.isNotEmpty
+          ? Text(designation, style: context.textTheme.bodySmall)
           : null,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -764,6 +828,9 @@ class _SentRow extends StatelessWidget {
     final name = d.connected_user_name.isNotEmpty
         ? d.connected_user_name
         : d.name;
+    final designation = d.connected_user_designation.isNotEmpty
+        ? d.connected_user_designation
+        : d.designation;
     final profileUrl = d.profile_image.isNotEmpty
         ? d.profile_image
         : d.connected_user_profile_image.isNotEmpty
@@ -779,8 +846,8 @@ class _SentRow extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      subtitle: d.designation.isNotEmpty
-          ? Text(d.designation, style: context.textTheme.bodySmall)
+      subtitle: designation.isNotEmpty
+          ? Text(designation, style: context.textTheme.bodySmall)
           : null,
       trailing: _PillBtn(
         label: 'Cancel',

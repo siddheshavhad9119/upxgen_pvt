@@ -9,7 +9,7 @@ part of 'challenge_details_models.dart';
 _$ChallengeDetailsResponseImpl _$$ChallengeDetailsResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$ChallengeDetailsResponseImpl(
-  code: (json['code'] as num?)?.toInt(),
+  code: _parseSafeInt(json['code']),
   status: json['status'] as String?,
   message: json['message'] as String?,
   data:
@@ -31,7 +31,7 @@ Map<String, dynamic> _$$ChallengeDetailsResponseImplToJson(
 _$ChallengeDetailsDataImpl _$$ChallengeDetailsDataImplFromJson(
   Map<String, dynamic> json,
 ) => _$ChallengeDetailsDataImpl(
-  challengeId: json['challenge_id'] as String?,
+  challengeId: _parseSafeString(json['challenge_id']),
   challengeType: json['challenge_type'] == null
       ? null
       : ChallengeType.fromJson(json['challenge_type'] as Map<String, dynamic>),
@@ -84,7 +84,7 @@ Map<String, dynamic> _$$ChallengeDetailsDataImplToJson(
 
 _$ChallengeTypeImpl _$$ChallengeTypeImplFromJson(Map<String, dynamic> json) =>
     _$ChallengeTypeImpl(
-      id: (json['id'] as num?)?.toInt(),
+      id: _parseSafeInt(json['id']),
       name: json['name'] as String?,
       image: json['image'] as String?,
     );
@@ -99,7 +99,7 @@ Map<String, dynamic> _$$ChallengeTypeImplToJson(_$ChallengeTypeImpl instance) =>
 _$ChallengeDocumentDetailImpl _$$ChallengeDocumentDetailImplFromJson(
   Map<String, dynamic> json,
 ) => _$ChallengeDocumentDetailImpl(
-  documentId: json['document_id'] as String?,
+  documentId: _parseSafeString(json['document_id']),
   fileName: json['file_name'] as String?,
   fileUrl: json['file_url'] as String?,
 );
@@ -115,14 +115,14 @@ Map<String, dynamic> _$$ChallengeDocumentDetailImplToJson(
 _$AppliedUserImpl _$$AppliedUserImplFromJson(
   Map<String, dynamic> json,
 ) => _$AppliedUserImpl(
-  applyId: json['apply_id'] as String?,
-  applicantUserId: json['applicant_user_id'] as String?,
-  challengeId: json['challenge_id'] as String?,
-  userId: json['user_id'] as String?,
+  applyId: _parseSafeString(json['apply_id']),
+  applicantUserId: _parseSafeString(json['applicant_user_id']),
+  challengeId: _parseSafeString(json['challenge_id']),
+  userId: _parseSafeString(json['user_id']),
   userName: json['user_name'] as String?,
   userEmail: json['user_email'] as String?,
   designation: json['designation'] as String?,
-  userMobile: json['user_mobile'] as String?,
+  userMobile: _parseSafeString(json['user_mobile']),
   userImage: json['user_image'] as String?,
   applyDate: json['apply_date'] as String?,
   appliedStatus: json['applied_status'] as String?,
@@ -163,12 +163,12 @@ Map<String, dynamic> _$$AppliedUserImplToJson(_$AppliedUserImpl instance) =>
 
 _$PostedByImpl _$$PostedByImplFromJson(Map<String, dynamic> json) =>
     _$PostedByImpl(
-      userId: json['user_id'] as String?,
+      userId: _parseSafeString(json['user_id']),
       name: json['name'] as String?,
       email: json['email'] as String?,
       mobile: json['mobile'] as String?,
       image: json['image'] as String?,
-      averageRating: json['average_rating'] as String?,
+      averageRating: _parseSafeString(json['average_rating']),
     );
 
 Map<String, dynamic> _$$PostedByImplToJson(_$PostedByImpl instance) =>
@@ -184,7 +184,7 @@ Map<String, dynamic> _$$PostedByImplToJson(_$PostedByImpl instance) =>
 _$ApplicantResponseImpl _$$ApplicantResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$ApplicantResponseImpl(
-  code: (json['code'] as num?)?.toInt(),
+  code: _parseSafeInt(json['code']),
   status: json['status'] as String?,
   message: json['message'] as String?,
   data:
@@ -206,13 +206,13 @@ Map<String, dynamic> _$$ApplicantResponseImplToJson(
 _$ApplicantDataImpl _$$ApplicantDataImplFromJson(
   Map<String, dynamic> json,
 ) => _$ApplicantDataImpl(
-  applyId: json['apply_id'] as String?,
-  challengeId: json['challenge_id'] as String?,
-  applicantUserId: json['applicant_user_id'] as String?,
+  applyId: _parseSafeString(json['apply_id']),
+  challengeId: _parseSafeString(json['challenge_id']),
+  applicantUserId: _parseSafeString(json['applicant_user_id']),
   applicantName: json['applicant_name'] as String?,
-  averageRating: json['average_rating'] as String?,
+  averageRating: _parseSafeString(json['average_rating']),
   applicantEmail: json['applicant_email'] as String?,
-  applicantMobile: json['applicant_mobile'] as String?,
+  applicantMobile: _parseSafeString(json['applicant_mobile']),
   userImage: json['user_image'] as String?,
   applicantProfileImage: json['applicant_profile_image'] as String?,
   applyDate: json['apply_date'] as String?,
@@ -247,7 +247,7 @@ Map<String, dynamic> _$$ApplicantDataImplToJson(_$ApplicantDataImpl instance) =>
 _$ApplicantDocumentImpl _$$ApplicantDocumentImplFromJson(
   Map<String, dynamic> json,
 ) => _$ApplicantDocumentImpl(
-  docId: json['document_id'] as String?,
+  docId: _parseSafeString(json['document_id']),
   fileName: json['file_name'] as String?,
   fileUrl: json['file_url'] as String?,
 );

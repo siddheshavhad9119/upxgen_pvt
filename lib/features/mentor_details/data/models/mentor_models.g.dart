@@ -11,9 +11,9 @@ MentorResponse _$MentorResponseFromJson(Map<String, dynamic> json) =>
       code: (json['code'] as num).toInt(),
       status: json['status'] as String,
       message: json['message'] as String,
-      data: (json['data'] as List<dynamic>)
-          .map((e) => MentorDatas.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: json['data'] == null
+          ? const []
+          : _mentorDatasFromJson(json['data']),
     );
 
 Map<String, dynamic> _$MentorResponseToJson(MentorResponse instance) =>
@@ -49,21 +49,17 @@ MentorDatas _$MentorDatasFromJson(Map<String, dynamic> json) => MentorDatas(
   mentorSpecialization: json['mentor_specialization'] as String?,
   averageRating: json['average_rating'] as String?,
   mentorDocument: json['mentor_document'] as String?,
-  mentorMainCategory:
-      (json['mentor_main_category'] as List<dynamic>?)
-          ?.map((e) => MentorMainCategorys.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  categoryId:
-      (json['category_id'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
+  mentorMainCategory: json['mentor_main_category'] == null
+      ? const []
+      : _mentorMainCategoryFromJson(json['mentor_main_category']),
+  categoryId: json['category_id'] == null
+      ? const []
+      : _stringListFromJson(json['category_id']),
   subCategoryId: json['sub_category_id'] as String?,
   genderId: json['gender_id'] as String?,
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
-  isJoin: json['is_join'] as String?,
+  isJoin: _intFromJson(json['is_join']),
   mentorStatus: json['mentor_status'] as String?,
   isMentorRating: json['is_mentor_rating'] as String?,
 );
@@ -115,6 +111,15 @@ Map<String, dynamic> _$MentorMainCategorysToJson(
   MentorMainCategorys instance,
 ) => <String, dynamic>{'id': instance.id, 'name': instance.name};
 
+MentorMainCategory _$MentorMainCategoryFromJson(Map<String, dynamic> json) =>
+    MentorMainCategory(
+      id: json['id'] as String?,
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$MentorMainCategoryToJson(MentorMainCategory instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};
+
 MentorRequest _$MentorRequestFromJson(Map<String, dynamic> json) =>
     MentorRequest(
       key: json['key'] as String?,
@@ -137,11 +142,7 @@ MentorRatingResponse _$MentorRatingResponseFromJson(
   code: (json['code'] as num?)?.toInt(),
   status: json['status'] as String?,
   message: json['message'] as String?,
-  data:
-      (json['data'] as List<dynamic>?)
-          ?.map((e) => RatingData.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
+  data: json['data'] == null ? const [] : _ratingDataFromJson(json['data']),
 );
 
 Map<String, dynamic> _$MentorRatingResponseToJson(
@@ -159,11 +160,9 @@ RatingData _$RatingDataFromJson(Map<String, dynamic> json) => RatingData(
   mentorEmail: json['mentor_email'] as String?,
   mentorMobile: json['mentor_mobile'] as String?,
   mentorProfileImage: json['mentor_profile_image'] as String?,
-  userRatings:
-      (json['user_ratings'] as List<dynamic>?)
-          ?.map((e) => UserRatings.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
+  userRatings: json['user_ratings'] == null
+      ? const []
+      : _userRatingsFromJson(json['user_ratings']),
 );
 
 Map<String, dynamic> _$RatingDataToJson(RatingData instance) =>
@@ -204,9 +203,9 @@ MentorHomeResponse _$MentorHomeResponseFromJson(Map<String, dynamic> json) =>
       code: (json['code'] as num).toInt(),
       status: json['status'] as String,
       message: json['message'] as String,
-      data: (json['data'] as List<dynamic>)
-          .map((e) => MentorHomeMainData.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: json['data'] == null
+          ? const []
+          : _mentorHomeMainDataFromJson(json['data']),
     );
 
 Map<String, dynamic> _$MentorHomeResponseToJson(MentorHomeResponse instance) =>
@@ -222,16 +221,12 @@ MentorHomeMainData _$MentorHomeMainDataFromJson(Map<String, dynamic> json) =>
       availableJobStatus: json['available_job_status'] as String?,
       gotJobStatus: json['got_job_status'] as String?,
       communityStatus: json['community_status'] as String?,
-      mentorData:
-          (json['mentor_data'] as List<dynamic>?)
-              ?.map((e) => MenteesData.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-      newMentorData:
-          (json['new_mentor_data'] as List<dynamic>?)
-              ?.map((e) => MentorData.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      mentorData: json['mentor_data'] == null
+          ? const []
+          : _menteesDataFromJson(json['mentor_data']),
+      newMentorData: json['new_mentor_data'] == null
+          ? const []
+          : _mentorDataFromJson(json['new_mentor_data']),
     );
 
 Map<String, dynamic> _$MentorHomeMainDataToJson(MentorHomeMainData instance) =>
@@ -267,26 +262,20 @@ MenteesData _$MenteesDataFromJson(Map<String, dynamic> json) => MenteesData(
   aboutMe: json['about_me'] as String?,
   averageRating: json['average_rating'] as String?,
   mentorDocument: json['mentor_document'] as String?,
-  mentorMainCategory:
-      (json['mentor_main_category'] as List<dynamic>?)
-          ?.map((e) => MentorMainCategory.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  categoryId:
-      (json['category_id'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
-  subCategoryId:
-      (json['sub_category_id'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
+  mentorMainCategory: json['mentor_main_category'] == null
+      ? const []
+      : _mentorMainCategoryAltFromJson(json['mentor_main_category']),
+  categoryId: json['category_id'] == null
+      ? const []
+      : _stringListFromJson(json['category_id']),
+  subCategoryId: json['sub_category_id'] == null
+      ? const []
+      : _stringListFromJson(json['sub_category_id']),
   genderId: json['gender_id'] as String?,
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
   mentorStatus: json['mentor_status'] as String?,
-  isJoin: (json['is_join'] as num?)?.toInt(),
+  isJoin: _intFromJson(json['is_join']),
 );
 
 Map<String, dynamic> _$MenteesDataToJson(MenteesData instance) =>
@@ -349,25 +338,19 @@ MentorData _$MentorDataFromJson(Map<String, dynamic> json) => MentorData(
   mentorDocument: json['mentor_document'] as String?,
   mentorSpecialization: json['mentor_specialization'] as String?,
   totalMenteesCount: json['total_mentees_count'] as String?,
-  mentorMainCategory:
-      (json['mentor_main_category'] as List<dynamic>?)
-          ?.map((e) => MentorMainCategory.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  categoryId:
-      (json['category_id'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
-  subCategoryId:
-      (json['sub_category_id'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
+  mentorMainCategory: json['mentor_main_category'] == null
+      ? const []
+      : _mentorMainCategoryAltFromJson(json['mentor_main_category']),
+  categoryId: json['category_id'] == null
+      ? const []
+      : _stringListFromJson(json['category_id']),
+  subCategoryId: json['sub_category_id'] == null
+      ? const []
+      : _stringListFromJson(json['sub_category_id']),
   genderId: json['gender_id'] as String?,
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
-  isJoin: (json['is_join'] as num?)?.toInt(),
+  isJoin: _intFromJson(json['is_join']),
 );
 
 Map<String, dynamic> _$MentorDataToJson(MentorData instance) =>
@@ -405,25 +388,14 @@ Map<String, dynamic> _$MentorDataToJson(MentorData instance) =>
       'is_join': instance.isJoin,
     };
 
-MentorMainCategory _$MentorMainCategoryFromJson(Map<String, dynamic> json) =>
-    MentorMainCategory(
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-    );
-
-Map<String, dynamic> _$MentorMainCategoryToJson(MentorMainCategory instance) =>
-    <String, dynamic>{'id': instance.id, 'name': instance.name};
-
 MentiesResponse _$MentiesResponseFromJson(Map<String, dynamic> json) =>
     MentiesResponse(
       code: (json['code'] as num?)?.toInt(),
       status: json['status'] as String?,
       message: json['message'] as String?,
-      data:
-          (json['data'] as List<dynamic>?)
-              ?.map((e) => MentiesData.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] == null
+          ? const []
+          : _mentiesDataFromJson(json['data']),
     );
 
 Map<String, dynamic> _$MentiesResponseToJson(MentiesResponse instance) =>
@@ -451,17 +423,13 @@ MentiesData _$MentiesDataFromJson(Map<String, dynamic> json) => MentiesData(
   pincode: json['pincode'] as String?,
   profileImage: json['profile_image'] as String?,
   aadharImage: json['aadhar_image'] as String?,
-  mainCategory:
-      (json['main_category'] as List<dynamic>?)
-          ?.map((e) => MainCategory.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  categories:
-      (json['categories'] as List<dynamic>?)
-          ?.map((e) => MentieCategories.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  subCategoryId: json['sub_category_id'],
+  mainCategory: json['main_category'] == null
+      ? const []
+      : _mainCategoryFromJson(json['main_category']),
+  categories: json['categories'] == null
+      ? const []
+      : _mentieCategoriesFromJson(json['categories']),
+  subCategoryId: json['sub_category_id'] as String?,
   genderId: json['gender_id'] as String?,
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,

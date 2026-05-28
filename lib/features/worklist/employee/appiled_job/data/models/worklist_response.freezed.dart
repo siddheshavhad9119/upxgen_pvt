@@ -21,11 +21,14 @@ WorklistResponse _$WorklistResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$WorklistResponse {
-  String get code => throw _privateConstructorUsedError; // String — not Int
-  String get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get code => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get status => throw _privateConstructorUsedError;
   List<WorklistData> get data => throw _privateConstructorUsedError;
   List<Category> get categories => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get message => throw _privateConstructorUsedError;
 
   /// Serializes this WorklistResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -45,11 +48,11 @@ abstract class $WorklistResponseCopyWith<$Res> {
   ) = _$WorklistResponseCopyWithImpl<$Res, WorklistResponse>;
   @useResult
   $Res call({
-    String code,
-    String status,
+    @JsonKey(fromJson: _parseSafeString) String? code,
+    @JsonKey(fromJson: _parseSafeString) String? status,
     List<WorklistData> data,
     List<Category> categories,
-    String message,
+    @JsonKey(fromJson: _parseSafeString) String? message,
   });
 }
 
@@ -68,22 +71,22 @@ class _$WorklistResponseCopyWithImpl<$Res, $Val extends WorklistResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? status = null,
+    Object? code = freezed,
+    Object? status = freezed,
     Object? data = null,
     Object? categories = null,
-    Object? message = null,
+    Object? message = freezed,
   }) {
     return _then(
       _value.copyWith(
-            code: null == code
+            code: freezed == code
                 ? _value.code
                 : code // ignore: cast_nullable_to_non_nullable
-                      as String,
-            status: null == status
+                      as String?,
+            status: freezed == status
                 ? _value.status
                 : status // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             data: null == data
                 ? _value.data
                 : data // ignore: cast_nullable_to_non_nullable
@@ -92,10 +95,10 @@ class _$WorklistResponseCopyWithImpl<$Res, $Val extends WorklistResponse>
                 ? _value.categories
                 : categories // ignore: cast_nullable_to_non_nullable
                       as List<Category>,
-            message: null == message
+            message: freezed == message
                 ? _value.message
                 : message // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
           )
           as $Val,
     );
@@ -112,11 +115,11 @@ abstract class _$$WorklistResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
-    String status,
+    @JsonKey(fromJson: _parseSafeString) String? code,
+    @JsonKey(fromJson: _parseSafeString) String? status,
     List<WorklistData> data,
     List<Category> categories,
-    String message,
+    @JsonKey(fromJson: _parseSafeString) String? message,
   });
 }
 
@@ -134,22 +137,22 @@ class __$$WorklistResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? status = null,
+    Object? code = freezed,
+    Object? status = freezed,
     Object? data = null,
     Object? categories = null,
-    Object? message = null,
+    Object? message = freezed,
   }) {
     return _then(
       _$WorklistResponseImpl(
-        code: null == code
+        code: freezed == code
             ? _value.code
             : code // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
+                  as String?,
+        status: freezed == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         data: null == data
             ? _value._data
             : data // ignore: cast_nullable_to_non_nullable
@@ -158,10 +161,10 @@ class __$$WorklistResponseImplCopyWithImpl<$Res>
             ? _value._categories
             : categories // ignore: cast_nullable_to_non_nullable
                   as List<Category>,
-        message: null == message
+        message: freezed == message
             ? _value.message
             : message // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
       ),
     );
   }
@@ -171,11 +174,11 @@ class __$$WorklistResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$WorklistResponseImpl implements _WorklistResponse {
   const _$WorklistResponseImpl({
-    this.code = '',
-    this.status = '',
+    @JsonKey(fromJson: _parseSafeString) this.code,
+    @JsonKey(fromJson: _parseSafeString) this.status,
     final List<WorklistData> data = const [],
     final List<Category> categories = const [],
-    this.message = '',
+    @JsonKey(fromJson: _parseSafeString) this.message,
   }) : _data = data,
        _categories = categories;
 
@@ -183,12 +186,12 @@ class _$WorklistResponseImpl implements _WorklistResponse {
       _$$WorklistResponseImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String code;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? code;
   // String — not Int
   @override
-  @JsonKey()
-  final String status;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? status;
   final List<WorklistData> _data;
   @override
   @JsonKey()
@@ -208,8 +211,8 @@ class _$WorklistResponseImpl implements _WorklistResponse {
   }
 
   @override
-  @JsonKey()
-  final String message;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? message;
 
   @override
   String toString() {
@@ -261,26 +264,29 @@ class _$WorklistResponseImpl implements _WorklistResponse {
 
 abstract class _WorklistResponse implements WorklistResponse {
   const factory _WorklistResponse({
-    final String code,
-    final String status,
+    @JsonKey(fromJson: _parseSafeString) final String? code,
+    @JsonKey(fromJson: _parseSafeString) final String? status,
     final List<WorklistData> data,
     final List<Category> categories,
-    final String message,
+    @JsonKey(fromJson: _parseSafeString) final String? message,
   }) = _$WorklistResponseImpl;
 
   factory _WorklistResponse.fromJson(Map<String, dynamic> json) =
       _$WorklistResponseImpl.fromJson;
 
   @override
-  String get code; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get code; // String — not Int
   @override
-  String get status;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get status;
   @override
   List<WorklistData> get data;
   @override
   List<Category> get categories;
   @override
-  String get message;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get message;
 
   /// Create a copy of WorklistResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -296,57 +302,94 @@ WorklistData _$WorklistDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$WorklistData {
-  String get id => throw _privateConstructorUsedError;
-  String get user_id => throw _privateConstructorUsedError;
-  String get user_name => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get profile_image => throw _privateConstructorUsedError;
-  String get save_job_id => throw _privateConstructorUsedError;
-  String get title => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  String get location => throw _privateConstructorUsedError;
-  String get employer_select_status => throw _privateConstructorUsedError;
-  String get created_date => throw _privateConstructorUsedError;
-  String get aadhar_no => throw _privateConstructorUsedError;
-  String get mobile_no => throw _privateConstructorUsedError;
-  String get company_name => throw _privateConstructorUsedError;
-  String get gender => throw _privateConstructorUsedError;
-  String get education => throw _privateConstructorUsedError;
-  String get experience => throw _privateConstructorUsedError;
-  String get image => throw _privateConstructorUsedError;
-  String get salary_range => throw _privateConstructorUsedError;
-  String get salary_range_id =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get salary => throw _privateConstructorUsedError;
-  String get salary_amount => throw _privateConstructorUsedError;
-  String get salary_type_id =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get salary_type => throw _privateConstructorUsedError;
-  String get key_responsibilities => throw _privateConstructorUsedError;
-  String get qualification => throw _privateConstructorUsedError;
-  String get company_description => throw _privateConstructorUsedError;
-  String get main_category_name => throw _privateConstructorUsedError;
-  String get apply_status => throw _privateConstructorUsedError;
-  String? get save_status =>
-      throw _privateConstructorUsedError; // var String? in Kotlin — nullable + mutable UI state
-  String get job_request_status => throw _privateConstructorUsedError;
-  String get job_request_date => throw _privateConstructorUsedError;
-  String get jab_request_id =>
-      throw _privateConstructorUsedError; // typo preserved from Kotlin
-  String get job_expiry_date => throw _privateConstructorUsedError;
-  String get job_id => throw _privateConstructorUsedError;
-  String get state_id => throw _privateConstructorUsedError; // String — not Int
-  String get district_id =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get gender_id =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get education_id =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get main_category_id => throw _privateConstructorUsedError;
-  String get state_name => throw _privateConstructorUsedError;
-  String get district_name => throw _privateConstructorUsedError;
-  String get save_date => throw _privateConstructorUsedError;
-  String get apply_date => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get user_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get user_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get profile_image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get save_job_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get title => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get location => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get employer_select_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get created_date => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get aadhar_no => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get mobile_no => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get company_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get gender => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get education => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get experience => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_range => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_range_id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_amount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_type_id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_type => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get key_responsibilities => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get qualification => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get company_description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get main_category_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get apply_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get save_status => throw _privateConstructorUsedError; // var String? in Kotlin — nullable + mutable UI state
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_request_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_request_date => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get jab_request_id => throw _privateConstructorUsedError; // typo preserved from Kotlin
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_expiry_date => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get state_id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get district_id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get gender_id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get education_id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get main_category_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get state_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get district_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get save_date => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get apply_date => throw _privateConstructorUsedError;
   List<JobType> get job_types => throw _privateConstructorUsedError;
   List<Category> get categories => throw _privateConstructorUsedError;
   List<SubCategory> get sub_categories => throw _privateConstructorUsedError;
@@ -369,50 +412,50 @@ abstract class $WorklistDataCopyWith<$Res> {
   ) = _$WorklistDataCopyWithImpl<$Res, WorklistData>;
   @useResult
   $Res call({
-    String id,
-    String user_id,
-    String user_name,
-    String name,
-    String profile_image,
-    String save_job_id,
-    String title,
-    String description,
-    String location,
-    String employer_select_status,
-    String created_date,
-    String aadhar_no,
-    String mobile_no,
-    String company_name,
-    String gender,
-    String education,
-    String experience,
-    String image,
-    String salary_range,
-    String salary_range_id,
-    String salary,
-    String salary_amount,
-    String salary_type_id,
-    String salary_type,
-    String key_responsibilities,
-    String qualification,
-    String company_description,
-    String main_category_name,
-    String apply_status,
-    String? save_status,
-    String job_request_status,
-    String job_request_date,
-    String jab_request_id,
-    String job_expiry_date,
-    String job_id,
-    String state_id,
-    String district_id,
-    String gender_id,
-    String education_id,
-    String main_category_id,
-    String state_name,
-    String district_name,
-    String save_date,
-    String apply_date,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(fromJson: _parseSafeString) String? user_id,
+    @JsonKey(fromJson: _parseSafeString) String? user_name,
+    @JsonKey(fromJson: _parseSafeString) String? name,
+    @JsonKey(fromJson: _parseSafeString) String? profile_image,
+    @JsonKey(fromJson: _parseSafeString) String? save_job_id,
+    @JsonKey(fromJson: _parseSafeString) String? title,
+    @JsonKey(fromJson: _parseSafeString) String? description,
+    @JsonKey(fromJson: _parseSafeString) String? location,
+    @JsonKey(fromJson: _parseSafeString) String? employer_select_status,
+    @JsonKey(fromJson: _parseSafeString) String? created_date,
+    @JsonKey(fromJson: _parseSafeString) String? aadhar_no,
+    @JsonKey(fromJson: _parseSafeString) String? mobile_no,
+    @JsonKey(fromJson: _parseSafeString) String? company_name,
+    @JsonKey(fromJson: _parseSafeString) String? gender,
+    @JsonKey(fromJson: _parseSafeString) String? education,
+    @JsonKey(fromJson: _parseSafeString) String? experience,
+    @JsonKey(fromJson: _parseSafeString) String? image,
+    @JsonKey(fromJson: _parseSafeString) String? salary_range,
+    @JsonKey(fromJson: _parseSafeString) String? salary_range_id,
+    @JsonKey(fromJson: _parseSafeString) String? salary,
+    @JsonKey(fromJson: _parseSafeString) String? salary_amount,
+    @JsonKey(fromJson: _parseSafeString) String? salary_type_id,
+    @JsonKey(fromJson: _parseSafeString) String? salary_type,
+    @JsonKey(fromJson: _parseSafeString) String? key_responsibilities,
+    @JsonKey(fromJson: _parseSafeString) String? qualification,
+    @JsonKey(fromJson: _parseSafeString) String? company_description,
+    @JsonKey(fromJson: _parseSafeString) String? main_category_name,
+    @JsonKey(fromJson: _parseSafeString) String? apply_status,
+    @JsonKey(fromJson: _parseSafeString) String? save_status,
+    @JsonKey(fromJson: _parseSafeString) String? job_request_status,
+    @JsonKey(fromJson: _parseSafeString) String? job_request_date,
+    @JsonKey(fromJson: _parseSafeString) String? jab_request_id,
+    @JsonKey(fromJson: _parseSafeString) String? job_expiry_date,
+    @JsonKey(fromJson: _parseSafeString) String? job_id,
+    @JsonKey(fromJson: _parseSafeString) String? state_id,
+    @JsonKey(fromJson: _parseSafeString) String? district_id,
+    @JsonKey(fromJson: _parseSafeString) String? gender_id,
+    @JsonKey(fromJson: _parseSafeString) String? education_id,
+    @JsonKey(fromJson: _parseSafeString) String? main_category_id,
+    @JsonKey(fromJson: _parseSafeString) String? state_name,
+    @JsonKey(fromJson: _parseSafeString) String? district_name,
+    @JsonKey(fromJson: _parseSafeString) String? save_date,
+    @JsonKey(fromJson: _parseSafeString) String? apply_date,
     List<JobType> job_types,
     List<Category> categories,
     List<SubCategory> sub_categories,
@@ -434,232 +477,232 @@ class _$WorklistDataCopyWithImpl<$Res, $Val extends WorklistData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? user_id = null,
-    Object? user_name = null,
-    Object? name = null,
-    Object? profile_image = null,
-    Object? save_job_id = null,
-    Object? title = null,
-    Object? description = null,
-    Object? location = null,
-    Object? employer_select_status = null,
-    Object? created_date = null,
-    Object? aadhar_no = null,
-    Object? mobile_no = null,
-    Object? company_name = null,
-    Object? gender = null,
-    Object? education = null,
-    Object? experience = null,
-    Object? image = null,
-    Object? salary_range = null,
-    Object? salary_range_id = null,
-    Object? salary = null,
-    Object? salary_amount = null,
-    Object? salary_type_id = null,
-    Object? salary_type = null,
-    Object? key_responsibilities = null,
-    Object? qualification = null,
-    Object? company_description = null,
-    Object? main_category_name = null,
-    Object? apply_status = null,
+    Object? id = freezed,
+    Object? user_id = freezed,
+    Object? user_name = freezed,
+    Object? name = freezed,
+    Object? profile_image = freezed,
+    Object? save_job_id = freezed,
+    Object? title = freezed,
+    Object? description = freezed,
+    Object? location = freezed,
+    Object? employer_select_status = freezed,
+    Object? created_date = freezed,
+    Object? aadhar_no = freezed,
+    Object? mobile_no = freezed,
+    Object? company_name = freezed,
+    Object? gender = freezed,
+    Object? education = freezed,
+    Object? experience = freezed,
+    Object? image = freezed,
+    Object? salary_range = freezed,
+    Object? salary_range_id = freezed,
+    Object? salary = freezed,
+    Object? salary_amount = freezed,
+    Object? salary_type_id = freezed,
+    Object? salary_type = freezed,
+    Object? key_responsibilities = freezed,
+    Object? qualification = freezed,
+    Object? company_description = freezed,
+    Object? main_category_name = freezed,
+    Object? apply_status = freezed,
     Object? save_status = freezed,
-    Object? job_request_status = null,
-    Object? job_request_date = null,
-    Object? jab_request_id = null,
-    Object? job_expiry_date = null,
-    Object? job_id = null,
-    Object? state_id = null,
-    Object? district_id = null,
-    Object? gender_id = null,
-    Object? education_id = null,
-    Object? main_category_id = null,
-    Object? state_name = null,
-    Object? district_name = null,
-    Object? save_date = null,
-    Object? apply_date = null,
+    Object? job_request_status = freezed,
+    Object? job_request_date = freezed,
+    Object? jab_request_id = freezed,
+    Object? job_expiry_date = freezed,
+    Object? job_id = freezed,
+    Object? state_id = freezed,
+    Object? district_id = freezed,
+    Object? gender_id = freezed,
+    Object? education_id = freezed,
+    Object? main_category_id = freezed,
+    Object? state_name = freezed,
+    Object? district_name = freezed,
+    Object? save_date = freezed,
+    Object? apply_date = freezed,
     Object? job_types = null,
     Object? categories = null,
     Object? sub_categories = null,
   }) {
     return _then(
       _value.copyWith(
-            id: null == id
+            id: freezed == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            user_id: null == user_id
+                      as String?,
+            user_id: freezed == user_id
                 ? _value.user_id
                 : user_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            user_name: null == user_name
+                      as String?,
+            user_name: freezed == user_name
                 ? _value.user_name
                 : user_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
+                      as String?,
+            name: freezed == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            profile_image: null == profile_image
+                      as String?,
+            profile_image: freezed == profile_image
                 ? _value.profile_image
                 : profile_image // ignore: cast_nullable_to_non_nullable
-                      as String,
-            save_job_id: null == save_job_id
+                      as String?,
+            save_job_id: freezed == save_job_id
                 ? _value.save_job_id
                 : save_job_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            title: null == title
+                      as String?,
+            title: freezed == title
                 ? _value.title
                 : title // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: null == description
+                      as String?,
+            description: freezed == description
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            location: null == location
+                      as String?,
+            location: freezed == location
                 ? _value.location
                 : location // ignore: cast_nullable_to_non_nullable
-                      as String,
-            employer_select_status: null == employer_select_status
+                      as String?,
+            employer_select_status: freezed == employer_select_status
                 ? _value.employer_select_status
                 : employer_select_status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            created_date: null == created_date
+                      as String?,
+            created_date: freezed == created_date
                 ? _value.created_date
                 : created_date // ignore: cast_nullable_to_non_nullable
-                      as String,
-            aadhar_no: null == aadhar_no
+                      as String?,
+            aadhar_no: freezed == aadhar_no
                 ? _value.aadhar_no
                 : aadhar_no // ignore: cast_nullable_to_non_nullable
-                      as String,
-            mobile_no: null == mobile_no
+                      as String?,
+            mobile_no: freezed == mobile_no
                 ? _value.mobile_no
                 : mobile_no // ignore: cast_nullable_to_non_nullable
-                      as String,
-            company_name: null == company_name
+                      as String?,
+            company_name: freezed == company_name
                 ? _value.company_name
                 : company_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gender: null == gender
+                      as String?,
+            gender: freezed == gender
                 ? _value.gender
                 : gender // ignore: cast_nullable_to_non_nullable
-                      as String,
-            education: null == education
+                      as String?,
+            education: freezed == education
                 ? _value.education
                 : education // ignore: cast_nullable_to_non_nullable
-                      as String,
-            experience: null == experience
+                      as String?,
+            experience: freezed == experience
                 ? _value.experience
                 : experience // ignore: cast_nullable_to_non_nullable
-                      as String,
-            image: null == image
+                      as String?,
+            image: freezed == image
                 ? _value.image
                 : image // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_range: null == salary_range
+                      as String?,
+            salary_range: freezed == salary_range
                 ? _value.salary_range
                 : salary_range // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_range_id: null == salary_range_id
+                      as String?,
+            salary_range_id: freezed == salary_range_id
                 ? _value.salary_range_id
                 : salary_range_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary: null == salary
+                      as String?,
+            salary: freezed == salary
                 ? _value.salary
                 : salary // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_amount: null == salary_amount
+                      as String?,
+            salary_amount: freezed == salary_amount
                 ? _value.salary_amount
                 : salary_amount // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_type_id: null == salary_type_id
+                      as String?,
+            salary_type_id: freezed == salary_type_id
                 ? _value.salary_type_id
                 : salary_type_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            salary_type: null == salary_type
+                      as String?,
+            salary_type: freezed == salary_type
                 ? _value.salary_type
                 : salary_type // ignore: cast_nullable_to_non_nullable
-                      as String,
-            key_responsibilities: null == key_responsibilities
+                      as String?,
+            key_responsibilities: freezed == key_responsibilities
                 ? _value.key_responsibilities
                 : key_responsibilities // ignore: cast_nullable_to_non_nullable
-                      as String,
-            qualification: null == qualification
+                      as String?,
+            qualification: freezed == qualification
                 ? _value.qualification
                 : qualification // ignore: cast_nullable_to_non_nullable
-                      as String,
-            company_description: null == company_description
+                      as String?,
+            company_description: freezed == company_description
                 ? _value.company_description
                 : company_description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            main_category_name: null == main_category_name
+                      as String?,
+            main_category_name: freezed == main_category_name
                 ? _value.main_category_name
                 : main_category_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            apply_status: null == apply_status
+                      as String?,
+            apply_status: freezed == apply_status
                 ? _value.apply_status
                 : apply_status // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             save_status: freezed == save_status
                 ? _value.save_status
                 : save_status // ignore: cast_nullable_to_non_nullable
                       as String?,
-            job_request_status: null == job_request_status
+            job_request_status: freezed == job_request_status
                 ? _value.job_request_status
                 : job_request_status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            job_request_date: null == job_request_date
+                      as String?,
+            job_request_date: freezed == job_request_date
                 ? _value.job_request_date
                 : job_request_date // ignore: cast_nullable_to_non_nullable
-                      as String,
-            jab_request_id: null == jab_request_id
+                      as String?,
+            jab_request_id: freezed == jab_request_id
                 ? _value.jab_request_id
                 : jab_request_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            job_expiry_date: null == job_expiry_date
+                      as String?,
+            job_expiry_date: freezed == job_expiry_date
                 ? _value.job_expiry_date
                 : job_expiry_date // ignore: cast_nullable_to_non_nullable
-                      as String,
-            job_id: null == job_id
+                      as String?,
+            job_id: freezed == job_id
                 ? _value.job_id
                 : job_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            state_id: null == state_id
+                      as String?,
+            state_id: freezed == state_id
                 ? _value.state_id
                 : state_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            district_id: null == district_id
+                      as String?,
+            district_id: freezed == district_id
                 ? _value.district_id
                 : district_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gender_id: null == gender_id
+                      as String?,
+            gender_id: freezed == gender_id
                 ? _value.gender_id
                 : gender_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            education_id: null == education_id
+                      as String?,
+            education_id: freezed == education_id
                 ? _value.education_id
                 : education_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            main_category_id: null == main_category_id
+                      as String?,
+            main_category_id: freezed == main_category_id
                 ? _value.main_category_id
                 : main_category_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            state_name: null == state_name
+                      as String?,
+            state_name: freezed == state_name
                 ? _value.state_name
                 : state_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            district_name: null == district_name
+                      as String?,
+            district_name: freezed == district_name
                 ? _value.district_name
                 : district_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            save_date: null == save_date
+                      as String?,
+            save_date: freezed == save_date
                 ? _value.save_date
                 : save_date // ignore: cast_nullable_to_non_nullable
-                      as String,
-            apply_date: null == apply_date
+                      as String?,
+            apply_date: freezed == apply_date
                 ? _value.apply_date
                 : apply_date // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             job_types: null == job_types
                 ? _value.job_types
                 : job_types // ignore: cast_nullable_to_non_nullable
@@ -688,50 +731,50 @@ abstract class _$$WorklistDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String user_id,
-    String user_name,
-    String name,
-    String profile_image,
-    String save_job_id,
-    String title,
-    String description,
-    String location,
-    String employer_select_status,
-    String created_date,
-    String aadhar_no,
-    String mobile_no,
-    String company_name,
-    String gender,
-    String education,
-    String experience,
-    String image,
-    String salary_range,
-    String salary_range_id,
-    String salary,
-    String salary_amount,
-    String salary_type_id,
-    String salary_type,
-    String key_responsibilities,
-    String qualification,
-    String company_description,
-    String main_category_name,
-    String apply_status,
-    String? save_status,
-    String job_request_status,
-    String job_request_date,
-    String jab_request_id,
-    String job_expiry_date,
-    String job_id,
-    String state_id,
-    String district_id,
-    String gender_id,
-    String education_id,
-    String main_category_id,
-    String state_name,
-    String district_name,
-    String save_date,
-    String apply_date,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(fromJson: _parseSafeString) String? user_id,
+    @JsonKey(fromJson: _parseSafeString) String? user_name,
+    @JsonKey(fromJson: _parseSafeString) String? name,
+    @JsonKey(fromJson: _parseSafeString) String? profile_image,
+    @JsonKey(fromJson: _parseSafeString) String? save_job_id,
+    @JsonKey(fromJson: _parseSafeString) String? title,
+    @JsonKey(fromJson: _parseSafeString) String? description,
+    @JsonKey(fromJson: _parseSafeString) String? location,
+    @JsonKey(fromJson: _parseSafeString) String? employer_select_status,
+    @JsonKey(fromJson: _parseSafeString) String? created_date,
+    @JsonKey(fromJson: _parseSafeString) String? aadhar_no,
+    @JsonKey(fromJson: _parseSafeString) String? mobile_no,
+    @JsonKey(fromJson: _parseSafeString) String? company_name,
+    @JsonKey(fromJson: _parseSafeString) String? gender,
+    @JsonKey(fromJson: _parseSafeString) String? education,
+    @JsonKey(fromJson: _parseSafeString) String? experience,
+    @JsonKey(fromJson: _parseSafeString) String? image,
+    @JsonKey(fromJson: _parseSafeString) String? salary_range,
+    @JsonKey(fromJson: _parseSafeString) String? salary_range_id,
+    @JsonKey(fromJson: _parseSafeString) String? salary,
+    @JsonKey(fromJson: _parseSafeString) String? salary_amount,
+    @JsonKey(fromJson: _parseSafeString) String? salary_type_id,
+    @JsonKey(fromJson: _parseSafeString) String? salary_type,
+    @JsonKey(fromJson: _parseSafeString) String? key_responsibilities,
+    @JsonKey(fromJson: _parseSafeString) String? qualification,
+    @JsonKey(fromJson: _parseSafeString) String? company_description,
+    @JsonKey(fromJson: _parseSafeString) String? main_category_name,
+    @JsonKey(fromJson: _parseSafeString) String? apply_status,
+    @JsonKey(fromJson: _parseSafeString) String? save_status,
+    @JsonKey(fromJson: _parseSafeString) String? job_request_status,
+    @JsonKey(fromJson: _parseSafeString) String? job_request_date,
+    @JsonKey(fromJson: _parseSafeString) String? jab_request_id,
+    @JsonKey(fromJson: _parseSafeString) String? job_expiry_date,
+    @JsonKey(fromJson: _parseSafeString) String? job_id,
+    @JsonKey(fromJson: _parseSafeString) String? state_id,
+    @JsonKey(fromJson: _parseSafeString) String? district_id,
+    @JsonKey(fromJson: _parseSafeString) String? gender_id,
+    @JsonKey(fromJson: _parseSafeString) String? education_id,
+    @JsonKey(fromJson: _parseSafeString) String? main_category_id,
+    @JsonKey(fromJson: _parseSafeString) String? state_name,
+    @JsonKey(fromJson: _parseSafeString) String? district_name,
+    @JsonKey(fromJson: _parseSafeString) String? save_date,
+    @JsonKey(fromJson: _parseSafeString) String? apply_date,
     List<JobType> job_types,
     List<Category> categories,
     List<SubCategory> sub_categories,
@@ -752,232 +795,232 @@ class __$$WorklistDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? user_id = null,
-    Object? user_name = null,
-    Object? name = null,
-    Object? profile_image = null,
-    Object? save_job_id = null,
-    Object? title = null,
-    Object? description = null,
-    Object? location = null,
-    Object? employer_select_status = null,
-    Object? created_date = null,
-    Object? aadhar_no = null,
-    Object? mobile_no = null,
-    Object? company_name = null,
-    Object? gender = null,
-    Object? education = null,
-    Object? experience = null,
-    Object? image = null,
-    Object? salary_range = null,
-    Object? salary_range_id = null,
-    Object? salary = null,
-    Object? salary_amount = null,
-    Object? salary_type_id = null,
-    Object? salary_type = null,
-    Object? key_responsibilities = null,
-    Object? qualification = null,
-    Object? company_description = null,
-    Object? main_category_name = null,
-    Object? apply_status = null,
+    Object? id = freezed,
+    Object? user_id = freezed,
+    Object? user_name = freezed,
+    Object? name = freezed,
+    Object? profile_image = freezed,
+    Object? save_job_id = freezed,
+    Object? title = freezed,
+    Object? description = freezed,
+    Object? location = freezed,
+    Object? employer_select_status = freezed,
+    Object? created_date = freezed,
+    Object? aadhar_no = freezed,
+    Object? mobile_no = freezed,
+    Object? company_name = freezed,
+    Object? gender = freezed,
+    Object? education = freezed,
+    Object? experience = freezed,
+    Object? image = freezed,
+    Object? salary_range = freezed,
+    Object? salary_range_id = freezed,
+    Object? salary = freezed,
+    Object? salary_amount = freezed,
+    Object? salary_type_id = freezed,
+    Object? salary_type = freezed,
+    Object? key_responsibilities = freezed,
+    Object? qualification = freezed,
+    Object? company_description = freezed,
+    Object? main_category_name = freezed,
+    Object? apply_status = freezed,
     Object? save_status = freezed,
-    Object? job_request_status = null,
-    Object? job_request_date = null,
-    Object? jab_request_id = null,
-    Object? job_expiry_date = null,
-    Object? job_id = null,
-    Object? state_id = null,
-    Object? district_id = null,
-    Object? gender_id = null,
-    Object? education_id = null,
-    Object? main_category_id = null,
-    Object? state_name = null,
-    Object? district_name = null,
-    Object? save_date = null,
-    Object? apply_date = null,
+    Object? job_request_status = freezed,
+    Object? job_request_date = freezed,
+    Object? jab_request_id = freezed,
+    Object? job_expiry_date = freezed,
+    Object? job_id = freezed,
+    Object? state_id = freezed,
+    Object? district_id = freezed,
+    Object? gender_id = freezed,
+    Object? education_id = freezed,
+    Object? main_category_id = freezed,
+    Object? state_name = freezed,
+    Object? district_name = freezed,
+    Object? save_date = freezed,
+    Object? apply_date = freezed,
     Object? job_types = null,
     Object? categories = null,
     Object? sub_categories = null,
   }) {
     return _then(
       _$WorklistDataImpl(
-        id: null == id
+        id: freezed == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        user_id: null == user_id
+                  as String?,
+        user_id: freezed == user_id
             ? _value.user_id
             : user_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        user_name: null == user_name
+                  as String?,
+        user_name: freezed == user_name
             ? _value.user_name
             : user_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
+                  as String?,
+        name: freezed == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        profile_image: null == profile_image
+                  as String?,
+        profile_image: freezed == profile_image
             ? _value.profile_image
             : profile_image // ignore: cast_nullable_to_non_nullable
-                  as String,
-        save_job_id: null == save_job_id
+                  as String?,
+        save_job_id: freezed == save_job_id
             ? _value.save_job_id
             : save_job_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        title: null == title
+                  as String?,
+        title: freezed == title
             ? _value.title
             : title // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: null == description
+                  as String?,
+        description: freezed == description
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        location: null == location
+                  as String?,
+        location: freezed == location
             ? _value.location
             : location // ignore: cast_nullable_to_non_nullable
-                  as String,
-        employer_select_status: null == employer_select_status
+                  as String?,
+        employer_select_status: freezed == employer_select_status
             ? _value.employer_select_status
             : employer_select_status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        created_date: null == created_date
+                  as String?,
+        created_date: freezed == created_date
             ? _value.created_date
             : created_date // ignore: cast_nullable_to_non_nullable
-                  as String,
-        aadhar_no: null == aadhar_no
+                  as String?,
+        aadhar_no: freezed == aadhar_no
             ? _value.aadhar_no
             : aadhar_no // ignore: cast_nullable_to_non_nullable
-                  as String,
-        mobile_no: null == mobile_no
+                  as String?,
+        mobile_no: freezed == mobile_no
             ? _value.mobile_no
             : mobile_no // ignore: cast_nullable_to_non_nullable
-                  as String,
-        company_name: null == company_name
+                  as String?,
+        company_name: freezed == company_name
             ? _value.company_name
             : company_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gender: null == gender
+                  as String?,
+        gender: freezed == gender
             ? _value.gender
             : gender // ignore: cast_nullable_to_non_nullable
-                  as String,
-        education: null == education
+                  as String?,
+        education: freezed == education
             ? _value.education
             : education // ignore: cast_nullable_to_non_nullable
-                  as String,
-        experience: null == experience
+                  as String?,
+        experience: freezed == experience
             ? _value.experience
             : experience // ignore: cast_nullable_to_non_nullable
-                  as String,
-        image: null == image
+                  as String?,
+        image: freezed == image
             ? _value.image
             : image // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_range: null == salary_range
+                  as String?,
+        salary_range: freezed == salary_range
             ? _value.salary_range
             : salary_range // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_range_id: null == salary_range_id
+                  as String?,
+        salary_range_id: freezed == salary_range_id
             ? _value.salary_range_id
             : salary_range_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary: null == salary
+                  as String?,
+        salary: freezed == salary
             ? _value.salary
             : salary // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_amount: null == salary_amount
+                  as String?,
+        salary_amount: freezed == salary_amount
             ? _value.salary_amount
             : salary_amount // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_type_id: null == salary_type_id
+                  as String?,
+        salary_type_id: freezed == salary_type_id
             ? _value.salary_type_id
             : salary_type_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        salary_type: null == salary_type
+                  as String?,
+        salary_type: freezed == salary_type
             ? _value.salary_type
             : salary_type // ignore: cast_nullable_to_non_nullable
-                  as String,
-        key_responsibilities: null == key_responsibilities
+                  as String?,
+        key_responsibilities: freezed == key_responsibilities
             ? _value.key_responsibilities
             : key_responsibilities // ignore: cast_nullable_to_non_nullable
-                  as String,
-        qualification: null == qualification
+                  as String?,
+        qualification: freezed == qualification
             ? _value.qualification
             : qualification // ignore: cast_nullable_to_non_nullable
-                  as String,
-        company_description: null == company_description
+                  as String?,
+        company_description: freezed == company_description
             ? _value.company_description
             : company_description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        main_category_name: null == main_category_name
+                  as String?,
+        main_category_name: freezed == main_category_name
             ? _value.main_category_name
             : main_category_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        apply_status: null == apply_status
+                  as String?,
+        apply_status: freezed == apply_status
             ? _value.apply_status
             : apply_status // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         save_status: freezed == save_status
             ? _value.save_status
             : save_status // ignore: cast_nullable_to_non_nullable
                   as String?,
-        job_request_status: null == job_request_status
+        job_request_status: freezed == job_request_status
             ? _value.job_request_status
             : job_request_status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        job_request_date: null == job_request_date
+                  as String?,
+        job_request_date: freezed == job_request_date
             ? _value.job_request_date
             : job_request_date // ignore: cast_nullable_to_non_nullable
-                  as String,
-        jab_request_id: null == jab_request_id
+                  as String?,
+        jab_request_id: freezed == jab_request_id
             ? _value.jab_request_id
             : jab_request_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        job_expiry_date: null == job_expiry_date
+                  as String?,
+        job_expiry_date: freezed == job_expiry_date
             ? _value.job_expiry_date
             : job_expiry_date // ignore: cast_nullable_to_non_nullable
-                  as String,
-        job_id: null == job_id
+                  as String?,
+        job_id: freezed == job_id
             ? _value.job_id
             : job_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        state_id: null == state_id
+                  as String?,
+        state_id: freezed == state_id
             ? _value.state_id
             : state_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        district_id: null == district_id
+                  as String?,
+        district_id: freezed == district_id
             ? _value.district_id
             : district_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gender_id: null == gender_id
+                  as String?,
+        gender_id: freezed == gender_id
             ? _value.gender_id
             : gender_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        education_id: null == education_id
+                  as String?,
+        education_id: freezed == education_id
             ? _value.education_id
             : education_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        main_category_id: null == main_category_id
+                  as String?,
+        main_category_id: freezed == main_category_id
             ? _value.main_category_id
             : main_category_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        state_name: null == state_name
+                  as String?,
+        state_name: freezed == state_name
             ? _value.state_name
             : state_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        district_name: null == district_name
+                  as String?,
+        district_name: freezed == district_name
             ? _value.district_name
             : district_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        save_date: null == save_date
+                  as String?,
+        save_date: freezed == save_date
             ? _value.save_date
             : save_date // ignore: cast_nullable_to_non_nullable
-                  as String,
-        apply_date: null == apply_date
+                  as String?,
+        apply_date: freezed == apply_date
             ? _value.apply_date
             : apply_date // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         job_types: null == job_types
             ? _value._job_types
             : job_types // ignore: cast_nullable_to_non_nullable
@@ -999,50 +1042,50 @@ class __$$WorklistDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$WorklistDataImpl implements _WorklistData {
   const _$WorklistDataImpl({
-    this.id = '',
-    this.user_id = '',
-    this.user_name = '',
-    this.name = '',
-    this.profile_image = '',
-    this.save_job_id = '',
-    this.title = '',
-    this.description = '',
-    this.location = '',
-    this.employer_select_status = '',
-    this.created_date = '',
-    this.aadhar_no = '',
-    this.mobile_no = '',
-    this.company_name = '',
-    this.gender = '',
-    this.education = '',
-    this.experience = '',
-    this.image = '',
-    this.salary_range = '',
-    this.salary_range_id = '',
-    this.salary = '',
-    this.salary_amount = '',
-    this.salary_type_id = '',
-    this.salary_type = '',
-    this.key_responsibilities = '',
-    this.qualification = '',
-    this.company_description = '',
-    this.main_category_name = '',
-    this.apply_status = '',
-    this.save_status,
-    this.job_request_status = '',
-    this.job_request_date = '',
-    this.jab_request_id = '',
-    this.job_expiry_date = '',
-    this.job_id = '',
-    this.state_id = '',
-    this.district_id = '',
-    this.gender_id = '',
-    this.education_id = '',
-    this.main_category_id = '',
-    this.state_name = '',
-    this.district_name = '',
-    this.save_date = '',
-    this.apply_date = '',
+    @JsonKey(fromJson: _parseSafeString) this.id,
+    @JsonKey(fromJson: _parseSafeString) this.user_id,
+    @JsonKey(fromJson: _parseSafeString) this.user_name,
+    @JsonKey(fromJson: _parseSafeString) this.name,
+    @JsonKey(fromJson: _parseSafeString) this.profile_image,
+    @JsonKey(fromJson: _parseSafeString) this.save_job_id,
+    @JsonKey(fromJson: _parseSafeString) this.title,
+    @JsonKey(fromJson: _parseSafeString) this.description,
+    @JsonKey(fromJson: _parseSafeString) this.location,
+    @JsonKey(fromJson: _parseSafeString) this.employer_select_status,
+    @JsonKey(fromJson: _parseSafeString) this.created_date,
+    @JsonKey(fromJson: _parseSafeString) this.aadhar_no,
+    @JsonKey(fromJson: _parseSafeString) this.mobile_no,
+    @JsonKey(fromJson: _parseSafeString) this.company_name,
+    @JsonKey(fromJson: _parseSafeString) this.gender,
+    @JsonKey(fromJson: _parseSafeString) this.education,
+    @JsonKey(fromJson: _parseSafeString) this.experience,
+    @JsonKey(fromJson: _parseSafeString) this.image,
+    @JsonKey(fromJson: _parseSafeString) this.salary_range,
+    @JsonKey(fromJson: _parseSafeString) this.salary_range_id,
+    @JsonKey(fromJson: _parseSafeString) this.salary,
+    @JsonKey(fromJson: _parseSafeString) this.salary_amount,
+    @JsonKey(fromJson: _parseSafeString) this.salary_type_id,
+    @JsonKey(fromJson: _parseSafeString) this.salary_type,
+    @JsonKey(fromJson: _parseSafeString) this.key_responsibilities,
+    @JsonKey(fromJson: _parseSafeString) this.qualification,
+    @JsonKey(fromJson: _parseSafeString) this.company_description,
+    @JsonKey(fromJson: _parseSafeString) this.main_category_name,
+    @JsonKey(fromJson: _parseSafeString) this.apply_status,
+    @JsonKey(fromJson: _parseSafeString) this.save_status,
+    @JsonKey(fromJson: _parseSafeString) this.job_request_status,
+    @JsonKey(fromJson: _parseSafeString) this.job_request_date,
+    @JsonKey(fromJson: _parseSafeString) this.jab_request_id,
+    @JsonKey(fromJson: _parseSafeString) this.job_expiry_date,
+    @JsonKey(fromJson: _parseSafeString) this.job_id,
+    @JsonKey(fromJson: _parseSafeString) this.state_id,
+    @JsonKey(fromJson: _parseSafeString) this.district_id,
+    @JsonKey(fromJson: _parseSafeString) this.gender_id,
+    @JsonKey(fromJson: _parseSafeString) this.education_id,
+    @JsonKey(fromJson: _parseSafeString) this.main_category_id,
+    @JsonKey(fromJson: _parseSafeString) this.state_name,
+    @JsonKey(fromJson: _parseSafeString) this.district_name,
+    @JsonKey(fromJson: _parseSafeString) this.save_date,
+    @JsonKey(fromJson: _parseSafeString) this.apply_date,
     final List<JobType> job_types = const [],
     final List<Category> categories = const [],
     final List<SubCategory> sub_categories = const [],
@@ -1054,144 +1097,145 @@ class _$WorklistDataImpl implements _WorklistData {
       _$$WorklistDataImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? id;
   @override
-  @JsonKey()
-  final String user_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? user_id;
   @override
-  @JsonKey()
-  final String user_name;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? user_name;
   @override
-  @JsonKey()
-  final String name;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? name;
   @override
-  @JsonKey()
-  final String profile_image;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? profile_image;
   @override
-  @JsonKey()
-  final String save_job_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? save_job_id;
   @override
-  @JsonKey()
-  final String title;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? title;
   @override
-  @JsonKey()
-  final String description;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? description;
   @override
-  @JsonKey()
-  final String location;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? location;
   @override
-  @JsonKey()
-  final String employer_select_status;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? employer_select_status;
   @override
-  @JsonKey()
-  final String created_date;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? created_date;
   @override
-  @JsonKey()
-  final String aadhar_no;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? aadhar_no;
   @override
-  @JsonKey()
-  final String mobile_no;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? mobile_no;
   @override
-  @JsonKey()
-  final String company_name;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? company_name;
   @override
-  @JsonKey()
-  final String gender;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? gender;
   @override
-  @JsonKey()
-  final String education;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? education;
   @override
-  @JsonKey()
-  final String experience;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? experience;
   @override
-  @JsonKey()
-  final String image;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? image;
   @override
-  @JsonKey()
-  final String salary_range;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? salary_range;
   @override
-  @JsonKey()
-  final String salary_range_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? salary_range_id;
   // String — not Int
   @override
-  @JsonKey()
-  final String salary;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? salary;
   @override
-  @JsonKey()
-  final String salary_amount;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? salary_amount;
   @override
-  @JsonKey()
-  final String salary_type_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? salary_type_id;
   // String — not Int
   @override
-  @JsonKey()
-  final String salary_type;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? salary_type;
   @override
-  @JsonKey()
-  final String key_responsibilities;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? key_responsibilities;
   @override
-  @JsonKey()
-  final String qualification;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? qualification;
   @override
-  @JsonKey()
-  final String company_description;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? company_description;
   @override
-  @JsonKey()
-  final String main_category_name;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? main_category_name;
   @override
-  @JsonKey()
-  final String apply_status;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? apply_status;
   @override
+  @JsonKey(fromJson: _parseSafeString)
   final String? save_status;
   // var String? in Kotlin — nullable + mutable UI state
   @override
-  @JsonKey()
-  final String job_request_status;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_request_status;
   @override
-  @JsonKey()
-  final String job_request_date;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_request_date;
   @override
-  @JsonKey()
-  final String jab_request_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? jab_request_id;
   // typo preserved from Kotlin
   @override
-  @JsonKey()
-  final String job_expiry_date;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_expiry_date;
   @override
-  @JsonKey()
-  final String job_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_id;
   @override
-  @JsonKey()
-  final String state_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? state_id;
   // String — not Int
   @override
-  @JsonKey()
-  final String district_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? district_id;
   // String — not Int
   @override
-  @JsonKey()
-  final String gender_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? gender_id;
   // String — not Int
   @override
-  @JsonKey()
-  final String education_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? education_id;
   // String — not Int
   @override
-  @JsonKey()
-  final String main_category_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? main_category_id;
   @override
-  @JsonKey()
-  final String state_name;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? state_name;
   @override
-  @JsonKey()
-  final String district_name;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? district_name;
   @override
-  @JsonKey()
-  final String save_date;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? save_date;
   @override
-  @JsonKey()
-  final String apply_date;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? apply_date;
   final List<JobType> _job_types;
   @override
   @JsonKey()
@@ -1392,50 +1436,50 @@ class _$WorklistDataImpl implements _WorklistData {
 
 abstract class _WorklistData implements WorklistData {
   const factory _WorklistData({
-    final String id,
-    final String user_id,
-    final String user_name,
-    final String name,
-    final String profile_image,
-    final String save_job_id,
-    final String title,
-    final String description,
-    final String location,
-    final String employer_select_status,
-    final String created_date,
-    final String aadhar_no,
-    final String mobile_no,
-    final String company_name,
-    final String gender,
-    final String education,
-    final String experience,
-    final String image,
-    final String salary_range,
-    final String salary_range_id,
-    final String salary,
-    final String salary_amount,
-    final String salary_type_id,
-    final String salary_type,
-    final String key_responsibilities,
-    final String qualification,
-    final String company_description,
-    final String main_category_name,
-    final String apply_status,
-    final String? save_status,
-    final String job_request_status,
-    final String job_request_date,
-    final String jab_request_id,
-    final String job_expiry_date,
-    final String job_id,
-    final String state_id,
-    final String district_id,
-    final String gender_id,
-    final String education_id,
-    final String main_category_id,
-    final String state_name,
-    final String district_name,
-    final String save_date,
-    final String apply_date,
+    @JsonKey(fromJson: _parseSafeString) final String? id,
+    @JsonKey(fromJson: _parseSafeString) final String? user_id,
+    @JsonKey(fromJson: _parseSafeString) final String? user_name,
+    @JsonKey(fromJson: _parseSafeString) final String? name,
+    @JsonKey(fromJson: _parseSafeString) final String? profile_image,
+    @JsonKey(fromJson: _parseSafeString) final String? save_job_id,
+    @JsonKey(fromJson: _parseSafeString) final String? title,
+    @JsonKey(fromJson: _parseSafeString) final String? description,
+    @JsonKey(fromJson: _parseSafeString) final String? location,
+    @JsonKey(fromJson: _parseSafeString) final String? employer_select_status,
+    @JsonKey(fromJson: _parseSafeString) final String? created_date,
+    @JsonKey(fromJson: _parseSafeString) final String? aadhar_no,
+    @JsonKey(fromJson: _parseSafeString) final String? mobile_no,
+    @JsonKey(fromJson: _parseSafeString) final String? company_name,
+    @JsonKey(fromJson: _parseSafeString) final String? gender,
+    @JsonKey(fromJson: _parseSafeString) final String? education,
+    @JsonKey(fromJson: _parseSafeString) final String? experience,
+    @JsonKey(fromJson: _parseSafeString) final String? image,
+    @JsonKey(fromJson: _parseSafeString) final String? salary_range,
+    @JsonKey(fromJson: _parseSafeString) final String? salary_range_id,
+    @JsonKey(fromJson: _parseSafeString) final String? salary,
+    @JsonKey(fromJson: _parseSafeString) final String? salary_amount,
+    @JsonKey(fromJson: _parseSafeString) final String? salary_type_id,
+    @JsonKey(fromJson: _parseSafeString) final String? salary_type,
+    @JsonKey(fromJson: _parseSafeString) final String? key_responsibilities,
+    @JsonKey(fromJson: _parseSafeString) final String? qualification,
+    @JsonKey(fromJson: _parseSafeString) final String? company_description,
+    @JsonKey(fromJson: _parseSafeString) final String? main_category_name,
+    @JsonKey(fromJson: _parseSafeString) final String? apply_status,
+    @JsonKey(fromJson: _parseSafeString) final String? save_status,
+    @JsonKey(fromJson: _parseSafeString) final String? job_request_status,
+    @JsonKey(fromJson: _parseSafeString) final String? job_request_date,
+    @JsonKey(fromJson: _parseSafeString) final String? jab_request_id,
+    @JsonKey(fromJson: _parseSafeString) final String? job_expiry_date,
+    @JsonKey(fromJson: _parseSafeString) final String? job_id,
+    @JsonKey(fromJson: _parseSafeString) final String? state_id,
+    @JsonKey(fromJson: _parseSafeString) final String? district_id,
+    @JsonKey(fromJson: _parseSafeString) final String? gender_id,
+    @JsonKey(fromJson: _parseSafeString) final String? education_id,
+    @JsonKey(fromJson: _parseSafeString) final String? main_category_id,
+    @JsonKey(fromJson: _parseSafeString) final String? state_name,
+    @JsonKey(fromJson: _parseSafeString) final String? district_name,
+    @JsonKey(fromJson: _parseSafeString) final String? save_date,
+    @JsonKey(fromJson: _parseSafeString) final String? apply_date,
     final List<JobType> job_types,
     final List<Category> categories,
     final List<SubCategory> sub_categories,
@@ -1445,93 +1489,137 @@ abstract class _WorklistData implements WorklistData {
       _$WorklistDataImpl.fromJson;
 
   @override
-  String get id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get id;
   @override
-  String get user_id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get user_id;
   @override
-  String get user_name;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get user_name;
   @override
-  String get name;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get name;
   @override
-  String get profile_image;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get profile_image;
   @override
-  String get save_job_id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get save_job_id;
   @override
-  String get title;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get title;
   @override
-  String get description;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get description;
   @override
-  String get location;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get location;
   @override
-  String get employer_select_status;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get employer_select_status;
   @override
-  String get created_date;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get created_date;
   @override
-  String get aadhar_no;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get aadhar_no;
   @override
-  String get mobile_no;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get mobile_no;
   @override
-  String get company_name;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get company_name;
   @override
-  String get gender;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get gender;
   @override
-  String get education;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get education;
   @override
-  String get experience;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get experience;
   @override
-  String get image;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get image;
   @override
-  String get salary_range;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_range;
   @override
-  String get salary_range_id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_range_id; // String — not Int
   @override
-  String get salary;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary;
   @override
-  String get salary_amount;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_amount;
   @override
-  String get salary_type_id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_type_id; // String — not Int
   @override
-  String get salary_type;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get salary_type;
   @override
-  String get key_responsibilities;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get key_responsibilities;
   @override
-  String get qualification;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get qualification;
   @override
-  String get company_description;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get company_description;
   @override
-  String get main_category_name;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get main_category_name;
   @override
-  String get apply_status;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get apply_status;
   @override
+  @JsonKey(fromJson: _parseSafeString)
   String? get save_status; // var String? in Kotlin — nullable + mutable UI state
   @override
-  String get job_request_status;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_request_status;
   @override
-  String get job_request_date;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_request_date;
   @override
-  String get jab_request_id; // typo preserved from Kotlin
+  @JsonKey(fromJson: _parseSafeString)
+  String? get jab_request_id; // typo preserved from Kotlin
   @override
-  String get job_expiry_date;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_expiry_date;
   @override
-  String get job_id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_id;
   @override
-  String get state_id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get state_id; // String — not Int
   @override
-  String get district_id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get district_id; // String — not Int
   @override
-  String get gender_id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get gender_id; // String — not Int
   @override
-  String get education_id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get education_id; // String — not Int
   @override
-  String get main_category_id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get main_category_id;
   @override
-  String get state_name;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get state_name;
   @override
-  String get district_name;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get district_name;
   @override
-  String get save_date;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get save_date;
   @override
-  String get apply_date;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get apply_date;
   @override
   List<JobType> get job_types;
   @override
@@ -1553,11 +1641,14 @@ JobType _$JobTypeFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$JobType {
-  String get job_type_ids =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get id => throw _privateConstructorUsedError; // String — not Int
-  String get job_type_names => throw _privateConstructorUsedError;
-  String get job_type => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_type_ids => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get id => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_type_names => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_type => throw _privateConstructorUsedError;
 
   /// Serializes this JobType to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1574,10 +1665,10 @@ abstract class $JobTypeCopyWith<$Res> {
       _$JobTypeCopyWithImpl<$Res, JobType>;
   @useResult
   $Res call({
-    String job_type_ids,
-    String id,
-    String job_type_names,
-    String job_type,
+    @JsonKey(fromJson: _parseSafeString) String? job_type_ids,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(fromJson: _parseSafeString) String? job_type_names,
+    @JsonKey(fromJson: _parseSafeString) String? job_type,
   });
 }
 
@@ -1596,29 +1687,29 @@ class _$JobTypeCopyWithImpl<$Res, $Val extends JobType>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? job_type_ids = null,
-    Object? id = null,
-    Object? job_type_names = null,
-    Object? job_type = null,
+    Object? job_type_ids = freezed,
+    Object? id = freezed,
+    Object? job_type_names = freezed,
+    Object? job_type = freezed,
   }) {
     return _then(
       _value.copyWith(
-            job_type_ids: null == job_type_ids
+            job_type_ids: freezed == job_type_ids
                 ? _value.job_type_ids
                 : job_type_ids // ignore: cast_nullable_to_non_nullable
-                      as String,
-            id: null == id
+                      as String?,
+            id: freezed == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            job_type_names: null == job_type_names
+                      as String?,
+            job_type_names: freezed == job_type_names
                 ? _value.job_type_names
                 : job_type_names // ignore: cast_nullable_to_non_nullable
-                      as String,
-            job_type: null == job_type
+                      as String?,
+            job_type: freezed == job_type
                 ? _value.job_type
                 : job_type // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
           )
           as $Val,
     );
@@ -1634,10 +1725,10 @@ abstract class _$$JobTypeImplCopyWith<$Res> implements $JobTypeCopyWith<$Res> {
   @override
   @useResult
   $Res call({
-    String job_type_ids,
-    String id,
-    String job_type_names,
-    String job_type,
+    @JsonKey(fromJson: _parseSafeString) String? job_type_ids,
+    @JsonKey(fromJson: _parseSafeString) String? id,
+    @JsonKey(fromJson: _parseSafeString) String? job_type_names,
+    @JsonKey(fromJson: _parseSafeString) String? job_type,
   });
 }
 
@@ -1655,29 +1746,29 @@ class __$$JobTypeImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? job_type_ids = null,
-    Object? id = null,
-    Object? job_type_names = null,
-    Object? job_type = null,
+    Object? job_type_ids = freezed,
+    Object? id = freezed,
+    Object? job_type_names = freezed,
+    Object? job_type = freezed,
   }) {
     return _then(
       _$JobTypeImpl(
-        job_type_ids: null == job_type_ids
+        job_type_ids: freezed == job_type_ids
             ? _value.job_type_ids
             : job_type_ids // ignore: cast_nullable_to_non_nullable
-                  as String,
-        id: null == id
+                  as String?,
+        id: freezed == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        job_type_names: null == job_type_names
+                  as String?,
+        job_type_names: freezed == job_type_names
             ? _value.job_type_names
             : job_type_names // ignore: cast_nullable_to_non_nullable
-                  as String,
-        job_type: null == job_type
+                  as String?,
+        job_type: freezed == job_type
             ? _value.job_type
             : job_type // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
       ),
     );
   }
@@ -1687,29 +1778,29 @@ class __$$JobTypeImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$JobTypeImpl implements _JobType {
   const _$JobTypeImpl({
-    this.job_type_ids = '',
-    this.id = '',
-    this.job_type_names = '',
-    this.job_type = '',
+    @JsonKey(fromJson: _parseSafeString) this.job_type_ids,
+    @JsonKey(fromJson: _parseSafeString) this.id,
+    @JsonKey(fromJson: _parseSafeString) this.job_type_names,
+    @JsonKey(fromJson: _parseSafeString) this.job_type,
   });
 
   factory _$JobTypeImpl.fromJson(Map<String, dynamic> json) =>
       _$$JobTypeImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String job_type_ids;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_type_ids;
   // String — not Int
   @override
-  @JsonKey()
-  final String id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? id;
   // String — not Int
   @override
-  @JsonKey()
-  final String job_type_names;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_type_names;
   @override
-  @JsonKey()
-  final String job_type;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_type;
 
   @override
   String toString() {
@@ -1751,22 +1842,26 @@ class _$JobTypeImpl implements _JobType {
 
 abstract class _JobType implements JobType {
   const factory _JobType({
-    final String job_type_ids,
-    final String id,
-    final String job_type_names,
-    final String job_type,
+    @JsonKey(fromJson: _parseSafeString) final String? job_type_ids,
+    @JsonKey(fromJson: _parseSafeString) final String? id,
+    @JsonKey(fromJson: _parseSafeString) final String? job_type_names,
+    @JsonKey(fromJson: _parseSafeString) final String? job_type,
   }) = _$JobTypeImpl;
 
   factory _JobType.fromJson(Map<String, dynamic> json) = _$JobTypeImpl.fromJson;
 
   @override
-  String get job_type_ids; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_type_ids; // String — not Int
   @override
-  String get id; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get id; // String — not Int
   @override
-  String get job_type_names;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_type_names;
   @override
-  String get job_type;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_type;
 
   /// Create a copy of JobType
   /// with the given fields replaced by the non-null parameter values.
@@ -1782,13 +1877,15 @@ Category _$CategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Category {
-  String get category_ids =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get vacancies =>
-      throw _privateConstructorUsedError; // var String in Kotlin — mutable UI state
-  String get category_names => throw _privateConstructorUsedError;
-  bool get isSelected =>
-      throw _privateConstructorUsedError; // var isSelected: Boolean = false
+  @JsonKey(fromJson: _parseSafeString)
+  String? get category_ids => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get vacancies => throw _privateConstructorUsedError; // var String in Kotlin — mutable UI state
+  @JsonKey(fromJson: _parseSafeString)
+  String? get category_names => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeBool)
+  bool get isSelected => throw _privateConstructorUsedError; // var isSelected: Boolean = false
+  @JsonKey(fromJson: _parseSafeBool)
   bool get category_applied => throw _privateConstructorUsedError;
 
   /// Serializes this Category to a JSON map.
@@ -1807,11 +1904,11 @@ abstract class $CategoryCopyWith<$Res> {
       _$CategoryCopyWithImpl<$Res, Category>;
   @useResult
   $Res call({
-    String category_ids,
-    String vacancies,
-    String category_names,
-    bool isSelected,
-    bool category_applied,
+    @JsonKey(fromJson: _parseSafeString) String? category_ids,
+    @JsonKey(fromJson: _parseSafeString) String? vacancies,
+    @JsonKey(fromJson: _parseSafeString) String? category_names,
+    @JsonKey(fromJson: _parseSafeBool) bool isSelected,
+    @JsonKey(fromJson: _parseSafeBool) bool category_applied,
   });
 }
 
@@ -1830,26 +1927,26 @@ class _$CategoryCopyWithImpl<$Res, $Val extends Category>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? category_ids = null,
-    Object? vacancies = null,
-    Object? category_names = null,
+    Object? category_ids = freezed,
+    Object? vacancies = freezed,
+    Object? category_names = freezed,
     Object? isSelected = null,
     Object? category_applied = null,
   }) {
     return _then(
       _value.copyWith(
-            category_ids: null == category_ids
+            category_ids: freezed == category_ids
                 ? _value.category_ids
                 : category_ids // ignore: cast_nullable_to_non_nullable
-                      as String,
-            vacancies: null == vacancies
+                      as String?,
+            vacancies: freezed == vacancies
                 ? _value.vacancies
                 : vacancies // ignore: cast_nullable_to_non_nullable
-                      as String,
-            category_names: null == category_names
+                      as String?,
+            category_names: freezed == category_names
                 ? _value.category_names
                 : category_names // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             isSelected: null == isSelected
                 ? _value.isSelected
                 : isSelected // ignore: cast_nullable_to_non_nullable
@@ -1874,11 +1971,11 @@ abstract class _$$CategoryImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String category_ids,
-    String vacancies,
-    String category_names,
-    bool isSelected,
-    bool category_applied,
+    @JsonKey(fromJson: _parseSafeString) String? category_ids,
+    @JsonKey(fromJson: _parseSafeString) String? vacancies,
+    @JsonKey(fromJson: _parseSafeString) String? category_names,
+    @JsonKey(fromJson: _parseSafeBool) bool isSelected,
+    @JsonKey(fromJson: _parseSafeBool) bool category_applied,
   });
 }
 
@@ -1896,26 +1993,26 @@ class __$$CategoryImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? category_ids = null,
-    Object? vacancies = null,
-    Object? category_names = null,
+    Object? category_ids = freezed,
+    Object? vacancies = freezed,
+    Object? category_names = freezed,
     Object? isSelected = null,
     Object? category_applied = null,
   }) {
     return _then(
       _$CategoryImpl(
-        category_ids: null == category_ids
+        category_ids: freezed == category_ids
             ? _value.category_ids
             : category_ids // ignore: cast_nullable_to_non_nullable
-                  as String,
-        vacancies: null == vacancies
+                  as String?,
+        vacancies: freezed == vacancies
             ? _value.vacancies
             : vacancies // ignore: cast_nullable_to_non_nullable
-                  as String,
-        category_names: null == category_names
+                  as String?,
+        category_names: freezed == category_names
             ? _value.category_names
             : category_names // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         isSelected: null == isSelected
             ? _value.isSelected
             : isSelected // ignore: cast_nullable_to_non_nullable
@@ -1933,33 +2030,33 @@ class __$$CategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryImpl implements _Category {
   const _$CategoryImpl({
-    this.category_ids = '',
-    this.vacancies = '',
-    this.category_names = '',
-    this.isSelected = false,
-    this.category_applied = false,
+    @JsonKey(fromJson: _parseSafeString) this.category_ids,
+    @JsonKey(fromJson: _parseSafeString) this.vacancies,
+    @JsonKey(fromJson: _parseSafeString) this.category_names,
+    @JsonKey(fromJson: _parseSafeBool) this.isSelected = false,
+    @JsonKey(fromJson: _parseSafeBool) this.category_applied = false,
   });
 
   factory _$CategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String category_ids;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? category_ids;
   // String — not Int
   @override
-  @JsonKey()
-  final String vacancies;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? vacancies;
   // var String in Kotlin — mutable UI state
   @override
-  @JsonKey()
-  final String category_names;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? category_names;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _parseSafeBool)
   final bool isSelected;
   // var isSelected: Boolean = false
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _parseSafeBool)
   final bool category_applied;
 
   @override
@@ -2011,25 +2108,30 @@ class _$CategoryImpl implements _Category {
 
 abstract class _Category implements Category {
   const factory _Category({
-    final String category_ids,
-    final String vacancies,
-    final String category_names,
-    final bool isSelected,
-    final bool category_applied,
+    @JsonKey(fromJson: _parseSafeString) final String? category_ids,
+    @JsonKey(fromJson: _parseSafeString) final String? vacancies,
+    @JsonKey(fromJson: _parseSafeString) final String? category_names,
+    @JsonKey(fromJson: _parseSafeBool) final bool isSelected,
+    @JsonKey(fromJson: _parseSafeBool) final bool category_applied,
   }) = _$CategoryImpl;
 
   factory _Category.fromJson(Map<String, dynamic> json) =
       _$CategoryImpl.fromJson;
 
   @override
-  String get category_ids; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get category_ids; // String — not Int
   @override
-  String get vacancies; // var String in Kotlin — mutable UI state
+  @JsonKey(fromJson: _parseSafeString)
+  String? get vacancies; // var String in Kotlin — mutable UI state
   @override
-  String get category_names;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get category_names;
   @override
+  @JsonKey(fromJson: _parseSafeBool)
   bool get isSelected; // var isSelected: Boolean = false
   @override
+  @JsonKey(fromJson: _parseSafeBool)
   bool get category_applied;
 
   /// Create a copy of Category
@@ -2046,11 +2148,12 @@ SubCategory _$SubCategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCategory {
-  String get vacancies =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get sub_category_ids =>
-      throw _privateConstructorUsedError; // String — not Int
-  String get sub_category_names => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get vacancies => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get sub_category_ids => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get sub_category_names => throw _privateConstructorUsedError;
 
   /// Serializes this SubCategory to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2070,9 +2173,9 @@ abstract class $SubCategoryCopyWith<$Res> {
   ) = _$SubCategoryCopyWithImpl<$Res, SubCategory>;
   @useResult
   $Res call({
-    String vacancies,
-    String sub_category_ids,
-    String sub_category_names,
+    @JsonKey(fromJson: _parseSafeString) String? vacancies,
+    @JsonKey(fromJson: _parseSafeString) String? sub_category_ids,
+    @JsonKey(fromJson: _parseSafeString) String? sub_category_names,
   });
 }
 
@@ -2091,24 +2194,24 @@ class _$SubCategoryCopyWithImpl<$Res, $Val extends SubCategory>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? vacancies = null,
-    Object? sub_category_ids = null,
-    Object? sub_category_names = null,
+    Object? vacancies = freezed,
+    Object? sub_category_ids = freezed,
+    Object? sub_category_names = freezed,
   }) {
     return _then(
       _value.copyWith(
-            vacancies: null == vacancies
+            vacancies: freezed == vacancies
                 ? _value.vacancies
                 : vacancies // ignore: cast_nullable_to_non_nullable
-                      as String,
-            sub_category_ids: null == sub_category_ids
+                      as String?,
+            sub_category_ids: freezed == sub_category_ids
                 ? _value.sub_category_ids
                 : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                      as String,
-            sub_category_names: null == sub_category_names
+                      as String?,
+            sub_category_names: freezed == sub_category_names
                 ? _value.sub_category_names
                 : sub_category_names // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
           )
           as $Val,
     );
@@ -2125,9 +2228,9 @@ abstract class _$$SubCategoryImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String vacancies,
-    String sub_category_ids,
-    String sub_category_names,
+    @JsonKey(fromJson: _parseSafeString) String? vacancies,
+    @JsonKey(fromJson: _parseSafeString) String? sub_category_ids,
+    @JsonKey(fromJson: _parseSafeString) String? sub_category_names,
   });
 }
 
@@ -2145,24 +2248,24 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? vacancies = null,
-    Object? sub_category_ids = null,
-    Object? sub_category_names = null,
+    Object? vacancies = freezed,
+    Object? sub_category_ids = freezed,
+    Object? sub_category_names = freezed,
   }) {
     return _then(
       _$SubCategoryImpl(
-        vacancies: null == vacancies
+        vacancies: freezed == vacancies
             ? _value.vacancies
             : vacancies // ignore: cast_nullable_to_non_nullable
-                  as String,
-        sub_category_ids: null == sub_category_ids
+                  as String?,
+        sub_category_ids: freezed == sub_category_ids
             ? _value.sub_category_ids
             : sub_category_ids // ignore: cast_nullable_to_non_nullable
-                  as String,
-        sub_category_names: null == sub_category_names
+                  as String?,
+        sub_category_names: freezed == sub_category_names
             ? _value.sub_category_names
             : sub_category_names // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
       ),
     );
   }
@@ -2172,25 +2275,25 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubCategoryImpl implements _SubCategory {
   const _$SubCategoryImpl({
-    this.vacancies = '',
-    this.sub_category_ids = '',
-    this.sub_category_names = '',
+    @JsonKey(fromJson: _parseSafeString) this.vacancies,
+    @JsonKey(fromJson: _parseSafeString) this.sub_category_ids,
+    @JsonKey(fromJson: _parseSafeString) this.sub_category_names,
   });
 
   factory _$SubCategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCategoryImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String vacancies;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? vacancies;
   // String — not Int
   @override
-  @JsonKey()
-  final String sub_category_ids;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? sub_category_ids;
   // String — not Int
   @override
-  @JsonKey()
-  final String sub_category_names;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? sub_category_names;
 
   @override
   String toString() {
@@ -2231,20 +2334,23 @@ class _$SubCategoryImpl implements _SubCategory {
 
 abstract class _SubCategory implements SubCategory {
   const factory _SubCategory({
-    final String vacancies,
-    final String sub_category_ids,
-    final String sub_category_names,
+    @JsonKey(fromJson: _parseSafeString) final String? vacancies,
+    @JsonKey(fromJson: _parseSafeString) final String? sub_category_ids,
+    @JsonKey(fromJson: _parseSafeString) final String? sub_category_names,
   }) = _$SubCategoryImpl;
 
   factory _SubCategory.fromJson(Map<String, dynamic> json) =
       _$SubCategoryImpl.fromJson;
 
   @override
-  String get vacancies; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get vacancies; // String — not Int
   @override
-  String get sub_category_ids; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get sub_category_ids; // String — not Int
   @override
-  String get sub_category_names;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get sub_category_names;
 
   /// Create a copy of SubCategory
   /// with the given fields replaced by the non-null parameter values.
@@ -2260,8 +2366,10 @@ ApplyVacancyRequest _$ApplyVacancyRequestFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ApplyVacancyRequest {
-  String get user_id => throw _privateConstructorUsedError;
-  String get job_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get user_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_id => throw _privateConstructorUsedError;
   List<String> get category_id => throw _privateConstructorUsedError;
 
   /// Serializes this ApplyVacancyRequest to a JSON map.
@@ -2281,7 +2389,11 @@ abstract class $ApplyVacancyRequestCopyWith<$Res> {
     $Res Function(ApplyVacancyRequest) then,
   ) = _$ApplyVacancyRequestCopyWithImpl<$Res, ApplyVacancyRequest>;
   @useResult
-  $Res call({String user_id, String job_id, List<String> category_id});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeString) String? user_id,
+    @JsonKey(fromJson: _parseSafeString) String? job_id,
+    List<String> category_id,
+  });
 }
 
 /// @nodoc
@@ -2299,20 +2411,20 @@ class _$ApplyVacancyRequestCopyWithImpl<$Res, $Val extends ApplyVacancyRequest>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? user_id = null,
-    Object? job_id = null,
+    Object? user_id = freezed,
+    Object? job_id = freezed,
     Object? category_id = null,
   }) {
     return _then(
       _value.copyWith(
-            user_id: null == user_id
+            user_id: freezed == user_id
                 ? _value.user_id
                 : user_id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            job_id: null == job_id
+                      as String?,
+            job_id: freezed == job_id
                 ? _value.job_id
                 : job_id // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             category_id: null == category_id
                 ? _value.category_id
                 : category_id // ignore: cast_nullable_to_non_nullable
@@ -2332,7 +2444,11 @@ abstract class _$$ApplyVacancyRequestImplCopyWith<$Res>
   ) = __$$ApplyVacancyRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String user_id, String job_id, List<String> category_id});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeString) String? user_id,
+    @JsonKey(fromJson: _parseSafeString) String? job_id,
+    List<String> category_id,
+  });
 }
 
 /// @nodoc
@@ -2349,20 +2465,20 @@ class __$$ApplyVacancyRequestImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? user_id = null,
-    Object? job_id = null,
+    Object? user_id = freezed,
+    Object? job_id = freezed,
     Object? category_id = null,
   }) {
     return _then(
       _$ApplyVacancyRequestImpl(
-        user_id: null == user_id
+        user_id: freezed == user_id
             ? _value.user_id
             : user_id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        job_id: null == job_id
+                  as String?,
+        job_id: freezed == job_id
             ? _value.job_id
             : job_id // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         category_id: null == category_id
             ? _value._category_id
             : category_id // ignore: cast_nullable_to_non_nullable
@@ -2376,8 +2492,8 @@ class __$$ApplyVacancyRequestImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ApplyVacancyRequestImpl implements _ApplyVacancyRequest {
   const _$ApplyVacancyRequestImpl({
-    this.user_id = '',
-    this.job_id = '',
+    @JsonKey(fromJson: _parseSafeString) this.user_id,
+    @JsonKey(fromJson: _parseSafeString) this.job_id,
     final List<String> category_id = const [],
   }) : _category_id = category_id;
 
@@ -2385,11 +2501,11 @@ class _$ApplyVacancyRequestImpl implements _ApplyVacancyRequest {
       _$$ApplyVacancyRequestImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String user_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? user_id;
   @override
-  @JsonKey()
-  final String job_id;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? job_id;
   final List<String> _category_id;
   @override
   @JsonKey()
@@ -2445,8 +2561,8 @@ class _$ApplyVacancyRequestImpl implements _ApplyVacancyRequest {
 
 abstract class _ApplyVacancyRequest implements ApplyVacancyRequest {
   const factory _ApplyVacancyRequest({
-    final String user_id,
-    final String job_id,
+    @JsonKey(fromJson: _parseSafeString) final String? user_id,
+    @JsonKey(fromJson: _parseSafeString) final String? job_id,
     final List<String> category_id,
   }) = _$ApplyVacancyRequestImpl;
 
@@ -2454,9 +2570,11 @@ abstract class _ApplyVacancyRequest implements ApplyVacancyRequest {
       _$ApplyVacancyRequestImpl.fromJson;
 
   @override
-  String get user_id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get user_id;
   @override
-  String get job_id;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get job_id;
   @override
   List<String> get category_id;
 
@@ -2474,9 +2592,12 @@ ApplyVacancyResponse _$ApplyVacancyResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ApplyVacancyResponse {
-  String get code => throw _privateConstructorUsedError; // String — not Int
-  String get status => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get code => throw _privateConstructorUsedError; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get message => throw _privateConstructorUsedError;
 
   /// Serializes this ApplyVacancyResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2495,7 +2616,11 @@ abstract class $ApplyVacancyResponseCopyWith<$Res> {
     $Res Function(ApplyVacancyResponse) then,
   ) = _$ApplyVacancyResponseCopyWithImpl<$Res, ApplyVacancyResponse>;
   @useResult
-  $Res call({String code, String status, String message});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeString) String? code,
+    @JsonKey(fromJson: _parseSafeString) String? status,
+    @JsonKey(fromJson: _parseSafeString) String? message,
+  });
 }
 
 /// @nodoc
@@ -2516,24 +2641,24 @@ class _$ApplyVacancyResponseCopyWithImpl<
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? status = null,
-    Object? message = null,
+    Object? code = freezed,
+    Object? status = freezed,
+    Object? message = freezed,
   }) {
     return _then(
       _value.copyWith(
-            code: null == code
+            code: freezed == code
                 ? _value.code
                 : code // ignore: cast_nullable_to_non_nullable
-                      as String,
-            status: null == status
+                      as String?,
+            status: freezed == status
                 ? _value.status
                 : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            message: null == message
+                      as String?,
+            message: freezed == message
                 ? _value.message
                 : message // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
           )
           as $Val,
     );
@@ -2549,7 +2674,11 @@ abstract class _$$ApplyVacancyResponseImplCopyWith<$Res>
   ) = __$$ApplyVacancyResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String code, String status, String message});
+  $Res call({
+    @JsonKey(fromJson: _parseSafeString) String? code,
+    @JsonKey(fromJson: _parseSafeString) String? status,
+    @JsonKey(fromJson: _parseSafeString) String? message,
+  });
 }
 
 /// @nodoc
@@ -2566,24 +2695,24 @@ class __$$ApplyVacancyResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? status = null,
-    Object? message = null,
+    Object? code = freezed,
+    Object? status = freezed,
+    Object? message = freezed,
   }) {
     return _then(
       _$ApplyVacancyResponseImpl(
-        code: null == code
+        code: freezed == code
             ? _value.code
             : code // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
+                  as String?,
+        status: freezed == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        message: null == message
+                  as String?,
+        message: freezed == message
             ? _value.message
             : message // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
       ),
     );
   }
@@ -2593,24 +2722,24 @@ class __$$ApplyVacancyResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ApplyVacancyResponseImpl implements _ApplyVacancyResponse {
   const _$ApplyVacancyResponseImpl({
-    this.code = '',
-    this.status = '',
-    this.message = '',
+    @JsonKey(fromJson: _parseSafeString) this.code,
+    @JsonKey(fromJson: _parseSafeString) this.status,
+    @JsonKey(fromJson: _parseSafeString) this.message,
   });
 
   factory _$ApplyVacancyResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$ApplyVacancyResponseImplFromJson(json);
 
   @override
-  @JsonKey()
-  final String code;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? code;
   // String — not Int
   @override
-  @JsonKey()
-  final String status;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? status;
   @override
-  @JsonKey()
-  final String message;
+  @JsonKey(fromJson: _parseSafeString)
+  final String? message;
 
   @override
   String toString() {
@@ -2651,20 +2780,23 @@ class _$ApplyVacancyResponseImpl implements _ApplyVacancyResponse {
 
 abstract class _ApplyVacancyResponse implements ApplyVacancyResponse {
   const factory _ApplyVacancyResponse({
-    final String code,
-    final String status,
-    final String message,
+    @JsonKey(fromJson: _parseSafeString) final String? code,
+    @JsonKey(fromJson: _parseSafeString) final String? status,
+    @JsonKey(fromJson: _parseSafeString) final String? message,
   }) = _$ApplyVacancyResponseImpl;
 
   factory _ApplyVacancyResponse.fromJson(Map<String, dynamic> json) =
       _$ApplyVacancyResponseImpl.fromJson;
 
   @override
-  String get code; // String — not Int
+  @JsonKey(fromJson: _parseSafeString)
+  String? get code; // String — not Int
   @override
-  String get status;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get status;
   @override
-  String get message;
+  @JsonKey(fromJson: _parseSafeString)
+  String? get message;
 
   /// Create a copy of ApplyVacancyResponse
   /// with the given fields replaced by the non-null parameter values.

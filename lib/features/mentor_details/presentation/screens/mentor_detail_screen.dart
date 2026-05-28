@@ -212,7 +212,26 @@ class _MentorDetailScreenState extends ConsumerState<MentorDetailScreen> {
               mentorId: widget.mentorId,
               userId: userId,
             );
-        _fetchAll();
+        if (!mounted) return;
+        final state = ref.read(removeMentorshipControllerProvider);
+        state.whenOrNull(
+          data: (r) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(r?.message ?? 'Mentorship removed'),
+                backgroundColor: Colors.red,
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            _fetchAll();
+          },
+          error: (e, _) => ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error: $e'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          ),
+        );
       };
     } else if (isJoin == '1') {
       label = 'Cancel Request';
@@ -226,7 +245,26 @@ class _MentorDetailScreenState extends ConsumerState<MentorDetailScreen> {
               mentorId: widget.mentorId,
               userId: userId,
             );
-        _fetchAll();
+        if (!mounted) return;
+        final state = ref.read(cancelMentorRequestControllerProvider);
+        state.whenOrNull(
+          data: (r) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(r?.message ?? 'Request cancelled'),
+                backgroundColor: Colors.orange,
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            _fetchAll();
+          },
+          error: (e, _) => ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error: $e'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          ),
+        );
       };
     } else {
       label = 'Send Request';
@@ -240,9 +278,35 @@ class _MentorDetailScreenState extends ConsumerState<MentorDetailScreen> {
               mentorId: widget.mentorId,
               userId: userId,
             );
-        _fetchAll();
+        if (!mounted) return;
+        final state = ref.read(sendMentorRequestControllerProvider);
+        state.whenOrNull(
+          data: (r) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(r?.message ?? 'Request sent successfully!'),
+                backgroundColor: context.colorScheme.primary,
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            _fetchAll();
+          },
+          error: (e, _) => ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error: $e'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          ),
+        );
       };
     }
+
+    // Watch loading state
+    final sendState = ref.watch(sendMentorRequestControllerProvider);
+    final cancelState = ref.watch(cancelMentorRequestControllerProvider);
+    final removeState = ref.watch(removeMentorshipControllerProvider);
+    final isLoading =
+        sendState.isLoading || cancelState.isLoading || removeState.isLoading;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
@@ -260,7 +324,7 @@ class _MentorDetailScreenState extends ConsumerState<MentorDetailScreen> {
         width: double.infinity,
         height: 50,
         child: ElevatedButton(
-          onPressed: onTap,
+          onPressed: isLoading ? null : onTap,
           style: ElevatedButton.styleFrom(
             backgroundColor: color,
             foregroundColor: Colors.white,
@@ -268,10 +332,22 @@ class _MentorDetailScreenState extends ConsumerState<MentorDetailScreen> {
               borderRadius: BorderRadius.circular(14),
             ),
           ),
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
+          child: isLoading
+              ? const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2,
+                  ),
+                )
+              : Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
         ),
       ),
     );
@@ -536,8 +612,14 @@ class _MentorDetailScreenState extends ConsumerState<MentorDetailScreen> {
   // ── Specialization tab ─────────────────────────────────────────────────
   Widget _buildSpecializationTab(MentorDatas m) {
     final specialization = _dec(m.mentorSpecialization);
-    final education = _dec(m.mentorEducation);
-    final quals = education != '—' ? [education] : <String>[];
+
+    // Use mentorMainCategory list for qualification chips
+    final quals = m.mentorMainCategory.isNotEmpty
+        ? m.mentorMainCategory
+              .map((c) => _dec(c.name))
+              .where((s) => s != '—' && s.isNotEmpty)
+              .toList()
+        : <String>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

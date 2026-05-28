@@ -7,7 +7,7 @@ part of 'network_controller.dart';
 // **************************************************************************
 
 String _$networkListControllerHash() =>
-    r'a206e61a9b0f56e361d78ba489a6913f536d717c';
+    r'2cdb82aa81d9e9a3fe3427e762a78eb83a82f5d3';
 
 /// See also [NetworkListController].
 @ProviderFor(NetworkListController)

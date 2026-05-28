@@ -9,9 +9,9 @@ part of 'challenge_models.dart';
 _$ChallengeResponseImpl _$$ChallengeResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$ChallengeResponseImpl(
-  code: (json['code'] as num).toInt(),
-  status: json['status'] as String,
-  message: json['message'] as String,
+  code: _parseSafeInt(json['code']),
+  status: json['status'] as String?,
+  message: json['message'] as String?,
   data:
       (json['data'] as List<dynamic>?)
           ?.map((e) => ChallengeData.fromJson(e as Map<String, dynamic>))
@@ -30,16 +30,16 @@ Map<String, dynamic> _$$ChallengeResponseImplToJson(
 
 _$ChallengeDataImpl _$$ChallengeDataImplFromJson(Map<String, dynamic> json) =>
     _$ChallengeDataImpl(
-      id: (json['id'] as num).toInt(),
-      typeName: json['typeName'] as String,
-      description: json['description'] as String,
-      image: json['image'] as String,
+      id: _parseSafeString(json['id']),
+      typeName: json['type_name'] as String?,
+      description: json['description'] as String?,
+      image: json['image'] as String?,
     );
 
 Map<String, dynamic> _$$ChallengeDataImplToJson(_$ChallengeDataImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'typeName': instance.typeName,
+      'type_name': instance.typeName,
       'description': instance.description,
       'image': instance.image,
     };

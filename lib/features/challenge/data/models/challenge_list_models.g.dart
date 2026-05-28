@@ -31,7 +31,7 @@ Map<String, dynamic> _$$ChallengeListResponseImplToJson(
 _$ChallengeListDataImpl _$$ChallengeListDataImplFromJson(
   Map<String, dynamic> json,
 ) => _$ChallengeListDataImpl(
-  typeId: json['type_id'] as String?,
+  typeId: _parseSafeString(json['type_id']),
   typeName: json['type_name'] as String?,
   image: json['image'] as String?,
   challenges:
@@ -53,12 +53,12 @@ Map<String, dynamic> _$$ChallengeListDataImplToJson(
 _$ChallengeItemImpl _$$ChallengeItemImplFromJson(
   Map<String, dynamic> json,
 ) => _$ChallengeItemImpl(
-  id: json['id'] as String?,
-  userId: json['user_id'] as String?,
+  id: _parseSafeString(json['id']),
+  userId: _parseSafeString(json['user_id']),
   userName: json['user_name'] as String?,
   userImage: json['user_image'] as String?,
-  averageRating: json['average_rating'] as String?,
-  challengeTypeId: json['challenge_type_id'] as String?,
+  averageRating: _parseSafeString(json['average_rating']),
+  challengeTypeId: _parseSafeString(json['challenge_type_id']),
   title: json['title'] as String?,
   appliedStatus: json['applied_status'] as String?,
   editStatus: json['edit_status'] as bool?,
@@ -69,7 +69,7 @@ _$ChallengeItemImpl _$$ChallengeItemImplFromJson(
   endDate: json['end_date'] as String?,
   duration: json['duration'] as String?,
   status: json['status'] as String?,
-  appliedUsersCount: json['applied_users_count'] as String?,
+  appliedUsersCount: _parseSafeString(json['applied_users_count']),
   liveStatus: json['live_status'] as String?,
   documents:
       (json['documents'] as List<dynamic>?)
