@@ -21,7 +21,9 @@ ProfileResponse _$ProfileResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ProfileResponse {
-  String get code => throw _privateConstructorUsedError; // String — not Int
+  // code arrives as int 200 from get_profile
+  @JsonKey(fromJson: _toStr)
+  String get code => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   List<ProfileData> get data => throw _privateConstructorUsedError;
@@ -44,7 +46,7 @@ abstract class $ProfileResponseCopyWith<$Res> {
   ) = _$ProfileResponseCopyWithImpl<$Res, ProfileResponse>;
   @useResult
   $Res call({
-    String code,
+    @JsonKey(fromJson: _toStr) String code,
     String status,
     String message,
     List<ProfileData> data,
@@ -105,7 +107,7 @@ abstract class _$$ProfileResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
+    @JsonKey(fromJson: _toStr) String code,
     String status,
     String message,
     List<ProfileData> data,
@@ -158,7 +160,7 @@ class __$$ProfileResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ProfileResponseImpl implements _ProfileResponse {
   const _$ProfileResponseImpl({
-    this.code = '',
+    @JsonKey(fromJson: _toStr) this.code = '',
     this.status = '',
     this.message = '',
     final List<ProfileData> data = const [],
@@ -167,10 +169,10 @@ class _$ProfileResponseImpl implements _ProfileResponse {
   factory _$ProfileResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$ProfileResponseImplFromJson(json);
 
+  // code arrives as int 200 from get_profile
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String code;
-  // String — not Int
   @override
   @JsonKey()
   final String status;
@@ -231,7 +233,7 @@ class _$ProfileResponseImpl implements _ProfileResponse {
 
 abstract class _ProfileResponse implements ProfileResponse {
   const factory _ProfileResponse({
-    final String code,
+    @JsonKey(fromJson: _toStr) final String code,
     final String status,
     final String message,
     final List<ProfileData> data,
@@ -240,8 +242,10 @@ abstract class _ProfileResponse implements ProfileResponse {
   factory _ProfileResponse.fromJson(Map<String, dynamic> json) =
       _$ProfileResponseImpl.fromJson;
 
+  // code arrives as int 200 from get_profile
   @override
-  String get code; // String — not Int
+  @JsonKey(fromJson: _toStr)
+  String get code;
   @override
   String get status;
   @override
@@ -264,9 +268,14 @@ ProfileData _$ProfileDataFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ProfileData {
   bool get profile_completed_status => throw _privateConstructorUsedError;
-  String get redirect_page => throw _privateConstructorUsedError;
+  String get redirect_page =>
+      throw _privateConstructorUsedError; // id: int in get_profile response (not in original model — added)
+  @JsonKey(fromJson: _toInt)
+  int get id => throw _privateConstructorUsedError;
   String get user_id => throw _privateConstructorUsedError;
-  String get user_name => throw _privateConstructorUsedError;
+  String get user_name =>
+      throw _privateConstructorUsedError; // profile_image / aadhar_image can be null from API
+  @JsonKey(fromJson: _toStr)
   String get profile_image => throw _privateConstructorUsedError;
   String get total_columns => throw _privateConstructorUsedError;
   String get filled_columns => throw _privateConstructorUsedError;
@@ -277,15 +286,23 @@ mixin _$ProfileData {
   String get address => throw _privateConstructorUsedError;
   String get state_name => throw _privateConstructorUsedError;
   String get district_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get state_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get state => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get district_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get district => throw _privateConstructorUsedError;
   String get pincode => throw _privateConstructorUsedError;
   String get gender => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get gender_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get education_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get work_experience_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toInt)
   int get current_year_id => throw _privateConstructorUsedError;
   String get current_year => throw _privateConstructorUsedError;
   String get work_experience => throw _privateConstructorUsedError;
@@ -293,27 +310,45 @@ mixin _$ProfileData {
   String get university_name => throw _privateConstructorUsedError;
   String get college_name => throw _privateConstructorUsedError;
   String get experience => throw _privateConstructorUsedError;
-  String get emp_company_name => throw _privateConstructorUsedError;
+  String get emp_company_name =>
+      throw _privateConstructorUsedError; // main_category_id arrives as int 0 from API
+  @JsonKey(fromJson: _toStr)
   String get main_category_id => throw _privateConstructorUsedError;
-  String get main_category_name => throw _privateConstructorUsedError;
+  String get main_category_name =>
+      throw _privateConstructorUsedError; // category_id in API = raw int list, mapped to List<Category>
+  @JsonKey(name: 'category_id', fromJson: _toCategoryList)
   List<Category> get categories => throw _privateConstructorUsedError;
   List<MentorCategory> get mentor_main_categories =>
       throw _privateConstructorUsedError;
+  @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
   List<SubCategory> get sub_categories => throw _privateConstructorUsedError;
   String get skill => throw _privateConstructorUsedError;
   String get mentor_skill => throw _privateConstructorUsedError;
   String get about_me => throw _privateConstructorUsedError;
   String get mentor_education => throw _privateConstructorUsedError;
   String get mentor_experience => throw _privateConstructorUsedError;
-  String get role => throw _privateConstructorUsedError;
+  String get role =>
+      throw _privateConstructorUsedError; // role_id arrives as int 4 from API
+  @JsonKey(fromJson: _toStr)
   String get role_id => throw _privateConstructorUsedError;
   String get company_name => throw _privateConstructorUsedError;
   String get company_description => throw _privateConstructorUsedError;
   String get cin_no => throw _privateConstructorUsedError;
   String get designation => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get aadhar_image => throw _privateConstructorUsedError;
   String get aadhar_name => throw _privateConstructorUsedError;
-  String get aadhar_no => throw _privateConstructorUsedError;
+  String get aadhar_no =>
+      throw _privateConstructorUsedError; // ── Extra fields present in get_profile response ──────────────────────
+  String get resume => throw _privateConstructorUsedError;
+  String get job_title => throw _privateConstructorUsedError;
+  String get mentor_company_name =>
+      throw _privateConstructorUsedError; // latitude / longitude: double in API — must declare or json_serializable
+  // tries to infer type and crashes on cast
+  @JsonKey(fromJson: _toDouble)
+  double get latitude => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toDouble)
+  double get longitude => throw _privateConstructorUsedError;
 
   /// Serializes this ProfileData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -335,9 +370,10 @@ abstract class $ProfileDataCopyWith<$Res> {
   $Res call({
     bool profile_completed_status,
     String redirect_page,
+    @JsonKey(fromJson: _toInt) int id,
     String user_id,
     String user_name,
-    String profile_image,
+    @JsonKey(fromJson: _toStr) String profile_image,
     String total_columns,
     String filled_columns,
     String completion_percentage,
@@ -347,16 +383,16 @@ abstract class $ProfileDataCopyWith<$Res> {
     String address,
     String state_name,
     String district_name,
-    int state_id,
-    int state,
-    int district_id,
-    int district,
+    @JsonKey(fromJson: _toInt) int state_id,
+    @JsonKey(fromJson: _toInt) int state,
+    @JsonKey(fromJson: _toInt) int district_id,
+    @JsonKey(fromJson: _toInt) int district,
     String pincode,
     String gender,
-    int gender_id,
-    int education_id,
-    int work_experience_id,
-    int current_year_id,
+    @JsonKey(fromJson: _toInt) int gender_id,
+    @JsonKey(fromJson: _toInt) int education_id,
+    @JsonKey(fromJson: _toInt) int work_experience_id,
+    @JsonKey(fromJson: _toInt) int current_year_id,
     String current_year,
     String work_experience,
     String education,
@@ -364,10 +400,12 @@ abstract class $ProfileDataCopyWith<$Res> {
     String college_name,
     String experience,
     String emp_company_name,
-    String main_category_id,
+    @JsonKey(fromJson: _toStr) String main_category_id,
     String main_category_name,
+    @JsonKey(name: 'category_id', fromJson: _toCategoryList)
     List<Category> categories,
     List<MentorCategory> mentor_main_categories,
+    @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
     List<SubCategory> sub_categories,
     String skill,
     String mentor_skill,
@@ -375,14 +413,19 @@ abstract class $ProfileDataCopyWith<$Res> {
     String mentor_education,
     String mentor_experience,
     String role,
-    String role_id,
+    @JsonKey(fromJson: _toStr) String role_id,
     String company_name,
     String company_description,
     String cin_no,
     String designation,
-    String aadhar_image,
+    @JsonKey(fromJson: _toStr) String aadhar_image,
     String aadhar_name,
     String aadhar_no,
+    String resume,
+    String job_title,
+    String mentor_company_name,
+    @JsonKey(fromJson: _toDouble) double latitude,
+    @JsonKey(fromJson: _toDouble) double longitude,
   });
 }
 
@@ -403,6 +446,7 @@ class _$ProfileDataCopyWithImpl<$Res, $Val extends ProfileData>
   $Res call({
     Object? profile_completed_status = null,
     Object? redirect_page = null,
+    Object? id = null,
     Object? user_id = null,
     Object? user_name = null,
     Object? profile_image = null,
@@ -451,6 +495,11 @@ class _$ProfileDataCopyWithImpl<$Res, $Val extends ProfileData>
     Object? aadhar_image = null,
     Object? aadhar_name = null,
     Object? aadhar_no = null,
+    Object? resume = null,
+    Object? job_title = null,
+    Object? mentor_company_name = null,
+    Object? latitude = null,
+    Object? longitude = null,
   }) {
     return _then(
       _value.copyWith(
@@ -462,6 +511,10 @@ class _$ProfileDataCopyWithImpl<$Res, $Val extends ProfileData>
                 ? _value.redirect_page
                 : redirect_page // ignore: cast_nullable_to_non_nullable
                       as String,
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
             user_id: null == user_id
                 ? _value.user_id
                 : user_id // ignore: cast_nullable_to_non_nullable
@@ -654,6 +707,26 @@ class _$ProfileDataCopyWithImpl<$Res, $Val extends ProfileData>
                 ? _value.aadhar_no
                 : aadhar_no // ignore: cast_nullable_to_non_nullable
                       as String,
+            resume: null == resume
+                ? _value.resume
+                : resume // ignore: cast_nullable_to_non_nullable
+                      as String,
+            job_title: null == job_title
+                ? _value.job_title
+                : job_title // ignore: cast_nullable_to_non_nullable
+                      as String,
+            mentor_company_name: null == mentor_company_name
+                ? _value.mentor_company_name
+                : mentor_company_name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            latitude: null == latitude
+                ? _value.latitude
+                : latitude // ignore: cast_nullable_to_non_nullable
+                      as double,
+            longitude: null == longitude
+                ? _value.longitude
+                : longitude // ignore: cast_nullable_to_non_nullable
+                      as double,
           )
           as $Val,
     );
@@ -672,9 +745,10 @@ abstract class _$$ProfileDataImplCopyWith<$Res>
   $Res call({
     bool profile_completed_status,
     String redirect_page,
+    @JsonKey(fromJson: _toInt) int id,
     String user_id,
     String user_name,
-    String profile_image,
+    @JsonKey(fromJson: _toStr) String profile_image,
     String total_columns,
     String filled_columns,
     String completion_percentage,
@@ -684,16 +758,16 @@ abstract class _$$ProfileDataImplCopyWith<$Res>
     String address,
     String state_name,
     String district_name,
-    int state_id,
-    int state,
-    int district_id,
-    int district,
+    @JsonKey(fromJson: _toInt) int state_id,
+    @JsonKey(fromJson: _toInt) int state,
+    @JsonKey(fromJson: _toInt) int district_id,
+    @JsonKey(fromJson: _toInt) int district,
     String pincode,
     String gender,
-    int gender_id,
-    int education_id,
-    int work_experience_id,
-    int current_year_id,
+    @JsonKey(fromJson: _toInt) int gender_id,
+    @JsonKey(fromJson: _toInt) int education_id,
+    @JsonKey(fromJson: _toInt) int work_experience_id,
+    @JsonKey(fromJson: _toInt) int current_year_id,
     String current_year,
     String work_experience,
     String education,
@@ -701,10 +775,12 @@ abstract class _$$ProfileDataImplCopyWith<$Res>
     String college_name,
     String experience,
     String emp_company_name,
-    String main_category_id,
+    @JsonKey(fromJson: _toStr) String main_category_id,
     String main_category_name,
+    @JsonKey(name: 'category_id', fromJson: _toCategoryList)
     List<Category> categories,
     List<MentorCategory> mentor_main_categories,
+    @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
     List<SubCategory> sub_categories,
     String skill,
     String mentor_skill,
@@ -712,14 +788,19 @@ abstract class _$$ProfileDataImplCopyWith<$Res>
     String mentor_education,
     String mentor_experience,
     String role,
-    String role_id,
+    @JsonKey(fromJson: _toStr) String role_id,
     String company_name,
     String company_description,
     String cin_no,
     String designation,
-    String aadhar_image,
+    @JsonKey(fromJson: _toStr) String aadhar_image,
     String aadhar_name,
     String aadhar_no,
+    String resume,
+    String job_title,
+    String mentor_company_name,
+    @JsonKey(fromJson: _toDouble) double latitude,
+    @JsonKey(fromJson: _toDouble) double longitude,
   });
 }
 
@@ -739,6 +820,7 @@ class __$$ProfileDataImplCopyWithImpl<$Res>
   $Res call({
     Object? profile_completed_status = null,
     Object? redirect_page = null,
+    Object? id = null,
     Object? user_id = null,
     Object? user_name = null,
     Object? profile_image = null,
@@ -787,6 +869,11 @@ class __$$ProfileDataImplCopyWithImpl<$Res>
     Object? aadhar_image = null,
     Object? aadhar_name = null,
     Object? aadhar_no = null,
+    Object? resume = null,
+    Object? job_title = null,
+    Object? mentor_company_name = null,
+    Object? latitude = null,
+    Object? longitude = null,
   }) {
     return _then(
       _$ProfileDataImpl(
@@ -798,6 +885,10 @@ class __$$ProfileDataImplCopyWithImpl<$Res>
             ? _value.redirect_page
             : redirect_page // ignore: cast_nullable_to_non_nullable
                   as String,
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
         user_id: null == user_id
             ? _value.user_id
             : user_id // ignore: cast_nullable_to_non_nullable
@@ -990,6 +1081,26 @@ class __$$ProfileDataImplCopyWithImpl<$Res>
             ? _value.aadhar_no
             : aadhar_no // ignore: cast_nullable_to_non_nullable
                   as String,
+        resume: null == resume
+            ? _value.resume
+            : resume // ignore: cast_nullable_to_non_nullable
+                  as String,
+        job_title: null == job_title
+            ? _value.job_title
+            : job_title // ignore: cast_nullable_to_non_nullable
+                  as String,
+        mentor_company_name: null == mentor_company_name
+            ? _value.mentor_company_name
+            : mentor_company_name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        latitude: null == latitude
+            ? _value.latitude
+            : latitude // ignore: cast_nullable_to_non_nullable
+                  as double,
+        longitude: null == longitude
+            ? _value.longitude
+            : longitude // ignore: cast_nullable_to_non_nullable
+                  as double,
       ),
     );
   }
@@ -1001,9 +1112,10 @@ class _$ProfileDataImpl implements _ProfileData {
   const _$ProfileDataImpl({
     this.profile_completed_status = false,
     this.redirect_page = '',
+    @JsonKey(fromJson: _toInt) this.id = 0,
     this.user_id = '',
     this.user_name = '',
-    this.profile_image = '',
+    @JsonKey(fromJson: _toStr) this.profile_image = '',
     this.total_columns = '',
     this.filled_columns = '',
     this.completion_percentage = '',
@@ -1013,16 +1125,16 @@ class _$ProfileDataImpl implements _ProfileData {
     this.address = '',
     this.state_name = '',
     this.district_name = '',
-    this.state_id = 0,
-    this.state = 0,
-    this.district_id = 0,
-    this.district = 0,
+    @JsonKey(fromJson: _toInt) this.state_id = 0,
+    @JsonKey(fromJson: _toInt) this.state = 0,
+    @JsonKey(fromJson: _toInt) this.district_id = 0,
+    @JsonKey(fromJson: _toInt) this.district = 0,
     this.pincode = '',
     this.gender = '',
-    this.gender_id = 0,
-    this.education_id = 0,
-    this.work_experience_id = 0,
-    this.current_year_id = 0,
+    @JsonKey(fromJson: _toInt) this.gender_id = 0,
+    @JsonKey(fromJson: _toInt) this.education_id = 0,
+    @JsonKey(fromJson: _toInt) this.work_experience_id = 0,
+    @JsonKey(fromJson: _toInt) this.current_year_id = 0,
     this.current_year = '',
     this.work_experience = '',
     this.education = '',
@@ -1030,10 +1142,12 @@ class _$ProfileDataImpl implements _ProfileData {
     this.college_name = '',
     this.experience = '',
     this.emp_company_name = '',
-    this.main_category_id = '',
+    @JsonKey(fromJson: _toStr) this.main_category_id = '',
     this.main_category_name = '',
+    @JsonKey(name: 'category_id', fromJson: _toCategoryList)
     final List<Category> categories = const [],
     final List<MentorCategory> mentor_main_categories = const [],
+    @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
     final List<SubCategory> sub_categories = const [],
     this.skill = '',
     this.mentor_skill = '',
@@ -1041,14 +1155,19 @@ class _$ProfileDataImpl implements _ProfileData {
     this.mentor_education = '',
     this.mentor_experience = '',
     this.role = '',
-    this.role_id = '',
+    @JsonKey(fromJson: _toStr) this.role_id = '',
     this.company_name = '',
     this.company_description = '',
     this.cin_no = '',
     this.designation = '',
-    this.aadhar_image = '',
+    @JsonKey(fromJson: _toStr) this.aadhar_image = '',
     this.aadhar_name = '',
     this.aadhar_no = '',
+    this.resume = '',
+    this.job_title = '',
+    this.mentor_company_name = '',
+    @JsonKey(fromJson: _toDouble) this.latitude = 0.0,
+    @JsonKey(fromJson: _toDouble) this.longitude = 0.0,
   }) : _categories = categories,
        _mentor_main_categories = mentor_main_categories,
        _sub_categories = sub_categories;
@@ -1062,14 +1181,19 @@ class _$ProfileDataImpl implements _ProfileData {
   @override
   @JsonKey()
   final String redirect_page;
+  // id: int in get_profile response (not in original model — added)
+  @override
+  @JsonKey(fromJson: _toInt)
+  final int id;
   @override
   @JsonKey()
   final String user_id;
   @override
   @JsonKey()
   final String user_name;
+  // profile_image / aadhar_image can be null from API
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String profile_image;
   @override
   @JsonKey()
@@ -1099,16 +1223,16 @@ class _$ProfileDataImpl implements _ProfileData {
   @JsonKey()
   final String district_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int state_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int state;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int district_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int district;
   @override
   @JsonKey()
@@ -1117,16 +1241,16 @@ class _$ProfileDataImpl implements _ProfileData {
   @JsonKey()
   final String gender;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int gender_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int education_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int work_experience_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int current_year_id;
   @override
   @JsonKey()
@@ -1149,15 +1273,18 @@ class _$ProfileDataImpl implements _ProfileData {
   @override
   @JsonKey()
   final String emp_company_name;
+  // main_category_id arrives as int 0 from API
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String main_category_id;
   @override
   @JsonKey()
   final String main_category_name;
+  // category_id in API = raw int list, mapped to List<Category>
   final List<Category> _categories;
+  // category_id in API = raw int list, mapped to List<Category>
   @override
-  @JsonKey()
+  @JsonKey(name: 'category_id', fromJson: _toCategoryList)
   List<Category> get categories {
     if (_categories is EqualUnmodifiableListView) return _categories;
     // ignore: implicit_dynamic_type
@@ -1176,7 +1303,7 @@ class _$ProfileDataImpl implements _ProfileData {
 
   final List<SubCategory> _sub_categories;
   @override
-  @JsonKey()
+  @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
   List<SubCategory> get sub_categories {
     if (_sub_categories is EqualUnmodifiableListView) return _sub_categories;
     // ignore: implicit_dynamic_type
@@ -1201,8 +1328,9 @@ class _$ProfileDataImpl implements _ProfileData {
   @override
   @JsonKey()
   final String role;
+  // role_id arrives as int 4 from API
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String role_id;
   @override
   @JsonKey()
@@ -1217,7 +1345,7 @@ class _$ProfileDataImpl implements _ProfileData {
   @JsonKey()
   final String designation;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String aadhar_image;
   @override
   @JsonKey()
@@ -1225,10 +1353,28 @@ class _$ProfileDataImpl implements _ProfileData {
   @override
   @JsonKey()
   final String aadhar_no;
+  // ── Extra fields present in get_profile response ──────────────────────
+  @override
+  @JsonKey()
+  final String resume;
+  @override
+  @JsonKey()
+  final String job_title;
+  @override
+  @JsonKey()
+  final String mentor_company_name;
+  // latitude / longitude: double in API — must declare or json_serializable
+  // tries to infer type and crashes on cast
+  @override
+  @JsonKey(fromJson: _toDouble)
+  final double latitude;
+  @override
+  @JsonKey(fromJson: _toDouble)
+  final double longitude;
 
   @override
   String toString() {
-    return 'ProfileData(profile_completed_status: $profile_completed_status, redirect_page: $redirect_page, user_id: $user_id, user_name: $user_name, profile_image: $profile_image, total_columns: $total_columns, filled_columns: $filled_columns, completion_percentage: $completion_percentage, name: $name, mobile_no: $mobile_no, email: $email, address: $address, state_name: $state_name, district_name: $district_name, state_id: $state_id, state: $state, district_id: $district_id, district: $district, pincode: $pincode, gender: $gender, gender_id: $gender_id, education_id: $education_id, work_experience_id: $work_experience_id, current_year_id: $current_year_id, current_year: $current_year, work_experience: $work_experience, education: $education, university_name: $university_name, college_name: $college_name, experience: $experience, emp_company_name: $emp_company_name, main_category_id: $main_category_id, main_category_name: $main_category_name, categories: $categories, mentor_main_categories: $mentor_main_categories, sub_categories: $sub_categories, skill: $skill, mentor_skill: $mentor_skill, about_me: $about_me, mentor_education: $mentor_education, mentor_experience: $mentor_experience, role: $role, role_id: $role_id, company_name: $company_name, company_description: $company_description, cin_no: $cin_no, designation: $designation, aadhar_image: $aadhar_image, aadhar_name: $aadhar_name, aadhar_no: $aadhar_no)';
+    return 'ProfileData(profile_completed_status: $profile_completed_status, redirect_page: $redirect_page, id: $id, user_id: $user_id, user_name: $user_name, profile_image: $profile_image, total_columns: $total_columns, filled_columns: $filled_columns, completion_percentage: $completion_percentage, name: $name, mobile_no: $mobile_no, email: $email, address: $address, state_name: $state_name, district_name: $district_name, state_id: $state_id, state: $state, district_id: $district_id, district: $district, pincode: $pincode, gender: $gender, gender_id: $gender_id, education_id: $education_id, work_experience_id: $work_experience_id, current_year_id: $current_year_id, current_year: $current_year, work_experience: $work_experience, education: $education, university_name: $university_name, college_name: $college_name, experience: $experience, emp_company_name: $emp_company_name, main_category_id: $main_category_id, main_category_name: $main_category_name, categories: $categories, mentor_main_categories: $mentor_main_categories, sub_categories: $sub_categories, skill: $skill, mentor_skill: $mentor_skill, about_me: $about_me, mentor_education: $mentor_education, mentor_experience: $mentor_experience, role: $role, role_id: $role_id, company_name: $company_name, company_description: $company_description, cin_no: $cin_no, designation: $designation, aadhar_image: $aadhar_image, aadhar_name: $aadhar_name, aadhar_no: $aadhar_no, resume: $resume, job_title: $job_title, mentor_company_name: $mentor_company_name, latitude: $latitude, longitude: $longitude)';
   }
 
   @override
@@ -1243,6 +1389,7 @@ class _$ProfileDataImpl implements _ProfileData {
                 other.profile_completed_status == profile_completed_status) &&
             (identical(other.redirect_page, redirect_page) ||
                 other.redirect_page == redirect_page) &&
+            (identical(other.id, id) || other.id == id) &&
             (identical(other.user_id, user_id) || other.user_id == user_id) &&
             (identical(other.user_name, user_name) ||
                 other.user_name == user_name) &&
@@ -1333,7 +1480,16 @@ class _$ProfileDataImpl implements _ProfileData {
             (identical(other.aadhar_name, aadhar_name) ||
                 other.aadhar_name == aadhar_name) &&
             (identical(other.aadhar_no, aadhar_no) ||
-                other.aadhar_no == aadhar_no));
+                other.aadhar_no == aadhar_no) &&
+            (identical(other.resume, resume) || other.resume == resume) &&
+            (identical(other.job_title, job_title) ||
+                other.job_title == job_title) &&
+            (identical(other.mentor_company_name, mentor_company_name) ||
+                other.mentor_company_name == mentor_company_name) &&
+            (identical(other.latitude, latitude) ||
+                other.latitude == latitude) &&
+            (identical(other.longitude, longitude) ||
+                other.longitude == longitude));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1342,6 +1498,7 @@ class _$ProfileDataImpl implements _ProfileData {
     runtimeType,
     profile_completed_status,
     redirect_page,
+    id,
     user_id,
     user_name,
     profile_image,
@@ -1390,6 +1547,11 @@ class _$ProfileDataImpl implements _ProfileData {
     aadhar_image,
     aadhar_name,
     aadhar_no,
+    resume,
+    job_title,
+    mentor_company_name,
+    latitude,
+    longitude,
   ]);
 
   /// Create a copy of ProfileData
@@ -1410,9 +1572,10 @@ abstract class _ProfileData implements ProfileData {
   const factory _ProfileData({
     final bool profile_completed_status,
     final String redirect_page,
+    @JsonKey(fromJson: _toInt) final int id,
     final String user_id,
     final String user_name,
-    final String profile_image,
+    @JsonKey(fromJson: _toStr) final String profile_image,
     final String total_columns,
     final String filled_columns,
     final String completion_percentage,
@@ -1422,16 +1585,16 @@ abstract class _ProfileData implements ProfileData {
     final String address,
     final String state_name,
     final String district_name,
-    final int state_id,
-    final int state,
-    final int district_id,
-    final int district,
+    @JsonKey(fromJson: _toInt) final int state_id,
+    @JsonKey(fromJson: _toInt) final int state,
+    @JsonKey(fromJson: _toInt) final int district_id,
+    @JsonKey(fromJson: _toInt) final int district,
     final String pincode,
     final String gender,
-    final int gender_id,
-    final int education_id,
-    final int work_experience_id,
-    final int current_year_id,
+    @JsonKey(fromJson: _toInt) final int gender_id,
+    @JsonKey(fromJson: _toInt) final int education_id,
+    @JsonKey(fromJson: _toInt) final int work_experience_id,
+    @JsonKey(fromJson: _toInt) final int current_year_id,
     final String current_year,
     final String work_experience,
     final String education,
@@ -1439,10 +1602,12 @@ abstract class _ProfileData implements ProfileData {
     final String college_name,
     final String experience,
     final String emp_company_name,
-    final String main_category_id,
+    @JsonKey(fromJson: _toStr) final String main_category_id,
     final String main_category_name,
+    @JsonKey(name: 'category_id', fromJson: _toCategoryList)
     final List<Category> categories,
     final List<MentorCategory> mentor_main_categories,
+    @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
     final List<SubCategory> sub_categories,
     final String skill,
     final String mentor_skill,
@@ -1450,14 +1615,19 @@ abstract class _ProfileData implements ProfileData {
     final String mentor_education,
     final String mentor_experience,
     final String role,
-    final String role_id,
+    @JsonKey(fromJson: _toStr) final String role_id,
     final String company_name,
     final String company_description,
     final String cin_no,
     final String designation,
-    final String aadhar_image,
+    @JsonKey(fromJson: _toStr) final String aadhar_image,
     final String aadhar_name,
     final String aadhar_no,
+    final String resume,
+    final String job_title,
+    final String mentor_company_name,
+    @JsonKey(fromJson: _toDouble) final double latitude,
+    @JsonKey(fromJson: _toDouble) final double longitude,
   }) = _$ProfileDataImpl;
 
   factory _ProfileData.fromJson(Map<String, dynamic> json) =
@@ -1466,12 +1636,16 @@ abstract class _ProfileData implements ProfileData {
   @override
   bool get profile_completed_status;
   @override
-  String get redirect_page;
+  String get redirect_page; // id: int in get_profile response (not in original model — added)
+  @override
+  @JsonKey(fromJson: _toInt)
+  int get id;
   @override
   String get user_id;
   @override
-  String get user_name;
+  String get user_name; // profile_image / aadhar_image can be null from API
   @override
+  @JsonKey(fromJson: _toStr)
   String get profile_image;
   @override
   String get total_columns;
@@ -1492,24 +1666,32 @@ abstract class _ProfileData implements ProfileData {
   @override
   String get district_name;
   @override
+  @JsonKey(fromJson: _toInt)
   int get state_id;
   @override
+  @JsonKey(fromJson: _toInt)
   int get state;
   @override
+  @JsonKey(fromJson: _toInt)
   int get district_id;
   @override
+  @JsonKey(fromJson: _toInt)
   int get district;
   @override
   String get pincode;
   @override
   String get gender;
   @override
+  @JsonKey(fromJson: _toInt)
   int get gender_id;
   @override
+  @JsonKey(fromJson: _toInt)
   int get education_id;
   @override
+  @JsonKey(fromJson: _toInt)
   int get work_experience_id;
   @override
+  @JsonKey(fromJson: _toInt)
   int get current_year_id;
   @override
   String get current_year;
@@ -1524,16 +1706,19 @@ abstract class _ProfileData implements ProfileData {
   @override
   String get experience;
   @override
-  String get emp_company_name;
+  String get emp_company_name; // main_category_id arrives as int 0 from API
   @override
+  @JsonKey(fromJson: _toStr)
   String get main_category_id;
   @override
-  String get main_category_name;
+  String get main_category_name; // category_id in API = raw int list, mapped to List<Category>
   @override
+  @JsonKey(name: 'category_id', fromJson: _toCategoryList)
   List<Category> get categories;
   @override
   List<MentorCategory> get mentor_main_categories;
   @override
+  @JsonKey(name: 'sub_category_id', fromJson: _toSubCategoryList)
   List<SubCategory> get sub_categories;
   @override
   String get skill;
@@ -1546,8 +1731,9 @@ abstract class _ProfileData implements ProfileData {
   @override
   String get mentor_experience;
   @override
-  String get role;
+  String get role; // role_id arrives as int 4 from API
   @override
+  @JsonKey(fromJson: _toStr)
   String get role_id;
   @override
   String get company_name;
@@ -1558,11 +1744,25 @@ abstract class _ProfileData implements ProfileData {
   @override
   String get designation;
   @override
+  @JsonKey(fromJson: _toStr)
   String get aadhar_image;
   @override
   String get aadhar_name;
   @override
-  String get aadhar_no;
+  String get aadhar_no; // ── Extra fields present in get_profile response ──────────────────────
+  @override
+  String get resume;
+  @override
+  String get job_title;
+  @override
+  String get mentor_company_name; // latitude / longitude: double in API — must declare or json_serializable
+  // tries to infer type and crashes on cast
+  @override
+  @JsonKey(fromJson: _toDouble)
+  double get latitude;
+  @override
+  @JsonKey(fromJson: _toDouble)
+  double get longitude;
 
   /// Create a copy of ProfileData
   /// with the given fields replaced by the non-null parameter values.
@@ -1578,6 +1778,7 @@ Category _$CategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Category {
+  @JsonKey(fromJson: _toInt)
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -1596,7 +1797,7 @@ abstract class $CategoryCopyWith<$Res> {
   factory $CategoryCopyWith(Category value, $Res Function(Category) then) =
       _$CategoryCopyWithImpl<$Res, Category>;
   @useResult
-  $Res call({int id, String name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String name});
 }
 
 /// @nodoc
@@ -1639,7 +1840,7 @@ abstract class _$$CategoryImplCopyWith<$Res>
   ) = __$$CategoryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String name});
 }
 
 /// @nodoc
@@ -1674,13 +1875,16 @@ class __$$CategoryImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$CategoryImpl implements _Category {
-  const _$CategoryImpl({this.id = 0, this.name = ''});
+  const _$CategoryImpl({
+    @JsonKey(fromJson: _toInt) this.id = 0,
+    this.name = '',
+  });
 
   factory _$CategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int id;
   @override
   @JsonKey()
@@ -1719,12 +1923,16 @@ class _$CategoryImpl implements _Category {
 }
 
 abstract class _Category implements Category {
-  const factory _Category({final int id, final String name}) = _$CategoryImpl;
+  const factory _Category({
+    @JsonKey(fromJson: _toInt) final int id,
+    final String name,
+  }) = _$CategoryImpl;
 
   factory _Category.fromJson(Map<String, dynamic> json) =
       _$CategoryImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toInt)
   int get id;
   @override
   String get name;
@@ -1743,6 +1951,7 @@ MentorCategory _$MentorCategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MentorCategory {
+  @JsonKey(fromJson: _toInt)
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -1763,7 +1972,7 @@ abstract class $MentorCategoryCopyWith<$Res> {
     $Res Function(MentorCategory) then,
   ) = _$MentorCategoryCopyWithImpl<$Res, MentorCategory>;
   @useResult
-  $Res call({int id, String name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String name});
 }
 
 /// @nodoc
@@ -1806,7 +2015,7 @@ abstract class _$$MentorCategoryImplCopyWith<$Res>
   ) = __$$MentorCategoryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String name});
 }
 
 /// @nodoc
@@ -1841,13 +2050,16 @@ class __$$MentorCategoryImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$MentorCategoryImpl implements _MentorCategory {
-  const _$MentorCategoryImpl({this.id = 0, this.name = ''});
+  const _$MentorCategoryImpl({
+    @JsonKey(fromJson: _toInt) this.id = 0,
+    this.name = '',
+  });
 
   factory _$MentorCategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$MentorCategoryImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int id;
   @override
   @JsonKey()
@@ -1889,13 +2101,16 @@ class _$MentorCategoryImpl implements _MentorCategory {
 }
 
 abstract class _MentorCategory implements MentorCategory {
-  const factory _MentorCategory({final int id, final String name}) =
-      _$MentorCategoryImpl;
+  const factory _MentorCategory({
+    @JsonKey(fromJson: _toInt) final int id,
+    final String name,
+  }) = _$MentorCategoryImpl;
 
   factory _MentorCategory.fromJson(Map<String, dynamic> json) =
       _$MentorCategoryImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toInt)
   int get id;
   @override
   String get name;
@@ -1914,6 +2129,7 @@ SubCategory _$SubCategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCategory {
+  @JsonKey(fromJson: _toInt)
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
@@ -1934,7 +2150,7 @@ abstract class $SubCategoryCopyWith<$Res> {
     $Res Function(SubCategory) then,
   ) = _$SubCategoryCopyWithImpl<$Res, SubCategory>;
   @useResult
-  $Res call({int id, String name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String name});
 }
 
 /// @nodoc
@@ -1977,7 +2193,7 @@ abstract class _$$SubCategoryImplCopyWith<$Res>
   ) = __$$SubCategoryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String name});
 }
 
 /// @nodoc
@@ -2012,13 +2228,16 @@ class __$$SubCategoryImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$SubCategoryImpl implements _SubCategory {
-  const _$SubCategoryImpl({this.id = 0, this.name = ''});
+  const _$SubCategoryImpl({
+    @JsonKey(fromJson: _toInt) this.id = 0,
+    this.name = '',
+  });
 
   factory _$SubCategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCategoryImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int id;
   @override
   @JsonKey()
@@ -2057,13 +2276,16 @@ class _$SubCategoryImpl implements _SubCategory {
 }
 
 abstract class _SubCategory implements SubCategory {
-  const factory _SubCategory({final int id, final String name}) =
-      _$SubCategoryImpl;
+  const factory _SubCategory({
+    @JsonKey(fromJson: _toInt) final int id,
+    final String name,
+  }) = _$SubCategoryImpl;
 
   factory _SubCategory.fromJson(Map<String, dynamic> json) =
       _$SubCategoryImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toInt)
   int get id;
   @override
   String get name;
@@ -2082,6 +2304,7 @@ CategoryResponse _$CategoryResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryResponse {
+  @JsonKey(fromJson: _toInt)
   int get code => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   List<CategoryData> get data => throw _privateConstructorUsedError;
@@ -2103,7 +2326,11 @@ abstract class $CategoryResponseCopyWith<$Res> {
     $Res Function(CategoryResponse) then,
   ) = _$CategoryResponseCopyWithImpl<$Res, CategoryResponse>;
   @useResult
-  $Res call({int code, String status, List<CategoryData> data});
+  $Res call({
+    @JsonKey(fromJson: _toInt) int code,
+    String status,
+    List<CategoryData> data,
+  });
 }
 
 /// @nodoc
@@ -2150,7 +2377,11 @@ abstract class _$$CategoryResponseImplCopyWith<$Res>
   ) = __$$CategoryResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int code, String status, List<CategoryData> data});
+  $Res call({
+    @JsonKey(fromJson: _toInt) int code,
+    String status,
+    List<CategoryData> data,
+  });
 }
 
 /// @nodoc
@@ -2190,7 +2421,7 @@ class __$$CategoryResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryResponseImpl implements _CategoryResponse {
   const _$CategoryResponseImpl({
-    this.code = 0,
+    @JsonKey(fromJson: _toInt) this.code = 0,
     this.status = '',
     final List<CategoryData> data = const [],
   }) : _data = data;
@@ -2199,7 +2430,7 @@ class _$CategoryResponseImpl implements _CategoryResponse {
       _$$CategoryResponseImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int code;
   @override
   @JsonKey()
@@ -2256,7 +2487,7 @@ class _$CategoryResponseImpl implements _CategoryResponse {
 
 abstract class _CategoryResponse implements CategoryResponse {
   const factory _CategoryResponse({
-    final int code,
+    @JsonKey(fromJson: _toInt) final int code,
     final String status,
     final List<CategoryData> data,
   }) = _$CategoryResponseImpl;
@@ -2265,6 +2496,7 @@ abstract class _CategoryResponse implements CategoryResponse {
       _$CategoryResponseImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toInt)
   int get code;
   @override
   String get status;
@@ -2285,6 +2517,7 @@ CategoryData _$CategoryDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryData {
+  @JsonKey(fromJson: _toInt)
   int get id => throw _privateConstructorUsedError;
   String get category_name => throw _privateConstructorUsedError;
 
@@ -2305,7 +2538,7 @@ abstract class $CategoryDataCopyWith<$Res> {
     $Res Function(CategoryData) then,
   ) = _$CategoryDataCopyWithImpl<$Res, CategoryData>;
   @useResult
-  $Res call({int id, String category_name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String category_name});
 }
 
 /// @nodoc
@@ -2348,7 +2581,7 @@ abstract class _$$CategoryDataImplCopyWith<$Res>
   ) = __$$CategoryDataImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String category_name});
+  $Res call({@JsonKey(fromJson: _toInt) int id, String category_name});
 }
 
 /// @nodoc
@@ -2383,13 +2616,16 @@ class __$$CategoryDataImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$CategoryDataImpl implements _CategoryData {
-  const _$CategoryDataImpl({this.id = 0, this.category_name = ''});
+  const _$CategoryDataImpl({
+    @JsonKey(fromJson: _toInt) this.id = 0,
+    this.category_name = '',
+  });
 
   factory _$CategoryDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryDataImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toInt)
   final int id;
   @override
   @JsonKey()
@@ -2429,13 +2665,16 @@ class _$CategoryDataImpl implements _CategoryData {
 }
 
 abstract class _CategoryData implements CategoryData {
-  const factory _CategoryData({final int id, final String category_name}) =
-      _$CategoryDataImpl;
+  const factory _CategoryData({
+    @JsonKey(fromJson: _toInt) final int id,
+    final String category_name,
+  }) = _$CategoryDataImpl;
 
   factory _CategoryData.fromJson(Map<String, dynamic> json) =
       _$CategoryDataImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toInt)
   int get id;
   @override
   String get category_name;
