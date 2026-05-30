@@ -116,5 +116,67 @@ final generateProfileControllerProvider =
 
 typedef _$GenerateProfileController =
     AutoDisposeNotifier<AsyncValue<ProfileResponse1?>>;
+String _$myPostControllerHash() => r'd7fc05dfa6914a38692973b1372220a4f21862d7';
+
+/// See also [MyPostController].
+@ProviderFor(MyPostController)
+final myPostControllerProvider =
+    AutoDisposeNotifierProvider<
+      MyPostController,
+      AsyncValue<StoryPostResponse?>
+    >.internal(
+      MyPostController.new,
+      name: r'myPostControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$myPostControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$MyPostController =
+    AutoDisposeNotifier<AsyncValue<StoryPostResponse?>>;
+String _$savePostControllerHash() =>
+    r'438dcd00f511335bcfdf127ac689613fa0791bd6';
+
+/// See also [SavePostController].
+@ProviderFor(SavePostController)
+final savePostControllerProvider =
+    AutoDisposeNotifierProvider<
+      SavePostController,
+      AsyncValue<StoryPostResponse?>
+    >.internal(
+      SavePostController.new,
+      name: r'savePostControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$savePostControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$SavePostController =
+    AutoDisposeNotifier<AsyncValue<StoryPostResponse?>>;
+String _$myConnectionsControllerHash() =>
+    r'a44d72547445ec3e3ba2f126d378c01225205560';
+
+/// See also [MyConnectionsController].
+@ProviderFor(MyConnectionsController)
+final myConnectionsControllerProvider =
+    AutoDisposeNotifierProvider<
+      MyConnectionsController,
+      AsyncValue<NetworkResponse?>
+    >.internal(
+      MyConnectionsController.new,
+      name: r'myConnectionsControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$myConnectionsControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$MyConnectionsController =
+    AutoDisposeNotifier<AsyncValue<NetworkResponse?>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

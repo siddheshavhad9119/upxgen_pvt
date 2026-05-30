@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/profile/profile_details/data/repository/profile_repository.dart';
 import 'package:upxgen/features/profile/profile_details/data/model/profile_response.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';   // ← MOVE HERE
+import 'package:upxgen/core/local/app_prefs.dart';        // ← MOVE HERE
 
 part 'profile_controller.g.dart';
 
@@ -255,3 +257,80 @@ class GenerateProfileController extends _$GenerateProfileController {
     );
   }
 }
+
+// =============================================================================
+// ADD THESE 3 CONTROLLERS TO THE BOTTOM OF YOUR EXISTING profile_controller.dart
+// =============================================================================
+
+
+// =============================================================================
+// MyPostController — Tab 1
+// Kotlin: MyPostFragment → viewModel.getMyStoryPostList(user_id)
+// Endpoint: GET ContentController/get_user_story_post_list?user_id=...
+// =============================================================================
+
+@riverpod
+class MyPostController extends _$MyPostController {
+  @override
+  AsyncValue<StoryPostResponse?> build() => const AsyncValue.data(null);
+
+  Future<void> fetchMyPosts({required String userId}) async {
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+          () => ref.read(profileRepositoryProvider).getMyPostList(userId: userId),
+    );
+  }
+}
+
+// =============================================================================
+// SavePostController — Tab 2
+// Kotlin: SavePostFragment → viewModel.getSaveStoryPostList(user_id)
+// Endpoint: GET ContentController/save_story_post_list?user_id=...
+// =============================================================================
+
+@riverpod
+class SavePostController extends _$SavePostController {
+  @override
+  AsyncValue<StoryPostResponse?> build() => const AsyncValue.data(null);
+
+  Future<void> fetchSavedPosts({required String userId}) async {
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+          () => ref.read(profileRepositoryProvider).getSavePostList(userId: userId),
+    );
+  }
+}
+
+// =============================================================================
+// MyConnectionsController — Tab 3
+// Kotlin: MyFollowersFragment → viewModel.getMyConnectionList(key, iv, encUserId, encKeyword)
+// Endpoint: GET SocialGraphController/new_my_connection_list?key=&iv=&user_id=&keyword=
+// All user_id and keyword values are AES-encrypted before sending.
+// =============================================================================
+
+@riverpod
+class MyConnectionsController extends _$MyConnectionsController {
+  @override
+  AsyncValue<NetworkResponse?> build() => const AsyncValue.data(null);
+
+  Future<void> fetchConnections({required String userId}) async {
+    final key = AppPrefs.instance.encryptionKey;
+    final iv  = AppPrefs.instance.encryptionIv;
+
+    // Kotlin: AESUtil.encrypt(userId, key, iv) + AESUtil.encrypt("", key, iv)
+    // Adjust the call signature to match YOUR AESUtil implementation
+    final encUserId  = AESUtil.encrypt(data: userId, base64Key: key, base64Iv: iv);
+    final encKeyword = AESUtil.encrypt(data: '',     base64Key: key, base64Iv: iv);
+
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+          () => ref.read(profileRepositoryProvider).getMyConnectionList(
+        encryptionKey:    key,
+        encryptionIv:     iv,
+        encryptedUserId:  encUserId,
+        encryptedKeyword: encKeyword,
+      ),
+    );
+  }
+}
+

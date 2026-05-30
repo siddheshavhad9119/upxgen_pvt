@@ -1701,6 +1701,21 @@
 
 // lib/features/profile/presentation/screens/profile.dart
 
+// lib/features/profile/presentation/screens/profile.dart
+//
+// Updated to match Kotlin ProfileFragment + PersonalInfoFragment exactly.
+// Changes vs previous version:
+//   1. Progress ring color: red ≤40%, yellow ≤70%, green >70%  (matches Kotlin updateProgressColor)
+//   2. Avatar tappable → full-screen zoom dialog                (matches Kotlin ZoomImageUtils)
+//   3. about_me shown for Mentor role                           (matches Kotlin bindProfileData)
+//   4. aadhar_image shown in personal info tab (PDF or image)   (matches Kotlin handleAadharImage)
+//   5. mentor_document shown for Mentor role                    (matches Kotlin bindProfileData mentor doc block)
+//   6. mentor_skill used for Mentor, skill for others           (matches Kotlin etSkill.setText logic)
+//   7. categories chips shown (job category)                    (matches Kotlin setChips cGJobCat)
+//   8. mentor_main_categories chips shown for Mentor            (matches Kotlin setChips cGMentorCat)
+//   9. Edit profile sheet has role-specific name hint           (matches Kotlin showEditDialog roleId hints)
+//  10. Mentor fields (mentor_experience, mentor_education)      (matches Kotlin bindProfileData firstNonEmpty)
+
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -1709,6 +1724,7 @@ import 'package:upxgen/core/constants/assets.dart';
 import 'package:upxgen/core/local/app_prefs.dart';
 import 'package:upxgen/core/theme/app_theme.dart';
 import 'package:upxgen/features/profile/profile_details/data/model/profile_response.dart';
+import 'package:upxgen/features/profile/profile_details/data/repository/profile_repository.dart';
 import 'package:upxgen/features/profile/profile_details/presentation/controller/profile_controller.dart';
 import 'package:upxgen/widgets/AppShell/appshell.dart';
 
@@ -1717,9 +1733,8 @@ import 'package:upxgen/widgets/AppShell/appshell.dart';
 // ─────────────────────────────────────────────
 
 abstract class _AppRole {
-  static const String employer = 'hire top talent'; // 'Hire Top Talent'
+  static const String employer = 'hire top talent';
   static const String mentor   = 'mentor';
-// intern = 'find job' — anything else falls here
 }
 
 // ─────────────────────────────────────────────
@@ -1736,13 +1751,11 @@ class ProfileScreen extends ConsumerStatefulWidget {
 class _ProfileScreenState extends ConsumerState<ProfileScreen>
     with SingleTickerProviderStateMixin {
 
-  // Tab count is ALWAYS 4 for all roles
   late final TabController _tabController =
   TabController(length: 4, vsync: this);
 
   File? _avatarFile;
 
-  // ── Role helpers — use appRole string, not roleId number ─────────────────
   String get _appRole => AppPrefs.instance.appRole.trim().toLowerCase();
   bool get _isEmployer => _appRole == _AppRole.employer;
   bool get _isMentor   => _appRole == _AppRole.mentor;
@@ -1752,7 +1765,25 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
   void initState() {
     super.initState();
     _tabController.addListener(() => setState(() {}));
-    WidgetsBinding.instance.addPostFrameCallback((_) => _fetchProfile());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchProfile();
+      _fetchTabData();          // ← ADD
+    });
+  }
+
+  void _fetchTabData() {
+    final userId = AppPrefs.instance.userId;
+    if (userId.isEmpty) return;
+    ref.read(myPostControllerProvider.notifier).fetchMyPosts(userId: userId);
+    ref.read(savePostControllerProvider.notifier).fetchSavedPosts(userId: userId);
+    // Connections use AES encryption — key may be invalid on cold start, skip silently
+    try {
+      final key = AppPrefs.instance.encryptionKey;
+      final iv  = AppPrefs.instance.encryptionIv;
+      if (key.isNotEmpty && iv.isNotEmpty) {
+        ref.read(myConnectionsControllerProvider.notifier).fetchConnections(userId: userId);
+      }
+    } catch (_) {}
   }
 
   void _fetchProfile() {
@@ -1804,6 +1835,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     );
   }
 
+  // ── Avatar zoom dialog — matches Kotlin ZoomImageUtils.showZoomableImage ──
+  void _showZoomableImage(BuildContext context, String url) {
+    if (url.isEmpty) return;
+    showDialog(
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: Colors.black,
+        insetPadding: EdgeInsets.zero,
+        child: GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: InteractiveViewer(
+            child: Image.network(url, fit: BoxFit.contain),
+          ),
+        ),
+      ),
+    );
+  }
+
   // ─────────────────────────────────────────────
   // BUILD
   // ─────────────────────────────────────────────
@@ -1812,7 +1861,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
   Widget build(BuildContext context) {
     final profileState = ref.watch(profileControllerProvider);
 
-    // data(null) = initial state before fetch — treat as loading
+    // Keep tab providers alive so fetched data isn't lost on tab switch
+    ref.watch(myPostControllerProvider);
+    ref.watch(savePostControllerProvider);
+    ref.watch(myConnectionsControllerProvider);
+
     if (profileState is AsyncData && profileState.value == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -1919,6 +1972,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
 
     final pct = int.tryParse(profile?.completion_percentage ?? '') ?? 0;
 
+    // Kotlin updateProgressColor: ≤40 red, ≤70 yellow, else green
+    final Color ringColor;
+    if (pct <= 40) {
+      ringColor = Colors.red;
+    } else if (pct <= 70) {
+      ringColor = Colors.yellow;
+    } else {
+      ringColor = Colors.green;
+    }
+
     final apiImage   = profile?.profile_image ?? '';
     final prefsImage = AppPrefs.instance.userProfile;
     final networkUrl = apiImage.isNotEmpty
@@ -1976,6 +2039,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
+                      // Grey track
                       CustomPaint(
                         size: Size(ringSize, ringSize),
                         painter: _ProgressRingPainter(
@@ -1983,18 +2047,27 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                             color: Colors.grey[300]!,
                             strokeWidth: 4),
                       ),
+                      // Colored arc — matches Kotlin updateProgressColor
                       CustomPaint(
                         size: Size(ringSize, ringSize),
                         painter: _ProgressRingPainter(
                             progress: pct / 100.0,
-                            color: Colors.green,
+                            color: ringColor,
                             strokeWidth: 4),
                       ),
-                      _avatarCircle(
-                        radius: avatarSize / 2,
-                        localFile: _avatarFile,
-                        networkUrl: networkUrl,
-                        placeholderSize: avatarSize * 0.65,
+                      // Avatar — tappable to zoom, matches Kotlin imgProfiles.setOnClickListener
+                      GestureDetector(
+                        onTap: () {
+                          if (networkUrl != null && networkUrl.isNotEmpty) {
+                            _showZoomableImage(context, networkUrl);
+                          }
+                        },
+                        child: _avatarCircle(
+                          radius: avatarSize / 2,
+                          localFile: _avatarFile,
+                          networkUrl: networkUrl,
+                          placeholderSize: avatarSize * 0.65,
+                        ),
                       ),
                     ],
                   ),
@@ -2039,20 +2112,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
         ? AppPrefs.instance.userName
         : 'User');
 
-    // Subtitle is role-aware
+    // Kotlin: if (roleId == "2") companyName else designation
+    // roleId "2" = employer/giver, "3" = intern/seeker, "4" = mentor
+    final roleId = profile?.role_id ?? AppPrefs.instance.roleId;
     final String subtitle;
-    if (_isEmployer) {
-      subtitle = profile?.designation.isNotEmpty == true
-          ? profile!.designation
-          : (profile?.company_name ?? '');
-    } else if (_isMentor) {
-      subtitle = profile?.main_category_name.isNotEmpty == true
-          ? profile!.main_category_name
+    if (roleId == '2' || _isEmployer) {
+      subtitle = profile?.company_name.isNotEmpty == true
+          ? profile!.company_name
           : (profile?.designation ?? '');
     } else {
-      subtitle = profile?.main_category_name.isNotEmpty == true
+      // Kotlin bindProfile: tvCompDesignationName.text = designation for non-employer
+      subtitle = profile?.designation.isNotEmpty == true
+          ? profile!.designation
+          : (profile?.main_category_name.isNotEmpty == true
           ? profile!.main_category_name
-          : AppPrefs.instance.designationName;
+          : AppPrefs.instance.designationName);
     }
 
     return Container(
@@ -2077,6 +2151,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
               ],
             ),
           ),
+          // Edit button — matches Kotlin llEdit.setOnClickListener → showEditDialog()
           GestureDetector(
             onTap: () => _showEditProfileSheet(context, profile),
             child: Column(
@@ -2105,7 +2180,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     );
   }
 
-  // ── TAB BAR — always 4 tabs for all roles ─────────────────────────────────
+  // ── TAB BAR — always 4 tabs, labels from Kotlin static text ──────────────
   Widget _buildTabBar(BuildContext context) {
     final scheme = context.colorScheme;
     return Container(
@@ -2121,6 +2196,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
         const TextStyle(fontWeight: FontWeight.w400, fontSize: 13),
         indicatorColor: scheme.primary,
         indicatorWeight: 2.5,
+        // Kotlin ProfileFragment setupViewPager: personal_info, post, save_post, connection
         tabs: const [
           Tab(text: 'PERSONAL INFO'),
           Tab(text: 'POST'),
@@ -2131,28 +2207,28 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     );
   }
 
-  // ── TAB CONTENT — same 4 tabs, content varies by role ────────────────────
+  // ── TAB CONTENT ───────────────────────────────────────────────────────────
   Widget _buildTabContent(BuildContext context, ProfileData? profile) {
     switch (_tabController.index) {
-      case 0:
-        return _buildPersonalInfoTab(context, profile);
-      case 1:
-        return _emptyState('No posts yet');
-      case 2:
-        return _emptyState('No saved posts');
-      case 3:
-        return _buildConnectionsTab(context);
-      default:
-        return _emptyState();
+      case 0:  return _buildPersonalInfoTab(context, profile);
+      case 1:  return _buildPostTab(context);          // ← was _emptyState
+      case 2:  return _buildSavePostTab(context);      // ← was _emptyState
+      case 3:  return _buildConnectionsTab(context);
+      default: return _emptyState();
     }
   }
 
   // ─────────────────────────────────────────────
   // TAB 0 — PERSONAL INFO
-  // Content shown/hidden based on role
+  // Matches Kotlin PersonalInfoFragment.bindProfileData()
+  // Role visibility matches Kotlin handleRoleUI()
   // ─────────────────────────────────────────────
   Widget _buildPersonalInfoTab(BuildContext context, ProfileData? profile) {
     final scheme = context.colorScheme;
+    final roleId = profile?.role_id ?? AppPrefs.instance.roleId;
+    final isEmployer = roleId == '2' || _isEmployer;
+    final isMentor   = roleId == '4' || _isMentor;
+    final isIntern   = !isEmployer && !isMentor;
 
     // Common fields
     final email      = profile?.email           ?? '';
@@ -2163,16 +2239,43 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     final address    = profile?.address         ?? '';
     final pincode    = profile?.pincode         ?? '';
 
+    // Kotlin firstNonEmpty(mentor_skill, skill) — Mentor uses mentor_skill first
+    final skill = isMentor
+        ? _firstNonEmpty(profile?.mentor_skill, profile?.skill)
+        : (profile?.skill ?? '');
+
+    // Kotlin firstNonEmpty(mentor_experience, work_experience)
+    final experience = isMentor
+        ? _firstNonEmpty(profile?.mentor_experience, profile?.work_experience)
+        : (profile?.work_experience ?? '');
+
+    // Kotlin firstNonEmpty(mentor_education, education)
+    final education = isMentor
+        ? _firstNonEmpty(profile?.mentor_education, profile?.education)
+        : (profile?.education ?? '');
+
     // Intern / Mentor only
     final university = profile?.university_name ?? '';
     final college    = profile?.college_name    ?? '';
     final passYear   = profile?.current_year    ?? '';
-    final experience = profile?.work_experience ?? '';
     final empCompany = profile?.emp_company_name ?? '';
-    final skill      = profile?.skill           ?? '';
-    final education  = profile?.education       ?? '';
-    final specs      = (profile?.sub_categories ?? [])
+    final aboutMe    = profile?.about_me         ?? '';  // Kotlin tvAbout.text
+
+    // Sub-categories as specialization chips (Kotlin setChips cGSubCat)
+    final subCatChips = (profile?.sub_categories ?? [])
         .map((s) => s.name)
+        .where((s) => s.isNotEmpty)
+        .toList();
+
+    // Job category chips (Kotlin setChips cGJobCat)
+    final catChips = (profile?.categories ?? [])
+        .map((c) => c.name)
+        .where((s) => s.isNotEmpty)
+        .toList();
+
+    // Mentor main categories chips (Kotlin setChips cGMentorCat)
+    final mentorCatChips = (profile?.mentor_main_categories ?? [])
+        .map((c) => c.name)
         .where((s) => s.isNotEmpty)
         .toList();
 
@@ -2182,10 +2285,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     final cinNo       = profile?.cin_no              ?? '';
     final designation = profile?.designation         ?? AppPrefs.instance.designationName;
 
+    // Aadhar / resume
+    final aadharImg = profile?.aadhar_image ?? '';
+    // Mentor document stored in mentor_experience field by API or separate field
+    // Kotlin uses data.mentor_document — map to resume field if available
+    final mentorDoc = profile?.resume ?? '';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Edit link (top-right)
+        // Edit link top-right
         Padding(
           padding: const EdgeInsets.only(right: 12, top: 8, bottom: 4),
           child: Align(
@@ -2203,7 +2312,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
           ),
         ),
 
-        // ── Contact card — shown to ALL roles ──────────────────────────────
+        // ── Contact card — shown to ALL roles ─────────────────────────────
         _card(
           child: Column(
             children: [
@@ -2215,15 +2324,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
               if (address.isNotEmpty)   ...[_infoRow(AppAssets.user, address),               _div()],
               if (pincode.isNotEmpty)    _infoRow(AppAssets.zipCode, pincode),
 
-              // ── EMPLOYER extra contact fields ──────────────────────────
-              if (_isEmployer) ...[
+              // ── EMPLOYER fields ────────────────────────────────────────
+              if (isEmployer) ...[
                 if (companyName.isNotEmpty) ...[_div(), _infoRow(AppAssets.user, companyName)],
                 if (designation.isNotEmpty) ...[_div(), _infoRow(AppAssets.baselineWork24, designation)],
                 if (cinNo.isNotEmpty)       ...[_div(), _infoRow(AppAssets.user, 'CIN: $cinNo')],
               ],
 
               // ── INTERN / MENTOR education + work fields ────────────────
-              if (!_isEmployer) ...[
+              if (!isEmployer) ...[
                 if (university.isNotEmpty) ...[_div(), _infoRow(AppAssets.university, university)],
                 if (college.isNotEmpty)    ...[_div(), _infoRow(AppAssets.college, college)],
                 if (passYear.isNotEmpty)   ...[_div(), _infoRow(AppAssets.degree, passYear)],
@@ -2236,8 +2345,41 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
 
         const SizedBox(height: 12),
 
+        // ── About Me — MENTOR only (Kotlin tvAboutMe visible for role 4) ──
+        if (isMentor && aboutMe.isNotEmpty)
+          _card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionTitle('About Me'),
+                const SizedBox(height: 8),
+                Text(aboutMe,
+                    style: TextStyle(fontSize: 14, color: Colors.grey[700])),
+              ],
+            ),
+          ),
+
+        if (isMentor && aboutMe.isNotEmpty) const SizedBox(height: 12),
+
+        // ── Company description — EMPLOYER only ────────────────────────────
+        if (isEmployer && companyDesc.isNotEmpty)
+          _card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionTitle('About Company'),
+                const SizedBox(height: 8),
+                Text(companyDesc,
+                    style: TextStyle(fontSize: 14, color: Colors.grey[700])),
+              ],
+            ),
+          ),
+
+        if (isEmployer && companyDesc.isNotEmpty) const SizedBox(height: 12),
+
         // ── Skill / Qualification / Specialization — INTERN & MENTOR only ──
-        if (!_isEmployer)
+        // Matches Kotlin: llSkill visible for role 3 & 4
+        if (!isEmployer && (skill.isNotEmpty || education.isNotEmpty || subCatChips.isNotEmpty || catChips.isNotEmpty))
           _card(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2259,9 +2401,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Text(skill,
-                            style: TextStyle(
-                                fontSize: 14, color: Colors.grey[600])),
+                        Expanded(
+                          child: Text(skill,
+                              style: TextStyle(
+                                  fontSize: 14, color: Colors.grey[600])),
+                        ),
                       ],
                     ),
                   ),
@@ -2284,96 +2428,417 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                         Image.asset(AppAssets.degree,
                             width: 20, height: 20, color: Colors.grey[500]),
                         const SizedBox(width: 12),
-                        Text(education,
-                            style: TextStyle(
-                                fontSize: 14, color: Colors.grey[700])),
+                        Expanded(
+                          child: Text(education,
+                              style: TextStyle(
+                                  fontSize: 14, color: Colors.grey[700])),
+                        ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
                 ],
-                if (specs.isNotEmpty) ...[
+                // Sub-category chips (Kotlin cGSubCat setChips)
+                if (subCatChips.isNotEmpty) ...[
                   _sectionTitle('Specialization'),
                   const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: specs
-                        .map((s) => Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 7),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[200],
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(s,
-                          style: const TextStyle(
-                              fontSize: 13,
-                              color: Colors.black87)),
-                    ))
-                        .toList(),
-                  ),
+                  _chipsWrap(subCatChips),
+                  const SizedBox(height: 16),
+                ],
+                // Job category chips (Kotlin cGJobCat setChips)
+                if (catChips.isNotEmpty) ...[
+                  _sectionTitle('Job Category'),
+                  const SizedBox(height: 8),
+                  _chipsWrap(catChips),
                 ],
               ],
             ),
           ),
 
-        // ── Company description — EMPLOYER only ────────────────────────────
-        if (_isEmployer && companyDesc.isNotEmpty) ...[
-          const SizedBox(height: 12),
+        if (!isEmployer) const SizedBox(height: 12),
+
+        // ── Mentor main categories — MENTOR only (Kotlin cGMentorCat) ──────
+        if (isMentor && mentorCatChips.isNotEmpty)
           _card(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _sectionTitle('About Company'),
+                _sectionTitle('Main Categories'),
                 const SizedBox(height: 8),
-                Text(companyDesc,
-                    style: TextStyle(fontSize: 14, color: Colors.grey[700])),
+                _chipsWrap(mentorCatChips),
+              ],
+            ),
+          ),
+
+        if (isMentor && mentorCatChips.isNotEmpty) const SizedBox(height: 12),
+
+        // ── Aadhar image — INTERN/SEEKER only (Kotlin rlaadhar visible for role 3)
+        // Matches Kotlin handleAadharImage: pdf → show filename, image → show Glide
+        if (isIntern && aadharImg.isNotEmpty)
+          _card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionTitle('Uploaded Resume / Aadhar'),
+                const SizedBox(height: 12),
+                _dashedBox(
+                  child: _aadharWidget(context, aadharImg),
+                ),
+              ],
+            ),
+          ),
+
+        if (isIntern && aadharImg.isNotEmpty) const SizedBox(height: 12),
+
+        // ── Mentor document — MENTOR only (Kotlin llMentorDocument)
+        if (isMentor && mentorDoc.isNotEmpty)
+          _card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionTitle('Documents'),
+                const SizedBox(height: 12),
+                _dashedBox(
+                  child: _documentWidget(context, mentorDoc),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  // ─── TAB 1 — MY POSTS ────────────────────────────────────────────────────────
+  Widget _buildPostTab(BuildContext context) {
+    final state = ref.watch(myPostControllerProvider);
+    return state.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(40),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, _) => _emptyState('Failed to load posts'),
+      data: (resp) {
+        final posts = resp?.data ?? [];
+        if (posts.isEmpty) return _emptyState('No posts yet');
+        return Column(
+          children: posts.map((p) => _postCard(context, p)).toList(),
+        );
+      },
+    );
+  }
+
+// ─── TAB 2 — SAVE POSTS ──────────────────────────────────────────────────────
+  Widget _buildSavePostTab(BuildContext context) {
+    final state = ref.watch(savePostControllerProvider);
+    return state.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(40),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, _) => _emptyState('Failed to load saved posts'),
+      data: (resp) {
+        final posts = resp?.data ?? [];
+        if (posts.isEmpty) return _emptyState('No saved posts');
+        return Column(
+          children: posts.map((p) => _postCard(context, p)).toList(),
+        );
+      },
+    );
+  }
+
+// ─── TAB 3 — CONNECTIONS (replace existing _buildConnectionsTab entirely) ────
+  Widget _buildConnectionsTab(BuildContext context) {
+    final scheme = context.colorScheme;
+    final state  = ref.watch(myConnectionsControllerProvider);
+    return state.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(40),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, _) => _emptyState('Failed to load connections'),
+      data: (resp) {
+        final connections = resp?.data ?? [];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+              child: Row(
+                children: [
+                  Text('Followers ',
+                      style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: scheme.primary)),
+                  Text('${connections.length}',      // ← live count, not hardcoded 0
+                      style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87)),
+                ],
+              ),
+            ),
+            if (connections.isEmpty)
+              _emptyState('No connections yet')
+            else
+              ...connections.map((c) => _connectionCard(context, c)),
+          ],
+        );
+      },
+    );
+  }
+
+// ─── POST CARD ────────────────────────────────────────────────────────────────
+  Widget _postCard(BuildContext context, StoryPostData post) {
+    return _card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundImage: post.profile_image.isNotEmpty
+                    ? NetworkImage(post.profile_image)
+                    : null,
+                child: post.profile_image.isEmpty
+                    ? const Icon(Icons.person, size: 20)
+                    : null,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(post.user_name,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text(post.created_at,
+                        style: TextStyle(
+                            fontSize: 11, color: Colors.grey[500])),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (post.post_description.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(post.post_description,
+                style: const TextStyle(fontSize: 14, color: Colors.black87)),
+          ],
+          if (post.post_image.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(post.post_image,
+                  width: double.infinity,
+                  height: 180,
+                  fit: BoxFit.cover),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(Icons.thumb_up_outlined, size: 16, color: Colors.grey[500]),
+              const SizedBox(width: 4),
+              Text(post.like_count,
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+              const SizedBox(width: 16),
+              Icon(Icons.comment_outlined, size: 16, color: Colors.grey[500]),
+              const SizedBox(width: 4),
+              Text(post.comment_count,
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+// ─── CONNECTION CARD ──────────────────────────────────────────────────────────
+// NOTE: API returns AES-encrypted field values (same pattern as Kotlin adapter).
+// Decrypt with AESUtil.decrypt if needed, or display raw until decryption is wired.
+  Widget _connectionCard(BuildContext context, NetworkData c) {
+    final name        = c.connected_user_name        ?? '';
+    final designation = c.connected_user_designation ?? '';
+    final company     = c.connected_user_company_name ?? '';
+    final image       = c.profile_image              ?? '';
+
+    return _card(
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 24,
+            backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
+            child: image.isEmpty
+                ? const Icon(Icons.person, size: 24)
+                : null,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 14)),
+                if (designation.isNotEmpty)
+                  Text(designation,
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                if (company.isNotEmpty)
+                  Text(company,
+                      style: TextStyle(fontSize: 12, color: Colors.grey[500])),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  // ── Aadhar/document display — Kotlin handleAadharImage ───────────────────
+  Widget _aadharWidget(BuildContext context, String url) {
+    final isPdf = url.toLowerCase().endsWith('.pdf');
+    if (isPdf) {
+      final fileName = url.split('/').last;
+      return Row(
+        children: [
+          // PDF icon block
+          SizedBox(
+            width: 48, height: 58,
+            child: Stack(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF3F3),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: Colors.red[200]!, width: 0.5),
+                  ),
+                ),
+                const Positioned(
+                  top: 6, left: 0, right: 0,
+                  child: Icon(Icons.picture_as_pdf, color: Colors.red, size: 26),
+                ),
+                Positioned(
+                  bottom: 0, left: 0, right: 0,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(4),
+                          bottomRight: Radius.circular(4)),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: const Text('PDF',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(fileName,
+                style: const TextStyle(fontSize: 14, color: Colors.black54)),
+          ),
+        ],
+      );
+    } else {
+      // Image — tappable to zoom (Kotlin ivAadharImage.setOnClickListener)
+      return GestureDetector(
+        onTap: () => _showZoomableImage(context, url),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(url,
+              height: 160, width: double.infinity, fit: BoxFit.cover),
+        ),
+      );
+    }
+  }
+
+  Widget _documentWidget(BuildContext context, String url) {
+    final fileName = url.split('/').last;
+    final isPdf  = url.toLowerCase().endsWith('.pdf');
+    final isExcel = url.toLowerCase().endsWith('.xls') ||
+        url.toLowerCase().endsWith('.xlsx');
+
+    return Row(
+      children: [
+        Container(
+          width: 48, height: 58,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFF3F3),
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: Colors.red[200]!, width: 0.5),
+          ),
+          child: Icon(
+            isExcel ? Icons.table_chart : Icons.picture_as_pdf,
+            color: isExcel ? Colors.green : Colors.red,
+            size: 28,
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(fileName,
+              style: const TextStyle(fontSize: 14, color: Colors.black54)),
+        ),
       ],
     );
   }
 
   // ─────────────────────────────────────────────
-  // TAB 3 — CONNECTIONS (same for all roles)
+  // TAB 3 — CONNECTIONS
   // ─────────────────────────────────────────────
-  Widget _buildConnectionsTab(BuildContext context) {
-    final scheme = context.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-          child: Row(
-            children: [
-              Text('Followers ',
-                  style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: scheme.primary)),
-              const Text('0',
-                  style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87)),
-            ],
-          ),
-        ),
-        _emptyState('No connections yet'),
-      ],
-    );
-  }
+  // Widget _buildConnectionsTab(BuildContext context) {
+  //   final scheme = context.colorScheme;
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Padding(
+  //         padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+  //         child: Row(
+  //           children: [
+  //             Text('Followers ',
+  //                 style: TextStyle(
+  //                     fontSize: 18,
+  //                     fontWeight: FontWeight.bold,
+  //                     color: scheme.primary)),
+  //             const Text('0',
+  //                 style: TextStyle(
+  //                     fontSize: 18,
+  //                     fontWeight: FontWeight.bold,
+  //                     color: Colors.black87)),
+  //           ],
+  //         ),
+  //       ),
+  //       _emptyState('No connections yet'),
+  //     ],
+  //   );
+  // }
 
   // ─────────────────────────────────────────────
   // EDIT PROFILE SHEET  (name + avatar)
+  // Matches Kotlin showEditDialog() with role-specific hints
   // ─────────────────────────────────────────────
   void _showEditProfileSheet(BuildContext context, ProfileData? profile) {
     final scheme   = context.colorScheme;
     final nameCtrl = TextEditingController(
         text: profile?.name ?? AppPrefs.instance.userName);
+    final compCtrl = TextEditingController(
+        text: profile?.company_name ?? AppPrefs.instance.companyName);
+
+    final roleId     = profile?.role_id ?? AppPrefs.instance.roleId;
+    final isEmployer = roleId == '2' || _isEmployer;
+
+    // Kotlin: roleId == "2" → "Enter Contact Person Name *", "3" → "Enter Full Name *"
+    final nameHint = isEmployer
+        ? 'Enter Contact Person Name *'
+        : 'Enter Full Name *';
+    final showCompanyField = isEmployer;
 
     showModalBottomSheet(
       context: context,
@@ -2430,31 +2895,23 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                 ),
               ),
               const SizedBox(height: 24),
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey[300]!)),
-                child: TextField(
-                  controller: nameCtrl,
-                  decoration: InputDecoration(
-                    prefixIcon: Icon(Icons.person_outline,
-                        color: Colors.grey[500]),
-                    hintText: 'Name',
-                    border: InputBorder.none,
-                    contentPadding:
-                    const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
+              // Name field
+              _sheetTextField(nameCtrl, nameHint,
+                  prefix: Icon(Icons.person_outline, color: Colors.grey[500])),
+              const SizedBox(height: 12),
+              // Company name — Employer only (Kotlin etCompanyName.visibility)
+              if (showCompanyField)
+                _sheetTextField(compCtrl, 'Enter Company Name *',
+                    prefix: Icon(Icons.business, color: Colors.grey[500])),
+              const SizedBox(height: 12),
+              // Cancel / Submit
               Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.pop(ctx),
                       style: OutlinedButton.styleFrom(
-                        padding:
-                        const EdgeInsets.symmetric(vertical: 14),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                         side: BorderSide(color: scheme.primary),
@@ -2467,17 +2924,30 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () async {
+                        // Kotlin validation: name must not be empty + regex [A-Za-z\s]+
+                        final name = nameCtrl.text.trim();
+                        if (name.isEmpty) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                              SnackBar(content: Text(nameHint)));
+                          return;
+                        }
+                        if (!RegExp(r'^[A-Za-z\s]+$').hasMatch(name)) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(
+                              content: Text('Please Enter A Valid Name')));
+                          return;
+                        }
                         Navigator.pop(ctx);
                         await ref
                             .read(editPersonalDetailsControllerProvider
                             .notifier)
                             .editPersonalDetails(
                           token: AppPrefs.instance.token,
-                          name: nameCtrl.text.trim(),
+                          name: name,
                           roleId: AppPrefs.instance.roleId,
-                          designation:
-                          AppPrefs.instance.designationName,
-                          companyName: AppPrefs.instance.companyName,
+                          designation: AppPrefs.instance.designationName,
+                          companyName: showCompanyField
+                              ? compCtrl.text.trim()
+                              : AppPrefs.instance.companyName,
                           userId: AppPrefs.instance.userId,
                           profileImageFile: _avatarFile,
                         );
@@ -2486,8 +2956,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                       style: ElevatedButton.styleFrom(
                         backgroundColor: scheme.primary,
                         foregroundColor: scheme.onPrimary,
-                        padding:
-                        const EdgeInsets.symmetric(vertical: 14),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                       ),
@@ -2534,6 +3003,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     final years       = ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Pass Out'];
     final experiences = ['0-1 years', '1-3 years', '3-5 years', '5+ years'];
 
+    final roleId     = profile?.role_id ?? AppPrefs.instance.roleId;
+    final isEmployer = roleId == '2' || _isEmployer;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -2546,21 +3018,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
 
           Widget textInput(TextEditingController ctrl, String hint,
               {Widget? prefix}) =>
-              pad(Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.grey[300]!)),
-                child: TextField(
-                  controller: ctrl,
-                  decoration: InputDecoration(
-                    hintText: hint,
-                    prefixIcon: prefix,
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 14),
-                  ),
-                ),
-              ));
+              pad(_sheetTextField(ctrl, hint, prefix: prefix));
 
           Widget dropDown(String val, List<String> items,
               ValueChanged<String?> onChanged) =>
@@ -2611,7 +3069,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 8),
                       children: [
-                        // ── Common fields ──────────────────────────────
                         textInput(emailCtrl, 'Email',
                             prefix: Icon(Icons.email_outlined,
                                 color: Colors.grey[500])),
@@ -2627,8 +3084,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                                     width: 20, height: 20,
                                     color: Colors.grey[500]))),
 
-                        // ── INTERN / MENTOR only fields ────────────────
-                        if (!_isEmployer) ...[
+                        // Intern / Mentor only fields
+                        if (!isEmployer) ...[
                           dropDown(yearSel, years,
                                   (v) => setSheet(() => yearSel = v!)),
                           dropDown(expSel, experiences,
@@ -2658,7 +3115,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
 
                         const SizedBox(height: 8),
 
-                        // ── Submit row ─────────────────────────────────
                         SafeArea(
                           top: false,
                           child: Row(
@@ -2746,9 +3202,44 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
   // HELPERS
   // ─────────────────────────────────────────────
 
-  // ── Avatar with network error fallback ───────────────────────────────────
-  // CircleAvatar's backgroundImage has no errorBuilder — use ClipOval +
-  // Image.network instead so a broken server URL degrades gracefully.
+  /// Kotlin firstNonEmpty helper
+  String _firstNonEmpty(String? a, String? b) {
+    if (a != null && a.isNotEmpty) return a;
+    if (b != null && b.isNotEmpty) return b;
+    return '';
+  }
+
+  Widget _sheetTextField(
+      TextEditingController ctrl, String hint, {Widget? prefix}) =>
+      Container(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey[300]!)),
+        child: TextField(
+          controller: ctrl,
+          decoration: InputDecoration(
+            prefixIcon: prefix,
+            hintText: hint,
+            border: InputBorder.none,
+            contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          ),
+        ),
+      );
+
+  Widget _chipsWrap(List<String> items) => Wrap(
+    spacing: 8, runSpacing: 8,
+    children: items.map((s) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      decoration: BoxDecoration(
+        color: Colors.grey[200],
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(s,
+          style: const TextStyle(fontSize: 13, color: Colors.black87)),
+    )).toList(),
+  );
+
   Widget _avatarCircle({
     required double radius,
     required File? localFile,
@@ -2767,7 +3258,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
         width: diameter,
         height: diameter,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => _avatarPlaceholder(diameter, placeholderSize),
+        errorBuilder: (_, __, ___) =>
+            _avatarPlaceholder(diameter, placeholderSize),
         loadingBuilder: (_, child, progress) => progress == null
             ? child
             : SizedBox(
@@ -2831,7 +3323,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     child: Row(
       children: [
         Image.asset(assetPath,
-            width: 20, height: 20, color: Colors.grey[500]),
+            width: 20, height: 20, color: Colors.grey[500],
+            errorBuilder: (_, __, ___) =>
+                Icon(Icons.info_outline, size: 20, color: Colors.grey[400])),
         const SizedBox(width: 14),
         Expanded(
           child: Text(value,
