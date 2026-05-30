@@ -10,20 +10,28 @@ _$StoryPostDataImpl _$$StoryPostDataImplFromJson(Map<String, dynamic> json) =>
     _$StoryPostDataImpl(
       id: json['id'] == null ? '' : _toStr(json['id']),
       user_id: json['user_id'] == null ? '' : _toStr(json['user_id']),
-      user_name: json['user_name'] as String? ?? '',
-      profile_image: json['profile_image'] as String? ?? '',
-      post_description: json['description'] as String? ?? '',
-      post_image: json['story_post_image'] as String? ?? '',
-      post_video: json['post_video'] as String? ?? '',
+      user_name: json['user_name'] == null ? '' : _toStr(json['user_name']),
+      profile_image: json['profile_image'] == null
+          ? ''
+          : _toStr(json['profile_image']),
+      post_description: json['description'] == null
+          ? ''
+          : _toStr(json['description']),
+      post_image: json['story_post_image'] == null
+          ? ''
+          : _toStr(json['story_post_image']),
+      post_video: json['post_video'] == null ? '' : _toStr(json['post_video']),
       like_count: json['like_count'] == null ? '' : _toStr(json['like_count']),
       comment_count: json['comment_count'] == null
           ? ''
           : _toStr(json['comment_count']),
-      is_like: json['is_like'] as bool? ?? false,
-      save_status: json['save_status'] as bool?,
-      repost_id: json['repost_id'] as String? ?? '',
-      repost_status: json['repost_status'] as bool? ?? false,
-      created_at: json['created_at'] as String? ?? '',
+      is_like: json['is_like'] == null ? false : _toBool(json['is_like']),
+      save_status: _toBoolNull(json['save_status']),
+      repost_id: _toStrNull(json['repost_id']),
+      repost_status: json['repost_status'] == null
+          ? false
+          : _toBool(json['repost_status']),
+      created_at: json['created_at'] == null ? '' : _toStr(json['created_at']),
     );
 
 Map<String, dynamic> _$$StoryPostDataImplToJson(_$StoryPostDataImpl instance) =>
@@ -47,9 +55,9 @@ Map<String, dynamic> _$$StoryPostDataImplToJson(_$StoryPostDataImpl instance) =>
 _$StoryPostResponseImpl _$$StoryPostResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$StoryPostResponseImpl(
-  code: json['code'] as String? ?? '',
-  status: json['status'] as String? ?? '',
-  message: json['message'] as String? ?? '',
+  code: json['code'] == null ? '' : _toStr(json['code']),
+  status: json['status'] == null ? '' : _toStr(json['status']),
+  message: json['message'] == null ? '' : _toStr(json['message']),
   data:
       (json['data'] as List<dynamic>?)
           ?.map((e) => StoryPostData.fromJson(e as Map<String, dynamic>))
@@ -66,18 +74,18 @@ Map<String, dynamic> _$$StoryPostResponseImplToJson(
   'data': instance.data,
 };
 
-_$NetworkDataImpl _$$NetworkDataImplFromJson(Map<String, dynamic> json) =>
-    _$NetworkDataImpl(
-      network_connection_id: json['network_connection_id'] as String?,
-      connected_user_id: json['connected_user_id'] as String?,
-      connected_user_name: json['connected_user_name'] as String?,
-      connected_user_designation: json['connected_user_designation'] as String?,
-      connected_user_company_name:
-          json['connected_user_company_name'] as String?,
-      profile_image: json['profile_image'] as String?,
-      designation: json['designation'] as String?,
-      block_status: json['block_status'] as String?,
-    );
+_$NetworkDataImpl _$$NetworkDataImplFromJson(
+  Map<String, dynamic> json,
+) => _$NetworkDataImpl(
+  network_connection_id: _toStrNull(json['network_connection_id']),
+  connected_user_id: _toStrNull(json['connected_user_id']),
+  connected_user_name: _toStrNull(json['connected_user_name']),
+  connected_user_designation: _toStrNull(json['connected_user_designation']),
+  connected_user_company_name: _toStrNull(json['connected_user_company_name']),
+  profile_image: _toStrNull(json['profile_image']),
+  designation: _toStrNull(json['designation']),
+  block_status: _toStrNull(json['block_status']),
+);
 
 Map<String, dynamic> _$$NetworkDataImplToJson(_$NetworkDataImpl instance) =>
     <String, dynamic>{
@@ -94,10 +102,10 @@ Map<String, dynamic> _$$NetworkDataImplToJson(_$NetworkDataImpl instance) =>
 _$NetworkResponseImpl _$$NetworkResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$NetworkResponseImpl(
-  code: json['code'] as String? ?? '',
-  status: json['status'] as String? ?? '',
-  message: json['message'] as String? ?? '',
-  count: json['count'] as String? ?? '',
+  code: json['code'] == null ? '' : _toStr(json['code']),
+  status: json['status'] == null ? '' : _toStr(json['status']),
+  message: json['message'] == null ? '' : _toStr(json['message']),
+  count: json['count'] == null ? '' : _toStr(json['count']),
   data:
       (json['data'] as List<dynamic>?)
           ?.map((e) => NetworkData.fromJson(e as Map<String, dynamic>))

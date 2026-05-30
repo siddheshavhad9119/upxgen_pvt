@@ -25,21 +25,29 @@ mixin _$StoryPostData {
   String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'user_id', fromJson: _toStr)
   String get user_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get user_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get profile_image => throw _privateConstructorUsedError;
-  @JsonKey(name: 'description')
+  @JsonKey(name: 'description', fromJson: _toStr)
   String get post_description => throw _privateConstructorUsedError;
-  @JsonKey(name: 'story_post_image')
+  @JsonKey(name: 'story_post_image', fromJson: _toStr)
   String get post_image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get post_video => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _toStr)
   String get like_count => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _toStr)
   String get comment_count => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toBool)
   bool get is_like => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toBoolNull)
   bool? get save_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get repost_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toBool)
   bool get repost_status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get created_at => throw _privateConstructorUsedError;
 
   /// Serializes this StoryPostData to a JSON map.
@@ -62,18 +70,18 @@ abstract class $StoryPostDataCopyWith<$Res> {
   $Res call({
     @JsonKey(fromJson: _toStr) String id,
     @JsonKey(name: 'user_id', fromJson: _toStr) String user_id,
-    String user_name,
-    String profile_image,
-    @JsonKey(name: 'description') String post_description,
-    @JsonKey(name: 'story_post_image') String post_image,
-    String post_video,
+    @JsonKey(fromJson: _toStr) String user_name,
+    @JsonKey(fromJson: _toStr) String profile_image,
+    @JsonKey(name: 'description', fromJson: _toStr) String post_description,
+    @JsonKey(name: 'story_post_image', fromJson: _toStr) String post_image,
+    @JsonKey(fromJson: _toStr) String post_video,
     @JsonKey(fromJson: _toStr) String like_count,
     @JsonKey(fromJson: _toStr) String comment_count,
-    bool is_like,
-    bool? save_status,
-    String? repost_id,
-    bool repost_status,
-    String created_at,
+    @JsonKey(fromJson: _toBool) bool is_like,
+    @JsonKey(fromJson: _toBoolNull) bool? save_status,
+    @JsonKey(fromJson: _toStrNull) String? repost_id,
+    @JsonKey(fromJson: _toBool) bool repost_status,
+    @JsonKey(fromJson: _toStr) String created_at,
   });
 }
 
@@ -183,18 +191,18 @@ abstract class _$$StoryPostDataImplCopyWith<$Res>
   $Res call({
     @JsonKey(fromJson: _toStr) String id,
     @JsonKey(name: 'user_id', fromJson: _toStr) String user_id,
-    String user_name,
-    String profile_image,
-    @JsonKey(name: 'description') String post_description,
-    @JsonKey(name: 'story_post_image') String post_image,
-    String post_video,
+    @JsonKey(fromJson: _toStr) String user_name,
+    @JsonKey(fromJson: _toStr) String profile_image,
+    @JsonKey(name: 'description', fromJson: _toStr) String post_description,
+    @JsonKey(name: 'story_post_image', fromJson: _toStr) String post_image,
+    @JsonKey(fromJson: _toStr) String post_video,
     @JsonKey(fromJson: _toStr) String like_count,
     @JsonKey(fromJson: _toStr) String comment_count,
-    bool is_like,
-    bool? save_status,
-    String? repost_id,
-    bool repost_status,
-    String created_at,
+    @JsonKey(fromJson: _toBool) bool is_like,
+    @JsonKey(fromJson: _toBoolNull) bool? save_status,
+    @JsonKey(fromJson: _toStrNull) String? repost_id,
+    @JsonKey(fromJson: _toBool) bool repost_status,
+    @JsonKey(fromJson: _toStr) String created_at,
   });
 }
 
@@ -296,18 +304,18 @@ class _$StoryPostDataImpl implements _StoryPostData {
   const _$StoryPostDataImpl({
     @JsonKey(fromJson: _toStr) this.id = '',
     @JsonKey(name: 'user_id', fromJson: _toStr) this.user_id = '',
-    this.user_name = '',
-    this.profile_image = '',
-    @JsonKey(name: 'description') this.post_description = '',
-    @JsonKey(name: 'story_post_image') this.post_image = '',
-    this.post_video = '',
+    @JsonKey(fromJson: _toStr) this.user_name = '',
+    @JsonKey(fromJson: _toStr) this.profile_image = '',
+    @JsonKey(name: 'description', fromJson: _toStr) this.post_description = '',
+    @JsonKey(name: 'story_post_image', fromJson: _toStr) this.post_image = '',
+    @JsonKey(fromJson: _toStr) this.post_video = '',
     @JsonKey(fromJson: _toStr) this.like_count = '',
     @JsonKey(fromJson: _toStr) this.comment_count = '',
-    this.is_like = false,
-    this.save_status,
-    this.repost_id = '',
-    this.repost_status = false,
-    this.created_at = '',
+    @JsonKey(fromJson: _toBool) this.is_like = false,
+    @JsonKey(fromJson: _toBoolNull) this.save_status,
+    @JsonKey(fromJson: _toStrNull) this.repost_id,
+    @JsonKey(fromJson: _toBool) this.repost_status = false,
+    @JsonKey(fromJson: _toStr) this.created_at = '',
   });
 
   factory _$StoryPostDataImpl.fromJson(Map<String, dynamic> json) =>
@@ -320,19 +328,19 @@ class _$StoryPostDataImpl implements _StoryPostData {
   @JsonKey(name: 'user_id', fromJson: _toStr)
   final String user_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String user_name;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String profile_image;
   @override
-  @JsonKey(name: 'description')
+  @JsonKey(name: 'description', fromJson: _toStr)
   final String post_description;
   @override
-  @JsonKey(name: 'story_post_image')
+  @JsonKey(name: 'story_post_image', fromJson: _toStr)
   final String post_image;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String post_video;
   @override
   @JsonKey(fromJson: _toStr)
@@ -341,18 +349,19 @@ class _$StoryPostDataImpl implements _StoryPostData {
   @JsonKey(fromJson: _toStr)
   final String comment_count;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toBool)
   final bool is_like;
   @override
+  @JsonKey(fromJson: _toBoolNull)
   final bool? save_status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStrNull)
   final String? repost_id;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toBool)
   final bool repost_status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String created_at;
 
   @override
@@ -430,18 +439,20 @@ abstract class _StoryPostData implements StoryPostData {
   const factory _StoryPostData({
     @JsonKey(fromJson: _toStr) final String id,
     @JsonKey(name: 'user_id', fromJson: _toStr) final String user_id,
-    final String user_name,
-    final String profile_image,
-    @JsonKey(name: 'description') final String post_description,
-    @JsonKey(name: 'story_post_image') final String post_image,
-    final String post_video,
+    @JsonKey(fromJson: _toStr) final String user_name,
+    @JsonKey(fromJson: _toStr) final String profile_image,
+    @JsonKey(name: 'description', fromJson: _toStr)
+    final String post_description,
+    @JsonKey(name: 'story_post_image', fromJson: _toStr)
+    final String post_image,
+    @JsonKey(fromJson: _toStr) final String post_video,
     @JsonKey(fromJson: _toStr) final String like_count,
     @JsonKey(fromJson: _toStr) final String comment_count,
-    final bool is_like,
-    final bool? save_status,
-    final String? repost_id,
-    final bool repost_status,
-    final String created_at,
+    @JsonKey(fromJson: _toBool) final bool is_like,
+    @JsonKey(fromJson: _toBoolNull) final bool? save_status,
+    @JsonKey(fromJson: _toStrNull) final String? repost_id,
+    @JsonKey(fromJson: _toBool) final bool repost_status,
+    @JsonKey(fromJson: _toStr) final String created_at,
   }) = _$StoryPostDataImpl;
 
   factory _StoryPostData.fromJson(Map<String, dynamic> json) =
@@ -454,16 +465,19 @@ abstract class _StoryPostData implements StoryPostData {
   @JsonKey(name: 'user_id', fromJson: _toStr)
   String get user_id;
   @override
+  @JsonKey(fromJson: _toStr)
   String get user_name;
   @override
+  @JsonKey(fromJson: _toStr)
   String get profile_image;
   @override
-  @JsonKey(name: 'description')
+  @JsonKey(name: 'description', fromJson: _toStr)
   String get post_description;
   @override
-  @JsonKey(name: 'story_post_image')
+  @JsonKey(name: 'story_post_image', fromJson: _toStr)
   String get post_image;
   @override
+  @JsonKey(fromJson: _toStr)
   String get post_video;
   @override
   @JsonKey(fromJson: _toStr)
@@ -472,14 +486,19 @@ abstract class _StoryPostData implements StoryPostData {
   @JsonKey(fromJson: _toStr)
   String get comment_count;
   @override
+  @JsonKey(fromJson: _toBool)
   bool get is_like;
   @override
+  @JsonKey(fromJson: _toBoolNull)
   bool? get save_status;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get repost_id;
   @override
+  @JsonKey(fromJson: _toBool)
   bool get repost_status;
   @override
+  @JsonKey(fromJson: _toStr)
   String get created_at;
 
   /// Create a copy of StoryPostData
@@ -496,8 +515,11 @@ StoryPostResponse _$StoryPostResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$StoryPostResponse {
+  @JsonKey(fromJson: _toStr)
   String get code => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get message => throw _privateConstructorUsedError;
   List<StoryPostData> get data => throw _privateConstructorUsedError;
 
@@ -519,9 +541,9 @@ abstract class $StoryPostResponseCopyWith<$Res> {
   ) = _$StoryPostResponseCopyWithImpl<$Res, StoryPostResponse>;
   @useResult
   $Res call({
-    String code,
-    String status,
-    String message,
+    @JsonKey(fromJson: _toStr) String code,
+    @JsonKey(fromJson: _toStr) String status,
+    @JsonKey(fromJson: _toStr) String message,
     List<StoryPostData> data,
   });
 }
@@ -580,9 +602,9 @@ abstract class _$$StoryPostResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
-    String status,
-    String message,
+    @JsonKey(fromJson: _toStr) String code,
+    @JsonKey(fromJson: _toStr) String status,
+    @JsonKey(fromJson: _toStr) String message,
     List<StoryPostData> data,
   });
 }
@@ -633,9 +655,9 @@ class __$$StoryPostResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$StoryPostResponseImpl implements _StoryPostResponse {
   const _$StoryPostResponseImpl({
-    this.code = '',
-    this.status = '',
-    this.message = '',
+    @JsonKey(fromJson: _toStr) this.code = '',
+    @JsonKey(fromJson: _toStr) this.status = '',
+    @JsonKey(fromJson: _toStr) this.message = '',
     final List<StoryPostData> data = const [],
   }) : _data = data;
 
@@ -643,13 +665,13 @@ class _$StoryPostResponseImpl implements _StoryPostResponse {
       _$$StoryPostResponseImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String code;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String message;
   final List<StoryPostData> _data;
   @override
@@ -705,9 +727,9 @@ class _$StoryPostResponseImpl implements _StoryPostResponse {
 
 abstract class _StoryPostResponse implements StoryPostResponse {
   const factory _StoryPostResponse({
-    final String code,
-    final String status,
-    final String message,
+    @JsonKey(fromJson: _toStr) final String code,
+    @JsonKey(fromJson: _toStr) final String status,
+    @JsonKey(fromJson: _toStr) final String message,
     final List<StoryPostData> data,
   }) = _$StoryPostResponseImpl;
 
@@ -715,10 +737,13 @@ abstract class _StoryPostResponse implements StoryPostResponse {
       _$StoryPostResponseImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toStr)
   String get code;
   @override
+  @JsonKey(fromJson: _toStr)
   String get status;
   @override
+  @JsonKey(fromJson: _toStr)
   String get message;
   @override
   List<StoryPostData> get data;
@@ -737,13 +762,21 @@ NetworkData _$NetworkDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NetworkData {
+  @JsonKey(fromJson: _toStrNull)
   String? get network_connection_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_designation => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_company_name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get profile_image => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get designation => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStrNull)
   String? get block_status => throw _privateConstructorUsedError;
 
   /// Serializes this NetworkData to a JSON map.
@@ -764,14 +797,14 @@ abstract class $NetworkDataCopyWith<$Res> {
   ) = _$NetworkDataCopyWithImpl<$Res, NetworkData>;
   @useResult
   $Res call({
-    String? network_connection_id,
-    String? connected_user_id,
-    String? connected_user_name,
-    String? connected_user_designation,
-    String? connected_user_company_name,
-    String? profile_image,
-    String? designation,
-    String? block_status,
+    @JsonKey(fromJson: _toStrNull) String? network_connection_id,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_id,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_name,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_designation,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_company_name,
+    @JsonKey(fromJson: _toStrNull) String? profile_image,
+    @JsonKey(fromJson: _toStrNull) String? designation,
+    @JsonKey(fromJson: _toStrNull) String? block_status,
   });
 }
 
@@ -849,14 +882,14 @@ abstract class _$$NetworkDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String? network_connection_id,
-    String? connected_user_id,
-    String? connected_user_name,
-    String? connected_user_designation,
-    String? connected_user_company_name,
-    String? profile_image,
-    String? designation,
-    String? block_status,
+    @JsonKey(fromJson: _toStrNull) String? network_connection_id,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_id,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_name,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_designation,
+    @JsonKey(fromJson: _toStrNull) String? connected_user_company_name,
+    @JsonKey(fromJson: _toStrNull) String? profile_image,
+    @JsonKey(fromJson: _toStrNull) String? designation,
+    @JsonKey(fromJson: _toStrNull) String? block_status,
   });
 }
 
@@ -926,34 +959,42 @@ class __$$NetworkDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$NetworkDataImpl implements _NetworkData {
   const _$NetworkDataImpl({
-    this.network_connection_id,
-    this.connected_user_id,
-    this.connected_user_name,
-    this.connected_user_designation,
-    this.connected_user_company_name,
-    this.profile_image,
-    this.designation,
-    this.block_status,
+    @JsonKey(fromJson: _toStrNull) this.network_connection_id,
+    @JsonKey(fromJson: _toStrNull) this.connected_user_id,
+    @JsonKey(fromJson: _toStrNull) this.connected_user_name,
+    @JsonKey(fromJson: _toStrNull) this.connected_user_designation,
+    @JsonKey(fromJson: _toStrNull) this.connected_user_company_name,
+    @JsonKey(fromJson: _toStrNull) this.profile_image,
+    @JsonKey(fromJson: _toStrNull) this.designation,
+    @JsonKey(fromJson: _toStrNull) this.block_status,
   });
 
   factory _$NetworkDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$NetworkDataImplFromJson(json);
 
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? network_connection_id;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? connected_user_id;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? connected_user_name;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? connected_user_designation;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? connected_user_company_name;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? profile_image;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? designation;
   @override
+  @JsonKey(fromJson: _toStrNull)
   final String? block_status;
 
   @override
@@ -1022,34 +1063,42 @@ class _$NetworkDataImpl implements _NetworkData {
 
 abstract class _NetworkData implements NetworkData {
   const factory _NetworkData({
-    final String? network_connection_id,
-    final String? connected_user_id,
-    final String? connected_user_name,
-    final String? connected_user_designation,
-    final String? connected_user_company_name,
-    final String? profile_image,
-    final String? designation,
-    final String? block_status,
+    @JsonKey(fromJson: _toStrNull) final String? network_connection_id,
+    @JsonKey(fromJson: _toStrNull) final String? connected_user_id,
+    @JsonKey(fromJson: _toStrNull) final String? connected_user_name,
+    @JsonKey(fromJson: _toStrNull) final String? connected_user_designation,
+    @JsonKey(fromJson: _toStrNull) final String? connected_user_company_name,
+    @JsonKey(fromJson: _toStrNull) final String? profile_image,
+    @JsonKey(fromJson: _toStrNull) final String? designation,
+    @JsonKey(fromJson: _toStrNull) final String? block_status,
   }) = _$NetworkDataImpl;
 
   factory _NetworkData.fromJson(Map<String, dynamic> json) =
       _$NetworkDataImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get network_connection_id;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_id;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_name;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_designation;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get connected_user_company_name;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get profile_image;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get designation;
   @override
+  @JsonKey(fromJson: _toStrNull)
   String? get block_status;
 
   /// Create a copy of NetworkData
@@ -1066,9 +1115,13 @@ NetworkResponse _$NetworkResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NetworkResponse {
+  @JsonKey(fromJson: _toStr)
   String get code => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get message => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _toStr)
   String get count => throw _privateConstructorUsedError;
   List<NetworkData> get data => throw _privateConstructorUsedError;
 
@@ -1090,10 +1143,10 @@ abstract class $NetworkResponseCopyWith<$Res> {
   ) = _$NetworkResponseCopyWithImpl<$Res, NetworkResponse>;
   @useResult
   $Res call({
-    String code,
-    String status,
-    String message,
-    String count,
+    @JsonKey(fromJson: _toStr) String code,
+    @JsonKey(fromJson: _toStr) String status,
+    @JsonKey(fromJson: _toStr) String message,
+    @JsonKey(fromJson: _toStr) String count,
     List<NetworkData> data,
   });
 }
@@ -1157,10 +1210,10 @@ abstract class _$$NetworkResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String code,
-    String status,
-    String message,
-    String count,
+    @JsonKey(fromJson: _toStr) String code,
+    @JsonKey(fromJson: _toStr) String status,
+    @JsonKey(fromJson: _toStr) String message,
+    @JsonKey(fromJson: _toStr) String count,
     List<NetworkData> data,
   });
 }
@@ -1216,10 +1269,10 @@ class __$$NetworkResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$NetworkResponseImpl implements _NetworkResponse {
   const _$NetworkResponseImpl({
-    this.code = '',
-    this.status = '',
-    this.message = '',
-    this.count = '',
+    @JsonKey(fromJson: _toStr) this.code = '',
+    @JsonKey(fromJson: _toStr) this.status = '',
+    @JsonKey(fromJson: _toStr) this.message = '',
+    @JsonKey(fromJson: _toStr) this.count = '',
     final List<NetworkData> data = const [],
   }) : _data = data;
 
@@ -1227,16 +1280,16 @@ class _$NetworkResponseImpl implements _NetworkResponse {
       _$$NetworkResponseImplFromJson(json);
 
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String code;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String status;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String message;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _toStr)
   final String count;
   final List<NetworkData> _data;
   @override
@@ -1294,10 +1347,10 @@ class _$NetworkResponseImpl implements _NetworkResponse {
 
 abstract class _NetworkResponse implements NetworkResponse {
   const factory _NetworkResponse({
-    final String code,
-    final String status,
-    final String message,
-    final String count,
+    @JsonKey(fromJson: _toStr) final String code,
+    @JsonKey(fromJson: _toStr) final String status,
+    @JsonKey(fromJson: _toStr) final String message,
+    @JsonKey(fromJson: _toStr) final String count,
     final List<NetworkData> data,
   }) = _$NetworkResponseImpl;
 
@@ -1305,12 +1358,16 @@ abstract class _NetworkResponse implements NetworkResponse {
       _$NetworkResponseImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _toStr)
   String get code;
   @override
+  @JsonKey(fromJson: _toStr)
   String get status;
   @override
+  @JsonKey(fromJson: _toStr)
   String get message;
   @override
+  @JsonKey(fromJson: _toStr)
   String get count;
   @override
   List<NetworkData> get data;
