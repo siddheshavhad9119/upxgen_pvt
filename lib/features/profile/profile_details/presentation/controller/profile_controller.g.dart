@@ -158,7 +158,7 @@ final savePostControllerProvider =
 typedef _$SavePostController =
     AutoDisposeNotifier<AsyncValue<StoryPostResponse?>>;
 String _$myConnectionsControllerHash() =>
-    r'a44d72547445ec3e3ba2f126d378c01225205560';
+    r'98cb79fbdca42f95fc9777e82ba21a18c9022eed';
 
 /// See also [MyConnectionsController].
 @ProviderFor(MyConnectionsController)

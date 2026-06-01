@@ -37,6 +37,10 @@ class AESUtil {
     required String base64Key,
     required String base64Iv,
   }) {
+    // ← ADD: PointyCastle crashes on 0-byte input in CBC mode
+    if (data.isEmpty) return '';
+
+
     final keyBytes = _decodeBase64(base64Key, label: 'key');
     final ivBytes = _decodeBase64(base64Iv, label: 'iv');
 

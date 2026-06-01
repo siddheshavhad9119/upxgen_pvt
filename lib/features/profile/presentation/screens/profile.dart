@@ -48,16 +48,27 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
   String get _plainUserId {
     final raw = AppPrefs.instance.userId;
     if (raw.isEmpty) return '';
+
+    // Looks like a Base64 cipher-text → try decrypt
     if (raw.length > 20 && raw.endsWith('=')) {
+      final key = AppPrefs.instance.encryptionKey;
+      final iv  = AppPrefs.instance.encryptionIv;
+
+      // ← Guard: if keys not ready, don't return garbage encrypted string
+      if (key.isEmpty || iv.isEmpty) return '';
+
       try {
         return AESUtil.decrypt(
           base64Encrypted: raw,
-          base64Key: AppPrefs.instance.encryptionKey,
-          base64Iv: AppPrefs.instance.encryptionIv,
+          base64Key: key,
+          base64Iv: iv,
         );
-      } catch (_) {}
+      } catch (_) {
+        return ''; // ← return '' not raw, so API doesn't get cipher-text
+      }
     }
-    return raw;
+
+    return raw; // plain "9" — returned directly, no decrypt needed
   }
 
   @override
@@ -86,7 +97,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
       if (key.isNotEmpty && iv.isNotEmpty) {
         ref
             .read(myConnectionsControllerProvider.notifier)
-            .fetchConnections(userId: userId);
+            .fetchConnections(userId: userId)
+            .catchError((e, st) {
+          debugPrint('fetchConnections error: $e');
+        });
       }
     } catch (_) {}
   }

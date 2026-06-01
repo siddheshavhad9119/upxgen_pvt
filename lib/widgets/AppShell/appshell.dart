@@ -576,7 +576,8 @@ class _AppShellState extends State<AppShell>
           iconColor: Colors.red, textColor: Colors.red,
           onTap: () async {
             Navigator.pop(context);
-            await _p.logout();
+            //await _p.logout();
+            await _p.clearSession();
             if (context.mounted) context.go(AppRoutes.login);
           }),
     ];

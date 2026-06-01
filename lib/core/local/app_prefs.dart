@@ -40,6 +40,24 @@ class AppPrefs {
   void _setInt   (String key, int v)     => _prefs.setInt(key, v);
   void _setDouble(String key, double v)  => _prefs.setDouble(key, v);
 
+  // Add to AppPrefs
+
+  static const _keyGeneratedAtKey = 'key_generated_at';
+
+  DateTime? get keyGeneratedAt {
+    final s = _prefs.getString(_keyGeneratedAtKey);
+    if (s == null || s.isEmpty) return null;
+    return DateTime.tryParse(s);
+  }
+
+  set keyGeneratedAt(DateTime? value) {
+    if (value == null) {
+      _prefs.remove(_keyGeneratedAtKey);
+    } else {
+      _prefs.setString(_keyGeneratedAtKey, value.toIso8601String());
+    }
+  }
+
   /// Check if a key exists — mirrors Kotlin `contain()`
   bool contains(String key) => _prefs.containsKey(key);
 
@@ -276,6 +294,19 @@ class AppPrefs {
     this.fcmToken       = fcmToken;
     this.coinCount      = coinCount;
     isLoggedIn          = true;
+    keyGeneratedAt       = DateTime.now(); // ← ADD: stamp key age on login
+  }
+
+  // AppPrefs — replace or add alongside logout()
+
+  /// Clears session on logout but keeps FCM token
+  /// so push notifications still work after re-login
+  Future<void> clearSession() async {
+    final savedFcm = fcmToken; // preserve before clear
+
+    await clearPrefs();        // wipes everything including key_generated_at
+
+    fcmToken = savedFcm;       // restore FCM
   }
 
   /// Clears session on logout — mirrors Kotlin `clearPrefs()`

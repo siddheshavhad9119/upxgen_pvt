@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:upxgen/core/base_url/base_url_repository.dart';
+import 'package:upxgen/core/encryption/key_manager.dart';
 import 'package:upxgen/core/utils/role_utils.dart';
 import '../core/constants/assets.dart';
 import '../core/local/app_prefs.dart';
@@ -77,6 +78,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       debugPrint('Base URL fetch failed, using default: $e');
       // Continues with hardcoded prod URL as fallback
     }
+    // ── 2. Ensure fresh key/IV (AFTER base URL is set) ────  ← ADD THIS
+    try {
+      await KeyManager.ensureFreshKeys(ref.read(dioClientProvider));
+    } catch (e) {
+      debugPrint('Key refresh failed on splash: $e');
+    }
+
     await Future.delayed(const Duration(milliseconds: 3000));
     setState(() => _showDots = true);
 

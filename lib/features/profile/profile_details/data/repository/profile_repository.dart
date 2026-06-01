@@ -2,8 +2,10 @@
 
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:upxgen/core/encryption/AES_util.dart';
 import 'package:upxgen/core/network/dio_client.dart';
 import 'package:upxgen/features/profile/profile_details/data/model/profile_response.dart';
 
@@ -386,6 +388,23 @@ class ProfileRepository {
   // ---------------------------------------------------------------------------
   // My Connections List — Tab 3
   // ---------------------------------------------------------------------------
+  // Future<NetworkResponse> getMyConnectionList({
+  //   required String encryptionKey,
+  //   required String encryptionIv,
+  //   required String encryptedUserId,
+  //   required String encryptedKeyword,
+  // }) async {
+  //   final response = await _dio.get<Map<String, dynamic>>(
+  //     _myConnectionListEndpoint,
+  //     queryParameters: {
+  //       'key': encryptionKey,
+  //       'iv': encryptionIv,
+  //       'user_id': encryptedUserId,
+  //       'keyword': encryptedKeyword,
+  //     },
+  //   );
+  //   return NetworkResponse.fromJson(response.data!);
+  // }
   Future<NetworkResponse> getMyConnectionList({
     required String encryptionKey,
     required String encryptionIv,
@@ -395,13 +414,66 @@ class ProfileRepository {
     final response = await _dio.get<Map<String, dynamic>>(
       _myConnectionListEndpoint,
       queryParameters: {
-        'key': encryptionKey,
-        'iv': encryptionIv,
+        'key':     encryptionKey,
+        'iv':      encryptionIv,
         'user_id': encryptedUserId,
         'keyword': encryptedKeyword,
       },
     );
-    return NetworkResponse.fromJson(response.data!);
+
+    final raw = response.data ?? {};
+
+    // ── Decrypt helper ────────────────────────────────────
+    String dec(dynamic v) {
+      final s = v?.toString() ?? '';
+      if (s.isEmpty) return '';
+      try {
+        return AESUtil.decrypt(
+          base64Encrypted: s,
+          base64Key: encryptionKey,
+          base64Iv:  encryptionIv,
+        );
+      } catch (_) {
+        return s; // not encrypted — return as-is
+      }
+    }
+
+    // ── Decrypt each item in data list ───────────────────
+    final rawList = raw['data'];
+    if (rawList is List) {
+      final decryptedList = rawList.map((item) {
+        if (item is! Map<String, dynamic>) return <String, dynamic>{};
+        return <String, dynamic>{
+          'network_connection_id':        dec(item['network_connection_id']),
+          'connected_user_id':            dec(item['connected_user_id']),
+          'request_status':               dec(item['request_status']),
+          'connected_user_name':          dec(item['connected_user_name']),
+          'connected_user_designation':   dec(item['connected_user_designation']),
+          'connected_user_company_name':  dec(item['connected_user_company_name']),
+          'connected_user_profile_image': dec(item['connected_user_profile_image']),
+          'profile_image':                dec(item['profile_image']),
+          'block_status':                 dec(item['block_status']),
+          'designation':                  dec(item['designation']),
+        };
+      }).toList();
+
+      try {
+        return NetworkResponse.fromJson({
+          ...raw,
+          'data': decryptedList,
+        });
+      } catch (e) {
+        debugPrint('NetworkResponse parse error: $e');
+      }
+    }
+
+    // ── Fallback ──────────────────────────────────────────
+    return NetworkResponse(
+      code:    raw['code']?.toString()    ?? '',
+      status:  raw['status']?.toString()  ?? '',
+      message: raw['message']?.toString() ?? '',
+      data:    [],
+    );
   }
 }
 

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:upxgen/features/profile/profile_details/data/repository/profile_repository.dart';
 import 'package:upxgen/features/profile/profile_details/data/model/profile_response.dart';
@@ -317,10 +318,18 @@ class MyConnectionsController extends _$MyConnectionsController {
     final key = AppPrefs.instance.encryptionKey;
     final iv  = AppPrefs.instance.encryptionIv;
 
-    // Kotlin: AESUtil.encrypt(userId, key, iv) + AESUtil.encrypt("", key, iv)
-    // Adjust the call signature to match YOUR AESUtil implementation
+    // ← ADD THIS GUARD
+    if (key.isEmpty || iv.isEmpty) {
+      state = AsyncValue.error(
+        'Encryption keys not ready',
+        StackTrace.current,
+      );
+      return;
+    }
+
     final encUserId  = AESUtil.encrypt(data: userId, base64Key: key, base64Iv: iv);
-    final encKeyword = AESUtil.encrypt(data: '',     base64Key: key, base64Iv: iv);
+    // ← empty string crashes PointyCastle; send a space or skip
+    final encKeyword = AESUtil.encrypt(data: ' ',    base64Key: key, base64Iv: iv);
 
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(

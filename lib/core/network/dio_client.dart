@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'api_interceptor.dart';
+import 'package:upxgen/core/network/key_refresh_interceptor.dart';
 
 part 'dio_client.g.dart';
 
@@ -15,7 +16,11 @@ Dio dioClient(DioClientRef ref) {
     ),
   );
 
-  dio.interceptors.add(ApiInterceptor());
+  //dio.interceptors.add(ApiInterceptor());
+  dio.interceptors.addAll([
+    KeyRefreshInterceptor(dio),  // ← FIRST: handles key expiry + retry
+    ApiInterceptor(),            // ← SECOND: your existing logging/headers
+  ]);
 
   return dio;
 }
