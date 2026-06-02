@@ -23,7 +23,10 @@ CommunityResponse _$CommunityResponseFromJson(Map<String, dynamic> json) {
 mixin _$CommunityResponse {
   int get code => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
+  String get message =>
+      throw _privateConstructorUsedError; // join_community / cancel_community  → returns items under "community_data"
+  // join_community_list                → returns items under "data"
+  @JsonKey(name: 'community_data')
   List<CommunityData> get communityData => throw _privateConstructorUsedError;
   List<CommunityData> get data => throw _privateConstructorUsedError;
 
@@ -48,7 +51,7 @@ abstract class $CommunityResponseCopyWith<$Res> {
     int code,
     String status,
     String message,
-    List<CommunityData> communityData,
+    @JsonKey(name: 'community_data') List<CommunityData> communityData,
     List<CommunityData> data,
   });
 }
@@ -115,7 +118,7 @@ abstract class _$$CommunityResponseImplCopyWith<$Res>
     int code,
     String status,
     String message,
-    List<CommunityData> communityData,
+    @JsonKey(name: 'community_data') List<CommunityData> communityData,
     List<CommunityData> data,
   });
 }
@@ -174,6 +177,7 @@ class _$CommunityResponseImpl implements _CommunityResponse {
     required this.code,
     required this.status,
     required this.message,
+    @JsonKey(name: 'community_data')
     final List<CommunityData> communityData = const [],
     final List<CommunityData> data = const [],
   }) : _communityData = communityData,
@@ -188,9 +192,13 @@ class _$CommunityResponseImpl implements _CommunityResponse {
   final String status;
   @override
   final String message;
+  // join_community / cancel_community  → returns items under "community_data"
+  // join_community_list                → returns items under "data"
   final List<CommunityData> _communityData;
+  // join_community / cancel_community  → returns items under "community_data"
+  // join_community_list                → returns items under "data"
   @override
-  @JsonKey()
+  @JsonKey(name: 'community_data')
   List<CommunityData> get communityData {
     if (_communityData is EqualUnmodifiableListView) return _communityData;
     // ignore: implicit_dynamic_type
@@ -259,7 +267,7 @@ abstract class _CommunityResponse implements CommunityResponse {
     required final int code,
     required final String status,
     required final String message,
-    final List<CommunityData> communityData,
+    @JsonKey(name: 'community_data') final List<CommunityData> communityData,
     final List<CommunityData> data,
   }) = _$CommunityResponseImpl;
 
@@ -271,8 +279,10 @@ abstract class _CommunityResponse implements CommunityResponse {
   @override
   String get status;
   @override
-  String get message;
+  String get message; // join_community / cancel_community  → returns items under "community_data"
+  // join_community_list                → returns items under "data"
   @override
+  @JsonKey(name: 'community_data')
   List<CommunityData> get communityData;
   @override
   List<CommunityData> get data;
@@ -291,12 +301,22 @@ CommunityData _$CommunityDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CommunityData {
-  String get id => throw _privateConstructorUsedError;
+  // list API → "id" | join/cancel API → "community_id" (ignored; falls back to '')
+  @JsonKey(name: 'id', fromJson: _strFromJson)
+  String get id => throw _privateConstructorUsedError; // Only present in list response — safe default '' for join/cancel response
+  @JsonKey(fromJson: _strFromJson)
   String get title => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
+  String get image => throw _privateConstructorUsedError; // ⚠️  Explicit name required — fixes field_rename:none projects where
+  //     generated code would look for "joinCount" / "isCommunityJoin"
+  //     instead of "join_count" / "is_community_join"
+  @JsonKey(name: 'join_count', fromJson: _intFromJson)
   int get joinCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
   int get isCommunityJoin => throw _privateConstructorUsedError;
-  String get image => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_active', fromJson: _strFromJson)
   String get isActive => throw _privateConstructorUsedError;
 
   /// Serializes this CommunityData to a JSON map.
@@ -317,13 +337,14 @@ abstract class $CommunityDataCopyWith<$Res> {
   ) = _$CommunityDataCopyWithImpl<$Res, CommunityData>;
   @useResult
   $Res call({
-    String id,
-    String title,
-    String description,
-    int joinCount,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(fromJson: _strFromJson) String title,
+    @JsonKey(fromJson: _strFromJson) String description,
+    @JsonKey(fromJson: _strFromJson) String image,
+    @JsonKey(name: 'join_count', fromJson: _intFromJson) int joinCount,
+    @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
     int isCommunityJoin,
-    String image,
-    String isActive,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) String isActive,
   });
 }
 
@@ -345,9 +366,9 @@ class _$CommunityDataCopyWithImpl<$Res, $Val extends CommunityData>
     Object? id = null,
     Object? title = null,
     Object? description = null,
+    Object? image = null,
     Object? joinCount = null,
     Object? isCommunityJoin = null,
-    Object? image = null,
     Object? isActive = null,
   }) {
     return _then(
@@ -364,6 +385,10 @@ class _$CommunityDataCopyWithImpl<$Res, $Val extends CommunityData>
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
                       as String,
+            image: null == image
+                ? _value.image
+                : image // ignore: cast_nullable_to_non_nullable
+                      as String,
             joinCount: null == joinCount
                 ? _value.joinCount
                 : joinCount // ignore: cast_nullable_to_non_nullable
@@ -372,10 +397,6 @@ class _$CommunityDataCopyWithImpl<$Res, $Val extends CommunityData>
                 ? _value.isCommunityJoin
                 : isCommunityJoin // ignore: cast_nullable_to_non_nullable
                       as int,
-            image: null == image
-                ? _value.image
-                : image // ignore: cast_nullable_to_non_nullable
-                      as String,
             isActive: null == isActive
                 ? _value.isActive
                 : isActive // ignore: cast_nullable_to_non_nullable
@@ -396,13 +417,14 @@ abstract class _$$CommunityDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String title,
-    String description,
-    int joinCount,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(fromJson: _strFromJson) String title,
+    @JsonKey(fromJson: _strFromJson) String description,
+    @JsonKey(fromJson: _strFromJson) String image,
+    @JsonKey(name: 'join_count', fromJson: _intFromJson) int joinCount,
+    @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
     int isCommunityJoin,
-    String image,
-    String isActive,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) String isActive,
   });
 }
 
@@ -423,9 +445,9 @@ class __$$CommunityDataImplCopyWithImpl<$Res>
     Object? id = null,
     Object? title = null,
     Object? description = null,
+    Object? image = null,
     Object? joinCount = null,
     Object? isCommunityJoin = null,
-    Object? image = null,
     Object? isActive = null,
   }) {
     return _then(
@@ -442,6 +464,10 @@ class __$$CommunityDataImplCopyWithImpl<$Res>
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
                   as String,
+        image: null == image
+            ? _value.image
+            : image // ignore: cast_nullable_to_non_nullable
+                  as String,
         joinCount: null == joinCount
             ? _value.joinCount
             : joinCount // ignore: cast_nullable_to_non_nullable
@@ -450,10 +476,6 @@ class __$$CommunityDataImplCopyWithImpl<$Res>
             ? _value.isCommunityJoin
             : isCommunityJoin // ignore: cast_nullable_to_non_nullable
                   as int,
-        image: null == image
-            ? _value.image
-            : image // ignore: cast_nullable_to_non_nullable
-                  as String,
         isActive: null == isActive
             ? _value.isActive
             : isActive // ignore: cast_nullable_to_non_nullable
@@ -467,38 +489,49 @@ class __$$CommunityDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CommunityDataImpl implements _CommunityData {
   const _$CommunityDataImpl({
-    required this.id,
-    required this.title,
-    required this.description,
-    this.joinCount = 0,
+    @JsonKey(name: 'id', fromJson: _strFromJson) this.id = '',
+    @JsonKey(fromJson: _strFromJson) this.title = '',
+    @JsonKey(fromJson: _strFromJson) this.description = '',
+    @JsonKey(fromJson: _strFromJson) this.image = '',
+    @JsonKey(name: 'join_count', fromJson: _intFromJson) this.joinCount = 0,
+    @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
     this.isCommunityJoin = 0,
-    required this.image,
-    required this.isActive,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) this.isActive = '',
   });
 
   factory _$CommunityDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$CommunityDataImplFromJson(json);
 
+  // list API → "id" | join/cancel API → "community_id" (ignored; falls back to '')
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   final String id;
+  // Only present in list response — safe default '' for join/cancel response
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String title;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String description;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _strFromJson)
+  final String image;
+  // ⚠️  Explicit name required — fixes field_rename:none projects where
+  //     generated code would look for "joinCount" / "isCommunityJoin"
+  //     instead of "join_count" / "is_community_join"
+  @override
+  @JsonKey(name: 'join_count', fromJson: _intFromJson)
   final int joinCount;
   @override
-  @JsonKey()
+  @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
   final int isCommunityJoin;
   @override
-  final String image;
-  @override
+  @JsonKey(name: 'is_active', fromJson: _strFromJson)
   final String isActive;
 
   @override
   String toString() {
-    return 'CommunityData(id: $id, title: $title, description: $description, joinCount: $joinCount, isCommunityJoin: $isCommunityJoin, image: $image, isActive: $isActive)';
+    return 'CommunityData(id: $id, title: $title, description: $description, image: $image, joinCount: $joinCount, isCommunityJoin: $isCommunityJoin, isActive: $isActive)';
   }
 
   @override
@@ -510,11 +543,11 @@ class _$CommunityDataImpl implements _CommunityData {
             (identical(other.title, title) || other.title == title) &&
             (identical(other.description, description) ||
                 other.description == description) &&
+            (identical(other.image, image) || other.image == image) &&
             (identical(other.joinCount, joinCount) ||
                 other.joinCount == joinCount) &&
             (identical(other.isCommunityJoin, isCommunityJoin) ||
                 other.isCommunityJoin == isCommunityJoin) &&
-            (identical(other.image, image) || other.image == image) &&
             (identical(other.isActive, isActive) ||
                 other.isActive == isActive));
   }
@@ -526,9 +559,9 @@ class _$CommunityDataImpl implements _CommunityData {
     id,
     title,
     description,
+    image,
     joinCount,
     isCommunityJoin,
-    image,
     isActive,
   );
 
@@ -548,31 +581,42 @@ class _$CommunityDataImpl implements _CommunityData {
 
 abstract class _CommunityData implements CommunityData {
   const factory _CommunityData({
-    required final String id,
-    required final String title,
-    required final String description,
-    final int joinCount,
+    @JsonKey(name: 'id', fromJson: _strFromJson) final String id,
+    @JsonKey(fromJson: _strFromJson) final String title,
+    @JsonKey(fromJson: _strFromJson) final String description,
+    @JsonKey(fromJson: _strFromJson) final String image,
+    @JsonKey(name: 'join_count', fromJson: _intFromJson) final int joinCount,
+    @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
     final int isCommunityJoin,
-    required final String image,
-    required final String isActive,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) final String isActive,
   }) = _$CommunityDataImpl;
 
   factory _CommunityData.fromJson(Map<String, dynamic> json) =
       _$CommunityDataImpl.fromJson;
 
+  // list API → "id" | join/cancel API → "community_id" (ignored; falls back to '')
   @override
-  String get id;
+  @JsonKey(name: 'id', fromJson: _strFromJson)
+  String get id; // Only present in list response — safe default '' for join/cancel response
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get title;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get description;
   @override
+  @JsonKey(fromJson: _strFromJson)
+  String get image; // ⚠️  Explicit name required — fixes field_rename:none projects where
+  //     generated code would look for "joinCount" / "isCommunityJoin"
+  //     instead of "join_count" / "is_community_join"
+  @override
+  @JsonKey(name: 'join_count', fromJson: _intFromJson)
   int get joinCount;
   @override
+  @JsonKey(name: 'is_community_join', fromJson: _intFromJson)
   int get isCommunityJoin;
   @override
-  String get image;
-  @override
+  @JsonKey(name: 'is_active', fromJson: _strFromJson)
   String get isActive;
 
   /// Create a copy of CommunityData
@@ -831,11 +875,17 @@ SubCommunityData _$SubCommunityDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubCommunityData {
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get image => throw _privateConstructorUsedError;
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get title => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get description => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_active', fromJson: _strFromJson)
   String get isActive => throw _privateConstructorUsedError;
 
   /// Serializes this SubCommunityData to a JSON map.
@@ -856,12 +906,12 @@ abstract class $SubCommunityDataCopyWith<$Res> {
   ) = _$SubCommunityDataCopyWithImpl<$Res, SubCommunityData>;
   @useResult
   $Res call({
-    String id,
-    String image,
-    String communityId,
-    String title,
-    String description,
-    String isActive,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(fromJson: _strFromJson) String image,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(fromJson: _strFromJson) String title,
+    @JsonKey(fromJson: _strFromJson) String description,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) String isActive,
   });
 }
 
@@ -929,12 +979,12 @@ abstract class _$$SubCommunityDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String image,
-    String communityId,
-    String title,
-    String description,
-    String isActive,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(fromJson: _strFromJson) String image,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(fromJson: _strFromJson) String title,
+    @JsonKey(fromJson: _strFromJson) String description,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) String isActive,
   });
 }
 
@@ -994,28 +1044,35 @@ class __$$SubCommunityDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubCommunityDataImpl implements _SubCommunityData {
   const _$SubCommunityDataImpl({
-    required this.id,
-    required this.image,
-    required this.communityId,
-    required this.title,
-    required this.description,
-    required this.isActive,
+    @JsonKey(name: 'id', fromJson: _strFromJson) this.id = '',
+    @JsonKey(fromJson: _strFromJson) this.image = '',
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    this.communityId = '',
+    @JsonKey(fromJson: _strFromJson) this.title = '',
+    @JsonKey(fromJson: _strFromJson) this.description = '',
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) this.isActive = '',
   });
 
   factory _$SubCommunityDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubCommunityDataImplFromJson(json);
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   final String id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String image;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   final String communityId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String title;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String description;
   @override
+  @JsonKey(name: 'is_active', fromJson: _strFromJson)
   final String isActive;
 
   @override
@@ -1070,28 +1127,35 @@ class _$SubCommunityDataImpl implements _SubCommunityData {
 
 abstract class _SubCommunityData implements SubCommunityData {
   const factory _SubCommunityData({
-    required final String id,
-    required final String image,
-    required final String communityId,
-    required final String title,
-    required final String description,
-    required final String isActive,
+    @JsonKey(name: 'id', fromJson: _strFromJson) final String id,
+    @JsonKey(fromJson: _strFromJson) final String image,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    final String communityId,
+    @JsonKey(fromJson: _strFromJson) final String title,
+    @JsonKey(fromJson: _strFromJson) final String description,
+    @JsonKey(name: 'is_active', fromJson: _strFromJson) final String isActive,
   }) = _$SubCommunityDataImpl;
 
   factory _SubCommunityData.fromJson(Map<String, dynamic> json) =
       _$SubCommunityDataImpl.fromJson;
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get image;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get title;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get description;
   @override
+  @JsonKey(name: 'is_active', fromJson: _strFromJson)
   String get isActive;
 
   /// Create a copy of SubCommunityData
@@ -1336,20 +1400,35 @@ QuestionData _$QuestionDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$QuestionData {
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   String get subCommunityId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
   String get subCommunityImage => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get question => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get description => throw _privateConstructorUsedError;
+  @JsonKey(name: 'answer_count', fromJson: _intFromJson)
   int get answerCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'like_count', fromJson: _intFromJson)
   int get likeCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_like', fromJson: _strFromJson)
   String get isLike => throw _privateConstructorUsedError;
+  @JsonKey(name: 'last_answer', fromJson: _strFromJson)
   String get lastAnswer => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get designation => throw _privateConstructorUsedError;
+  @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
   String get questionAddedTime => throw _privateConstructorUsedError;
 
   /// Serializes this QuestionData to a JSON map.
@@ -1370,20 +1449,23 @@ abstract class $QuestionDataCopyWith<$Res> {
   ) = _$QuestionDataCopyWithImpl<$Res, QuestionData>;
   @useResult
   $Res call({
-    String id,
-    String communityId,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
     String subCommunityId,
+    @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
     String subCommunityImage,
-    String question,
-    String description,
-    int answerCount,
-    int likeCount,
-    String isLike,
-    String lastAnswer,
-    String userId,
-    String userName,
-    String userImage,
-    String designation,
+    @JsonKey(fromJson: _strFromJson) String question,
+    @JsonKey(fromJson: _strFromJson) String description,
+    @JsonKey(name: 'answer_count', fromJson: _intFromJson) int answerCount,
+    @JsonKey(name: 'like_count', fromJson: _intFromJson) int likeCount,
+    @JsonKey(name: 'is_like', fromJson: _strFromJson) String isLike,
+    @JsonKey(name: 'last_answer', fromJson: _strFromJson) String lastAnswer,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
+    @JsonKey(fromJson: _strFromJson) String designation,
+    @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
     String questionAddedTime,
   });
 }
@@ -1497,20 +1579,23 @@ abstract class _$$QuestionDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String communityId,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
     String subCommunityId,
+    @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
     String subCommunityImage,
-    String question,
-    String description,
-    int answerCount,
-    int likeCount,
-    String isLike,
-    String lastAnswer,
-    String userId,
-    String userName,
-    String userImage,
-    String designation,
+    @JsonKey(fromJson: _strFromJson) String question,
+    @JsonKey(fromJson: _strFromJson) String description,
+    @JsonKey(name: 'answer_count', fromJson: _intFromJson) int answerCount,
+    @JsonKey(name: 'like_count', fromJson: _intFromJson) int likeCount,
+    @JsonKey(name: 'is_like', fromJson: _strFromJson) String isLike,
+    @JsonKey(name: 'last_answer', fromJson: _strFromJson) String lastAnswer,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
+    @JsonKey(fromJson: _strFromJson) String designation,
+    @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
     String questionAddedTime,
   });
 }
@@ -1616,59 +1701,74 @@ class __$$QuestionDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$QuestionDataImpl implements _QuestionData {
   const _$QuestionDataImpl({
-    required this.id,
-    required this.communityId,
-    required this.subCommunityId,
-    required this.subCommunityImage,
-    required this.question,
-    required this.description,
-    this.answerCount = 0,
-    this.likeCount = 0,
-    this.isLike = '0',
-    this.lastAnswer = '',
-    required this.userId,
-    required this.userName,
-    required this.userImage,
-    required this.designation,
-    required this.questionAddedTime,
+    @JsonKey(name: 'id', fromJson: _strFromJson) this.id = '',
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    this.communityId = '',
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
+    this.subCommunityId = '',
+    @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
+    this.subCommunityImage = '',
+    @JsonKey(fromJson: _strFromJson) this.question = '',
+    @JsonKey(fromJson: _strFromJson) this.description = '',
+    @JsonKey(name: 'answer_count', fromJson: _intFromJson) this.answerCount = 0,
+    @JsonKey(name: 'like_count', fromJson: _intFromJson) this.likeCount = 0,
+    @JsonKey(name: 'is_like', fromJson: _strFromJson) this.isLike = '0',
+    @JsonKey(name: 'last_answer', fromJson: _strFromJson) this.lastAnswer = '',
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) this.userId = '',
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) this.userName = '',
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) this.userImage = '',
+    @JsonKey(fromJson: _strFromJson) this.designation = '',
+    @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
+    this.questionAddedTime = '',
   });
 
   factory _$QuestionDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$QuestionDataImplFromJson(json);
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   final String id;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   final String communityId;
   @override
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   final String subCommunityId;
   @override
+  @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
   final String subCommunityImage;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String question;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String description;
   @override
-  @JsonKey()
+  @JsonKey(name: 'answer_count', fromJson: _intFromJson)
   final int answerCount;
   @override
-  @JsonKey()
+  @JsonKey(name: 'like_count', fromJson: _intFromJson)
   final int likeCount;
   @override
-  @JsonKey()
+  @JsonKey(name: 'is_like', fromJson: _strFromJson)
   final String isLike;
   @override
-  @JsonKey()
+  @JsonKey(name: 'last_answer', fromJson: _strFromJson)
   final String lastAnswer;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   final String userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   final String userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   final String userImage;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String designation;
   @override
+  @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
   final String questionAddedTime;
 
   @override
@@ -1747,55 +1847,76 @@ class _$QuestionDataImpl implements _QuestionData {
 
 abstract class _QuestionData implements QuestionData {
   const factory _QuestionData({
-    required final String id,
-    required final String communityId,
-    required final String subCommunityId,
-    required final String subCommunityImage,
-    required final String question,
-    required final String description,
+    @JsonKey(name: 'id', fromJson: _strFromJson) final String id,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    final String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
+    final String subCommunityId,
+    @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
+    final String subCommunityImage,
+    @JsonKey(fromJson: _strFromJson) final String question,
+    @JsonKey(fromJson: _strFromJson) final String description,
+    @JsonKey(name: 'answer_count', fromJson: _intFromJson)
     final int answerCount,
-    final int likeCount,
-    final String isLike,
+    @JsonKey(name: 'like_count', fromJson: _intFromJson) final int likeCount,
+    @JsonKey(name: 'is_like', fromJson: _strFromJson) final String isLike,
+    @JsonKey(name: 'last_answer', fromJson: _strFromJson)
     final String lastAnswer,
-    required final String userId,
-    required final String userName,
-    required final String userImage,
-    required final String designation,
-    required final String questionAddedTime,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) final String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) final String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) final String userImage,
+    @JsonKey(fromJson: _strFromJson) final String designation,
+    @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
+    final String questionAddedTime,
   }) = _$QuestionDataImpl;
 
   factory _QuestionData.fromJson(Map<String, dynamic> json) =
       _$QuestionDataImpl.fromJson;
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId;
   @override
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   String get subCommunityId;
   @override
+  @JsonKey(name: 'sub_community_image', fromJson: _strFromJson)
   String get subCommunityImage;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get question;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get description;
   @override
+  @JsonKey(name: 'answer_count', fromJson: _intFromJson)
   int get answerCount;
   @override
+  @JsonKey(name: 'like_count', fromJson: _intFromJson)
   int get likeCount;
   @override
+  @JsonKey(name: 'is_like', fromJson: _strFromJson)
   String get isLike;
   @override
+  @JsonKey(name: 'last_answer', fromJson: _strFromJson)
   String get lastAnswer;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get designation;
   @override
+  @JsonKey(name: 'question_added_time', fromJson: _strFromJson)
   String get questionAddedTime;
 
   /// Create a copy of QuestionData
@@ -2040,16 +2161,27 @@ AnswerData _$AnswerDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AnswerData {
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'question_id', fromJson: _strFromJson)
   String get questionId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   String get subCommunityId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get content => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get designation => throw _privateConstructorUsedError;
+  @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
   String get answerAddedTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'comment_count', fromJson: _strFromJson)
   String get commentCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage => throw _privateConstructorUsedError;
   bool get isExpanded => throw _privateConstructorUsedError;
 
@@ -2071,17 +2203,19 @@ abstract class $AnswerDataCopyWith<$Res> {
   ) = _$AnswerDataCopyWithImpl<$Res, AnswerData>;
   @useResult
   $Res call({
-    String id,
-    String questionId,
-    String communityId,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'question_id', fromJson: _strFromJson) String questionId,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
     String subCommunityId,
-    String content,
-    String designation,
+    @JsonKey(fromJson: _strFromJson) String content,
+    @JsonKey(fromJson: _strFromJson) String designation,
+    @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
     String answerAddedTime,
-    String commentCount,
-    String userId,
-    String userName,
-    String userImage,
+    @JsonKey(name: 'comment_count', fromJson: _strFromJson) String commentCount,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
     bool isExpanded,
   });
 }
@@ -2180,17 +2314,19 @@ abstract class _$$AnswerDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String questionId,
-    String communityId,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'question_id', fromJson: _strFromJson) String questionId,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
     String subCommunityId,
-    String content,
-    String designation,
+    @JsonKey(fromJson: _strFromJson) String content,
+    @JsonKey(fromJson: _strFromJson) String designation,
+    @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
     String answerAddedTime,
-    String commentCount,
-    String userId,
-    String userName,
-    String userImage,
+    @JsonKey(name: 'comment_count', fromJson: _strFromJson) String commentCount,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
     bool isExpanded,
   });
 }
@@ -2281,17 +2417,21 @@ class __$$AnswerDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AnswerDataImpl implements _AnswerData {
   const _$AnswerDataImpl({
-    required this.id,
-    required this.questionId,
-    required this.communityId,
-    required this.subCommunityId,
-    required this.content,
-    required this.designation,
-    required this.answerAddedTime,
+    @JsonKey(name: 'id', fromJson: _strFromJson) this.id = '',
+    @JsonKey(name: 'question_id', fromJson: _strFromJson) this.questionId = '',
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    this.communityId = '',
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
+    this.subCommunityId = '',
+    @JsonKey(fromJson: _strFromJson) this.content = '',
+    @JsonKey(fromJson: _strFromJson) this.designation = '',
+    @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
+    this.answerAddedTime = '',
+    @JsonKey(name: 'comment_count', fromJson: _strFromJson)
     this.commentCount = '0',
-    required this.userId,
-    required this.userName,
-    required this.userImage,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) this.userId = '',
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) this.userName = '',
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) this.userImage = '',
     this.isExpanded = false,
   });
 
@@ -2299,27 +2439,37 @@ class _$AnswerDataImpl implements _AnswerData {
       _$$AnswerDataImplFromJson(json);
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   final String id;
   @override
+  @JsonKey(name: 'question_id', fromJson: _strFromJson)
   final String questionId;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   final String communityId;
   @override
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   final String subCommunityId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String content;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String designation;
   @override
+  @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
   final String answerAddedTime;
   @override
-  @JsonKey()
+  @JsonKey(name: 'comment_count', fromJson: _strFromJson)
   final String commentCount;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   final String userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   final String userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   final String userImage;
   @override
   @JsonKey()
@@ -2392,17 +2542,22 @@ class _$AnswerDataImpl implements _AnswerData {
 
 abstract class _AnswerData implements AnswerData {
   const factory _AnswerData({
-    required final String id,
-    required final String questionId,
-    required final String communityId,
-    required final String subCommunityId,
-    required final String content,
-    required final String designation,
-    required final String answerAddedTime,
+    @JsonKey(name: 'id', fromJson: _strFromJson) final String id,
+    @JsonKey(name: 'question_id', fromJson: _strFromJson)
+    final String questionId,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    final String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
+    final String subCommunityId,
+    @JsonKey(fromJson: _strFromJson) final String content,
+    @JsonKey(fromJson: _strFromJson) final String designation,
+    @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
+    final String answerAddedTime,
+    @JsonKey(name: 'comment_count', fromJson: _strFromJson)
     final String commentCount,
-    required final String userId,
-    required final String userName,
-    required final String userImage,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) final String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) final String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) final String userImage,
     final bool isExpanded,
   }) = _$AnswerDataImpl;
 
@@ -2410,26 +2565,37 @@ abstract class _AnswerData implements AnswerData {
       _$AnswerDataImpl.fromJson;
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id;
   @override
+  @JsonKey(name: 'question_id', fromJson: _strFromJson)
   String get questionId;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId;
   @override
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   String get subCommunityId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get content;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get designation;
   @override
+  @JsonKey(name: 'answer_added_time', fromJson: _strFromJson)
   String get answerAddedTime;
   @override
+  @JsonKey(name: 'comment_count', fromJson: _strFromJson)
   String get commentCount;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage;
   @override
   bool get isExpanded;
@@ -2676,22 +2842,39 @@ QComment _$QCommentFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$QComment {
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'question_id', fromJson: _strFromJson)
   String get questionId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'answer_id', fromJson: _strFromJson)
   String get answerId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   String get subCommunityId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get question => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get answer => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get content => throw _privateConstructorUsedError;
+  @JsonKey(name: 'like_count', fromJson: _strFromJson)
   String get likeCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'reply_count', fromJson: _strFromJson)
   String get replyCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'comment_time', fromJson: _strFromJson)
   String get commentTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_like')
   bool get isLike => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage => throw _privateConstructorUsedError;
+  @JsonKey(name: 'profile_image', fromJson: _strFromJson)
   String get profileImage => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at', fromJson: _strFromJson)
   String get createdAt => throw _privateConstructorUsedError;
   List<QCommentReply> get replies => throw _privateConstructorUsedError;
 
@@ -2711,23 +2894,24 @@ abstract class $QCommentCopyWith<$Res> {
       _$QCommentCopyWithImpl<$Res, QComment>;
   @useResult
   $Res call({
-    String id,
-    String questionId,
-    String answerId,
-    String communityId,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'question_id', fromJson: _strFromJson) String questionId,
+    @JsonKey(name: 'answer_id', fromJson: _strFromJson) String answerId,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
     String subCommunityId,
-    String question,
-    String answer,
-    String content,
-    String likeCount,
-    String replyCount,
-    String commentTime,
-    bool isLike,
-    String userId,
-    String userName,
-    String userImage,
-    String profileImage,
-    String createdAt,
+    @JsonKey(fromJson: _strFromJson) String question,
+    @JsonKey(fromJson: _strFromJson) String answer,
+    @JsonKey(fromJson: _strFromJson) String content,
+    @JsonKey(name: 'like_count', fromJson: _strFromJson) String likeCount,
+    @JsonKey(name: 'reply_count', fromJson: _strFromJson) String replyCount,
+    @JsonKey(name: 'comment_time', fromJson: _strFromJson) String commentTime,
+    @JsonKey(name: 'is_like') bool isLike,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
+    @JsonKey(name: 'profile_image', fromJson: _strFromJson) String profileImage,
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) String createdAt,
     List<QCommentReply> replies,
   });
 }
@@ -2856,23 +3040,24 @@ abstract class _$$QCommentImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String questionId,
-    String answerId,
-    String communityId,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'question_id', fromJson: _strFromJson) String questionId,
+    @JsonKey(name: 'answer_id', fromJson: _strFromJson) String answerId,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson) String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
     String subCommunityId,
-    String question,
-    String answer,
-    String content,
-    String likeCount,
-    String replyCount,
-    String commentTime,
-    bool isLike,
-    String userId,
-    String userName,
-    String userImage,
-    String profileImage,
-    String createdAt,
+    @JsonKey(fromJson: _strFromJson) String question,
+    @JsonKey(fromJson: _strFromJson) String answer,
+    @JsonKey(fromJson: _strFromJson) String content,
+    @JsonKey(name: 'like_count', fromJson: _strFromJson) String likeCount,
+    @JsonKey(name: 'reply_count', fromJson: _strFromJson) String replyCount,
+    @JsonKey(name: 'comment_time', fromJson: _strFromJson) String commentTime,
+    @JsonKey(name: 'is_like') bool isLike,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
+    @JsonKey(name: 'profile_image', fromJson: _strFromJson) String profileImage,
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) String createdAt,
     List<QCommentReply> replies,
   });
 }
@@ -2993,23 +3178,27 @@ class __$$QCommentImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$QCommentImpl implements _QComment {
   const _$QCommentImpl({
-    required this.id,
-    required this.questionId,
-    required this.answerId,
-    required this.communityId,
-    required this.subCommunityId,
-    required this.question,
-    required this.answer,
-    required this.content,
-    required this.likeCount,
-    required this.replyCount,
-    required this.commentTime,
-    required this.isLike,
-    required this.userId,
-    required this.userName,
-    required this.userImage,
-    required this.profileImage,
-    required this.createdAt,
+    @JsonKey(name: 'id', fromJson: _strFromJson) this.id = '',
+    @JsonKey(name: 'question_id', fromJson: _strFromJson) this.questionId = '',
+    @JsonKey(name: 'answer_id', fromJson: _strFromJson) this.answerId = '',
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    this.communityId = '',
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
+    this.subCommunityId = '',
+    @JsonKey(fromJson: _strFromJson) this.question = '',
+    @JsonKey(fromJson: _strFromJson) this.answer = '',
+    @JsonKey(fromJson: _strFromJson) this.content = '',
+    @JsonKey(name: 'like_count', fromJson: _strFromJson) this.likeCount = '0',
+    @JsonKey(name: 'reply_count', fromJson: _strFromJson) this.replyCount = '0',
+    @JsonKey(name: 'comment_time', fromJson: _strFromJson)
+    this.commentTime = '',
+    @JsonKey(name: 'is_like') this.isLike = false,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) this.userId = '',
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) this.userName = '',
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) this.userImage = '',
+    @JsonKey(name: 'profile_image', fromJson: _strFromJson)
+    this.profileImage = '',
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) this.createdAt = '',
     final List<QCommentReply> replies = const [],
   }) : _replies = replies;
 
@@ -3017,38 +3206,55 @@ class _$QCommentImpl implements _QComment {
       _$$QCommentImplFromJson(json);
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   final String id;
   @override
+  @JsonKey(name: 'question_id', fromJson: _strFromJson)
   final String questionId;
   @override
+  @JsonKey(name: 'answer_id', fromJson: _strFromJson)
   final String answerId;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   final String communityId;
   @override
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   final String subCommunityId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String question;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String answer;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String content;
   @override
+  @JsonKey(name: 'like_count', fromJson: _strFromJson)
   final String likeCount;
   @override
+  @JsonKey(name: 'reply_count', fromJson: _strFromJson)
   final String replyCount;
   @override
+  @JsonKey(name: 'comment_time', fromJson: _strFromJson)
   final String commentTime;
   @override
+  @JsonKey(name: 'is_like')
   final bool isLike;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   final String userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   final String userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   final String userImage;
   @override
+  @JsonKey(name: 'profile_image', fromJson: _strFromJson)
   final String profileImage;
   @override
+  @JsonKey(name: 'created_at', fromJson: _strFromJson)
   final String createdAt;
   final List<QCommentReply> _replies;
   @override
@@ -3141,23 +3347,29 @@ class _$QCommentImpl implements _QComment {
 
 abstract class _QComment implements QComment {
   const factory _QComment({
-    required final String id,
-    required final String questionId,
-    required final String answerId,
-    required final String communityId,
-    required final String subCommunityId,
-    required final String question,
-    required final String answer,
-    required final String content,
-    required final String likeCount,
-    required final String replyCount,
-    required final String commentTime,
-    required final bool isLike,
-    required final String userId,
-    required final String userName,
-    required final String userImage,
-    required final String profileImage,
-    required final String createdAt,
+    @JsonKey(name: 'id', fromJson: _strFromJson) final String id,
+    @JsonKey(name: 'question_id', fromJson: _strFromJson)
+    final String questionId,
+    @JsonKey(name: 'answer_id', fromJson: _strFromJson) final String answerId,
+    @JsonKey(name: 'community_id', fromJson: _strFromJson)
+    final String communityId,
+    @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
+    final String subCommunityId,
+    @JsonKey(fromJson: _strFromJson) final String question,
+    @JsonKey(fromJson: _strFromJson) final String answer,
+    @JsonKey(fromJson: _strFromJson) final String content,
+    @JsonKey(name: 'like_count', fromJson: _strFromJson) final String likeCount,
+    @JsonKey(name: 'reply_count', fromJson: _strFromJson)
+    final String replyCount,
+    @JsonKey(name: 'comment_time', fromJson: _strFromJson)
+    final String commentTime,
+    @JsonKey(name: 'is_like') final bool isLike,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) final String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) final String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) final String userImage,
+    @JsonKey(name: 'profile_image', fromJson: _strFromJson)
+    final String profileImage,
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) final String createdAt,
     final List<QCommentReply> replies,
   }) = _$QCommentImpl;
 
@@ -3165,38 +3377,55 @@ abstract class _QComment implements QComment {
       _$QCommentImpl.fromJson;
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id;
   @override
+  @JsonKey(name: 'question_id', fromJson: _strFromJson)
   String get questionId;
   @override
+  @JsonKey(name: 'answer_id', fromJson: _strFromJson)
   String get answerId;
   @override
+  @JsonKey(name: 'community_id', fromJson: _strFromJson)
   String get communityId;
   @override
+  @JsonKey(name: 'sub_community_id', fromJson: _strFromJson)
   String get subCommunityId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get question;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get answer;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get content;
   @override
+  @JsonKey(name: 'like_count', fromJson: _strFromJson)
   String get likeCount;
   @override
+  @JsonKey(name: 'reply_count', fromJson: _strFromJson)
   String get replyCount;
   @override
+  @JsonKey(name: 'comment_time', fromJson: _strFromJson)
   String get commentTime;
   @override
+  @JsonKey(name: 'is_like')
   bool get isLike;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage;
   @override
+  @JsonKey(name: 'profile_image', fromJson: _strFromJson)
   String get profileImage;
   @override
+  @JsonKey(name: 'created_at', fromJson: _strFromJson)
   String get createdAt;
   @override
   List<QCommentReply> get replies;
@@ -3215,13 +3444,21 @@ QCommentReply _$QCommentReplyFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$QCommentReply {
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'parent_id', fromJson: _strFromJson)
   String get parentId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _strFromJson)
   String get content => throw _privateConstructorUsedError;
+  @JsonKey(name: 'reply_time', fromJson: _strFromJson)
   String get replyTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at', fromJson: _strFromJson)
   String get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this QCommentReply to a JSON map.
@@ -3242,14 +3479,14 @@ abstract class $QCommentReplyCopyWith<$Res> {
   ) = _$QCommentReplyCopyWithImpl<$Res, QCommentReply>;
   @useResult
   $Res call({
-    String id,
-    String parentId,
-    String content,
-    String replyTime,
-    String userId,
-    String userName,
-    String userImage,
-    String createdAt,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'parent_id', fromJson: _strFromJson) String parentId,
+    @JsonKey(fromJson: _strFromJson) String content,
+    @JsonKey(name: 'reply_time', fromJson: _strFromJson) String replyTime,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) String createdAt,
   });
 }
 
@@ -3327,14 +3564,14 @@ abstract class _$$QCommentReplyImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String parentId,
-    String content,
-    String replyTime,
-    String userId,
-    String userName,
-    String userImage,
-    String createdAt,
+    @JsonKey(name: 'id', fromJson: _strFromJson) String id,
+    @JsonKey(name: 'parent_id', fromJson: _strFromJson) String parentId,
+    @JsonKey(fromJson: _strFromJson) String content,
+    @JsonKey(name: 'reply_time', fromJson: _strFromJson) String replyTime,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) String userImage,
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) String createdAt,
   });
 }
 
@@ -3404,34 +3641,42 @@ class __$$QCommentReplyImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$QCommentReplyImpl implements _QCommentReply {
   const _$QCommentReplyImpl({
-    required this.id,
-    required this.parentId,
-    required this.content,
-    required this.replyTime,
-    required this.userId,
-    required this.userName,
-    required this.userImage,
-    required this.createdAt,
+    @JsonKey(name: 'id', fromJson: _strFromJson) this.id = '',
+    @JsonKey(name: 'parent_id', fromJson: _strFromJson) this.parentId = '',
+    @JsonKey(fromJson: _strFromJson) this.content = '',
+    @JsonKey(name: 'reply_time', fromJson: _strFromJson) this.replyTime = '',
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) this.userId = '',
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) this.userName = '',
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) this.userImage = '',
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) this.createdAt = '',
   });
 
   factory _$QCommentReplyImpl.fromJson(Map<String, dynamic> json) =>
       _$$QCommentReplyImplFromJson(json);
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   final String id;
   @override
+  @JsonKey(name: 'parent_id', fromJson: _strFromJson)
   final String parentId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   final String content;
   @override
+  @JsonKey(name: 'reply_time', fromJson: _strFromJson)
   final String replyTime;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   final String userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   final String userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   final String userImage;
   @override
+  @JsonKey(name: 'created_at', fromJson: _strFromJson)
   final String createdAt;
 
   @override
@@ -3489,34 +3734,42 @@ class _$QCommentReplyImpl implements _QCommentReply {
 
 abstract class _QCommentReply implements QCommentReply {
   const factory _QCommentReply({
-    required final String id,
-    required final String parentId,
-    required final String content,
-    required final String replyTime,
-    required final String userId,
-    required final String userName,
-    required final String userImage,
-    required final String createdAt,
+    @JsonKey(name: 'id', fromJson: _strFromJson) final String id,
+    @JsonKey(name: 'parent_id', fromJson: _strFromJson) final String parentId,
+    @JsonKey(fromJson: _strFromJson) final String content,
+    @JsonKey(name: 'reply_time', fromJson: _strFromJson) final String replyTime,
+    @JsonKey(name: 'user_id', fromJson: _strFromJson) final String userId,
+    @JsonKey(name: 'user_name', fromJson: _strFromJson) final String userName,
+    @JsonKey(name: 'user_image', fromJson: _strFromJson) final String userImage,
+    @JsonKey(name: 'created_at', fromJson: _strFromJson) final String createdAt,
   }) = _$QCommentReplyImpl;
 
   factory _QCommentReply.fromJson(Map<String, dynamic> json) =
       _$QCommentReplyImpl.fromJson;
 
   @override
+  @JsonKey(name: 'id', fromJson: _strFromJson)
   String get id;
   @override
+  @JsonKey(name: 'parent_id', fromJson: _strFromJson)
   String get parentId;
   @override
+  @JsonKey(fromJson: _strFromJson)
   String get content;
   @override
+  @JsonKey(name: 'reply_time', fromJson: _strFromJson)
   String get replyTime;
   @override
+  @JsonKey(name: 'user_id', fromJson: _strFromJson)
   String get userId;
   @override
+  @JsonKey(name: 'user_name', fromJson: _strFromJson)
   String get userName;
   @override
+  @JsonKey(name: 'user_image', fromJson: _strFromJson)
   String get userImage;
   @override
+  @JsonKey(name: 'created_at', fromJson: _strFromJson)
   String get createdAt;
 
   /// Create a copy of QCommentReply
