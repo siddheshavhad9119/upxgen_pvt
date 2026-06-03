@@ -260,7 +260,11 @@ class _CommunityListPageState extends ConsumerState<CommunityListPage> {
                           if (community.isCommunityJoin == 0) {
                             _showJoinFirstToast();
                           } else {
-                            context.push(AppRoutes.communityDetail);
+                            //context.push(AppRoutes.communityDetail);
+                            context.push(
+                              AppRoutes.communityDetail,
+                              extra: community,
+                            );
                           }
                         },
                       );

@@ -155,12 +155,16 @@ GoRouter appRouter(AppRouterRef ref) {
         path: AppRoutes.communityDetail,
         builder: (c, s) => const SubCommunityListPage(),
       ),
+      // GoRoute(
+      //   path: AppRoutes.questionList,
+      //   builder: (c, s) {
+      //     final name = s.uri.queryParameters['name'] ?? '';
+      //     return QuestionListPage(communityName: name);
+      //   },
+      // ),
       GoRoute(
         path: AppRoutes.questionList,
-        builder: (c, s) {
-          final name = s.uri.queryParameters['name'] ?? '';
-          return QuestionListPage(communityName: name);
-        },
+        builder: (c, s) => const QuestionListPage(),
       ),
       GoRoute(
         path: AppRoutes.videoList,
